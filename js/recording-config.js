@@ -71,10 +71,22 @@
   return '<div class="recording-config wf-people-pick"><fieldset><legend>인원</legend><div class="rc-pair">'+radio('people','0',v.people,'<b>1인</b><small>기본</small>')+radio('people','1',v.people,'<b>2인 (듀엣곡)</b><small>+'+money(duetFee)+'</small>')+'</div></fieldset></div>'
  }
  function inquiryHref(v){return "/event/"+(v.people==="1"?"duo":"solo")+"?"+query(v)}
+ // 2026-11-30 지훈: 상세 가격 카드 시안 A — 위 탭(솔로 | 듀엣)으로 카드가 바뀌고, 아래 문의양식 버튼도 고른 쪽(1인/2인)으로 간다
+ const priceCard=(duo,on)=>{const full=list+(duo?duetFee:0),now=startPrice()+(duo?duetFee:0),pct=Math.round((full-now)/full*100)
+  return '<div class="rc-price-card rc-price-e" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><span class="rc-shortcut-badge">'+eventMonth()+' 최저가 보상 · '+pct+'% 할인</span><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(full)+'</del><strong class="rc-e-price">'+now.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><ul class="rc-e-incl"><li><i aria-hidden="true">🎙️</i>녹음 2시간</li><li><i aria-hidden="true">🎚️</i>'+(duo?'두 목소리 튜닝':'보컬 튜닝')+'</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul></div>'}
  function shortcuts(){
-  const pct=Math.round((list-startPrice())/list*100)
-  return '<div class="ed-hero-types rc-shortcuts rc-shortcuts-one" role="group" aria-label="축가 녹음 가격"><div class="rc-price-card rc-price-e"><span class="rc-shortcut-badge">'+eventMonth()+' 최저가 보상 · '+pct+'% 할인</span><b>올인원 패키지</b><del class="rc-shortcut-original">'+money(list)+'</del><strong class="rc-e-price">'+startPrice().toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><ul class="rc-e-incl"><li><i aria-hidden="true">🎙️</i>녹음 2시간</li><li><i aria-hidden="true">🎚️</i>보컬 튜닝</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul></div></div>'
+  const duo=/\/event\/duo/.test(global.location.pathname)||new URLSearchParams(global.location.search).get('people')==='1'
+  const tab=(key,label,sub,on)=>'<button type="button" class="rc-tab" data-rc-tab="'+key+'" aria-pressed="'+on+'">'+label+'<small>'+sub+'</small></button>'
+  return '<div class="rc-tabs" role="group" aria-label="인원 고르기">'+tab('solo','솔로','1인 · 1곡',!duo)+tab('duo','듀엣','2인 · 1곡',duo)+'</div><div class="ed-hero-types rc-shortcuts rc-shortcuts-one" role="group" aria-label="축가 녹음 가격">'+priceCard(false,!duo)+priceCard(true,duo)+'</div>'
  }
+ global.document.addEventListener('click',event=>{
+  const button=event.target.closest?.('[data-rc-tab]');if(!button)return
+  const duo=button.dataset.rcTab==='duo',box=button.closest('.ed-hero-actions')||global.document
+  box.querySelectorAll('[data-rc-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+  box.querySelectorAll('[data-rc-card]').forEach(c=>{c.hidden=c.dataset.rcCard!==(duo?'duo':'solo')})
+  const href=inquiryHref({...preset('',duo),people:duo?'1':'0'}),dock=global.document.querySelector('.home-dock')
+  if(dock){dock.dataset.dockHref=href;dock.querySelectorAll('[data-package-inquiry],[data-home-offer-link]').forEach(a=>{a.href=href})}
+ })
  function proposalEditor(v){
   return '<div class="recording-config" hidden><input type="hidden" name="product" value="proposal"><input type="hidden" name="firstUse" value="1"><input type="hidden" name="people" value="0">'+hiddenMinutes+'<div class="rc-receipt-slot" data-rc-summary></div></div>'
  }
