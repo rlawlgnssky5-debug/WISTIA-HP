@@ -659,3 +659,12 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body dialog :is(.ep-deals,.xp-deals) .dp-total span { font-size:13px; color:#8f777e !important; }
   html body dialog :is(.ep-deals,.xp-deals) .dp-total b { font-size:28px; font-weight:900; color:#9b2f4c !important; letter-spacing:-.02em; }
 }
+
+/* 2026-12-01 지훈: 문의양식 확인 단계 — 비포·애프터 공개 동의 체크(−20,000) */
+@layer wistia-home-polish {
+  html body #app#app#app .wistia-wizard .wf-consent { display:flex !important; align-items:flex-start; gap:10px; margin:0 0 14px !important; padding:14px 16px !important; border:1.5px solid #f0e2e6; border-radius:16px; background:#fdf6f8; cursor:pointer; }
+  html body #app#app#app .wistia-wizard .wf-consent:has(input:checked) { border-color:#b84a64; background:#fbeef2; }
+  html body #app#app#app .wistia-wizard .wf-consent input { width:20px !important; height:20px !important; margin:1px 0 0 !important; accent-color:#9b2f4c !important; filter:none !important; flex:none; }
+  html body #app#app#app .wistia-wizard .wf-consent b { display:block; font-size:15px !important; font-weight:700 !important; color:#2b2024 !important; }
+  html body #app#app#app .wistia-wizard .wf-consent small { display:block; font-size:12.5px !important; color:#8f777e !important; margin-top:2px; }
+}

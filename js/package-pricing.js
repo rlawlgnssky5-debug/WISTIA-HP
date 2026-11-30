@@ -67,6 +67,7 @@
   const offers=[{key:'first',label:'위스티아 첫 이용',discount:firstAmount(),detail:'별도 신청 없이 자동 적용'}]
   if(event)offers.push({key:'monthly',label:event.name,discount:event.amount,detail:event.detail})
   if(december())offers.push({key:'decRecording',label:'12월 방문',discount:20000,detail:'12월 안에 녹음하러 오시면 적용돼요'})
+  offers.push({key:'beforeAfter',label:'비포·애프터 공개 동의',discount:20000,detail:'얼굴은 흐리게 처리해서 올려요 · 문의양식에서 동의하면 적용돼요'})
   if(december())offers.push({key:'weekday',label:'평일 할인',discount:10000,detail:'주말·공휴일을 뺀 평일에 녹음하면 적용돼요'})
   // 2026-12-01 지훈: 12월부터 1개월 일찍 예약 할인도 없앤다 (12월 방문 2만원만)
   if(!december())offers.push({key:'advance1',label:'1개월 일찍 예약',discount:10000,detail:'예약하는 날에서 1개월 이후의 녹음 일정에 적용돼요'})
