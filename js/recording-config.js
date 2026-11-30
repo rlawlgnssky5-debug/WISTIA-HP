@@ -60,8 +60,8 @@
   if(advance)discounts.push(advance)
   const weekday=prices.weekdayDiscount(v.bookingDate,date)
   if(weekday)discounts.push(weekday)
-  // 2026-11-30 지훈: 1월 예식(2027년 1월)이면 −20,000 — 문의양식 ① 상품 단계의 예식일로 판단
-  if(prices.december(date)&&/^2027-01-/.test(v.weddingDate||''))discounts.push({key:'janWedding',label:'1월 예식 할인',amount:20000})
+  // 2026-12-01 지훈: 1월 예식 할인 대신 12월에 녹음하면 −20,000 (녹음일 2026-12-xx)
+  if(prices.december(date)&&/^2026-12-/.test(v.bookingDate||''))discounts.push({key:'decRecording',label:'12월 녹음 할인',amount:20000})
   const optionTotal=selected.reduce((sum,o)=>sum+o.price,0),discount=discounts.reduce((sum,d)=>sum+d.amount,0)
   return {v,minutes,recordingMinutes:minutes,filmingMinutes:0,making:false,bookingMinutes:minutes,offer:true,advance,list,base:list,options:selected,optionTotal,discounts,discount,total:list+optionTotal-discount,delivery:'녹음일 기준 7일 이내',package:{key:'custom',name:'축가 녹음',title:'녹음 2시간 + 보컬 튜닝 + 전문 믹싱 + 마스터링'}}
  }
