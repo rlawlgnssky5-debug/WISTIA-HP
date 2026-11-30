@@ -6,6 +6,7 @@
 
 - 2026-11-28 InquiryOpen `button_location`이 `wpr-target`으로 덮이던 버그(지훈): 물결 스크립트가 누르는 동안 붙이는 `wpr-*` 임시 클래스는 위치 판정에서 건너뛴다 — `data-inquiry-location` → id → `wpr-` 아닌 첫 클래스 → `data-home-offer-link`(home_offer)/`data-package-inquiry`(home_dock) → `.home-dock` → `section[id]` → inquiry_link. 물결 스크립트의 `wpr-target`은 손 떼는 transition용이라 남겨 둔다. 문의 스크립트 캐시 `?v=20261128-button-location-1`(8개 HTML), 기록은 `tests/button-location-20261128-qa.md`.
 
+- 2026-11-30 12월 이벤트 개편(지훈): 첫 이용 20,000→10,000, 월별 최저가 보상(−40,000) 없음, 2개월 사전 예약 할인 없음(1개월 10,000만), 네이버 블로그 페이백 삭제, 본식 현장 영상 페이백 30,000은 '가로 축가 완곡 풀영상' 조건. WistiaPackages.december()/firstAmount()로 2026-12-01 0시(KST)에 자동 전환 — 12월이 지나면 이 분기와 11월 쪽 코드(최저가 보상·advance2·earlybird-two)는 지워도 됨. 블로그 페이백은 바로 삭제. 가격 비교 그래프는 D(19만) 뺐고, 위스티아가 제일 싸지 않으면 섹션 자체를 숨긴다(그래서 12월 프로포즈 27만은 그래프 안 보임). JSON-LD·SEO 가격은 230,000/270,000으로 미리 바꿈.
 - 2026-11-30 문의양식 인원 칸 → 솔로 | 듀엣 탭(지훈 시안 3): recording-config peoplePicker()가 .wf-people-tabs로 그린다(라디오 name=people 0/1 그대로, 라벨에 '1인 · 할인가'/'2인 · 할인가'). 스타일 home-polish 끝, 상세 가격 탭과 같은 모양.
 - 2026-11-30 가격 카드 배지: 퍼센트 대신 금액(지훈) — '○월 최저가 보상 · 총 60,000원 할인'(솔로·듀엣), 프로포즈는 '총 80,000원 할인'.
 - 2026-11-30 상세 가격 카드 솔로/듀엣 탭(지훈 시안 A): recording-config shortcuts()가 탭(.rc-tabs, data-rc-tab) + 카드 두 장(data-rc-card solo/duo, 안 고른 쪽 hidden)을 그린다. 듀엣 카드 = 정가 list+duetFee, 할인가 startPrice()+duetFee, 포함 항목 두 카드 모두 '음정·박자 보정'(지훈: 튜닝 말고 이걸로). 탭 누르면 문서 click 위임으로 카드 전환 + .home-dock dataset.dockHref와 문의 링크를 1인/2인 inquiryHref로 바꾼다(/event/duo면 듀엣 탭부터). 스타일은 home-polish 끝(카드 [hidden]은 display:none !important 필요).

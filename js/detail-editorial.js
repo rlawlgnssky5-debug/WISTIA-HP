@@ -113,8 +113,10 @@
       return ratio < 40 ? 30 : ratio < 60 ? 50 : ratio < 85 ? 70 : 100
     },
     // 2026-11-20 지훈: 프로포즈 상세도 같은 가격 비교 — 값·문구만 바꿔 쓴다
-    price({ others = [['A', 350000], ['B', 280000], ['C', 240000], ['D', 190000]], ours = global.WistiaRecording ? global.WistiaRecording.startPrice() : 180000, pre = '결혼 준비도 비싼데,', hook = '축가까지 비쌀 필요 있나요?', lead = '웨딩 비수기인 만큼,<br><strong>최저가는 위스티아가 잡겠습니다!</strong>', tag = '녹음 2시간 · 같은 구성 기준', label = '녹음 2시간, 보컬 보정·믹싱·마스터링 포함 솔로 가격 비교' } = {}) {
+    price({ others = [['A', 350000], ['B', 280000], ['C', 240000]], ours = global.WistiaRecording ? global.WistiaRecording.startPrice() : 180000, pre = '결혼 준비도 비싼데,', hook = '축가까지 비쌀 필요 있나요?', lead = '웨딩 비수기인 만큼,<br><strong>최저가는 위스티아가 잡겠습니다!</strong>', tag = '녹음 2시간 · 같은 구성 기준', label = '녹음 2시간, 보컬 보정·믹싱·마스터링 포함 솔로 가격 비교' } = {}) {
       // 2026-11-19 지훈: 상세 후킹 — 녹음 2시간·같은 구성 기준 실제 판매가(솔로) 비교, 다른 녹음실은 이름 없이 A~D, 평균 점선 + 손글씨
+      // 2026-11-30 지훈: 12월 이벤트 개편으로 가격이 올라 D(19만)는 뺐다 — 위스티아가 가장 싸지 않으면 '최저가' 섹션은 아예 안 보인다
+      if (others.some(item => item[1] < ours)) return ''
       const avg = others.reduce((sum, item) => sum + item[1], 0) / others.length
       const max = Math.max(...others.map(item => item[1]), ours)
       // 2026-11-20 지훈: 더 극적으로 — 0원부터가 아니라 바닥을 올려 위스티아 막대가 35% 높이가 되게(22%는 과해서 중간)

@@ -58,12 +58,15 @@
   if(!event||event.expires&&instant.getTime()>new Date(event.expires).getTime())return null
   return event
  }
+ // 2026-11-30 지훈: 12월부터 이벤트 개편 — 첫 이용 10,000원, 최저가 보상·2개월 사전 예약 할인 없음 (12월 1일 0시 한국 시간에 자동으로 바뀜)
+ const december=(reference=today())=>reference>='2026-12-01'
+ const firstAmount=(reference=today())=>december(reference)?10000:20000
  const discountOfferList=()=>{
   const event=activeMonthlyEvent()
-  const offers=[{key:'first',label:'위스티아 첫 이용',discount:20000,detail:'별도 신청 없이 자동 적용'}]
+  const offers=[{key:'first',label:'위스티아 첫 이용',discount:firstAmount(),detail:'별도 신청 없이 자동 적용'}]
   if(event)offers.push({key:'monthly',label:event.name,discount:event.amount,detail:event.detail})
   offers.push({key:'advance1',label:'1개월 일찍 예약',discount:10000,detail:'예약하는 날에서 1개월 이후의 녹음 일정에 적용돼요'})
-  offers.push({key:'advance2',label:'2개월 일찍 예약',discount:20000,detail:'예약하는 날에서 2개월 이후의 녹음 일정에 적용돼요 (1개월 할인 대신)'})
+  if(!december())offers.push({key:'advance2',label:'2개월 일찍 예약',discount:20000,detail:'예약하는 날에서 2개월 이후의 녹음 일정에 적용돼요 (1개월 할인 대신)'})
   return offers
  }
  function validDate(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T12:00:00Z'))&&new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value}
@@ -76,7 +79,7 @@
  function advanceDiscount(date,reference=today()){
   if(!validDate(date)||!validDate(reference))return null
   // 2026-11-22 지훈: 일찍 예약할수록 할인 — 2개월 이후 20,000 / 1개월 이후 10,000 (둘 중 하나)
-  if(date>=addMonths(reference,2))return {key:'advance2',label:'사전 예약 할인 (2개월 이후)',amount:20000}
+  if(!december(reference)&&date>=addMonths(reference,2))return {key:'advance2',label:'사전 예약 할인 (2개월 이후)',amount:20000}
   if(date>=addMonths(reference,1))return {key:'advance1',label:'사전 예약 할인 (1개월 이후)',amount:10000}
   return null
  }
@@ -342,7 +345,7 @@
   root.append(burst);setTimeout(()=>burst.remove(),1600)
  }
  function refreshCardPrices(root,bookingDate=''){root.querySelectorAll('[data-package-coupon-price]').forEach(el=>{const pkg=packageFor(el.dataset.packageCouponPrice),amt=money(cardCouponPrice(pkg,today(),bookingDate));if(el.textContent!==amt)el.textContent=amt;const radio=el.closest('label.package-card')?.querySelector('input[type=radio]');if(radio)radio.setAttribute('aria-label',pkg.name+' '+pkg.title+' 원가 '+money(pkg.individual))})}
- const api={packages,options,money,packageFor,normalize,quote,features,cards,typeTable,selectionDetails,syncSelection,mountSelection,discountsHtml,get discountOffers(){return discountOfferList()},isPublicHoliday,addMonths,today,advanceDiscount,weekdayDiscount,activeMonthlyEvent,monthlyEventCard,firstVisitEventCard,firstVisitBanner,yearEndBookingBanner,yearEndImage,mountYearEndBanners,yearEndCopy,celebrate,hoursText,yearEndActive,yearEndEligible,priceLines,cardCouponPrice,bestDate,bestCouponPrice,couponClaimCard,readCouponClaims,setCouponClaim,restoreCouponClaims,mountCouponClaims,syncCouponControls,celebrateCoupon,firstVisitPromptClosed,dismissFirstVisitPrompt}
+ const api={packages,options,money,packageFor,normalize,quote,features,cards,typeTable,selectionDetails,syncSelection,mountSelection,discountsHtml,get discountOffers(){return discountOfferList()},december,firstAmount,isPublicHoliday,addMonths,today,advanceDiscount,weekdayDiscount,activeMonthlyEvent,monthlyEventCard,firstVisitEventCard,firstVisitBanner,yearEndBookingBanner,yearEndImage,mountYearEndBanners,yearEndCopy,celebrate,hoursText,yearEndActive,yearEndEligible,priceLines,cardCouponPrice,bestDate,bestCouponPrice,couponClaimCard,readCouponClaims,setCouponClaim,restoreCouponClaims,mountCouponClaims,syncCouponControls,celebrateCoupon,firstVisitPromptClosed,dismissFirstVisitPrompt}
  // WistiaLimitedCoupon refreshes server inventory and expires received coupons after 24h
  if(typeof module==='object'&&module.exports)module.exports=api
  global.WistiaPackages=api

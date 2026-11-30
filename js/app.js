@@ -261,22 +261,17 @@ const PRODUCTS = {
 }
 
 const EVENTS = [
-  { key: "blog", type: "payback", label: "네이버 블로그 리뷰", discount: 30000, detail: "일 방문자 100명 이상인 네이버 블로그 · 위스티아에서 전달드리는 블로그 안내 가이드에 따라 후기 작성 및 공개 게시 · 카카오톡으로 게시물 링크 전달" },
-  { key: "reaction", type: "payback", label: "본식 현장 영상", discount: 30000, detail: "얼굴 공개·공식 인스타 게시 동의 · 본식 현장 영상 파일을 카카오톡으로 전달 · 조건 확인 후 30,000원 환급" },
+  { key: "reaction", type: "payback", label: "본식 현장 영상", discount: 30000, detail: "가로로 찍은 축가 완곡 풀영상 · 얼굴 공개·공식 인스타 게시 동의 · 카카오톡으로 전달 · 조건 확인 후 30,000원 환급" },
 ]
 
 // Approved full event copy, shared with the existing events-page card layout
 const PAYBACK_EVENT_GUIDE = {
- blog: [
-  ['', ['위스티아에서의 녹음 경험과 완성된 음원을 블로그에 소개해 주세요!']],
-  ['참여 대상', ['일 방문자 100명 이상인 네이버 블로그를 운영하시는 분']],
-  ['참여 방법', ['리뷰 작성 가이드 확인하기 (위스티아에서 가이드를 보내드려요)', '가이드를 참고해 후기 작성하기', '블로그에 게시한 후 카카오톡으로 링크 보내기']],
- ],
  reaction: [
   ['', ['열심히 준비한 축가가 결혼식장에서 울려 퍼지던 그 순간, 위스티아와 함께 보고 싶어요!', '본식에서 촬영된 축가 현장 영상이 있다면 편하게 보내주세요']],
-  ['참여 방법', ['본식에서 촬영된 축가 현장 영상을 카카오톡으로 보내주세요', '위스티아에서 필요한 부분을 편집해 공식 인스타그램에 소개', '얼굴 공개 및 인스타그램 게시에 동의하시는 경우 참여 가능']]
+  ['참여 조건', ['가로로 촬영한 축가 풀영상 (처음부터 끝까지 완곡)']],
+  ['참여 방법', ['본식에서 가로로 촬영한 축가 완곡 풀영상을 카카오톡으로 보내주세요', '위스티아에서 필요한 부분을 편집해 공식 인스타그램에 소개', '얼굴 공개 및 인스타그램 게시에 동의하시는 경우 참여 가능']]
  ],
- notes: ['두 가지 이벤트는 각각 참여하셔도 괜찮습니다, 편하신 방법으로 함께해 주세요!', '두 가지 모두 참여 시 총 60,000원 페이백!', '고객님께서 나눠주시는 소중한 경험 하나하나가 위스티아를 알리는 데 정말 큰 도움이 됩니다', '함께해 주시는 모든 분께 진심으로 감사드립니다', '페이백은 결제 금액에서 미리 차감하지 않으며, 참여 자료와 조건 확인 후 카카오톡으로 환급 절차를 안내해 드립니다']
+ notes: ['고객님께서 나눠주시는 소중한 경험 하나하나가 위스티아를 알리는 데 정말 큰 도움이 됩니다', '함께해 주시는 모든 분께 진심으로 감사드립니다', '페이백은 결제 금액에서 미리 차감하지 않으며, 참여 자료와 조건 확인 후 카카오톡으로 환급 절차를 안내해 드립니다']
 }
 
 const ACTUAL_REVIEW_IMAGES = [...[1,2,3,4,5,6,7,8,9,12,13,14].map(n => n===6?"assets/img/reviews/review-06-clean.webp?v=20261024-r26":`assets/img/reviews/review-${String(n).padStart(2, "0")}.webp?v=20261024-r26`),"assets/img/reviews/review-18.webp?v=20261028-received-review-1"]
@@ -919,7 +914,7 @@ function renderInfoPage(key){
 }
 function paybackSection(items,maximum){
  const cards=items.map(item=>'<article class="pb-card"><header><h3 data-svg-title="off">'+escapeHtml(item.label)+'</h3><strong>'+won(item.discount)+'</strong></header>'+PAYBACK_EVENT_GUIDE[item.key].map(([title,lines])=>title==='참여 방법'?'<div class="pb-steps"><h4 data-svg-title="off">'+escapeHtml(title)+'</h4><ol>'+lines.map(line=>'<li>'+escapeHtml(line)+'</li>').join('')+'</ol></div>':title?'<div class="pb-eligibility"><h4 data-svg-title="off">'+escapeHtml(title)+'</h4><p>'+lines.map(escapeHtml).join('<br>')+'</p></div>':'<p class="pb-description">'+lines.map(escapeHtml).join('<br>')+'</p>').join('')+'</article>').join('')
- return '<section class="events-payback pb-clean" aria-labelledby="paybackTitle"><header class="pb-heading"><p class="ev2-k">PAYBACK</p><h2 id="paybackTitle">후기 참여 페이백 이벤트</h2><p>소중한 경험을 나눠주신 분께 감사의 마음을 돌려드려요</p></header><div class="pb-summary"><span>두 가지 모두 참여 시</span><strong>총 '+won(maximum)+' 페이백</strong><p>각 이벤트는 하나씩 참여하셔도 괜찮아요</p></div><div class="pb-cards">'+cards+'</div><aside class="pb-refund"><strong>참여 자료와 조건 확인 후 환급해 드려요</strong><p>결제 금액에서 미리 차감하지 않으며<br>확인 후 카카오톡으로 환급 절차를 안내해 드립니다</p></aside></section>'
+ return '<section class="events-payback pb-clean" aria-labelledby="paybackTitle"><header class="pb-heading"><p class="ev2-k">PAYBACK</p><h2 id="paybackTitle">후기 참여 페이백 이벤트</h2><p>소중한 경험을 나눠주신 분께 감사의 마음을 돌려드려요</p></header><div class="pb-summary"><span>본식 현장 영상을 보내주시면</span><strong>'+won(maximum)+' 페이백</strong><p>가로로 찍은 축가 완곡 풀영상일 때 적용돼요</p></div><div class="pb-cards">'+cards+'</div><aside class="pb-refund"><strong>참여 자료와 조건 확인 후 환급해 드려요</strong><p>결제 금액에서 미리 차감하지 않으며<br>확인 후 카카오톡으로 환급 절차를 안내해 드립니다</p></aside></section>'
 }
 function eventsDiscounts(){
  const iconFor={first:'gift',monthly:'gift',advance1:'calendar',advance2:'calendar'}
@@ -940,8 +935,8 @@ function renderProposalPage(){
  const photos=[['slide-01-1560.webp?v=nosong',1560,880,'말로는 다 못 한 마음, 노래로 전해보세요 · 녹음하는 모습의 프로포즈 필름 썸네일'],['step-02.webp',960,540,'가사를 직접 쓰는 손'],['step-03.webp',960,640,'우리 둘의 사진'],['making-v2.webp',960,540,'마이크 앞에서 진심을 담아 노래하는 모습'],['letter-v2.webp',960,543,'카메라를 보고 손을 흔들며 편지를 전하는 모습']]
  const slides=photos.map(([f,w,h,alt],index)=>'<div class="mas-gallery-slide hs-slide hs-landscape'+(index===0?' is-current':'')+'" id="masPhotoSlide'+index+'" data-mobile-slide role="group" aria-roledescription="slide" aria-label="'+(index+1)+' / '+photos.length+'">'+(index?'<img class="hs-blur-backdrop" src="assets/img/proposal-film/'+f+'" alt="" aria-hidden="true" loading="lazy" decoding="async">':'')+'<img class="hs-photo" src="assets/img/proposal-film/'+f+'" width="'+w+'" height="'+h+'" alt="'+alt+'" '+(index===0?'fetchpriority="high" decoding="async"':'loading="lazy" decoding="async"')+' draggable="false"></div>').join('')
  const gallery='<div class="mas-gallery hs-gallery ed-hero-gallery" aria-label="프로포즈 필름 사진" aria-roledescription="carousel" data-mobile-gallery data-mobile-gallery-start="0"><div class="mas-gallery-viewport"><div class="mas-gallery-track hs-track" tabindex="0" aria-label="프로포즈 필름 사진, 좌우로 넘겨 보세요">'+slides+'</div><span class="mas-gallery-count hs-count" aria-live="polite">01 / '+String(photos.length).padStart(2,'0')+'</span></div></div>'
- const priceCard='<div class="ed-hero-types rc-shortcuts rc-shortcuts-one" role="group" aria-label="프로포즈 필름 가격"><div class="rc-price-card rc-price-e"><span class="rc-shortcut-badge">'+p.month+' 최저가 보상 · 총 '+won(p.list-p.total)+' 할인</span><b>프로포즈 필름 패키지</b><del class="rc-shortcut-original">'+won(p.list)+'</del><strong class="rc-e-price">'+p.total.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><ul class="rc-e-incl">'+icons.map(([i,t])=>'<li><i aria-hidden="true">'+i+'</i>'+t.replace('<br>',' ')+'</li>').join('')+'</ul></div></div>'
- const benefits='<section class="ed-hero-benefits" aria-labelledby="heroBenefitsTitle"><h2 id="heroBenefitsTitle">이벤트</h2><ul><li><span class="ed-benefit-symbol" aria-hidden="true">🎁</span><span>첫 이용 고객 <strong>20,000원 할인</strong></span></li><li><span class="ed-benefit-symbol" aria-hidden="true">✨</span><span>'+p.month+' 최저가 보상 이벤트 <strong>40,000원 할인</strong></span></li>'+(p.discounts.some(d=>d.key==='yearEnd')?'<li><span class="ed-benefit-symbol" aria-hidden="true">🎄</span><span>연말 기념 프로포즈 <strong>20,000원 추가 할인</strong></span></li>':'')+'<li><span class="ed-benefit-symbol" aria-hidden="true">📅</span><span>일찍 예약할수록 <strong>최대 20,000원 할인</strong></span></li></ul></section>'
+ const priceCard='<div class="ed-hero-types rc-shortcuts rc-shortcuts-one" role="group" aria-label="프로포즈 필름 가격"><div class="rc-price-card rc-price-e"><span class="rc-shortcut-badge">'+(window.WistiaRecording.monthly()?p.month+' 최저가 보상 · 총 ':'첫 이용 · 연말 기념 · 총 ')+won(p.list-p.total)+' 할인</span><b>프로포즈 필름 패키지</b><del class="rc-shortcut-original">'+won(p.list)+'</del><strong class="rc-e-price">'+p.total.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><ul class="rc-e-incl">'+icons.map(([i,t])=>'<li><i aria-hidden="true">'+i+'</i>'+t.replace('<br>',' ')+'</li>').join('')+'</ul></div></div>'
+ const benefits='<section class="ed-hero-benefits" aria-labelledby="heroBenefitsTitle"><h2 id="heroBenefitsTitle">이벤트</h2><ul><li><span class="ed-benefit-symbol" aria-hidden="true">🎁</span><span>첫 이용 고객 <strong>'+won(window.WistiaPackages.firstAmount())+' 할인</strong></span></li>'+(window.WistiaRecording.monthly()?'<li><span class="ed-benefit-symbol" aria-hidden="true">✨</span><span>'+p.month+' 최저가 보상 이벤트 <strong>40,000원 할인</strong></span></li>':'')+(p.discounts.some(d=>d.key==='yearEnd')?'<li><span class="ed-benefit-symbol" aria-hidden="true">🎄</span><span>연말 기념 프로포즈 <strong>20,000원 추가 할인</strong></span></li>':'')+'<li><span class="ed-benefit-symbol" aria-hidden="true">📅</span><span>'+(window.WistiaPackages.december()?'한 달 일찍 예약하면 <strong>10,000원 할인':'일찍 예약할수록 <strong>최대 20,000원 할인')+'</strong></span></li></ul></section>'
  const heroCopy='<div class="ed-hero-overview"><p class="ed-hero-brand">WISTIA <span>웨딩 축가 전문 스튜디오</span></p><h1 id="arcProductTitle">프로포즈 · 답프로포즈</h1><p class="ed-hero-lead">직접 부른 노래와 우리의 추억으로 완성하는 한 편의 필름</p>'+
   '<section class="ed-hero-essentials" aria-labelledby="heroEssentialsTitle"><h2 id="heroEssentialsTitle">한눈에 보는 프로포즈 안내</h2><ul><li>'+studioIcon('microphone')+'<span>녹음 1시간 + 촬영 1시간</span></li><li>'+studioIcon('tune')+'<span>한 마디씩 녹음 · 1:1 디렉팅</span></li><li>'+studioIcon('check')+'<span>나중에 결혼식 축가용 AR 버전까지</span></li></ul></section>'+
   '<div class="ed-hero-actions">'+priceCard+'</div>'+benefits+'</div>'
@@ -1285,7 +1280,7 @@ function mobileArNotices(story=false){
 }
 // Read-only disclosure shares the calculator's approved benefit names, amounts and conditions.
 function mobileBenefitList(type){
- const short={yearEnd:window.WistiaPackages.yearEndCopy.visit+' · '+window.WistiaPackages.yearEndCopy.products,first:'별도 신청 없이 자동 적용',advance1:'사전 예약 · 예약하는 날에서 1개월 이후 녹음',advance2:'사전 예약 · 예약하는 날에서 2개월 이후 녹음',blog:'일 방문자 100명 이상 블로그 · 가이드대로 후기 공개 · 확인 후 환급',reaction:'얼굴 공개·인스타 게시 동의 · 현장 영상 전달 · 확인 후 환급'}
+ const short={yearEnd:window.WistiaPackages.yearEndCopy.visit+' · '+window.WistiaPackages.yearEndCopy.products,first:'별도 신청 없이 자동 적용',advance1:'사전 예약 · 예약하는 날에서 1개월 이후 녹음',advance2:'사전 예약 · 예약하는 날에서 2개월 이후 녹음',reaction:'가로 축가 완곡 풀영상 · 얼굴 공개·인스타 게시 동의 · 확인 후 환급'}
  const items=type==='discount'?window.WistiaPackages.discountOffers:EVENTS.filter(event=>(event.type||'discount')===type)
  return '<ul class="ed-benefit-items" data-benefit-type="'+type+'">'+items.map(event=>'<li><span class="ebi-text"><strong>'+escapeHtml(event.label)+'</strong><small>'+String(short[event.key]||event.detail).split(' · ').map((part,k,all)=>'<span class="evd-seg">'+escapeHtml(part)+(k<all.length-1?' ·':'')+'</span>').join(' ')+'</small></span><b class="ebi-pill">'+(type==='payback'?'+':'−')+won(event.discount)+'</b></li>').join('')+'</ul>'
 }
@@ -1435,7 +1430,7 @@ details=details.replace(/<section class="arc-point arc-point-key"[\s\S]*?<\/sect
   details=details.replace(/<section class="arc-section arc-notices">[\s\S]*?<\/section>/,mobileArNotices())
  }
  const mobileReviews=soloReviewCarousel().replace('<span data-solo-kicker>고객 후기</span>','').replace('<p data-solo-sub>카카오톡으로 받은 후기 원문 그대로예요</p>','').replace(/<div class="review-carousel-controls">[\s\S]*?<\/div>/,'')
- const heroBenefits='<section class="ed-hero-benefits" aria-labelledby="heroBenefitsTitle"><h2 id="heroBenefitsTitle">이벤트</h2><ul><li><span class="ed-benefit-symbol" aria-hidden="true">🎁</span><span>첫 이용 고객 <strong>20,000원 할인</strong></span></li>'+(window.WistiaRecording.monthly()?'<li><span class="ed-benefit-symbol" aria-hidden="true">✨</span><span>'+WistiaRecording.eventMonth()+' 최저가 보상 이벤트 <strong>40,000원 할인</strong></span></li>':'')+'<li><span class="ed-benefit-symbol" aria-hidden="true">📅</span><span>일찍 예약할수록 <strong>최대 20,000원 할인</strong></span></li></ul></section>'
+ const heroBenefits='<section class="ed-hero-benefits" aria-labelledby="heroBenefitsTitle"><h2 id="heroBenefitsTitle">이벤트</h2><ul><li><span class="ed-benefit-symbol" aria-hidden="true">🎁</span><span>첫 이용 고객 <strong>'+won(window.WistiaPackages.firstAmount())+' 할인</strong></span></li>'+(window.WistiaRecording.monthly()?'<li><span class="ed-benefit-symbol" aria-hidden="true">✨</span><span>'+WistiaRecording.eventMonth()+' 최저가 보상 이벤트 <strong>40,000원 할인</strong></span></li>':'')+'<li><span class="ed-benefit-symbol" aria-hidden="true">📅</span><span>'+(window.WistiaPackages.december()?'한 달 일찍 예약하면 <strong>10,000원 할인':'일찍 예약할수록 <strong>최대 20,000원 할인')+'</strong></span></li></ul></section>'
  const heroCopy='<div class="ed-hero-overview"><p class="ed-hero-brand">WISTIA <span>웨딩 축가 전문 스튜디오</span></p><h1 id="arcProductTitle">셀프 축가 AR 사전 녹음</h1><p class="ed-hero-lead">내 목소리로 미리 준비하는 축가</p>'+
   '<section class="ed-hero-essentials" aria-labelledby="heroEssentialsTitle"><h2 id="heroEssentialsTitle">한눈에 보는 녹음 안내</h2><ul><li>'+studioIcon('microphone')+'<span>한 마디씩 녹음 · 1:1 디렉팅</span></li><li>'+studioIcon('tune')+'<span>MR 편집 · 키 조절 무료</span></li><li>'+studioIcon('check')+'<span>음정부터 박자까지 섬세한 보컬 보정</span></li></ul></section>'+
   '<div class="ed-hero-actions">'+window.WistiaRecording.shortcuts()+'</div>'+heroBenefits+'</div>'

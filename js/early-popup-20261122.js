@@ -16,8 +16,8 @@
     dialog.className = 'early-popup'
     dialog.setAttribute('aria-labelledby', 'earlyPopupTitle')
     dialog.innerHTML = '<div class="ep-poster" tabindex="-1" autofocus><p class="ep-pill">' + cal + '사전 예약 할인</p>' +
-      '<h2 id="earlyPopupTitle">일찍 예약할수록<br><em>할인!</em></h2>' +
-      '<div class="ep-badges">' + badge(1, 1, false) + badge(2, 2, true) + '</div>' +
+      // 2026-11-30 지훈: 12월부터 2개월 할인 없음 — 1개월 1만원 하나만
+      (window.WistiaPackages?.december?.() ? '<h2 id="earlyPopupTitle">한 달 일찍 예약하면<br><em>할인!</em></h2><div class="ep-badges">' + badge(1, 1, true) : '<h2 id="earlyPopupTitle">일찍 예약할수록<br><em>할인!</em></h2><div class="ep-badges">' + badge(1, 1, false) + badge(2, 2, true)) + '</div>' +
       '<p class="ep-note">방문일 기준 · 문의양식에서 자동 적용</p></div>' +
       '<div class="ep-actions"><button type="button" class="ep-cta" data-ep-close>닫기</button>' +
       '<button type="button" class="ep-close" data-ep-day>오늘 하루 보지 않기</button></div>' +

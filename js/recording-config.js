@@ -14,7 +14,7 @@
  const keys=['firstUse','people','recordingMinutes']
  // 2026-11-18 지훈: 이벤트는 달이 바뀌면 그대로 다음 달 이벤트로 이어진다 — 글자 ‘N월’과 말일은 오늘(한국 시간) 기준으로 자동
  // 2026-11-19 지훈: 이벤트는 ‘N월 최저가 보상 이벤트’ −40,000원 (마스터링 무료 이벤트는 끝)
- const monthly=()=>true
+ const monthly=(date=prices.today())=>!prices.december(date)
  const eventAmount=40000
  const eventMonth=(date=prices.today())=>Number(date.slice(5,7))+'월'
  const eventUntil=(date=prices.today())=>{const y=Number(date.slice(0,4)),m=Number(date.slice(5,7));return m+'월 '+new Date(Date.UTC(y,m,0)).getUTCDate()+'일까지'}
@@ -33,7 +33,8 @@
  const proposalList=300000
  const yearEndUntil='2026-12-31'
  function proposalQuote(v,date){
-  const discounts=[{key:'first',label:'첫 이용 할인',amount:20000},{key:'monthly',label:eventLabel(date),amount:eventAmount}]
+  const discounts=[{key:'first',label:'첫 이용 할인',amount:prices.firstAmount(date)}]
+  if(monthly(date))discounts.push({key:'monthly',label:eventLabel(date),amount:eventAmount})
   if(date<=yearEndUntil)discounts.push({key:'yearEnd',label:'연말 기념 프로포즈 할인',amount:20000})
   const advance=prices.advanceDiscount(v.bookingDate,date)
   if(advance)discounts.push(advance)
@@ -51,15 +52,15 @@
   if(duet)selected.push({key:'duet',label:'2인 (듀엣곡)',price:duetFee})
   const discounts=[]
   // 2026-11-16 지훈: 첫 이용 할인은 문의 맨 위 스위치가 켜졌을 때만 (기본 켜짐)
-  if(v.firstUse!=='0')discounts.push({key:'first',label:'첫 이용 할인',amount:20000})
-  discounts.push({key:'monthly',label:eventLabel(date),amount:eventAmount})
+  if(v.firstUse!=='0')discounts.push({key:'first',label:'첫 이용 할인',amount:prices.firstAmount(date)})
+  if(monthly(date))discounts.push({key:'monthly',label:eventLabel(date),amount:eventAmount})
   const advance=prices.advanceDiscount(v.bookingDate,date)
   if(advance)discounts.push(advance)
   const optionTotal=selected.reduce((sum,o)=>sum+o.price,0),discount=discounts.reduce((sum,d)=>sum+d.amount,0)
   return {v,minutes,recordingMinutes:minutes,filmingMinutes:0,making:false,bookingMinutes:minutes,offer:true,advance,list,base:list,options:selected,optionTotal,discounts,discount,total:list+optionTotal-discount,delivery:'녹음일 기준 7일 이내',package:{key:'custom',name:'축가 녹음',title:'녹음 2시간 + 보컬 튜닝 + 전문 믹싱 + 마스터링'}}
  }
  // 기본 구성 그대로(1인, 첫 이용) 받는 가격
- const startPrice=(date=prices.today())=>list-20000-eventAmount
+ const startPrice=(date=prices.today())=>list-prices.firstAmount(date)-(monthly(date)?eventAmount:0)
  const radio=(key,value,current,copy)=>'<label><input type="radio" name="'+key+'" value="'+value+'"'+(current===value?' checked':'')+'>'+copy+'</label>'
  const field=(number,title,body)=>'<fieldset><legend><i>'+number+'</i> '+title+'</legend>'+body+'</fieldset>'
  // 2026-11-20 지훈: 문의 1단계(구성)는 없앤다 — 숨긴 값만 두고, 인원(1인/2인)은 날짜 선택 위에서 고른다, 녹음 시간 추가 선택도 없음
@@ -75,7 +76,7 @@
  function inquiryHref(v){return "/event/"+(v.people==="1"?"duo":"solo")+"?"+query(v)}
  // 2026-11-30 지훈: 상세 가격 카드 시안 A — 위 탭(솔로 | 듀엣)으로 카드가 바뀌고, 아래 문의양식 버튼도 고른 쪽(1인/2인)으로 간다
  const priceCard=(duo,on)=>{const full=list+(duo?duetFee:0),now=startPrice()+(duo?duetFee:0)
-  return '<div class="rc-price-card rc-price-e" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><span class="rc-shortcut-badge">'+eventMonth()+' 최저가 보상 · 총 '+money(full-now)+' 할인</span><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(full)+'</del><strong class="rc-e-price">'+now.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><ul class="rc-e-incl"><li><i aria-hidden="true">🎙️</i>녹음 2시간</li><li><i aria-hidden="true">🎚️</i>음정·박자 보정</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul></div>'}
+  return '<div class="rc-price-card rc-price-e" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><span class="rc-shortcut-badge">'+(monthly()?eventMonth()+' 최저가 보상 · 총 ':'첫 이용 ')+money(full-now)+' 할인</span><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(full)+'</del><strong class="rc-e-price">'+now.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><ul class="rc-e-incl"><li><i aria-hidden="true">🎙️</i>녹음 2시간</li><li><i aria-hidden="true">🎚️</i>음정·박자 보정</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul></div>'}
  function shortcuts(){
   const duo=/\/event\/duo/.test(global.location.pathname)||new URLSearchParams(global.location.search).get('people')==='1'
   const tab=(key,label,sub,on)=>'<button type="button" class="rc-tab" data-rc-tab="'+key+'" aria-pressed="'+on+'">'+label+'<small>'+sub+'</small></button>'

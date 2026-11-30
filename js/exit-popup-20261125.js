@@ -22,8 +22,9 @@
     return {
       title: rec.eventMonth() + ' ' + (proposal ? '프로포즈 필름' : '셀프 축가 AR') + ' 혜택',
       list: now.list, rows: now.discounts.map(d => [name(d), d.amount]), total: now.total,
-      advance: [['1개월 일찍 예약', near.advance?.amount || 0], ['2개월 일찍 예약', far.advance?.amount || 0]].filter(r => r[1]),
-      best: far.total
+      // 2026-11-30 지훈: 12월부터 2개월 할인이 없으면 1개월 줄만
+      advance: [['1개월 일찍 예약', near.advance?.amount || 0], ['2개월 일찍 예약', far.advance?.key === 'advance2' ? far.advance.amount : 0]].filter(r => r[1]),
+      best: Math.min(far.total, near.total), bestLabel: far.advance?.key === 'advance2' ? '2개월 일찍 예약하면' : '1개월 일찍 예약하면'
     }
   }
   function inquiryHref(proposal) {
@@ -47,7 +48,7 @@
       '<div class="xp-box"><p class="xp-cap">' + b.title + '</p>' + row('정가', b.list, 'is-list') + b.rows.map(r => row(r[0], r[1])).join('') +
       '<div class="xp-total"><span>지금 예약하면</span><b>' + won(b.total) + '</b></div>' +
       (b.advance.length ? '<div class="xp-opt"><p class="xp-cap is-muted">선택 할인 · 사전 예약</p>' + b.advance.map(r => row(r[0], r[1])).join('') + '</div>' +
-      '<div class="xp-total is-best"><span>2개월 일찍 예약하면</span><b>' + won(b.best) + '</b></div>' : '') + '</div></div>' +
+      '<div class="xp-total is-best"><span>' + b.bestLabel + '</span><b>' + won(b.best) + '</b></div>' : '') + '</div></div>' +
       '<div class="xp-actions"><button type="button" class="xp-form" data-xp="form">할인가로 문의양식 작성하기</button>' +
       '<button type="button" class="xp-leave" data-xp="leave">그냥 나갈게요</button></div>' +
       '<button type="button" class="xp-x" data-xp="stay" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'
