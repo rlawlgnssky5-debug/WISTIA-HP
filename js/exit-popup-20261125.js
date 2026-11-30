@@ -26,7 +26,7 @@
       title: rec.eventMonth() + ' ' + (proposal ? '프로포즈 필름' : '셀프 축가 AR') + ' 혜택',
       list: now.list, rows: now.discounts.map(d => [name(d), d.amount]), total: now.total,
       // 2026-11-30 지훈: 12월부터 2개월 할인이 없으면 1개월 줄만, 평일 할인 줄 추가 — 가장 싼 값은 1개월 뒤 첫 평일로 계산
-      advance: [['1개월 일찍 예약', near.advance?.amount || 0], ['2개월 일찍 예약', far.advance?.key === 'advance2' ? far.advance.amount : 0], ['평일(수·목·금) 녹음', weekday]].filter(r => r[1]),
+      advance: [['1개월 일찍 예약', near.advance?.amount || 0], ['2개월 일찍 예약', far.advance?.key === 'advance2' ? far.advance.amount : 0], ['평일 할인', weekday]].filter(r => r[1]),
       best: Math.min(far.total, near.total, wk ? wk.total : Infinity), bestLabel: far.advance?.key === 'advance2' ? '2개월 일찍 예약하면' : weekday ? '1개월 일찍 · 평일 예약하면' : '1개월 일찍 예약하면'
     }
   }

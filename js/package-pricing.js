@@ -66,7 +66,7 @@
   const offers=[{key:'first',label:'위스티아 첫 이용',discount:firstAmount(),detail:'별도 신청 없이 자동 적용'}]
   if(event)offers.push({key:'monthly',label:event.name,discount:event.amount,detail:event.detail})
   if(december())offers.push({key:'janWedding',label:'1월 예식',discount:20000,detail:'2027년 1월에 결혼하시면 적용돼요 (셀프 축가)'})
-  if(december())offers.push({key:'weekday',label:'평일 녹음',discount:10000,detail:'주말·공휴일이 아닌 평일(수·목·금)에 녹음하면 적용돼요'})
+  if(december())offers.push({key:'weekday',label:'평일 할인',discount:10000,detail:'주말·공휴일을 뺀 평일에 녹음하면 적용돼요'})
   offers.push({key:'advance1',label:'1개월 일찍 예약',discount:10000,detail:'예약하는 날에서 1개월 이후의 녹음 일정에 적용돼요'})
   if(!december())offers.push({key:'advance2',label:'2개월 일찍 예약',discount:20000,detail:'예약하는 날에서 2개월 이후의 녹음 일정에 적용돼요 (1개월 할인 대신)'})
   return offers
