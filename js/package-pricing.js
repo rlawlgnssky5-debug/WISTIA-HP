@@ -65,6 +65,7 @@
   const event=activeMonthlyEvent()
   const offers=[{key:'first',label:'위스티아 첫 이용',discount:firstAmount(),detail:'별도 신청 없이 자동 적용'}]
   if(event)offers.push({key:'monthly',label:event.name,discount:event.amount,detail:event.detail})
+  if(december())offers.push({key:'weekday',label:'평일 녹음',discount:10000,detail:'주말·공휴일이 아닌 평일(수·목·금)에 녹음하면 적용돼요'})
   offers.push({key:'advance1',label:'1개월 일찍 예약',discount:10000,detail:'예약하는 날에서 1개월 이후의 녹음 일정에 적용돼요'})
   if(!december())offers.push({key:'advance2',label:'2개월 일찍 예약',discount:20000,detail:'예약하는 날에서 2개월 이후의 녹음 일정에 적용돼요 (1개월 할인 대신)'})
   return offers
@@ -83,7 +84,12 @@
   if(date>=addMonths(reference,1))return {key:'advance1',label:'사전 예약 할인 (1개월 이후)',amount:10000}
   return null
  }
- function weekdayDiscount(){return 0}
+ // 2026-11-30 지훈: 12월부터 평일 할인 −10,000 — 녹음일이 주말·공휴일이 아닌 평일이면 (월·화는 휴무라 실제로는 수·목·금)
+ function weekdayDiscount(date,reference=today()){
+  if(!december(reference)||!validDate(date))return null
+  const day=new Date(date+'T12:00:00Z').getUTCDay()
+  return day>=1&&day<=5&&!isPublicHoliday(date)?{key:'weekday',label:'평일 할인',amount:10000}:null
+ }
  function normalize(input={}){
   const selected=Array.isArray(input.options)?input.options:options.filter(o=>input[o.key]==='1'||input[o.key]===true).map(o=>o.key)
   return {...input,package:packageFor(input.package).key,people:packageFor(input.package).duet||input.people==='1'||input.people===2?'1':'0',options:[...new Set(selected.filter(key=>options.some(o=>o.key===key)))],firstVisit:input.firstVisit==='1'||input.firstVisit===true,yearEndCoupon:input.yearEndCoupon==='1'||input.yearEndCoupon===true}

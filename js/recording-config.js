@@ -38,6 +38,8 @@
   if(date<=yearEndUntil)discounts.push({key:'yearEnd',label:'연말 기념 프로포즈 할인',amount:20000})
   const advance=prices.advanceDiscount(v.bookingDate,date)
   if(advance)discounts.push(advance)
+  const weekday=prices.weekdayDiscount(v.bookingDate,date)
+  if(weekday)discounts.push(weekday)
   const discount=discounts.reduce((sum,d)=>sum+d.amount,0)
   // 2026-11-26 지훈: 예약은 2시간 고정 타임(수·일 12·15시, 목·금·토 13·16·19시) — 녹음 1시간 + 촬영 1시간, 녹음 시간 추가는 없다
   const minutes=60,options=[]
@@ -56,6 +58,8 @@
   if(monthly(date))discounts.push({key:'monthly',label:eventLabel(date),amount:eventAmount})
   const advance=prices.advanceDiscount(v.bookingDate,date)
   if(advance)discounts.push(advance)
+  const weekday=prices.weekdayDiscount(v.bookingDate,date)
+  if(weekday)discounts.push(weekday)
   const optionTotal=selected.reduce((sum,o)=>sum+o.price,0),discount=discounts.reduce((sum,d)=>sum+d.amount,0)
   return {v,minutes,recordingMinutes:minutes,filmingMinutes:0,making:false,bookingMinutes:minutes,offer:true,advance,list,base:list,options:selected,optionTotal,discounts,discount,total:list+optionTotal-discount,delivery:'녹음일 기준 7일 이내',package:{key:'custom',name:'축가 녹음',title:'녹음 2시간 + 보컬 튜닝 + 전문 믹싱 + 마스터링'}}
  }

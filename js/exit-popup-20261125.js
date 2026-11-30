@@ -18,13 +18,16 @@
     const now = rec.quote(v)
     const far = rec.quote({ ...v, bookingDate: pkg.addMonths(pkg.today(), 2) })
     const near = rec.quote({ ...v, bookingDate: pkg.addMonths(pkg.today(), 1) })
+    let wkDate = pkg.addMonths(pkg.today(), 1)
+    for (let i = 0; i < 14 && !pkg.weekdayDiscount(wkDate); i++) wkDate = new Date(Date.parse(wkDate + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10)
+    const weekday = pkg.weekdayDiscount(wkDate)?.amount || 0, wk = weekday ? rec.quote({ ...v, bookingDate: wkDate }) : null
     const name = d => d.key === 'monthly' ? d.label.replace(/\s*이벤트$/, '') : d.key === 'yearEnd' ? '연말 기념 할인' : d.label
     return {
       title: rec.eventMonth() + ' ' + (proposal ? '프로포즈 필름' : '셀프 축가 AR') + ' 혜택',
       list: now.list, rows: now.discounts.map(d => [name(d), d.amount]), total: now.total,
-      // 2026-11-30 지훈: 12월부터 2개월 할인이 없으면 1개월 줄만
-      advance: [['1개월 일찍 예약', near.advance?.amount || 0], ['2개월 일찍 예약', far.advance?.key === 'advance2' ? far.advance.amount : 0]].filter(r => r[1]),
-      best: Math.min(far.total, near.total), bestLabel: far.advance?.key === 'advance2' ? '2개월 일찍 예약하면' : '1개월 일찍 예약하면'
+      // 2026-11-30 지훈: 12월부터 2개월 할인이 없으면 1개월 줄만, 평일 할인 줄 추가 — 가장 싼 값은 1개월 뒤 첫 평일로 계산
+      advance: [['1개월 일찍 예약', near.advance?.amount || 0], ['2개월 일찍 예약', far.advance?.key === 'advance2' ? far.advance.amount : 0], ['평일(수·목·금) 녹음', weekday]].filter(r => r[1]),
+      best: Math.min(far.total, near.total, wk ? wk.total : Infinity), bestLabel: far.advance?.key === 'advance2' ? '2개월 일찍 예약하면' : weekday ? '1개월 일찍 · 평일 예약하면' : '1개월 일찍 예약하면'
     }
   }
   function inquiryHref(proposal) {
@@ -47,7 +50,7 @@
     dialog.innerHTML = '<div class="xp-top" tabindex="-1" autofocus><h2 id="exitPopupTitle">잠깐만요!</h2><p class="xp-sub">지금 예약하면 받는 혜택이에요</p>' +
       '<div class="xp-box"><p class="xp-cap">' + b.title + '</p>' + row('정가', b.list, 'is-list') + b.rows.map(r => row(r[0], r[1])).join('') +
       '<div class="xp-total"><span>지금 예약하면</span><b>' + won(b.total) + '</b></div>' +
-      (b.advance.length ? '<div class="xp-opt"><p class="xp-cap is-muted">선택 할인 · 사전 예약</p>' + b.advance.map(r => row(r[0], r[1])).join('') + '</div>' +
+      (b.advance.length ? '<div class="xp-opt"><p class="xp-cap is-muted">선택 할인</p>' + b.advance.map(r => row(r[0], r[1])).join('') + '</div>' +
       '<div class="xp-total is-best"><span>' + b.bestLabel + '</span><b>' + won(b.best) + '</b></div>' : '') + '</div></div>' +
       '<div class="xp-actions"><button type="button" class="xp-form" data-xp="form">할인가로 문의양식 작성하기</button>' +
       '<button type="button" class="xp-leave" data-xp="leave">그냥 나갈게요</button></div>' +
