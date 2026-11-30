@@ -650,3 +650,7 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 @layer wistia-home-polish {
   html body #app#app#app .ed-hero-actions .rc-coupons > h2 { position:absolute !important; width:1px !important; height:1px !important; overflow:hidden !important; clip-path:inset(50%) !important; margin:0 !important; padding:0 !important; white-space:nowrap !important; }
 }
+@layer wistia-home-polish {
+  /* 쿠폰이 홀수(프로포즈 5장)면 마지막 장은 두 칸 */
+  html body #app#app#app .ed-hero-actions ul.rc-coupon-grid li:last-child:nth-child(odd) { grid-column:1 / -1; }
+}

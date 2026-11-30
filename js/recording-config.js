@@ -86,14 +86,15 @@
  const priceCard=(duo,on)=>{const full=list+(duo?duetFee:0),now=startPrice()+(duo?duetFee:0)
   return '<div class="rc-price-card rc-price-e" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><span class="rc-shortcut-badge">'+(monthly()?eventMonth()+' 최저가 보상 · 총 ':'첫 이용 ')+money(full-now)+' 할인</span><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(full)+'</del><strong class="rc-e-price">'+now.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><ul class="rc-e-incl"><li><i aria-hidden="true">🎙️</i>녹음 2시간</li><li><i aria-hidden="true">🎚️</i>음정·박자 보정</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul></div>'}
  // 2026-12-01 지훈: 가격 카드 아래 할인 쿠폰 4장(시안 2) — 이벤트 목록 대신, 탭(솔로/듀엣)에 따라 '부터' 가격만 바뀐다
- const COUPON={first:['🎁','첫 이용','자동 적용'],advance1:['📅','한 달 일찍 예약','녹음일이 1개월 이후'],weekday:['🗓️','평일 할인','주말·공휴일 제외'],decRecording:['🎄','12월 방문','12월 안에 방문']}
- function coupons(on){
-  const offers=Object.keys(COUPON).map(key=>prices.discountOffers.find(o=>o.key===key)).filter(Boolean)
+ const COUPON={first:['🎁','첫 이용','자동 적용'],yearEnd:['🎀','연말 기념','프로포즈 전용'],advance1:['📅','한 달 일찍 예약','녹음일이 1개월 이후'],weekday:['🗓️','평일 할인','주말·공휴일 제외'],decRecording:['🎄','12월 방문','12월 안에 방문']}
+ function coupons(on,proposal=false){
+  // 프로포즈는 연말 기념 쿠폰이 하나 더 있고 탭이 없다 (2026-12-01 지훈: 프로포즈도 쿠폰으로 똑같이)
+  const offers=Object.keys(COUPON).map(key=>key==='yearEnd'?(proposal&&prices.today()<=yearEndUntil?{key,discount:20000}:null):prices.discountOffers.find(o=>o.key===key)).filter(Boolean)
   if(!offers.length)return ''
   const amount=key=>offers.find(o=>o.key===key)?.discount||0
-  const best=amount('first')+amount('weekday')+Math.max(amount('decRecording'),amount('advance1'))
-  const summary=duo=>{const full=list+(duo?duetFee:0);return '<div class="rc-coupon-sum" data-rc-coupon="'+(duo?'duo':'solo')+'"'+(duo===on?'':' hidden')+'><span class="rc-coupon-pill">쿠폰 받으면 최대 '+(best/10000)+'만원 할인</span><del>'+money(full)+'</del><strong>'+(full-best).toLocaleString('ko-KR')+'<small>원</small><em>부터</em></strong></div>'}
-  return '<section class="rc-coupons" aria-labelledby="heroBenefitsTitle"><h2 id="heroBenefitsTitle" class="sr-only">할인 쿠폰</h2>'+summary(false)+summary(true)+'<ul class="rc-coupon-grid">'+offers.map(o=>{const [icon,label,note]=COUPON[o.key];return '<li><span aria-hidden="true">'+icon+'</span><b>'+label+'</b><strong>−'+(o.discount/10000)+'만원</strong><small>'+note+'</small></li>'}).join('')+'</ul></section>'
+  const best=amount('first')+amount('yearEnd')+amount('weekday')+Math.max(amount('decRecording'),amount('advance1'))
+  const summary=duo=>{const full=proposal?proposalList:list+(duo?duetFee:0);return '<div class="rc-coupon-sum" data-rc-coupon="'+(duo?'duo':'solo')+'"'+(duo===on?'':' hidden')+'><span class="rc-coupon-pill">쿠폰 받으면 최대 '+(best/10000)+'만원 할인</span><del>'+money(full)+'</del><strong>'+(full-best).toLocaleString('ko-KR')+'<small>원</small><em>부터</em></strong></div>'}
+  return '<section class="rc-coupons" aria-labelledby="heroBenefitsTitle"><h2 id="heroBenefitsTitle" class="sr-only">할인 쿠폰</h2>'+(proposal?summary(false).replace(' data-rc-coupon="solo"',''):summary(false)+summary(true))+'<ul class="rc-coupon-grid">'+offers.map(o=>{const [icon,label,note]=COUPON[o.key];return '<li><span aria-hidden="true">'+icon+'</span><b>'+label+'</b><strong>−'+(o.discount/10000)+'만원</strong><small>'+note+'</small></li>'}).join('')+'</ul></section>'
  }
  function shortcuts(){
   const duo=/\/event\/duo/.test(global.location.pathname)||new URLSearchParams(global.location.search).get('people')==='1'
@@ -130,5 +131,5 @@
   }
   return params.toString()
  }
- global.WistiaRecording={proposalEditor,peoplePicker,keys,list,included,monthly,eventMonth,eventUntil,eventLabel,eventAmount,startPrice,preset,selection,quote,editor,shortcuts,inquiryHref,summary,query,firstVisit,preferences}
+ global.WistiaRecording={coupons,proposalEditor,peoplePicker,keys,list,included,monthly,eventMonth,eventUntil,eventLabel,eventAmount,startPrice,preset,selection,quote,editor,shortcuts,inquiryHref,summary,query,firstVisit,preferences}
 })(window)
