@@ -85,16 +85,27 @@
  // 2026-11-30 지훈: 상세 가격 카드 시안 A — 위 탭(솔로 | 듀엣)으로 카드가 바뀌고, 아래 문의양식 버튼도 고른 쪽(1인/2인)으로 간다
  const INCL='<ul class="rc-e-incl"><li><i aria-hidden="true">🎙️</i>녹음 2시간</li><li><i aria-hidden="true">🎚️</i>음정·박자 보정</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul>'
 // 2026-12-01 지훈: 상세 가격 칸 시안 3 — 왼쪽 가격, 오른쪽 할인 목록(PC), 폰은 위아래. 아래 구성 4칸
-const priceCard=(duo,on)=>{const full=list+(duo?duetFee:0),now=startPrice()+(duo?duetFee:0)
-  return '<div class="rc-price-card rc-price-e rc-price-3" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><div class="rc-e-main"><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(full)+'</del><strong class="rc-e-price">'+now.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">'+(monthly()?eventMonth()+' 최저가 보상가':'첫 이용 할인가')+'</small></div>'+deals(full)+INCL+'</div>'}
+const priceCard=(duo,on)=>{const d=dealData(false,duo)
+  return '<div class="rc-price-card rc-price-e rc-price-3" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><div class="rc-e-main"><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(d.full)+'</del><strong class="rc-e-price">'+d.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div>'+deals(duo)+INCL+'</div>'}
 // 2026-12-01 지훈: 가격 카드 안 할인 목록(시안 3) — 예약할 때 자동으로 빠지는 할인. 12월 방문과 한 달 일찍은 같이 못 받아서 최대 할인은 큰 쪽만 더한다
-const DEAL={first:['🎁','첫 이용 할인','처음 오시면'],yearEnd:['🎀','연말 기념 할인','12월 31일까지 프로포즈'],weekday:['🗓️','평일 녹음 할인','월~금, 공휴일 제외'],decRecording:['🎄','12월 방문 할인','12월에 녹음하러 오시면'],advance1:['📅','한 달 일찍 할인','1월 이후 녹음이면']}
-function deals(full,proposal=false){
+const DEAL={first:['🎁','첫 이용 할인','처음 오시면',''],yearEnd:['🎀','연말 기념 할인','12월 31일까지 프로포즈','프로포즈'],weekday:['🗓️','평일 녹음 할인','월~금, 공휴일 제외',''],decRecording:['🎄','12월 방문 할인','12월에 녹음하러 오시면','12월 녹음'],advance1:['📅','한 달 일찍 할인','1월 이후 녹음이면','1월 이후']}
+function dealData(proposal=false,duo=false){
+  const full=proposal?proposalList:list+(duo?duetFee:0)
   const offers=Object.keys(DEAL).map(key=>key==='yearEnd'?(proposal&&prices.today()<=yearEndUntil?{key,discount:20000}:null):prices.discountOffers.find(o=>o.key===key)).filter(Boolean)
-  if(!offers.length)return ''
   const amount=key=>offers.find(o=>o.key===key)?.discount||0
   const best=amount('first')+amount('yearEnd')+amount('weekday')+Math.max(amount('decRecording'),amount('advance1'))
-  return '<div class="rc-deals"><p class="rc-deals-title">'+(prices.december()?'12월 할인':'할인')+' · 예약할 때 자동 적용</p><ul>'+offers.map(o=>{const [icon,label,note]=DEAL[o.key];return '<li><span><i aria-hidden="true">'+icon+'</i> '+label+'<small>'+note+'</small></span><b>−'+o.discount.toLocaleString('ko-KR')+'</b></li>'}).join('')+'</ul><p class="rc-deals-total"><span>최대 '+(best/10000)+'만원 할인</span><strong>'+money(full-best)+'</strong></p></div>'
+  return {full,offers:offers.map(o=>{const [icon,label,note,short]=DEAL[o.key];return {key:o.key,discount:o.discount,icon,label,note,short}}),best,price:full-best}
+}
+function deals(duo,proposal=false){
+  const d=dealData(proposal,duo)
+  if(!d.offers.length)return ''
+  return '<div class="rc-deals"><p class="rc-deals-title">'+(prices.december()?'12월 할인':'할인')+' · 예약할 때 자동 적용</p><ul>'+d.offers.map(o=>'<li><span><i aria-hidden="true">'+o.icon+'</i> '+o.label+'<small>'+o.note+'</small></span><b>−'+o.discount.toLocaleString('ko-KR')+'</b></li>').join('')+'</ul><p class="rc-deals-total"><span>최대 '+(d.best/10000)+'만원 할인</span><strong>'+money(d.price)+'</strong></p></div>'
+}
+// 2026-12-01 지훈: 들어올 때·나갈 때 팝업 시안 C — 동그라미(최대 N만원) + 할인 목록 + 최대 할인가
+function dealPopup(proposal=false){
+  const d=dealData(proposal)
+  if(!d.offers.length)return ''
+  return '<div class="dp-circle"><span>최대</span><b>'+(d.best/10000)+'만원</b><span>할인</span></div><ul class="dp-list">'+d.offers.map(o=>'<li><span><i aria-hidden="true">'+o.icon+'</i> '+o.label+(o.short?' <small>('+o.short+')</small>':'')+'</span><b>−'+(o.discount/10000)+'만</b></li>').join('')+'</ul><p class="dp-total"><span>최대 할인가</span><b>'+money(d.price)+'</b></p>'
 }
 function shortcuts(){
   const duo=/\/event\/duo/.test(global.location.pathname)||new URLSearchParams(global.location.search).get('people')==='1'
@@ -130,5 +141,5 @@ function shortcuts(){
   }
   return params.toString()
  }
- global.WistiaRecording={deals,proposalEditor,peoplePicker,keys,list,included,monthly,eventMonth,eventUntil,eventLabel,eventAmount,startPrice,preset,selection,quote,editor,shortcuts,inquiryHref,summary,query,firstVisit,preferences}
+ global.WistiaRecording={deals,dealData,dealPopup,proposalEditor,peoplePicker,keys,list,included,monthly,eventMonth,eventUntil,eventLabel,eventAmount,startPrice,preset,selection,quote,editor,shortcuts,inquiryHref,summary,query,firstVisit,preferences}
 })(window)

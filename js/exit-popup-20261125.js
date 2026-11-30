@@ -1,35 +1,13 @@
-/* 2026-11-25 지훈: 뒤로가기 누르면 한 번 더 붙잡는 '잠깐만요!' 팝업 — 이번 달 예약 혜택표(정가 → 첫 이용 → N월 최저가 보상 → 지금 예약하면,
-   선택 할인 1·2개월 → 2개월 일찍 예약하면) + 할인가로 문의양식 작성하기 + 그냥 나갈게요(카톡 채널 버튼은 지훈이 빼라고 함)
-   홈(셀프 축가 AR)·/proposal(프로포즈 필름)에서만, 한 방문에 한 번, 화면을 한 번이라도 만진 사람만(크롬도 그렇게 막는다), 자동화 브라우저 제외
-   금액은 WistiaRecording.quote 그대로 — 지어내지 않는다, 달 이름도 자동 */
+/* 2026-11-25 지훈: 뒤로가기 누르면 한 번 더 붙잡는 '잠깐만요!' 팝업 — 할인 내역(WistiaRecording.dealPopup, 12/01 시안 C) + 할인가로 문의양식 작성하기 + 그냥 나갈게요
+   홈(셀프 축가 AR)·/proposal(프로포즈 필름)에서만, 한 방문에 한 번, 화면을 한 번이라도 만진 사람만, 자동화 브라우저 제외. 금액은 지어내지 않는다 */
 (() => {
   const SHOWN = 'wistia_exit_popup_shown'
   const PAGES = ['/', '/proposal']
   const path = () => location.pathname.replace(/\/+$/, '') || '/'
   const shown = () => { try { return sessionStorage.getItem(SHOWN) === '1' } catch { return true } }
   const markShown = () => { try { sessionStorage.setItem(SHOWN, '1') } catch {} }
-  const won = n => Number(n).toLocaleString('ko-KR') + '원'
   let trapPath = ''
 
-  function benefits(proposal) {
-    const rec = window.WistiaRecording, pkg = window.WistiaPackages
-    if (!rec || !pkg) return null
-    const v = { product: proposal ? 'proposal' : '', people: '0', recordingMinutes: '120', firstUse: '1', bookingDate: '' }
-    const now = rec.quote(v)
-    const far = rec.quote({ ...v, bookingDate: pkg.addMonths(pkg.today(), 2) })
-    const near = rec.quote({ ...v, bookingDate: pkg.addMonths(pkg.today(), 1) })
-    let wkDate = pkg.addMonths(pkg.today(), 1)
-    for (let i = 0; i < 14 && !pkg.weekdayDiscount(wkDate); i++) wkDate = new Date(Date.parse(wkDate + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10)
-    const weekday = pkg.weekdayDiscount(wkDate)?.amount || 0, wk = weekday ? rec.quote({ ...v, bookingDate: wkDate }) : null
-    const name = d => d.key === 'monthly' ? d.label.replace(/\s*이벤트$/, '') : d.key === 'yearEnd' ? '연말 기념 할인' : d.label
-    return {
-      title: rec.eventMonth() + ' ' + (proposal ? '프로포즈 필름' : '셀프 축가 AR') + ' 혜택',
-      list: now.list, rows: now.discounts.map(d => [name(d), d.amount]), total: now.total,
-      // 2026-11-30 지훈: 12월부터 2개월 할인이 없으면 1개월 줄만, 평일 할인 줄 추가 — 가장 싼 값은 1개월 뒤 첫 평일로 계산
-      advance: [['1개월 일찍 예약', near.advance?.amount || 0], ['2개월 일찍 예약', far.advance?.key === 'advance2' ? far.advance.amount : 0], ['평일 할인', weekday]].filter(r => r[1]),
-      best: Math.min(far.total, near.total, wk ? wk.total : Infinity), bestLabel: far.advance?.key === 'advance2' ? '2개월 일찍 예약하면' : weekday ? '1개월 일찍 · 평일 예약하면' : '1개월 일찍 예약하면'
-    }
-  }
   function inquiryHref(proposal) {
     if (proposal) return '/event/solo?product=proposal'
     const dock = document.querySelector('[data-dock-href]')
@@ -40,18 +18,14 @@
     dispatchEvent(new PopStateEvent('popstate'))
   }
   function open() {
-    const proposal = path() === '/proposal', b = benefits(proposal)
-    if (!b || document.getElementById('exitPopup')) return false
-    const row = (label, amount, cls) => '<div class="xp-row' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span>' + (cls === 'is-list' ? '<s>' + won(amount) + '</s>' : '<b>−' + won(amount) + '</b>') + '</div>'
+    // 2026-12-01 지훈: 팝업 시안 C — 들어올 때 팝업과 같은 할인 내역(동그라미 + 목록 + 최대 할인가)
+    const proposal = path() === '/proposal', body = window.WistiaRecording?.dealPopup?.(proposal) || ''
+    if (!body || document.getElementById('exitPopup')) return false
     const dialog = document.createElement('dialog')
     dialog.id = 'exitPopup'
     dialog.className = 'exit-popup'
     dialog.setAttribute('aria-labelledby', 'exitPopupTitle')
-    dialog.innerHTML = '<div class="xp-top" tabindex="-1" autofocus><h2 id="exitPopupTitle">잠깐만요!</h2><p class="xp-sub">지금 예약하면 받는 혜택이에요</p>' +
-      '<div class="xp-box"><p class="xp-cap">' + b.title + '</p>' + row('정가', b.list, 'is-list') + b.rows.map(r => row(r[0], r[1])).join('') +
-      '<div class="xp-total"><span>지금 예약하면</span><b>' + won(b.total) + '</b></div>' +
-      (b.advance.length ? '<div class="xp-opt"><p class="xp-cap is-muted">선택 할인</p>' + b.advance.map(r => row(r[0], r[1])).join('') + '</div>' +
-      '<div class="xp-total is-best"><span>' + b.bestLabel + '</span><b>' + won(b.best) + '</b></div>' : '') + '</div></div>' +
+    dialog.innerHTML = '<div class="xp-top xp-deals" tabindex="-1" autofocus><h2 id="exitPopupTitle">잠깐만요!</h2><p class="xp-sub">할인 다 받으면 이만큼 내려가요</p>' + body + '</div>' +
       '<div class="xp-actions"><button type="button" class="xp-form" data-xp="form">할인가로 문의양식 작성하기</button>' +
       '<button type="button" class="xp-leave" data-xp="leave">그냥 나갈게요</button></div>' +
       '<button type="button" class="xp-x" data-xp="stay" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'
