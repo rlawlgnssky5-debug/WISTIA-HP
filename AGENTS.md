@@ -6,6 +6,7 @@
 
 - 2026-11-28 InquiryOpen `button_location`이 `wpr-target`으로 덮이던 버그(지훈): 물결 스크립트가 누르는 동안 붙이는 `wpr-*` 임시 클래스는 위치 판정에서 건너뛴다 — `data-inquiry-location` → id → `wpr-` 아닌 첫 클래스 → `data-home-offer-link`(home_offer)/`data-package-inquiry`(home_dock) → `.home-dock` → `section[id]` → inquiry_link. 물결 스크립트의 `wpr-target`은 손 떼는 transition용이라 남겨 둔다. 문의 스크립트 캐시 `?v=20261128-button-location-1`(8개 HTML), 기록은 `tests/button-location-20261128-qa.md`.
 
+- 2026-12-01 상세 가격 칸 시안 3(지훈): 쿠폰 4장(coupons) 없애고 가격 카드 안에 할인 목록(deals) — PC는 왼쪽 가격·오른쪽 목록, 폰은 위아래. '쿠폰' 말 안 씀(자동 적용 할인). 한 달 일찍도 진하게, 설명 '1월 이후 녹음이면'. 합계 '최대 N만원 할인 · 가격'. 셀프 축가·프로포즈 둘 다. 홈 이벤트 띠 링크 #heroBenefitsTitle은 가격 묶음에 붙임.
 - 2026-12-01 매일 영업(지훈): 월~일 모두 열고, 타임은 매일 낮 13~15 · 오후 16~18 두 개 고정(저녁 19시 없음). booking-availability operatingDays 0~6, slotStarts ['13:00','16:00'], dayStarts는 항상 같음. JSON-LD 매일 13~18.
 - 2026-12-01 문의양식 다시 2단계(지훈): 3단계·예식일 칸을 되돌림(booking-wizard는 11/30 3단계 이전으로) — 날짜·시간(위에 솔로|듀엣 탭) → 확인. booking-draft의 12시 timeStart 허용은 유지.
 - 2026-12-01 상세 할인 쿠폰(지훈 시안 2): 홈 상세 가격 카드 아래 '이벤트' 목록을 없애고 recording-config coupons() — 요약 카드(쿠폰 받으면 최대 N만원 할인 · 정가 · ○원부터, 솔로/듀엣 탭 따라 data-rc-coupon 전환) + 쿠폰 4장(첫 이용·한 달 일찍·평일·12월 방문, discountOffers에서 가져옴). 최대 할인 = 첫 이용 + 평일 + max(12월 방문, 한 달 일찍)(12월 방문과 한 달 일찍은 같이 못 받음). '12월 녹음' 이름은 '12월 방문'으로.
