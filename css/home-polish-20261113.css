@@ -629,3 +629,24 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 @layer wistia-home-polish {
   html body #app#app#app .wistia-wizard [data-wf-step="0"] .wf-people-tabs .rc-pair label { outline:0 !important; }
 }
+
+/* 2026-12-01 지훈: 가격 카드 아래 할인 쿠폰 4장 (시안 2) */
+@layer wistia-home-polish {
+  html body #app#app#app .ed-hero-actions .rc-coupons { margin:12px 0 0 !important; text-align:center; }
+  html body #app#app#app .ed-hero-actions .rc-coupon-sum { background:#fff !important; border:1.5px solid #f0e2e6 !important; border-radius:22px !important; padding:18px 16px !important; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  html body #app#app#app .ed-hero-actions .rc-coupon-sum[hidden] { display:none !important; }
+  html body #app#app#app .ed-hero-actions .rc-coupon-pill { display:inline-block; background:#9b2f4c !important; color:#fff !important; -webkit-text-fill-color:#fff; font-size:12.5px !important; font-weight:700 !important; padding:5px 14px !important; border-radius:14px; }
+  html body #app#app#app .ed-hero-actions .rc-coupon-sum del { font-size:14px !important; color:#a89aa0 !important; margin-top:4px; }
+  html body #app#app#app .ed-hero-actions .rc-coupon-sum strong { font-size:34px !important; font-weight:900 !important; color:#8e2a45 !important; letter-spacing:-.02em; line-height:1.1; }
+  html body #app#app#app .ed-hero-actions .rc-coupon-sum strong small { font-size:16px !important; font-weight:800 !important; color:inherit !important; }
+  html body #app#app#app .ed-hero-actions .rc-coupon-sum strong em { font-style:normal; font-size:13px !important; font-weight:600 !important; color:#8a7c80 !important; margin-left:4px; }
+  html body #app#app#app .ed-hero-actions ul.rc-coupon-grid { display:grid !important; grid-template-columns:1fr 1fr !important; gap:8px !important; list-style:none !important; padding:0 !important; margin:10px 0 0 !important; }
+  html body #app#app#app .ed-hero-actions ul.rc-coupon-grid li { display:flex !important; flex-direction:column; align-items:center; gap:2px; background:#fff !important; border:1.5px dashed #e3b9c5 !important; border-radius:14px !important; padding:12px 8px !important; margin:0 !important; }
+  html body #app#app#app .ed-hero-actions ul.rc-coupon-grid li > span { font-size:22px !important; line-height:1.2; }
+  html body #app#app#app .ed-hero-actions ul.rc-coupon-grid li b { font-size:13.5px !important; font-weight:700 !important; color:#2c2226 !important; margin-top:2px; }
+  html body #app#app#app .ed-hero-actions ul.rc-coupon-grid li strong { font-size:20px !important; font-weight:900 !important; color:#8e2a45 !important; }
+  html body #app#app#app .ed-hero-actions ul.rc-coupon-grid li small { font-size:11px !important; color:#9a8b90 !important; }
+}
+@layer wistia-home-polish {
+  html body #app#app#app .ed-hero-actions .rc-coupons > h2 { position:absolute !important; width:1px !important; height:1px !important; overflow:hidden !important; clip-path:inset(50%) !important; margin:0 !important; padding:0 !important; white-space:nowrap !important; }
+}

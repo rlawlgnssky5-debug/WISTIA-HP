@@ -61,7 +61,7 @@
   const weekday=prices.weekdayDiscount(v.bookingDate,date)
   if(weekday)discounts.push(weekday)
   // 2026-12-01 지훈: 1월 예식 할인 대신 12월에 녹음하면 −20,000 (녹음일 2026-12-xx)
-  if(prices.december(date)&&/^2026-12-/.test(v.bookingDate||''))discounts.push({key:'decRecording',label:'12월 녹음 할인',amount:20000})
+  if(prices.december(date)&&/^2026-12-/.test(v.bookingDate||''))discounts.push({key:'decRecording',label:'12월 방문 할인',amount:20000})
   const optionTotal=selected.reduce((sum,o)=>sum+o.price,0),discount=discounts.reduce((sum,d)=>sum+d.amount,0)
   return {v,minutes,recordingMinutes:minutes,filmingMinutes:0,making:false,bookingMinutes:minutes,offer:true,advance,list,base:list,options:selected,optionTotal,discounts,discount,total:list+optionTotal-discount,delivery:'녹음일 기준 7일 이내',package:{key:'custom',name:'축가 녹음',title:'녹음 2시간 + 보컬 튜닝 + 전문 믹싱 + 마스터링'}}
  }
@@ -83,16 +83,27 @@
  // 2026-11-30 지훈: 상세 가격 카드 시안 A — 위 탭(솔로 | 듀엣)으로 카드가 바뀌고, 아래 문의양식 버튼도 고른 쪽(1인/2인)으로 간다
  const priceCard=(duo,on)=>{const full=list+(duo?duetFee:0),now=startPrice()+(duo?duetFee:0)
   return '<div class="rc-price-card rc-price-e" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><span class="rc-shortcut-badge">'+(monthly()?eventMonth()+' 최저가 보상 · 총 ':'첫 이용 ')+money(full-now)+' 할인</span><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(full)+'</del><strong class="rc-e-price">'+now.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><ul class="rc-e-incl"><li><i aria-hidden="true">🎙️</i>녹음 2시간</li><li><i aria-hidden="true">🎚️</i>음정·박자 보정</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul></div>'}
+ // 2026-12-01 지훈: 가격 카드 아래 할인 쿠폰 4장(시안 2) — 이벤트 목록 대신, 탭(솔로/듀엣)에 따라 '부터' 가격만 바뀐다
+ const COUPON={first:['🎁','첫 이용','자동 적용'],advance1:['📅','한 달 일찍 예약','녹음일이 1개월 이후'],weekday:['🗓️','평일 할인','주말·공휴일 제외'],decRecording:['🎄','12월 방문','12월 안에 방문']}
+ function coupons(on){
+  const offers=Object.keys(COUPON).map(key=>prices.discountOffers.find(o=>o.key===key)).filter(Boolean)
+  if(!offers.length)return ''
+  const amount=key=>offers.find(o=>o.key===key)?.discount||0
+  const best=amount('first')+amount('weekday')+Math.max(amount('decRecording'),amount('advance1'))
+  const summary=duo=>{const full=list+(duo?duetFee:0);return '<div class="rc-coupon-sum" data-rc-coupon="'+(duo?'duo':'solo')+'"'+(duo===on?'':' hidden')+'><span class="rc-coupon-pill">쿠폰 받으면 최대 '+(best/10000)+'만원 할인</span><del>'+money(full)+'</del><strong>'+(full-best).toLocaleString('ko-KR')+'<small>원</small><em>부터</em></strong></div>'}
+  return '<section class="rc-coupons" aria-labelledby="heroBenefitsTitle"><h2 id="heroBenefitsTitle" class="sr-only">할인 쿠폰</h2>'+summary(false)+summary(true)+'<ul class="rc-coupon-grid">'+offers.map(o=>{const [icon,label,note]=COUPON[o.key];return '<li><span aria-hidden="true">'+icon+'</span><b>'+label+'</b><strong>−'+(o.discount/10000)+'만원</strong><small>'+note+'</small></li>'}).join('')+'</ul></section>'
+ }
  function shortcuts(){
   const duo=/\/event\/duo/.test(global.location.pathname)||new URLSearchParams(global.location.search).get('people')==='1'
   const tab=(key,label,sub,on)=>'<button type="button" class="rc-tab" data-rc-tab="'+key+'" aria-pressed="'+on+'">'+label+'<small>'+sub+'</small></button>'
-  return '<div class="rc-tabs" role="group" aria-label="인원 고르기">'+tab('solo','솔로','1인 · 1곡',!duo)+tab('duo','듀엣','2인 · 1곡',duo)+'</div><div class="ed-hero-types rc-shortcuts rc-shortcuts-one" role="group" aria-label="축가 녹음 가격">'+priceCard(false,!duo)+priceCard(true,duo)+'</div>'
+  return '<div class="rc-tabs" role="group" aria-label="인원 고르기">'+tab('solo','솔로','1인 · 1곡',!duo)+tab('duo','듀엣','2인 · 1곡',duo)+'</div><div class="ed-hero-types rc-shortcuts rc-shortcuts-one" role="group" aria-label="축가 녹음 가격">'+priceCard(false,!duo)+priceCard(true,duo)+'</div>'+coupons(duo)
  }
  global.document.addEventListener('click',event=>{
   const button=event.target.closest?.('[data-rc-tab]');if(!button)return
   const duo=button.dataset.rcTab==='duo',box=button.closest('.ed-hero-actions')||global.document
   box.querySelectorAll('[data-rc-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
   box.querySelectorAll('[data-rc-card]').forEach(c=>{c.hidden=c.dataset.rcCard!==(duo?'duo':'solo')})
+  box.querySelectorAll('[data-rc-coupon]').forEach(c=>{c.hidden=c.dataset.rcCoupon!==(duo?'duo':'solo')})
   const href=inquiryHref({...preset('',duo),people:duo?'1':'0'}),dock=global.document.querySelector('.home-dock')
   if(dock){dock.dataset.dockHref=href;dock.querySelectorAll('[data-package-inquiry],[data-home-offer-link]').forEach(a=>{a.href=href})}
  })
