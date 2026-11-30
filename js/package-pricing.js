@@ -60,14 +60,16 @@
  }
  // 2026-11-30 지훈: 12월부터 이벤트 개편 — 첫 이용 10,000원, 최저가 보상·2개월 사전 예약 할인 없음 (12월 1일 0시 한국 시간에 자동으로 바뀜)
  const december=(reference=today())=>reference>='2026-12-01'
- const firstAmount=(reference=today())=>december(reference)?10000:20000
+ // 2026-12-01 지훈: 첫 이용 할인 다시 20,000 (12월에도)
+ const firstAmount=()=>20000
  const discountOfferList=()=>{
   const event=activeMonthlyEvent()
   const offers=[{key:'first',label:'위스티아 첫 이용',discount:firstAmount(),detail:'별도 신청 없이 자동 적용'}]
   if(event)offers.push({key:'monthly',label:event.name,discount:event.amount,detail:event.detail})
   if(december())offers.push({key:'decRecording',label:'12월 방문',discount:20000,detail:'12월 안에 녹음하러 오시면 적용돼요'})
   if(december())offers.push({key:'weekday',label:'평일 할인',discount:10000,detail:'주말·공휴일을 뺀 평일에 녹음하면 적용돼요'})
-  offers.push({key:'advance1',label:'1개월 일찍 예약',discount:10000,detail:'예약하는 날에서 1개월 이후의 녹음 일정에 적용돼요'})
+  // 2026-12-01 지훈: 12월부터 1개월 일찍 예약 할인도 없앤다 (12월 방문 2만원만)
+  if(!december())offers.push({key:'advance1',label:'1개월 일찍 예약',discount:10000,detail:'예약하는 날에서 1개월 이후의 녹음 일정에 적용돼요'})
   if(!december())offers.push({key:'advance2',label:'2개월 일찍 예약',discount:20000,detail:'예약하는 날에서 2개월 이후의 녹음 일정에 적용돼요 (1개월 할인 대신)'})
   return offers
  }
@@ -82,7 +84,7 @@
   if(!validDate(date)||!validDate(reference))return null
   // 2026-11-22 지훈: 일찍 예약할수록 할인 — 2개월 이후 20,000 / 1개월 이후 10,000 (둘 중 하나)
   if(!december(reference)&&date>=addMonths(reference,2))return {key:'advance2',label:'사전 예약 할인 (2개월 이후)',amount:20000}
-  if(date>=addMonths(reference,1))return {key:'advance1',label:'사전 예약 할인 (1개월 이후)',amount:10000}
+  if(!december(reference)&&date>=addMonths(reference,1))return {key:'advance1',label:'사전 예약 할인 (1개월 이후)',amount:10000}
   return null
  }
  // 2026-11-30 지훈: 12월부터 평일 할인 −10,000 — 녹음일이 주말·공휴일이 아닌 평일(월~금)이면

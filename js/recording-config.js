@@ -87,7 +87,7 @@
 // 2026-12-01 지훈: 상세 가격 칸 시안 3 — 왼쪽 가격, 오른쪽 할인 목록(PC), 폰은 위아래. 아래 구성 4칸
 const priceCard=(duo,on)=>{const d=dealData(false,duo)
   return '<div class="rc-price-card rc-price-e rc-price-3" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><div class="rc-e-main"><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(d.full)+'</del><strong class="rc-e-price">'+d.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div>'+deals(duo)+INCL+'</div>'}
-// 2026-12-01 지훈: 가격 카드 안 할인 목록(시안 3) — 예약할 때 자동으로 빠지는 할인. 12월 방문과 한 달 일찍은 같이 못 받아서 최대 할인은 큰 쪽만 더한다
+// 2026-12-01 지훈: 가격 카드 안 할인 목록(시안 3) — 예약할 때 자동으로 빠지는 할인(한 달 일찍은 12월부터 없음, 목록에서 자동으로 빠짐). 12월 방문과 한 달 일찍은 같이 못 받아서 최대 할인은 큰 쪽만 더한다
 const DEAL={first:['🎁','첫 이용 할인','처음 오시면',''],yearEnd:['🎀','연말 기념 할인','12월 31일까지 프로포즈','프로포즈'],weekday:['🗓️','평일 녹음 할인','월~금, 공휴일 제외',''],decRecording:['🎄','12월 방문 할인','12월에 녹음하러 오시면','12월 녹음'],advance1:['📅','한 달 일찍 할인','1월 이후 녹음이면','1월 이후']}
 function dealData(proposal=false,duo=false){
   const full=proposal?proposalList:list+(duo?duetFee:0)
