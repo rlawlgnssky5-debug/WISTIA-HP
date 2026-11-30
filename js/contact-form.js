@@ -12,8 +12,8 @@
  const escape=value=>String(value||'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))
  function formatTimeRange(value,minutes=60){const match=/^(\d{2}):(00|30)$/.exec(value||'');if(!match)return '미정';const start=Number(match[1])*60+Number(match[2]),end=start+minutes;const label=clock=>(clock>=1440?'다음 날 ':'')+(Math.floor(clock/60)%24<12?'오전 ':'오후 ')+(Math.floor(clock/60)%12||12)+'시'+(clock%60?' '+clock%60+'분':'');return start>=13*60&&start<=23*60?label(start)+'~'+label(end)+' ('+(global.WistiaPackages?.hoursText(minutes)||(minutes/60)+'시간')+')':'미정'}
  const welcome='🤍 🇼 🇪 🇱 🇨 🇴 🇲 🇪 🤍'
- // 2026-11-26 지훈: 2시간 고정 타임(수·일 12·15시, 목·금·토 13·16·19시)
- const timeOptions=[['12:00','낮 타임 12:00~14:00'],['15:00','오후 타임 15:00~17:00'],['13:00','낮 타임 13:00~15:00'],['16:00','오후 타임 16:00~18:00'],['19:00','저녁 타임 19:00~21:00']].map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join('')
+ // 2026-12-01 지훈: 매일 2시간 고정 두 타임(13·16시)
+ const timeOptions=[['13:00','낮 타임 13:00~15:00'],['16:00','오후 타임 16:00~18:00']].map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join('')
  // Calendar display uses KST dates; form controls retain the existing ISO value.
  const weekdays=['일','월','화','수','목','금','토']
  const publicHolidays={has:date=>global.WistiaPackages?.isPublicHoliday(date)||false}
@@ -43,7 +43,7 @@
   const first=new Date(Date.UTC(year,month,1)),count=new Date(Date.UTC(year,month+1,0)).getUTCDate()
   let cells='<span class="calendar-empty" aria-hidden="true"></span>'.repeat(first.getUTCDay())
   for(let day=1;day<=count;day++){
-   const date=new Date(Date.UTC(year,month,day)),value=isoDate(date),weekdayClosed=key==='bookingDate'&&![0,3,4,5,6].includes(date.getUTCDay()),notionClosed=key==='bookingDate'&&value>=today&&!weekdayClosed&&blocks!==null&&global.WistiaBooking?.dayClosed(value,product,blocks),closed=weekdayClosed||notionClosed,past=value<today,unknown=key==='bookingDate'&&blocks===null&&!past&&!weekdayClosed,enabled=selectableDate(value,key,today)&&!closed&&(!unknown||failed)
+   const date=new Date(Date.UTC(year,month,day)),value=isoDate(date),weekdayClosed=key==='bookingDate'&&!(global.WistiaBooking?.operatingDays||[0,1,2,3,4,5,6]).includes(date.getUTCDay()),notionClosed=key==='bookingDate'&&value>=today&&!weekdayClosed&&blocks!==null&&global.WistiaBooking?.dayClosed(value,product,blocks),closed=weekdayClosed||notionClosed,past=value<today,unknown=key==='bookingDate'&&blocks===null&&!past&&!weekdayClosed,enabled=selectableDate(value,key,today)&&!closed&&(!unknown||failed)
    const benefit=discounts&&key==='bookingDate'&&enabled?global.WistiaPackages?.advanceDiscount(value,today):null
    cells+='<button type="button" class="calendar-day'+(benefit?' earlybird-day '+(benefit.amount>=20000?'earlybird-two':'earlybird-one'):'')+(past?' is-past':'')+(notionClosed?' notion-closed':'')+(date.getUTCDay()===0||publicHolidays.has(value)?' calendar-red-day':'')+(value===selected?' is-selected':'')+(value===today?' is-today':'')+'" data-calendar-day="'+value+'"'+(benefit?' data-discount="'+benefit.amount+'"':'')+' tabindex="-1"'+(!enabled?' disabled':'')+' aria-label="'+displayDate(value)+(benefit?' · '+benefit.amount.toLocaleString('ko-KR')+'원 할인':'')+(weekdayClosed?' · 휴무':notionClosed&&!past?' · 마감':past?' · 예약불가':unknown?(failed?' · 카카오톡 확인 필요':' · 확인 중'):'')+'" aria-pressed="'+(value===selected)+'"'+(value===today?' aria-current="date"':'')+'><span>'+day+'</span></button>'
   }

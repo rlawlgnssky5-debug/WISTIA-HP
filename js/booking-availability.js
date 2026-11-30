@@ -1,10 +1,9 @@
 (function(global){
  'use strict'
- const operatingDays=[0,3,4,5,6] // 월·화 휴무
- // 2026-11-26 지훈: 2시간 고정 타임. 수·일은 낮 12~14 · 오후 15~17, 목·금·토는 낮 13~15 · 오후 16~18 · 저녁 19~21
- const shortDayStarts=['12:00','15:00'],fullDayStarts=['13:00','16:00','19:00']
- const slotStarts=['12:00','13:00','15:00','16:00','19:00']
- function dayStarts(date){if(!validDate(date))return slotStarts;const day=new Date(date+'T12:00:00Z').getUTCDay();return day===0||day===3?shortDayStarts:fullDayStarts}
+ const operatingDays=[0,1,2,3,4,5,6] // 2026-12-01 지훈: 월~일 매일
+ // 2026-12-01 지훈: 매일 낮 13~15 · 오후 16~18 두 타임 고정 (저녁 타임 없음)
+ const slotStarts=['13:00','16:00']
+ function dayStarts(){return slotStarts}
  function validDate(value){
   if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false
   const parsed=new Date(value+'T12:00:00Z')
@@ -148,10 +147,10 @@ function teamsRemaining(date,key,blocks,now=Date.now()){
   if(selectedDates.has(activeForm)&&selectedDates.get(activeForm)!==date)ui.time.value=''
   selectedDates.set(activeForm,date)
   openList('');dateError('');resetTimes()
-  if(!date){ui.time.value='';message('수·일 12·15시 · 목·금·토 13·16·19시 (2시간씩) · 날짜가 미정이면 상담에서 함께 정합니다','unknown');return}
+  if(!date){ui.time.value='';message('매일 13·16시 (2시간씩) · 날짜가 미정이면 상담에서 함께 정합니다','unknown');return}
   if(!force&&activeForm.dataset.bookingCalendarOpened!=='true'){message('달력을 열어 예약 가능 시간을 확인해 주세요','unknown');return}
   if(!validDate(date)||date<today()){ui.time.value='';dateError('오늘 이후의 날짜를 선택해 주세요');resetTimes(true);message('희망 예약일을 다시 선택해 주세요','closed');return}
-  if(!isOperatingDay(date)){ui.time.value='';dateError('월·화는 휴무예요, 수·목·금·토·일 중 선택해 주세요');resetTimes(true);message('월·화 휴무 · 수·일 12·15시 · 목·금·토 13·16·19시','closed');return}
+  if(!isOperatingDay(date)){ui.time.value='';dateError('예약할 수 없는 날이에요, 다른 날짜를 선택해 주세요');resetTimes(true);message('매일 13·16시','closed');return}
   const hit=!force&&cache.get(date)
   if(hit&&!dateFailures.has(date)&&Date.now()-hit.at<cacheMs){apply(hit.blocks);return}
   // While checking, no time can be chosen as confirmed-available and the form cannot be copied.

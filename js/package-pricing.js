@@ -85,7 +85,7 @@
   if(date>=addMonths(reference,1))return {key:'advance1',label:'사전 예약 할인 (1개월 이후)',amount:10000}
   return null
  }
- // 2026-11-30 지훈: 12월부터 평일 할인 −10,000 — 녹음일이 주말·공휴일이 아닌 평일이면 (월·화는 휴무라 실제로는 수·목·금)
+ // 2026-11-30 지훈: 12월부터 평일 할인 −10,000 — 녹음일이 주말·공휴일이 아닌 평일(월~금)이면
  function weekdayDiscount(date,reference=today()){
   if(!december(reference)||!validDate(date))return null
   const day=new Date(date+'T12:00:00Z').getUTCDay()
