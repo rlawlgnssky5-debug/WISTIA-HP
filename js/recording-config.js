@@ -80,10 +80,11 @@
  function editor(v){
   return '<div class="recording-config" hidden><input type="hidden" name="firstUse" value="1">'+hiddenMinutes+'<div class="rc-receipt-slot" data-rc-summary></div></div>'
  }
+ // 2026-12-02 지훈: 탭에 금액 대신 듀엣에만 +4만원 표시
  // 2026-11-30 지훈: 문의양식 인원 칸을 상세페이지와 같은 솔로 | 듀엣 탭으로 (시안 3) — 값은 그대로 people 0/1
  function peoplePicker(v){
   const tab=(value,label,price)=>'<label><input type="radio" name="people" value="'+value+'"'+(v.people===value?' checked':'')+'><b>'+label+'</b><small>'+price+'</small></label>'
-  return '<div class="recording-config wf-people-pick wf-people-tabs"><fieldset><legend>축가 종류</legend><div class="rc-pair">'+tab('0','솔로','1인 · '+money(startPrice()))+tab('1','듀엣','2인 · '+money(startPrice()+duetFee))+'</div></fieldset></div>'
+  return '<div class="recording-config wf-people-pick wf-people-tabs"><fieldset><legend>축가 종류</legend><div class="rc-pair">'+tab('0','솔로','1인')+tab('1','듀엣','2인 · +4만원')+'</div></fieldset></div>'
  }
  function inquiryHref(v){return "/event/"+(v.people==="1"?"duo":"solo")+"?"+query(v)}
  // 2026-11-30 지훈: 상세 가격 카드 시안 A — 위 탭(솔로 | 듀엣)으로 카드가 바뀌고, 아래 문의양식 버튼도 고른 쪽(1인/2인)으로 간다
