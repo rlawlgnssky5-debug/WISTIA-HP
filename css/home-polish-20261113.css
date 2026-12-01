@@ -235,31 +235,7 @@ html body #app#app .rc-rcpt-line.is-list dd s { color:#8f777e; -webkit-text-fill
 html body #app#app .rc-rcpt-line.is-discount dt, html body #app#app .rc-rcpt-line.is-discount dd { color:#e2677f !important; -webkit-text-fill-color:#e2677f !important; }
 html body #app#app .rc-rcpt-total { display:flex; justify-content:space-between; align-items:baseline; margin:8px 0 0 !important; padding-top:9px !important; border-top:1.5px solid #3a2a2f; font-size:15px !important; font-weight:800 !important; color:#3a2a2f !important; }
 html body #app#app .rc-rcpt-total strong { font-size:23px !important; font-weight:800 !important; color:#8b4a5e !important; -webkit-text-fill-color:#8b4a5e !important; }
-/* 2026-11-19 지훈: 상세 후킹 가격 비교(#arcPrice) — 명조 후킹 문구 + 솔로 막대 + 평균 점선 + 손글씨 */
-html body #app#app section#arcPrice#arcPrice::before { display:none !important; }
-html body #app#app section#arcPrice#arcPrice { background:#f7f1e8 !important; padding:52px 22px 46px !important; margin:0 !important; text-align:center; }
-html body #app#app #arcPrice .ed-price-pre { margin:0 !important; font-size:17px !important; font-weight:500 !important; letter-spacing:-.03em; color:#8f777e !important; -webkit-text-fill-color:#8f777e !important; }
-html body #app#app #arcPrice .ed-price-hook { margin:6px 0 0 !important; font-family:'Pretendard Variable',Pretendard,sans-serif !important; font-size:min(27px,6.7vw) !important; font-weight:900 !important; line-height:1.3 !important; letter-spacing:-.04em; white-space:nowrap; color:#2e1f24 !important; -webkit-text-fill-color:#2e1f24 !important; }
-html body #app#app #arcPrice .ed-price-lead { margin:18px 0 0 !important; font-size:15.5px !important; letter-spacing:-.03em; line-height:1.6 !important; color:#5b434a !important; -webkit-text-fill-color:#5b434a !important; }
-html body #app#app #arcPrice .ed-price-lead strong { font-size:19px !important; font-weight:800 !important; color:#d9485f !important; -webkit-text-fill-color:#d9485f !important; }
-html body #app#app #arcPrice .ed-price-chart { margin:30px auto 0; max-width:420px; text-align:left; background:#fff; border-radius:20px; padding:20px 16px 14px; box-shadow:0 10px 28px #6b354318; }
-html body #app#app #arcPrice .ed-price-tag { display:inline-block; padding:4px 10px; border:1px solid #c9a9b2; color:#8b4a5e !important; -webkit-text-fill-color:#8b4a5e !important; font-size:11.5px !important; font-weight:800 !important; letter-spacing:.06em; }
-html body #app#app #arcPrice .ed-price-plot { position:relative; height:200px; margin:40px 0 30px; }
-html body #app#app #arcPrice .ed-price-plot ol { list-style:none; margin:0 !important; padding:0 !important; height:100%; display:flex; align-items:flex-end; gap:8px; }
-html body #app#app #arcPrice .ed-price-col { position:relative; flex:1 1 0; height:100%; display:flex; align-items:flex-end; margin:0 !important; padding:0 !important; }
-html body #app#app #arcPrice .ed-price-col i { position:relative; display:block; width:100%; border-radius:8px 8px 0 0; background:#e3d6da; }
-html body #app#app #arcPrice .ed-price-col b { position:absolute; left:-4px; right:-4px; bottom:100%; margin-bottom:4px; text-align:center; font-style:normal; font-size:11.5px !important; font-weight:800 !important; color:#a39197 !important; -webkit-text-fill-color:#a39197 !important; }
-html body #app#app #arcPrice .ed-price-col span { position:absolute; left:-6px; right:-6px; top:100%; margin-top:7px; text-align:center; font-size:11px !important; color:#a39197 !important; -webkit-text-fill-color:#a39197 !important; }
-html body #app#app #arcPrice .ed-price-col.is-us i { background:#d9485f; }
-html body #app#app #arcPrice .ed-price-col.is-us b { font-size:14px !important; color:#d9485f !important; -webkit-text-fill-color:#d9485f !important; }
-html body #app#app #arcPrice .ed-price-col.is-us span { font-weight:800 !important; color:#8b4a5e !important; -webkit-text-fill-color:#8b4a5e !important; }
-html body #app#app #arcPrice .ed-price-avg { position:absolute; left:-4px; right:-4px; height:0; border:0 !important; border-top:1.5px dashed #8b4a5e !important; pointer-events:none; }
-html body #app#app #arcPrice .ed-price-avg em { position:absolute; right:0; bottom:3px; padding:0 4px; background:#fff; font-style:normal; font-size:11px !important; font-weight:800 !important; color:#8b4a5e !important; -webkit-text-fill-color:#8b4a5e !important; }
-html body #app#app #arcPrice .ed-price-note { margin:0 !important; text-align:right; white-space:nowrap !important; overflow:hidden; font-family:'Nanum Pen Script',cursive !important; font-size:min(27px,6.3vw) !important; line-height:1.2 !important; color:#d9485f !important; -webkit-text-fill-color:#d9485f !important; }
-html body #app#app #arcPrice .ed-price-pre { margin:0 !important; font-size:17px !important; font-weight:500 !important; letter-spacing:-.03em; color:#8f777e !important; -webkit-text-fill-color:#8f777e !important; }
-html body #app#app #arcPrice .ed-price-hook { margin:6px 0 0 !important; font-family:'Pretendard Variable',Pretendard,sans-serif !important; font-size:min(27px,6.7vw) !important; font-weight:900 !important; line-height:1.3 !important; letter-spacing:-.04em; white-space:nowrap; color:#2e1f24 !important; -webkit-text-fill-color:#2e1f24 !important; }
 /* 2026-11-19 지훈 시안 3(분홍 단계): 흰 → #fdf6f6 → #fbeef0 → #f8e4e8 → #f4d8de 로 점점 진해지고 다시 흰색부터, 갈색(샌드)은 쓰지 않는다 */
-html body #app#app section#arcPrice#arcPrice { background:#fdf6f6 !important; }
 html body #app#app section#reviews#reviews { background:#fbeef0 !important; }
 html body #app#app section#arcWorries#arcWorries { background:#f8e4e8 !important; }
 html body #app#app section#arcRecording#arcRecording { background:#f4d8de !important; }
@@ -337,7 +313,6 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 
 /* 2026-11-19 지훈: 가격 비교 출처 한 줄 */
 @layer wistia-home-polish {
-  html body #app#app #arcPrice .ed-price-src { margin:6px 0 0 !important; text-align:center !important; font-size:12px !important; color:#9b8a8f !important; -webkit-text-fill-color:#9b8a8f !important; }
 }
 /* 2026-11-19 지훈: AR 비율 — 비율만 눌러선 재생 안 됨, 재생 버튼 위 말풍선 */
 @layer wistia-home-polish {
@@ -351,15 +326,15 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 /* 2026-11-20 지훈: 프로포즈·답프로포즈 상세(/proposal) — 홈 상세와 같은 손글씨 Point·제목, 섹션마다 분홍 단계 */
 @layer wistia-home-polish {
   html body #app#app .pp-scope { overflow:hidden; }
-  html body #app#app .pp-scope > section:not(.ed-hero):not(#arcPrice):not(#reviews) { padding:52px 20px !important; margin:0 !important; }
+  html body #app#app .pp-scope > section:not(.ed-hero):not(#reviews) { padding:52px 20px !important; margin:0 !important; }
   html body #app#app .pp-scope section#arcWorries#arcWorries { background:#fdf6f6 !important; }
   html body #app#app .pp-scope section#ppFilm { background:#fbeef0 !important; }
   html body #app#app .pp-scope section#arcRecording#arcRecording { background:#f8e4e8 !important; }
   html body #app#app .pp-scope section#ppLetter { background:#f4d8de !important; }
   html body #app#app .pp-scope section#ppAr { background:#fff !important; }
   html body #app#app .pp-scope section#ppFaq { background:#fbeef0 !important; }
-  html body #app#app .pp-scope > section:not(.ed-hero):not(#arcPrice):not(#reviews)::before, html body #app#app .pp-scope > section:not(.ed-hero):not(#arcPrice):not(#reviews)::after { display:none !important; }
-  html body #app#app .pp-scope > section:not(.ed-hero):not(#arcPrice):not(#reviews) > * { max-width:520px; margin-left:auto !important; margin-right:auto !important; }
+  html body #app#app .pp-scope > section:not(.ed-hero):not(#reviews)::before, html body #app#app .pp-scope > section:not(.ed-hero):not(#reviews)::after { display:none !important; }
+  html body #app#app .pp-scope > section:not(.ed-hero):not(#reviews) > * { max-width:520px; margin-left:auto !important; margin-right:auto !important; }
   html body #app#app .pp-strip { list-style:none; margin:24px auto 0 !important; padding:12px 10px !important; border-radius:8px; background:#2b2024; background-image:repeating-linear-gradient(90deg,transparent 0 8px,#fbeef0 8px 16px,transparent 16px 24px),repeating-linear-gradient(90deg,transparent 0 8px,#fbeef0 8px 16px,transparent 16px 24px); background-size:100% 10px,100% 10px; background-position:0 0,0 100%; background-repeat:no-repeat; }
   html body #app#app .pp-strip li { display:flex; gap:12px; align-items:center; margin:0; padding:6px 0; }
   html body #app#app .pp-strip li::before { content:none !important; }
@@ -396,10 +371,10 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 @layer wistia-home-polish {
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo { --dy-rose:#b84a64; --dy-ink:#1e1a1b; --dy-grey:#8c8287; --dy-a:#fdf5f7; --dy-b:#f8e3e8; --dy-shadow:0 14px 30px -16px rgba(120,60,75,.45); --dy-tape:rgba(240,196,207,.55); --dy-line:repeating-linear-gradient(transparent 0 27px,#f7e7eb 27px 28px); }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.arc-reviews,#arcDetails) { background:transparent !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#arcPrice,#reviews,#arcWorries,#arcRecording,#arcKey,#arcTuning,#soloPoint04,#arcRevision,#arcFaq,#ppFilm,#ppLetter,#ppAr,#ppFaq,.solo-map) { padding-top:58px !important; padding-bottom:58px !important; border:0 !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#arcPrice,#reviews,#arcWorries,#arcRecording,#arcKey,#arcTuning,#soloPoint04,#arcRevision,#arcFaq,#ppFilm,#ppLetter,#ppAr,#ppFaq,.solo-map)::before,
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#arcPrice,#reviews,#arcWorries,#arcRecording,#arcKey,#arcTuning,#soloPoint04,#arcRevision,#arcFaq,#ppFilm,#ppLetter,#ppAr,#ppFaq,.solo-map)::after { display:none !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#arcPrice,#arcKey,#arcFaq,#ppFilm,#ppFaq) { background:linear-gradient(180deg,var(--dy-a),var(--dy-b)) !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#reviews,#arcWorries,#arcRecording,#arcKey,#arcTuning,#soloPoint04,#arcRevision,#arcFaq,#ppFilm,#ppLetter,#ppAr,#ppFaq,.solo-map) { padding-top:58px !important; padding-bottom:58px !important; border:0 !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#reviews,#arcWorries,#arcRecording,#arcKey,#arcTuning,#soloPoint04,#arcRevision,#arcFaq,#ppFilm,#ppLetter,#ppAr,#ppFaq,.solo-map)::before,
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#reviews,#arcWorries,#arcRecording,#arcKey,#arcTuning,#soloPoint04,#arcRevision,#arcFaq,#ppFilm,#ppLetter,#ppAr,#ppFaq,.solo-map)::after { display:none !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#arcKey,#arcFaq,#ppFilm,#ppFaq) { background:linear-gradient(180deg,var(--dy-a),var(--dy-b)) !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#reviews,#arcTuning,#ppLetter) { background:var(--dy-b) !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#arcWorries,#soloPoint04,#ppAr) { background:linear-gradient(180deg,var(--dy-b),var(--dy-a)) !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#arcRecording,#arcRevision,.solo-map) { background:var(--dy-a) !important; }
@@ -415,23 +390,9 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-heading .ed-description,.ed-rcpt-cap,.ed-comp-join) { font-size:13px !important; color:var(--dy-grey) !important; margin-top:12px !important; }
 
   /* 가격 비교 */
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo #arcPrice { text-align:center !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-pre { font:700 22px/1.35 Pretendard,sans-serif !important; color:var(--dy-ink) !important; margin:0 !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-hook { font:700 22px/1.35 Pretendard,sans-serif !important; color:var(--dy-rose) !important; margin:0 !important; letter-spacing:-.03em !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-lead,
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-lead strong { font-size:13px !important; line-height:1.6 !important; font-weight:400 !important; color:var(--dy-grey) !important; margin-top:12px !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-lead br { display:none !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-chart { position:relative !important; border:0 !important; border-radius:3px !important; box-shadow:var(--dy-shadow) !important; background:#fff !important; margin-top:30px !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-tag { border:0 !important; background:none !important; color:var(--dy-grey) !important; font-weight:400 !important; font-size:11px !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-col i { background:#e9d9de !important; border-radius:8px 8px 2px 2px !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-col.is-us i { background:linear-gradient(180deg,#d77a8e,var(--dy-rose)) !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-col.is-us :is(b,span) { color:var(--dy-rose) !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-avg { border-color:var(--dy-rose) !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-avg em { color:var(--dy-rose) !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-note { font:400 16px/1.4 'Gowun Batang',serif !important; color:var(--dy-rose) !important; transform:none !important; }
 
   /* 마스킹테이프 카드 */
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-price-chart,.ed-comp-part,.ed-rcpt,.bap-player,.solo-p4-panel,.ed-rev-card)::before { content:'' !important; display:block !important; position:absolute !important; top:-10px !important; left:50% !important; width:74px !important; height:20px !important; margin-left:-37px !important; background:var(--dy-tape) !important; transform:rotate(-3deg) !important; z-index:3 !important; border:0 !important; border-radius:0 !important; pointer-events:none !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-comp-part,.ed-rcpt,.bap-player,.solo-p4-panel,.ed-rev-card)::before { content:'' !important; display:block !important; position:absolute !important; top:-10px !important; left:50% !important; width:74px !important; height:20px !important; margin-left:-37px !important; background:var(--dy-tape) !important; transform:rotate(-3deg) !important; z-index:3 !important; border:0 !important; border-radius:0 !important; pointer-events:none !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-comp-part,.ed-rcpt,.bap-player,.solo-p4-panel,.ed-rev-card) { position:relative !important; overflow:visible !important; border:0 !important; border-radius:3px !important; box-shadow:var(--dy-shadow) !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-comp-part,.ed-rev-card) { background:#fff var(--dy-line) !important; }
 
@@ -454,17 +415,17 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-heading h2 .ed-title::after,html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-heading h2 .ed-title::before { display:none !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .solo-faq-list details { background:transparent !important; border:0 !important; border-bottom:1px solid rgba(184,74,100,.14) !important; border-radius:0 !important; box-shadow:none !important; margin:0 !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.pp-cta,.ar-faq-cta) { background:var(--dy-rose) !important; box-shadow:0 14px 30px -14px var(--dy-rose) !important; border-radius:99px !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-price-pre,.ed-price-hook,.ed-price-lead,.ed-heading h2,.ed-heading h2 *,.ed-bubble,.ed-bubble b) { -webkit-text-fill-color:currentColor !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-heading h2,.ed-heading h2 *,.ed-bubble,.ed-bubble b) { -webkit-text-fill-color:currentColor !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-bubble b { border:0 !important; background:none !important; text-decoration:none !important; padding:0 !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo #arcTuning #wistiaBeforeAfter { margin-top:44px !important; }
   /* 2026-11-20 지훈: 섹션은 흰 블록 / 핑크 블록 번갈아, 블록마다 위→아래 그라데이션(포스터 시안 2 느낌) */
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#arcPrice,#arcWorries,#arcKey,#soloPoint04,#arcFaq) { background:linear-gradient(180deg,#fcecf0 0%,#fdf3f5 55%,#fffafb 100%) !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#arcWorries,#arcKey,#soloPoint04,#arcFaq) { background:linear-gradient(180deg,#fcecf0 0%,#fdf3f5 55%,#fffafb 100%) !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#reviews,#arcRecording,#arcTuning,#arcRevision,.solo-map) { background:linear-gradient(180deg,#ffffff 0%,#fffafb 55%,#fcf0f3 100%) !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo.pp-scope :is(#arcPrice,#arcWorries,#arcRecording,#ppLetter,#ppFaq) { background:linear-gradient(180deg,#fcecf0 0%,#fdf3f5 55%,#fffafb 100%) !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo.pp-scope :is(#arcWorries,#arcRecording,#ppLetter,#ppFaq) { background:linear-gradient(180deg,#fcecf0 0%,#fdf3f5 55%,#fffafb 100%) !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo.pp-scope :is(#reviews,#ppFilm,#arcTuning,#ppAr,.solo-map) { background:linear-gradient(180deg,#ffffff 0%,#fffafb 55%,#fcf0f3 100%) !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo + .solo-footer-clean, html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .solo-footer-clean { border-top:1px solid #efd6dc !important; }
   /* 2026-11-21 지훈: 좁은 폰에서 제목이 잘림 — 화면 폭에 맞춰 줄이고, 그래도 넘치면 단어 단위로 줄바꿈 */
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-price-pre,.ed-price-hook,.ed-heading h2,.ed-heading h2 > span,.ed-heading h2 .ed-title,#soloReviewTitle,#soloReviewTitle strong,.solo-faq-heading h2,.solo-faq-heading h2 strong,.pp-faq h2,#soloMapTitle) { font-size:clamp(17px,5.6vw,22px) !important; white-space:normal !important; word-break:keep-all !important; overflow-wrap:break-word !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-heading h2,.ed-heading h2 > span,.ed-heading h2 .ed-title,#soloReviewTitle,#soloReviewTitle strong,.solo-faq-heading h2,.solo-faq-heading h2 strong,.pp-faq h2,#soloMapTitle) { font-size:clamp(17px,5.6vw,22px) !important; white-space:normal !important; word-break:keep-all !important; overflow-wrap:break-word !important; }
   /* 2026-11-21 지훈 움직임 시안 1~4 (js/section-motion-20261121.js) — html.sm-ready(움직임 줄이기 아님)일 때만 숨겼다가 .sm-in에서 재생 */
   @keyframes smGrow { from { height:0; } }
   @keyframes smPop { 0% { opacity:0; scale:.4; } 70% { opacity:1; scale:1.18; } 100% { opacity:1; scale:1; } }
@@ -475,14 +436,6 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   @keyframes smStamp { 0% { opacity:0; scale:2.3; } 60% { opacity:1; scale:.9; } 100% { opacity:1; scale:1; } }
   @keyframes smDots { 50% { translate:0 -4px; } }
   /* 1 가격 막대 */
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-chart:not(.sm-in) .ed-price-col i { height:0 !important; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-chart.sm-in .ed-price-col i { animation:smGrow 0.39s cubic-bezier(.2,.8,.2,1) var(--sm-d,0s) both; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-chart.sm-in .ed-price-col.is-us i { animation:smGrow 0.44s cubic-bezier(.3,1.5,.5,1) calc(var(--sm-d,0s) + 0.14s) both; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-chart:not(.sm-in) :is(.ed-price-col b,.ed-price-avg,.ed-price-note) { opacity:0; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-chart.sm-in .ed-price-col b { animation:smFade 0.19s calc(var(--sm-d,0s) + 0.3s) both; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-chart.sm-in .ed-price-col.is-us b { animation:smPop 0.28s 0.96s both; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-chart.sm-in .ed-price-avg { animation:smWrite 0.44s 0.72s both; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-price-chart.sm-in .ed-price-note { animation:smWrite 0.66s 1.16s both; }
   /* 2 고민 말풍선 */
   html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-worry-chat .ed-bubble:not(.sm-show) { visibility:hidden !important; position:relative !important; }
   html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-worry-chat .ed-bubble.sm-show { animation:smPop 0.25s cubic-bezier(.3,1.5,.5,1) both; transform-origin:left bottom; }

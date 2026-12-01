@@ -1,5 +1,5 @@
 /* 2026-11-21 지훈 움직임 시안 1~4: 섹션이 화면에 들어올 때 한 번만 움직임
-   1 가격 막대 차례로 올라옴 · 2 고민 말풍선 입력중… 후 톡톡 · 3 가사 디렉팅 칩 순서대로 · 4 영수증 출력 + 무료 도장
+   (1 가격 막대는 12/01 가격 비교 섹션과 함께 없앰) · 2 고민 말풍선 입력중… 후 톡톡 · 3 가사 디렉팅 칩 순서대로 · 4 영수증 출력 + 무료 도장
    2026-11-26 지훈: 더 빨리 — 화면에 조금만 보여도 시작, 시간은 약 절반
    움직임 줄이기를 켠 기기에서는 아무것도 하지 않는다 (CSS도 html.sm-ready일 때만 숨김) */
 (() => {
@@ -8,9 +8,6 @@
   document.documentElement.classList.add('sm-ready')
 
   const play = {
-    price(root) {
-      root.querySelectorAll('.ed-price-col').forEach((col, i) => col.style.setProperty('--sm-d', (i * 0.12).toFixed(2) + 's'))
-    },
     worries(root) {
       const bubbles = [...root.querySelectorAll('.ed-bubble')]
       let t = 80
@@ -36,7 +33,6 @@
     receipt() {}
   }
   const targets = [
-    ['.ed-price-chart', 'price'],
     ['.ed-worry-chat', 'worries'],
     ['.ed-comp', 'comp'],
     ['.ed-rcpt-wrap', 'receipt']
