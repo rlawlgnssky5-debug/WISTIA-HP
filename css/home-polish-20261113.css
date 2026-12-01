@@ -621,3 +621,9 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body #app#app#app .wistia-wizard .wf-consent b { display:block; font-size:15px !important; font-weight:700 !important; color:#2b2024 !important; }
   html body #app#app#app .wistia-wizard .wf-consent small { display:block; font-size:12.5px !important; color:#8f777e !important; margin-top:2px; }
 }
+
+/* 2026-12-02 지훈: 할인 목록 번호(시안 2) — 테두리 동그라미 숫자, 이름이 길면 번호 옆으로 줄바꿈 */
+@layer wistia-home-polish {
+  html body #app#app#app .rc-price-3 .rc-deals li > span { flex:1 1 auto; min-width:0; }
+  html body #app#app#app .rc-price-3 .rc-deals .rc-deal-num { flex:none; align-self:flex-start; display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; margin:1px -2px 0 0; border:1.5px solid #9b2f4c; border-radius:50%; font-style:normal; font-size:12px !important; font-weight:800 !important; line-height:1; color:#9b2f4c !important; -webkit-text-fill-color:#9b2f4c !important; }
+}
