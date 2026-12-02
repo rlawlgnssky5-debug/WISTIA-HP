@@ -669,11 +669,11 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 
 /* 2026-12-03 지훈: 평일 할인 — 한 주의 평일끼리 분홍 박스로 묶고 박스 위 가운데 작은 '평일 할인'(contact-form weekdayBoxes), 날짜 숫자는 칸 가운데 */
 @layer wistia-home-polish {
-  html body #app#app#app .calendar-grid.has-wk-box { position:relative !important; row-gap:12px !important; }
+  html body #app#app#app .calendar-grid.has-wk-box { position:relative !important; row-gap:12px !important; padding-top:12px !important; overflow:visible !important; }
   html body #app#app#app .calendar-grid.has-wk-box .calendar-day { position:relative; z-index:1; }
   html body #app#app#app .calendar-day.has-off { padding-top:2px !important; padding-bottom:2px !important; gap:0 !important; }
-  html body #app#app#app .calendar-grid .wk-box { position:absolute; z-index:0; pointer-events:none; border:2px solid #e08aa2 !important; border-radius:14px !important; background:transparent !important; box-shadow:none !important; padding:0 !important; margin:0 !important; }
-  html body #app#app#app .calendar-grid .wk-box span { position:absolute; top:-8px; left:50%; transform:translateX(-50%); padding:0 5px; border-radius:6px; background:#fff8f9; white-space:nowrap; font-size:10px !important; font-weight:800 !important; line-height:14px !important; color:#c4566f !important; -webkit-text-fill-color:#c4566f !important; }
+  html body #app#app#app .calendar-grid .wk-box { position:absolute; z-index:2; pointer-events:none; border:2px solid #e08aa2 !important; border-radius:14px !important; background:transparent !important; box-shadow:none !important; padding:0 !important; margin:0 !important; }
+  html body #app#app#app .calendar-grid .wk-box span { position:absolute; top:-9px; overflow:visible !important; height:auto !important; left:50%; transform:translateX(-50%); padding:0 6px; border-radius:6px; background:#fffaf8; white-space:nowrap; font-size:10px !important; font-weight:800 !important; line-height:16px !important; color:#c4566f !important; -webkit-text-fill-color:#c4566f !important; }
 }
 
 /* 2026-12-03 지훈: 달력 머리 띠 두 줄(12월 방문 · 평일), 같은 크기 */
