@@ -6,6 +6,7 @@
 
 - 2026-11-28 InquiryOpen `button_location`이 `wpr-target`으로 덮이던 버그(지훈): 물결 스크립트가 누르는 동안 붙이는 `wpr-*` 임시 클래스는 위치 판정에서 건너뛴다 — `data-inquiry-location` → id → `wpr-` 아닌 첫 클래스 → `data-home-offer-link`(home_offer)/`data-package-inquiry`(home_dock) → `.home-dock` → `section[id]` → inquiry_link. 물결 스크립트의 `wpr-target`은 손 떼는 transition용이라 남겨 둔다. 문의 스크립트 캐시 `?v=20261128-button-location-1`(8개 HTML), 기록은 `tests/button-location-20261128-qa.md`.
 
+- 2026-12-02 영수증 할인 줄 만원 단위(지훈): 문의양식 영수증·할인 목록 '−2만원'(카톡 문의 내용은 정확한 금액). 들어올 때·나갈 때 팝업 목록에도 번호.
 - 2026-12-02 구성 4칸 한 줄(지훈): '음정·박자 보정'이 아이폰에서 두 줄로 깨짐 → nowrap + 글씨 clamp, 360px 미만은 2×2.
 - 2026-12-02 이벤트 띠 3칸(지훈): 첫 이용 · 평일 · 12월 방문(decRecording 있을 때). 폰(≤600px)은 아이콘 숨기고 글씨 줄임.
 - 2026-12-02 할인 금액 '−2만원' 표기(지훈): 가격 카드 목록·팝업 모두 만원 단위(합계도 '17만원'). 폰에서 긴 이름 줄바꿈 때 금액이 카드 밖으로 밀리던 것, 최대 할인가가 잘리던 것 고침.

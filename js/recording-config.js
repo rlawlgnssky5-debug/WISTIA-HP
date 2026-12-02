@@ -111,7 +111,7 @@ function deals(duo,proposal=false){
 function dealPopup(proposal=false){
   const d=dealData(proposal)
   if(!d.offers.length)return ''
-  return '<div class="dp-circle"><span>최대</span><b>'+(d.best/10000)+'만원</b><span>할인</span></div><ul class="dp-list">'+d.offers.map(o=>'<li><span><i aria-hidden="true">'+o.icon+'</i> '+o.label+(o.short?' <small>('+o.short+')</small>':'')+'</span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="dp-total"><span>최대 할인가</span><b>'+(d.price/10000)+'만원</b></p>'
+  return '<div class="dp-circle"><span>최대</span><b>'+(d.best/10000)+'만원</b><span>할인</span></div><ul class="dp-list">'+d.offers.map((o,k)=>'<li><em class="rc-deal-num" aria-hidden="true">'+(k+1)+'</em><span><i aria-hidden="true">'+o.icon+'</i> '+o.label+(o.short?' <small>('+o.short+')</small>':'')+'</span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="dp-total"><span>최대 할인가</span><b>'+(d.price/10000)+'만원</b></p>'
 }
 function shortcuts(){
   const duo=/\/event\/duo/.test(global.location.pathname)||new URLSearchParams(global.location.search).get('people')==='1'
@@ -135,7 +135,7 @@ function shortcuts(){
    (q.included||included).map(item=>line(item[1],'포함','is-included')).join('')+
    q.options.map(o=>Array.isArray(o)?{label:o[0],price:o[1]}:o).map(o=>line(o.label,'+'+money(o.price),'is-option')).join('')+
    line('정가','<s>'+money(q.list+q.optionTotal)+'</s>','is-list')+
-   q.discounts.map(d=>line(d.key==='monthly'?'✨ '+d.label:d.label,'−'+money(d.amount),'is-discount')).join('')+
+   q.discounts.map(d=>line(d.key==='monthly'?'✨ '+d.label:d.label,'−'+(d.amount%10000===0?(d.amount/10000)+'만원':money(d.amount)),'is-discount')).join('')+
    '</dl><p class="rc-rcpt-total"><span>합계</span><strong data-rc-total>'+money(q.total)+'</strong></p></div>'
  }
  function firstVisit(){return prices.readCouponClaims().firstVisit!==false}
