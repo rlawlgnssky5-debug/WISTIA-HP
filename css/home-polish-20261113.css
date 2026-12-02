@@ -661,19 +661,18 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 
 /* 2026-12-03 지훈: 달력 날짜 아래 할인 칸 + 12월 분홍 머리 띠 */
 @layer wistia-home-polish {
-  html body #app#app#app .calendar-day.has-off { display:flex !important; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
-  html body #app#app#app .calendar-day .calendar-day-off { display:block; font-size:10.5px !important; font-weight:800 !important; line-height:1; letter-spacing:-.02em; }
   html body #app#app#app .calendar-navigation:has(.calendar-perk:not([hidden])) { display:grid !important; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:8px; row-gap:10px; padding:12px !important; border-radius:20px; background:linear-gradient(160deg,#fde9ef,#f6cdd9) !important; }
   html body #app#app#app .calendar-navigation:has(.calendar-perk:not([hidden])) .calendar-month-selects { min-width:0; justify-content:center; }
   html body #app#app#app .calendar-perk { grid-column:1 / -1; margin:0 !important; text-align:center; font-size:14px !important; font-weight:600 !important; color:#5c2236 !important; }
   html body #app#app#app .calendar-perk b { color:#9b2f4c !important; font-size:17px !important; font-weight:800 !important; }
 }
 
-/* 2026-12-03 지훈: 날짜 아래 평일 할인 '−1만' 알약 하나로 정리(−3만·−2만 표시 없앰) */
+/* 2026-12-03 지훈: 평일 할인 — 한 주의 평일끼리 분홍 박스로 묶고 박스 위 가운데 작은 '평일 할인'(contact-form weekdayBoxes), 날짜 숫자는 칸 가운데 */
 @layer wistia-home-polish {
-  html body #app#app#app .calendar-day .calendar-day-off,
-  html body #app#app#app .calendar-legend .legend-off .calendar-day-off { display:inline-block; padding:2px 6px !important; border-radius:999px; background:#fbe3ea !important; color:#b84a64 !important; -webkit-text-fill-color:#b84a64 !important; font-size:10px !important; font-weight:800 !important; font-style:normal; line-height:1.1; letter-spacing:-.02em; }
-  html body #app#app#app .calendar-day.is-selected .calendar-day-off { background:rgba(255,255,255,.22) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
-  html body #app#app#app .calendar-legend .legend-off { display:inline-flex; align-items:center; gap:4px; color:#b84a64 !important; font-weight:700; }
-  html body #app#app#app .calendar-legend .legend-off .calendar-day-off { width:auto !important; height:auto !important; border:0 !important; border-radius:999px !important; }
+  html body #app#app#app .calendar-grid.has-wk-box { position:relative !important; row-gap:12px !important; }
+  html body #app#app#app .calendar-grid.has-wk-box .calendar-day { position:relative; z-index:1; }
+  html body #app#app#app .calendar-day.has-off { padding-top:2px !important; padding-bottom:2px !important; gap:0 !important; }
+  html body #app#app#app .calendar-day.has-off:not(.is-selected) { background:transparent !important; }
+  html body #app#app#app .calendar-grid .wk-box { position:absolute; z-index:0; pointer-events:none; border:2px solid #e08aa2 !important; border-radius:14px !important; background:rgba(251,227,234,.45) !important; box-shadow:none !important; padding:0 !important; margin:0 !important; }
+  html body #app#app#app .calendar-grid .wk-box span { position:absolute; top:-8px; left:50%; transform:translateX(-50%); padding:0 5px; border-radius:6px; background:#fff8f9; white-space:nowrap; font-size:10px !important; font-weight:800 !important; line-height:14px !important; color:#c4566f !important; -webkit-text-fill-color:#c4566f !important; }
 }

@@ -39,15 +39,28 @@
   // after failure while preserving every closure from the last successful read.
   return blocks==null?booking?.calendarRangeFailed?.(from,to)===true:!booking.dayClosed(value,booking.calendarKey(),blocks)
  }
- // 2026-12-03 지훈: 날짜 아래에는 평일 할인만(−1만 알약). 12월 방문 2만원은 달력 머리 분홍 띠로만 알림
+ // 2026-12-03 지훈: 평일 할인 날(has-off)은 한 주의 붙어 있는 평일끼리 분홍 박스로 묶고, 박스 위 가운데에 작은 '평일 할인' (weekdayBoxes). 12월 방문 2만원은 달력 머리 분홍 띠로만 알림
  function dayOff(value){return global.WistiaPackages?.weekdayDiscount?.(value)?.amount||0}
+ function weekdayBoxes(grid){
+  grid.querySelectorAll('.wk-box').forEach(box=>box.remove())
+  const cells=[...grid.querySelectorAll('.calendar-day.has-off')];grid.classList.toggle('has-wk-box',cells.length>0)
+  if(!cells.length||!grid.offsetWidth)return
+  const base=grid.getBoundingClientRect(),rows=new Map()
+  cells.forEach(cell=>{const rect=cell.getBoundingClientRect(),key=Math.round(rect.top);if(!rows.has(key))rows.set(key,[]);rows.get(key).push(rect)})
+  rows.forEach(list=>{
+   list.sort((a,b)=>a.left-b.left)
+   const runs=[];list.forEach(rect=>{const last=runs[runs.length-1];if(last&&rect.left-last[last.length-1].right<rect.width*.5)last.push(rect);else runs.push([rect])})
+   runs.forEach(run=>{const left=run[0].left,right=run[run.length-1].right,box=document.createElement('div');box.className='wk-box';box.setAttribute('aria-hidden','true');box.style.cssText='left:'+(left-base.left-3)+'px;top:'+(run[0].top-base.top-3)+'px;width:'+(right-left+6)+'px;height:'+(run[0].height+6)+'px';box.innerHTML='<span>평일 할인</span>';grid.appendChild(box)})
+  })
+ }
+ const wkObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>entries.forEach(entry=>weekdayBoxes(entry.target))):null
  function calendarCells(year,month,key,selected='',today=calendarToday(),blocks=null,product='solo',failed=false,discounts=true){
   const first=new Date(Date.UTC(year,month,1)),count=new Date(Date.UTC(year,month+1,0)).getUTCDate()
   let cells='<span class="calendar-empty" aria-hidden="true"></span>'.repeat(first.getUTCDay())
   for(let day=1;day<=count;day++){
    const date=new Date(Date.UTC(year,month,day)),value=isoDate(date),weekdayClosed=key==='bookingDate'&&!(global.WistiaBooking?.operatingDays||[0,1,2,3,4,5,6]).includes(date.getUTCDay()),notionClosed=key==='bookingDate'&&value>=today&&!weekdayClosed&&blocks!==null&&global.WistiaBooking?.dayClosed(value,product,blocks),closed=weekdayClosed||notionClosed,past=value<today,unknown=key==='bookingDate'&&blocks===null&&!past&&!weekdayClosed,enabled=selectableDate(value,key,today)&&!closed&&(!unknown||failed)
    const off=discounts&&key==='bookingDate'&&enabled?dayOff(value):0
-   cells+='<button type="button" class="calendar-day'+(off?' has-off off-'+off/10000:'')+(past?' is-past':'')+(notionClosed?' notion-closed':'')+(date.getUTCDay()===0||publicHolidays.has(value)?' calendar-red-day':'')+(value===selected?' is-selected':'')+(value===today?' is-today':'')+'" data-calendar-day="'+value+'"'+(off?' data-discount="'+off+'"':'')+' tabindex="-1"'+(!enabled?' disabled':'')+' aria-label="'+displayDate(value)+(off?' · '+off/10000+'만원 할인':'')+(weekdayClosed?' · 휴무':notionClosed&&!past?' · 마감':past?' · 예약불가':unknown?(failed?' · 카카오톡 확인 필요':' · 확인 중'):'')+'" aria-pressed="'+(value===selected)+'"'+(value===today?' aria-current="date"':'')+'><span>'+day+'</span>'+(off?'<small class="calendar-day-off" aria-hidden="true">−'+off/10000+'만</small>':'')+'</button>'
+   cells+='<button type="button" class="calendar-day'+(off?' has-off off-'+off/10000:'')+(past?' is-past':'')+(notionClosed?' notion-closed':'')+(date.getUTCDay()===0||publicHolidays.has(value)?' calendar-red-day':'')+(value===selected?' is-selected':'')+(value===today?' is-today':'')+'" data-calendar-day="'+value+'"'+(off?' data-discount="'+off+'"':'')+' tabindex="-1"'+(!enabled?' disabled':'')+' aria-label="'+displayDate(value)+(off?' · '+off/10000+'만원 할인':'')+(weekdayClosed?' · 휴무':notionClosed&&!past?' · 마감':past?' · 예약불가':unknown?(failed?' · 카카오톡 확인 필요':' · 확인 중'):'')+'" aria-pressed="'+(value===selected)+'"'+(value===today?' aria-current="date"':'')+'><span>'+day+'</span></button>'
   }
   return cells
  }
@@ -65,7 +78,7 @@
  }
  function calendarMarkup(key,label){
   const booking=key==='bookingDate'
-  return '<div class="contact-calendar'+(booking?' calendar-inline':' calendar-popup')+'" id="calendar-'+key+'" data-calendar="'+key+'" role="dialog" aria-label="'+label+' 달력" hidden'+'><div class="calendar-caption"><strong>날짜 선택</strong><span data-calendar-selection aria-live="polite">날짜를 선택해 주세요</span>'+calendarCloseButton(key)+'</div>'+ (booking?'<p data-calendar-range-status role="status" aria-live="polite" hidden>카카오톡 확인 필요 · 일정 자동 확인이 어렵습니다</p>':'')+'<div class="calendar-navigation"><button type="button" data-calendar-move="-1" aria-label="이전 달">'+calendarIcon('prev')+'</button><div class="calendar-month-selects"><label><span class="sr-only">연도 선택</span><select data-calendar-year aria-label="연도 선택"></select></label><label><span class="sr-only">월 선택</span><select data-calendar-month aria-label="월 선택">'+Array.from({length:12},(_,i)=>'<option value="'+i+'">'+(i+1)+'월</option>').join('')+'</select></label></div><button type="button" data-calendar-move="1" aria-label="다음 달">'+calendarIcon('next')+'</button>'+(booking?'<p class="calendar-perk" data-calendar-perk hidden></p>':'')+'</div><p class="calendar-month-announcement sr-only" data-calendar-month-label aria-live="polite"></p>'+'<div class="calendar-weekdays" aria-hidden="true">'+weekdays.map((day,index)=>'<span'+(index===0?' class="calendar-sunday"':'')+'>'+day+'</span>').join('')+'</div><div class="calendar-grid" data-calendar-grid role="group" aria-label="날짜"></div><div class="calendar-legend">'+(booking&&global.WistiaPackages?.december?.()?'<span class="legend-off"><i class="calendar-day-off">−1만</i>평일 할인</span>':'')+'<span><i class="legend-available"></i>예약 가능</span><span><i class="legend-today"></i>오늘</span><span><i class="legend-selected"></i>선택</span></div>'+'</div>'
+  return '<div class="contact-calendar'+(booking?' calendar-inline':' calendar-popup')+'" id="calendar-'+key+'" data-calendar="'+key+'" role="dialog" aria-label="'+label+' 달력" hidden'+'><div class="calendar-caption"><strong>날짜 선택</strong><span data-calendar-selection aria-live="polite">날짜를 선택해 주세요</span>'+calendarCloseButton(key)+'</div>'+ (booking?'<p data-calendar-range-status role="status" aria-live="polite" hidden>카카오톡 확인 필요 · 일정 자동 확인이 어렵습니다</p>':'')+'<div class="calendar-navigation"><button type="button" data-calendar-move="-1" aria-label="이전 달">'+calendarIcon('prev')+'</button><div class="calendar-month-selects"><label><span class="sr-only">연도 선택</span><select data-calendar-year aria-label="연도 선택"></select></label><label><span class="sr-only">월 선택</span><select data-calendar-month aria-label="월 선택">'+Array.from({length:12},(_,i)=>'<option value="'+i+'">'+(i+1)+'월</option>').join('')+'</select></label></div><button type="button" data-calendar-move="1" aria-label="다음 달">'+calendarIcon('next')+'</button>'+(booking?'<p class="calendar-perk" data-calendar-perk hidden></p>':'')+'</div><p class="calendar-month-announcement sr-only" data-calendar-month-label aria-live="polite"></p>'+'<div class="calendar-weekdays" aria-hidden="true">'+weekdays.map((day,index)=>'<span'+(index===0?' class="calendar-sunday"':'')+'>'+day+'</span>').join('')+'</div><div class="calendar-grid" data-calendar-grid role="group" aria-label="날짜"></div><div class="calendar-legend"><span><i class="legend-available"></i>예약 가능</span><span><i class="legend-today"></i>오늘</span><span><i class="legend-selected"></i>선택</span></div>'+'</div>'
  }
  const calendarStates=new WeakMap()
  function openDateCalendar(state){
@@ -107,7 +120,9 @@
   // 2026-12-03 지훈: 12월을 보고 있으면 달력 머리를 분홍 띠로 감싸고 '12월에 방문하면 모든 날 −2만원' (아이디어 2)
   const perk=calendar.querySelector('[data-calendar-perk]'),decOffer=global.WistiaPackages?.discountOffers?.find(offer=>offer.key==='decRecording')
   if(perk){const on=discounts&&!!decOffer&&state.year===2026&&state.month===11;perk.hidden=!on;perk.innerHTML=on?'🎄 12월에 방문하면 모든 날 <b>−'+decOffer.discount/10000+'만원</b>':''}
+  if(wkObserver&&key==='bookingDate'&&!grid.dataset.wkObserved){grid.dataset.wkObserved='1';wkObserver.observe(grid)}
   grid.innerHTML=calendarCells(state.year,state.month,key,selected,today,key==='bookingDate'?booking?.calendarBlocks(from,to)??null:null,booking?.calendarKey()||'solo',booking?.calendarRangeFailed?.(from,to)||false,discounts)
+  if(key==='bookingDate')requestAnimationFrame(()=>weekdayBoxes(grid))
   const rangeStatus=calendar.querySelector('[data-calendar-range-status]')
   if(rangeStatus){const failed=booking?.calendarRangeFailed?.(from,to),unknown=booking?.calendarBlocks(from,to)==null;rangeStatus.hidden=!failed&&!unknown;rangeStatus.textContent=failed?'일정 자동 확인이 어려워요 · 희망 날짜를 선택해 문의해 주세요':'예약 가능한 날짜를 불러오고 있어요'}
   if(key==='bookingDate'&&!calendar.hidden&&booking?.loadRange){
