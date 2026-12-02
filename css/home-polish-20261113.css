@@ -658,3 +658,17 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body dialog :is(.ep-deals,.xp-deals) .dp-list li > span { flex:1 1 0; min-width:0; word-break:keep-all; }
   html body dialog :is(.ep-deals,.xp-deals) .dp-list .rc-deal-num { flex:none; align-self:flex-start; margin-top:1px; font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif !important; display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; margin-right:-2px; border:1.5px solid #9b2f4c; border-radius:50%; font-style:normal; font-size:11px !important; font-weight:800 !important; line-height:1; color:#9b2f4c !important; -webkit-text-fill-color:#9b2f4c !important; vertical-align:1px; }
 }
+
+/* 2026-12-03 지훈: 달력 날짜 아래 할인(−3만 진하게 · −2만 중간 · −1만 연하게) + 12월 분홍 머리 띠 */
+@layer wistia-home-polish {
+  html body #app#app#app .calendar-day.has-off { display:flex !important; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+  html body #app#app#app .calendar-day .calendar-day-off { display:block; font-size:10.5px !important; font-weight:800 !important; line-height:1; letter-spacing:-.02em; }
+  html body #app#app#app .calendar-day.off-3 .calendar-day-off { color:#fff !important; -webkit-text-fill-color:#fff !important; background:#9b2f4c; border-radius:6px; padding:2px 4px; }
+  html body #app#app#app .calendar-day.off-2 .calendar-day-off { color:#b84a64 !important; -webkit-text-fill-color:#b84a64 !important; background:#fbe3ea; border-radius:6px; padding:2px 4px; }
+  html body #app#app#app .calendar-day.off-1 .calendar-day-off { color:#8a6b75 !important; -webkit-text-fill-color:#8a6b75 !important; }
+  html body #app#app#app .calendar-day.is-selected .calendar-day-off { color:#fff !important; -webkit-text-fill-color:#fff !important; background:transparent; }
+  html body #app#app#app .calendar-navigation:has(.calendar-perk:not([hidden])) { display:grid !important; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:8px; row-gap:10px; padding:12px !important; border-radius:20px; background:linear-gradient(160deg,#fde9ef,#f6cdd9) !important; }
+  html body #app#app#app .calendar-navigation:has(.calendar-perk:not([hidden])) .calendar-month-selects { min-width:0; justify-content:center; }
+  html body #app#app#app .calendar-perk { grid-column:1 / -1; margin:0 !important; text-align:center; font-size:14px !important; font-weight:600 !important; color:#5c2236 !important; }
+  html body #app#app#app .calendar-perk b { color:#9b2f4c !important; font-size:17px !important; font-weight:800 !important; }
+}
