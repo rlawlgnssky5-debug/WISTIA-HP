@@ -6,6 +6,7 @@
 
 - 2026-11-28 InquiryOpen `button_location`이 `wpr-target`으로 덮이던 버그(지훈): 물결 스크립트가 누르는 동안 붙이는 `wpr-*` 임시 클래스는 위치 판정에서 건너뛴다 — `data-inquiry-location` → id → `wpr-` 아닌 첫 클래스 → `data-home-offer-link`(home_offer)/`data-package-inquiry`(home_dock) → `.home-dock` → `section[id]` → inquiry_link. 물결 스크립트의 `wpr-target`은 손 떼는 transition용이라 남겨 둔다. 문의 스크립트 캐시 `?v=20261128-button-location-1`(8개 HTML), 기록은 `tests/button-location-20261128-qa.md`.
 
+- 2026-12-02 할인 금액 '−2만원' 표기(지훈): 가격 카드 목록·팝업 모두 만원 단위. 폰에서 긴 이름 줄바꿈 때 금액이 카드 밖으로 밀리던 것, 최대 할인가가 잘리던 것 고침.
 - 2026-12-02 할인 목록 번호(지훈, 시안 2): 가격 카드 할인 목록 앞에 테두리 동그라미 1·2·3·4(.rc-deal-num), 아이콘은 그대로.
 - 2026-12-01 가격 비교 그래프(#arcPrice, '결혼 준비도 비싼데' 막대) 완전히 없앰(지훈): detail-editorial price(), 셀프·프로포즈 호출, 움직임·CSS 모두 삭제.
 - 2026-12-01 비포 애프터 SNS 업로드 할인(지훈, 설명 '얼굴 모자이크 처리 O'): −20,000, 셀프 축가·프로포즈 모두. 문의양식 확인 단계 체크칸(name=beforeAfter, 체크한 사람만 quote에 들어감). 가격 목록·팝업 최대 할인에 포함 → 셀프 170,000·프로포즈 210,000.

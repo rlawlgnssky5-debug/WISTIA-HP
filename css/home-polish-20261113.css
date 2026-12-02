@@ -627,3 +627,13 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body #app#app#app .rc-price-3 .rc-deals li > span { flex:1 1 auto; min-width:0; }
   html body #app#app#app .rc-price-3 .rc-deals .rc-deal-num { flex:none; align-self:flex-start; display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; margin:1px -2px 0 0; border:1.5px solid #9b2f4c; border-radius:50%; font-style:normal; font-size:12px !important; font-weight:800 !important; line-height:1; color:#9b2f4c !important; -webkit-text-fill-color:#9b2f4c !important; }
 }
+
+/* 2026-12-02 지훈: 폰 할인 목록 깨짐 고침 — 금액 칸 고정폭(줄바꿈돼도 오른쪽 정렬 유지), 최대 할인가 글씨가 카드 밖으로 안 나가게 */
+@layer wistia-home-polish {
+  html body #app#app#app .rc-price-3 .rc-deals li > span { flex:1 1 0 !important; min-width:0 !important; overflow-wrap:anywhere; word-break:keep-all; }
+  html body #app#app#app .rc-price-3 .rc-deals li > b { flex:none !important; min-width:4.6em; text-align:right; margin:0 !important; }
+  html body #app#app#app .rc-price-3 .rc-deals-total { flex-wrap:wrap; row-gap:2px; }
+  html body #app#app#app .rc-price-3 .rc-deals-total strong { font-size:clamp(22px,7vw,28px) !important; margin-left:auto; }
+  html body #app#app#app .rc-price-3 .rc-deals { padding-right:18px !important; }
+  @media (max-width:759px){ html body #app#app#app .rc-price-3 .rc-deals { padding-bottom:22px !important; } }
+}
