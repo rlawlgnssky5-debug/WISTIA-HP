@@ -42,7 +42,7 @@
  function values(form){const v=Object.fromEntries(new FormData(form));v.firstVisit=recording.firstVisit();delete v.eventDate;delete v.eventDateMode;delete v.paybackBlog;delete v.paybackReaction;return v}
  function quote(form){const v=values(form),q=recording.quote(v);return {...q,v,options:q.options.map(o=>[o.label,o.price])}}
  function range(time,minutes=60){if(!time)return '미정';const start=Number(time.slice(0,2))*60+Number(time.slice(3)),clock=m=>(m>=1440?'다음 날 ':'')+String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');return clock(start)+'~'+clock(start+minutes)}
- // 2026-12-02 지훈: 영수증 할인 줄은 만원 단위(−2만원), 카톡 문의 내용은 정확한 금액 그대로
+ // 2026-12-02 지훈: 영수증·카톡 문의 내용 할인 줄은 만원 단위(−2만원)
  const man=n=>n%10000===0?(n/10000)+'만원':money(n)
  function rows(form){const q=quote(form),v=q.v;return [['타입',q.package.name+' | '+q.package.title],['인원',q.proposal?'1곡':v.people==='1'?'2인(듀엣곡) · 1곡':'1인 · 1곡'],['소요 시간',hours(q.bookingMinutes)],['녹음 날짜',v.bookingDate||'미정'],[scheduleLabel(q),range(v.timeStart,q.bookingMinutes)],['추가 옵션',q.options.map(o=>o[0]+' '+'+'+money(o[1])).join('\n')||'없음'],['할인',(q.allDiscounts||q.discounts).map(d=>d.label+' −'+money(d.amount)).join('\n')||'없음'],['음원 전달',q.delivery],['총 금액',money(q.total)]]}
  // Display only: the Kakao text still comes from rows() unchanged
@@ -72,7 +72,7 @@
   return [q.proposal?'💍 위스티아 | 프로포즈 필름 상담 신청':'🎙️ 위스티아 | 신규 상담 신청','',
    '📅 녹음 예약',...(form.dataset.scheduleState==='unavailable'?['• 일정 확인 : 자동 확인 불가 · 희망 일정 / 상담 후 확정']:[]),'• 날짜 : '+(v.bookingDate?v.bookingDate+day:'미정'),'• 시간 : '+range(v.timeStart,q.bookingMinutes).replace('~',' ~ '),'',
    '📦 구성','• '+included+' 포함',...(q.proposal?[...(added.length?['• 추가 옵션 :',...added]:['• 추가 옵션 : 없음']),'• 음원 전달 : '+q.delivery]:['• 인원 : '+(v.people==='1'?'2인':'1인')+' · 1곡',...(added.length?['• 추가 옵션 :',...added]:['• 추가 옵션 : 없음']),'• 음원 전달 : '+q.delivery]),'',
-   '💰 금액','• 정가 : '+money(q.list+q.optionTotal),...(q.allDiscounts||q.discounts).map(d=>'• '+d.label+' : -'+money(d.amount)),'━━━━━━━━━━','• 최종 금액 : '+money(q.total),'',
+   '💰 금액','• 정가 : '+money(q.list+q.optionTotal),...(q.allDiscounts||q.discounts).map(d=>'• '+d.label+' : -'+man(d.amount)),'━━━━━━━━━━','• 최종 금액 : '+money(q.total),'',
    '📝 특이사항',...(notes?notes.split('\n').map(line=>'• '+line):['• 없음'])].join('\n')
  }
  // The one place price views are reported (GA4 view_price + pixel ViewPrice); trackers dedupe per product per page
