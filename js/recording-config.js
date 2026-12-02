@@ -105,13 +105,13 @@ function dealData(proposal=false,duo=false){
 function deals(duo,proposal=false){
   const d=dealData(proposal,duo)
   if(!d.offers.length)return ''
-  return '<div class="rc-deals"><p class="rc-deals-title">'+(prices.december()?'12월 할인':'할인')+' · 예약할 때 자동 적용</p><ul>'+d.offers.map((o,k)=>'<li><em class="rc-deal-num" aria-hidden="true">'+(k+1)+'</em><span><i aria-hidden="true">'+o.icon+'</i> '+o.label+'<small>'+o.note+'</small></span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="rc-deals-total"><span>최대 '+(d.best/10000)+'만원 할인</span><strong>'+money(d.price)+'</strong></p></div>'
+  return '<div class="rc-deals"><p class="rc-deals-title">'+(prices.december()?'12월 할인':'할인')+' · 예약할 때 자동 적용</p><ul>'+d.offers.map((o,k)=>'<li><em class="rc-deal-num" aria-hidden="true">'+(k+1)+'</em><span><i aria-hidden="true">'+o.icon+'</i> '+o.label+'<small>'+o.note+'</small></span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="rc-deals-total"><span>최대 '+(d.best/10000)+'만원 할인</span><strong>'+(d.price/10000)+'만원</strong></p></div>'
 }
 // 2026-12-01 지훈: 들어올 때·나갈 때 팝업 시안 C — 동그라미(최대 N만원) + 할인 목록 + 최대 할인가
 function dealPopup(proposal=false){
   const d=dealData(proposal)
   if(!d.offers.length)return ''
-  return '<div class="dp-circle"><span>최대</span><b>'+(d.best/10000)+'만원</b><span>할인</span></div><ul class="dp-list">'+d.offers.map(o=>'<li><span><i aria-hidden="true">'+o.icon+'</i> '+o.label+(o.short?' <small>('+o.short+')</small>':'')+'</span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="dp-total"><span>최대 할인가</span><b>'+money(d.price)+'</b></p>'
+  return '<div class="dp-circle"><span>최대</span><b>'+(d.best/10000)+'만원</b><span>할인</span></div><ul class="dp-list">'+d.offers.map(o=>'<li><span><i aria-hidden="true">'+o.icon+'</i> '+o.label+(o.short?' <small>('+o.short+')</small>':'')+'</span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="dp-total"><span>최대 할인가</span><b>'+(d.price/10000)+'만원</b></p>'
 }
 function shortcuts(){
   const duo=/\/event\/duo/.test(global.location.pathname)||new URLSearchParams(global.location.search).get('people')==='1'
