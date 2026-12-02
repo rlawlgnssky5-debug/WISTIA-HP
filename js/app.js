@@ -1293,6 +1293,9 @@ function syncHomeEventRibbon(){
   if(first)rows.push(["gift","첫 이용",(first.discount/10000)+"만원 할인"])
   if(window.WistiaRecording.monthly())rows.push(["headphones",WistiaRecording.eventMonth(),"최저가 보상"])
   else if(window.WistiaPackages.december())rows.push(["calendar","평일","1만원 할인"])
+  // 2026-12-02 지훈: 띠에 12월 방문 할인도 (12월 녹음이면 −2만원)
+  const dec=window.WistiaPackages.discountOffers.find(offer=>offer.key==="decRecording")
+  if(dec)rows.push(["gift","12월 방문",(dec.discount/10000)+"만원 할인"])
  }
  header.dataset.homeEventRows=String(rows.length)
  // 2026-11-15 지훈: 메뉴바 아래 흰 띠 한 줄, 화면을 반반 나눠 각 칸 가운데, 혜택에 분홍 밑줄 (시안 B)
