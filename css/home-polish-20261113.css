@@ -672,14 +672,12 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body #app#app#app .calendar-grid.has-wk-box { position:relative !important; row-gap:12px !important; }
   html body #app#app#app .calendar-grid.has-wk-box .calendar-day { position:relative; z-index:1; }
   html body #app#app#app .calendar-day.has-off { padding-top:2px !important; padding-bottom:2px !important; gap:0 !important; }
-  html body #app#app#app .calendar-day.has-off:not(.is-selected) { background:transparent !important; }
-  html body #app#app#app .calendar-grid .wk-box { position:absolute; z-index:0; pointer-events:none; border:2px solid #e08aa2 !important; border-radius:14px !important; background:rgba(251,227,234,.45) !important; box-shadow:none !important; padding:0 !important; margin:0 !important; }
+  html body #app#app#app .calendar-grid .wk-box { position:absolute; z-index:0; pointer-events:none; border:2px solid #e08aa2 !important; border-radius:14px !important; background:transparent !important; box-shadow:none !important; padding:0 !important; margin:0 !important; }
   html body #app#app#app .calendar-grid .wk-box span { position:absolute; top:-8px; left:50%; transform:translateX(-50%); padding:0 5px; border-radius:6px; background:#fff8f9; white-space:nowrap; font-size:10px !important; font-weight:800 !important; line-height:14px !important; color:#c4566f !important; -webkit-text-fill-color:#c4566f !important; }
 }
 
-/* 2026-12-03 지훈: 달력 머리 띠 두 줄(12월 방문 · 평일) */
+/* 2026-12-03 지훈: 달력 머리 띠 두 줄(12월 방문 · 평일), 같은 크기 */
 @layer wistia-home-polish {
   html body #app#app#app .calendar-perk span { display:block; }
-  html body #app#app#app .calendar-perk span + span { margin-top:3px; font-size:13px !important; }
-  html body #app#app#app .calendar-perk span + span b { font-size:15px !important; }
+  html body #app#app#app .calendar-perk span + span { margin-top:3px; }
 }
