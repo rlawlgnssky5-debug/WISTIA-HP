@@ -119,7 +119,9 @@
   const discounts=minutes?minutes!=='50':!picked||global.WistiaPackages?.packageFor?.(picked.value)?.key!=='A'
   // 2026-12-03 지훈: 12월을 보고 있으면 달력 머리를 분홍 띠로 감싸고 '12월에 방문하면 모든 날 −2만원' (아이디어 2)
   const perk=calendar.querySelector('[data-calendar-perk]'),decOffer=global.WistiaPackages?.discountOffers?.find(offer=>offer.key==='decRecording')
-  if(perk){const on=discounts&&!!decOffer&&state.year===2026&&state.month===11;perk.hidden=!on;perk.innerHTML=on?'🎄 12월에 방문하면 모든 날 <b>−'+decOffer.discount/10000+'만원</b>':''}
+  // 2026-12-03 지훈: 띠에 평일 할인도 같이 — 12월은 두 줄, 1월부터는 평일 할인 한 줄
+  const weekOffer=global.WistiaPackages?.discountOffers?.find(offer=>offer.key==='weekday')
+  if(perk){const dec=discounts&&!!decOffer&&state.year===2026&&state.month===11,week=discounts&&!!weekOffer;perk.hidden=!dec&&!week;perk.innerHTML=(dec?'<span>🎄 12월에 방문하면 모든 날 <b>−'+decOffer.discount/10000+'만원</b></span>':'')+(week?'<span>🗓️ 평일에 오시면 <b>'+(dec?'1만원 더':'−'+weekOffer.discount/10000+'만원')+'</b></span>':'')}
   if(wkObserver&&key==='bookingDate'&&!grid.dataset.wkObserved){grid.dataset.wkObserved='1';wkObserver.observe(grid)}
   grid.innerHTML=calendarCells(state.year,state.month,key,selected,today,key==='bookingDate'?booking?.calendarBlocks(from,to)??null:null,booking?.calendarKey()||'solo',booking?.calendarRangeFailed?.(from,to)||false,discounts)
   if(key==='bookingDate')requestAnimationFrame(()=>weekdayBoxes(grid))
