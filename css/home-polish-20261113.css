@@ -586,7 +586,7 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 /* 2026-12-02 지훈: 폰 할인 목록 깨짐 고침 — 금액 칸 고정폭(줄바꿈돼도 오른쪽 정렬 유지), 최대 할인가 글씨가 카드 밖으로 안 나가게 */
 @layer wistia-home-polish {
   html body #app#app#app .rc-price-3 .rc-deals li > span { flex:1 1 0 !important; min-width:0 !important; overflow-wrap:anywhere; word-break:keep-all; }
-  html body #app#app#app .rc-price-3 .rc-deals li > b { flex:none !important; min-width:4.6em; text-align:right; margin:0 !important; }
+  html body #app#app#app .rc-price-3 .rc-deals li > b { flex:none !important; text-align:right; margin:0 !important; }
   html body #app#app#app .rc-price-3 .rc-deals-total { flex-wrap:wrap; row-gap:2px; }
   html body #app#app#app .rc-price-3 .rc-deals-total strong { font-size:clamp(22px,7vw,28px) !important; margin-left:auto; }
   html body #app#app#app .rc-price-3 .rc-deals { padding-right:18px !important; }
@@ -679,4 +679,38 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body #app#app#app .ed-time .ed-time-watch text { font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; }
   html body #app#app#app .ed-time .ed-time-cap { margin:18px 0 0 !important; font-size:15px !important; line-height:1.6 !important; color:#5c474d !important; -webkit-text-fill-color:#5c474d !important; }
   html body #app#app#app .ed-time .ed-time-cap b { color:#9b2f4c !important; -webkit-text-fill-color:#9b2f4c !important; font-weight:800 !important; }
+}
+
+/* 2026-12-03 지훈: ① 팝업이 짧은 폰에서 잘림 → 화면 높이 안에 맞추고 넘치면 안에서 스크롤, 낮은 화면은 동그라미·간격 줄임
+   ② 구성 4칸 2×2일 때 십자 구분선(4칸 한 줄일 땐 세로선) ③ 문의하기 버튼 노란 빛 + 반짝 ④⑤ 할인 이름은 항상 한 줄(목록 폭에 맞춰 글씨 크기 자동) */
+@layer wistia-home-polish {
+  html body dialog:is(.early-popup,.exit-popup)[open] { max-height:calc(100dvh - 24px) !important; overflow-y:auto !important; overscroll-behavior:contain; }
+  @media (max-height:760px){
+    html body dialog :is(.ep-deals,.xp-deals) .dp-circle { width:112px !important; height:112px !important; margin-top:8px !important; }
+    html body dialog :is(.ep-deals,.xp-deals) .dp-circle b { font-size:28px !important; }
+    html body dialog.early-popup .ep-deals h2 { font-size:21px !important; }
+    html body dialog.early-popup .ep-poster.ep-deals { padding-top:20px !important; }
+    html body dialog :is(.ep-deals,.xp-deals) .dp-list { margin-top:10px !important; }
+    html body dialog :is(.ep-deals,.xp-deals) .dp-list li { padding:3px 0 !important; }
+    html body dialog :is(.ep-deals,.xp-deals) .dp-total b { font-size:24px !important; }
+  }
+  html body #app#app#app .rc-price-3 .rc-e-incl li { position:relative; }
+  html body #app#app#app .rc-price-3 .rc-e-incl li + li::before { content:""; position:absolute; left:0; top:12%; bottom:12%; border-left:1px solid #ecdbe0; }
+  @media (max-width:359px){
+    html body #app#app#app .rc-price-3 .rc-e-incl { row-gap:0 !important; padding:4px 2px !important; }
+    html body #app#app#app .rc-price-3 .rc-e-incl li { padding:12px 0 !important; }
+    html body #app#app#app .rc-price-3 .rc-e-incl li + li::before { content:none; }
+    html body #app#app#app .rc-price-3 .rc-e-incl li:nth-child(2n)::after { content:""; position:absolute; left:0; top:14%; bottom:14%; border-left:1px solid #e4cfd6; }
+    html body #app#app#app .rc-price-3 .rc-e-incl li:nth-child(-n+2) { border-bottom:1px solid #e4cfd6 !important; }
+  }
+  html body #app#app#app .wistia-wizard .wf-submit:not([hidden]) { position:relative !important; overflow:hidden !important; box-shadow:0 0 0 3px #ffe27a, 0 0 18px 4px rgba(255,214,64,.75) !important; animation:wfGlow 1.8s ease-in-out infinite; }
+  html body #app#app#app .wistia-wizard .wf-submit:not([hidden])::after { content:"✨"; position:absolute; right:8px; top:5px; font-size:13px; line-height:1; animation:wfSpark 1.2s ease-in-out infinite; }
+  html body #app#app#app .wistia-wizard .wf-submit:not([hidden])::before { content:""; position:absolute; top:0; bottom:0; left:-40%; width:30%; background:linear-gradient(100deg,transparent,rgba(255,240,170,.55),transparent); transform:skewX(-20deg); animation:wfShine 2.4s ease-in-out infinite; pointer-events:none; }
+  @keyframes wfGlow { 0%,100%{ box-shadow:0 0 0 3px #ffe27a, 0 0 12px 2px rgba(255,214,64,.55) } 50%{ box-shadow:0 0 0 3px #ffd84d, 0 0 26px 8px rgba(255,214,64,.9) } }
+  @keyframes wfShine { 0%{ left:-40% } 60%,100%{ left:130% } }
+  @keyframes wfSpark { 0%,100%{ opacity:1; transform:scale(1) } 50%{ opacity:.4; transform:scale(.7) } }
+  @media (prefers-reduced-motion:reduce){ html body #app#app#app .wistia-wizard .wf-submit, html body #app#app#app .wistia-wizard .wf-submit::before, html body #app#app#app .wistia-wizard .wf-submit::after { animation:none !important; } }
+    html body #app#app#app .rc-price-3 .rc-deals .deal-name { display:block; white-space:nowrap; font-weight:inherit !important; color:inherit !important; -webkit-text-fill-color:inherit !important; font-size:var(--deal-fs,14.5px) !important; }
+    html body dialog :is(.ep-deals,.xp-deals) .dp-list .deal-name { display:block; white-space:nowrap; font-weight:inherit !important; color:inherit !important; -webkit-text-fill-color:inherit !important; font-size:var(--deal-fs,14.5px) !important; }
+  html body dialog :is(.ep-deals,.xp-deals) .dp-list li > span small { display:block; margin-left:22px; line-height:1.2; }
 }

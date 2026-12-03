@@ -105,13 +105,13 @@ function dealData(proposal=false,duo=false){
 function deals(duo,proposal=false){
   const d=dealData(proposal,duo)
   if(!d.offers.length)return ''
-  return '<div class="rc-deals"><p class="rc-deals-title">'+(prices.december()?'12월 할인':'할인')+' · 예약할 때 자동 적용</p><ul>'+d.offers.map((o,k)=>'<li><em class="rc-deal-num" aria-hidden="true">'+(k+1)+'</em><span><i aria-hidden="true">'+o.icon+'</i> '+o.label+'<small>'+o.note+'</small></span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="rc-deals-total"><span>최대 '+(d.best/10000)+'만원 할인</span><strong>'+(d.price/10000)+'만원</strong></p></div>'
+  return '<div class="rc-deals"><p class="rc-deals-title">'+(prices.december()?'12월 할인':'할인')+' · 예약할 때 자동 적용</p><ul>'+d.offers.map((o,k)=>'<li><em class="rc-deal-num" aria-hidden="true">'+(k+1)+'</em><span><b class="deal-name"><i aria-hidden="true">'+o.icon+'</i> '+o.label+'</b><small>'+o.note+'</small></span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="rc-deals-total"><span>최대 '+(d.best/10000)+'만원 할인</span><strong>'+(d.price/10000)+'만원</strong></p></div>'
 }
 // 2026-12-01 지훈: 들어올 때·나갈 때 팝업 시안 C — 동그라미(최대 N만원) + 할인 목록 + 최대 할인가
 function dealPopup(proposal=false){
   const d=dealData(proposal)
   if(!d.offers.length)return ''
-  return '<div class="dp-circle"><span>최대</span><b>'+(d.best/10000)+'만원</b><span>할인</span></div><ul class="dp-list">'+d.offers.map((o,k)=>'<li><em class="rc-deal-num" aria-hidden="true">'+(k+1)+'</em><span><i aria-hidden="true">'+o.icon+'</i> '+o.label+(o.short?' <small>('+o.short+')</small>':'')+'</span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="dp-total"><span>최대 할인가</span><b>'+(d.price/10000)+'만원</b></p>'
+  return '<div class="dp-circle"><span>최대</span><b>'+(d.best/10000)+'만원</b><span>할인</span></div><ul class="dp-list">'+d.offers.map((o,k)=>'<li><em class="rc-deal-num" aria-hidden="true">'+(k+1)+'</em><span><b class="deal-name"><i aria-hidden="true">'+o.icon+'</i> '+o.label+'</b>'+(o.short?' <small>('+o.short+')</small>':'')+'</span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="dp-total"><span>최대 할인가</span><b>'+(d.price/10000)+'만원</b></p>'
 }
 function shortcuts(){
   const duo=/\/event\/duo/.test(global.location.pathname)||new URLSearchParams(global.location.search).get('people')==='1'
@@ -147,5 +147,15 @@ function shortcuts(){
   }
   return params.toString()
  }
- global.WistiaRecording={deals,dealData,dealPopup,proposalEditor,peoplePicker,keys,list,included,monthly,eventMonth,eventUntil,eventLabel,eventAmount,startPrice,preset,selection,quote,editor,shortcuts,inquiryHref,summary,query,firstVisit,preferences}
+ // 2026-12-03 지훈: 할인 이름은 항상 한 줄 — 목록에서 가장 긴 이름이 칸에 들어가도록 그 목록 글씨만 필요한 만큼 줄임(최대 14.5px, 최소 10px)
+function fitDealNames(){
+  global.document.querySelectorAll('.rc-deals ul,.dp-list').forEach(list=>{
+    const names=[...list.querySelectorAll('.deal-name')];if(!names.length||!list.offsetWidth)return
+    list.style.removeProperty('--deal-fs');let ratio=1
+    names.forEach(name=>{const room=name.parentElement.clientWidth,need=name.scrollWidth;if(need>room&&need)ratio=Math.min(ratio,room/need)})
+    if(ratio<1)list.style.setProperty('--deal-fs',Math.max(10,Math.floor(14.5*ratio*10)/10)+'px')
+  })
+}
+if(global.document&&typeof MutationObserver==='function'){let queued=false;const run=()=>{if(queued)return;queued=true;global.requestAnimationFrame(()=>{queued=false;fitDealNames()})};new MutationObserver(run).observe(global.document.documentElement,{childList:true,subtree:true});global.addEventListener('resize',run);global.document.addEventListener('click',()=>setTimeout(run,60))}
+global.WistiaRecording={deals,dealData,dealPopup,proposalEditor,peoplePicker,keys,list,included,monthly,eventMonth,eventUntil,eventLabel,eventAmount,startPrice,preset,selection,quote,editor,shortcuts,inquiryHref,summary,query,firstVisit,preferences}
 })(window)
