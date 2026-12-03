@@ -75,43 +75,7 @@ body:has(#siteHeader[data-home-event-rows="0"]) #mainMenu { --menu-header-height
 
 /* Keep the fixed header, document and open menu on the same measured rows. */
 body:has(#siteHeader[data-home-event-rows]) { --compact-header-height: 40px; --home-header-height: calc(40px + var(--home-ribbon-height, 0px)); }
-body:has(#siteHeader[data-home-event-rows="1"]) { --home-ribbon-height: 38px; }
-body:has(#siteHeader[data-home-event-rows="2"]) { --home-ribbon-height: 72px; }
-body:has(#siteHeader[data-home-event-rows]:not([data-home-event-rows="0"])) { padding-top: var(--home-header-height) !important; }
-#siteHeader[data-home-event-rows]:not([data-home-event-rows="0"]) { height: var(--home-header-height) !important; min-height: var(--home-header-height) !important; }
-#siteHeader[data-home-event-rows]:not([data-home-event-rows="0"]) .header-inner { height: 40px !important; min-height: 40px !important; }
-body:has(#siteHeader[data-home-event-rows]:not([data-home-event-rows="0"])) #mainMenu { top: var(--home-header-height) !important; max-height: calc(100dvh - var(--home-header-height)) !important; }
-.home-event-strip { box-sizing:border-box; display:grid; gap:4px; padding:2px clamp(5px,2.5vw,24px) 6px; height:var(--home-ribbon-height); }
-.home-event-strip-row { box-sizing:border-box; display:grid; grid-template-columns:auto auto minmax(0,1fr) auto; align-items:center; gap:clamp(3px,1.1vw,11px); min-height:30px; padding:0 clamp(4px,1.2vw,12px); border:1px solid #edd7d8; border-radius:999px; color:#422932; background:radial-gradient(ellipse at 77% 100%,#eac2c966,transparent 52%),linear-gradient(120deg,#fcf5f3,#f7e7e9); }
-#siteHeader .home-event-strip-icon {
- display:grid; place-items:center; padding-inline-end:clamp(3px,1vw,9px);
- border-inline-end:1px solid #e8c2c6; color:#af5f68 !important;
-}
-#siteHeader .home-event-strip-icon svg { width:clamp(14px,3.4vw,20px); height:clamp(14px,3.4vw,20px); }
-#siteHeader .home-event-strip-row small {
- padding:2px 4px; border-radius:999px; background:#f3dfe1;
- color:#86444c !important; font-size:clamp(7px,2vw,11px); font-weight:750; white-space:nowrap;
-}
-#siteHeader .home-event-strip-title {
- color:#382124 !important; font-size:clamp(10px,3vw,14px); font-weight:650;
- letter-spacing:-.055em; white-space:nowrap;
-}
-#siteHeader .home-event-strip-benefit {
- display:inline-flex; align-items:center; gap:clamp(3px,1vw,8px); padding:3px clamp(4px,1.3vw,10px);
- border:1px solid #ab5e68; border-radius:999px; background:#a85762; color:#fff !important;
- font-size:clamp(9px,2.7vw,13px); font-weight:700; letter-spacing:-.035em; white-space:nowrap; text-decoration:none;
-}
-#siteHeader .home-event-strip-benefit span { color:inherit !important; font-size:inherit; line-height:1; }
-#siteHeader .home-event-strip-row + .home-event-strip-row .home-event-strip-benefit {
- background:#fff6f6; color:#893c48 !important;
-}
-#siteHeader .home-event-strip-row + .home-event-strip-row {
- background:linear-gradient(158deg,transparent 63%,#fff9f9 63.5%,#f3e0e3 67%,transparent 86%),linear-gradient(120deg,#fcf5f3,#f7e7e9);
-}
-@media (max-width:350px) {
- .home-event-strip { padding-inline:5px; }
- #siteHeader .home-event-strip-row small { padding-inline:3px; }
-}
+
 #heroBenefitsTitle { scroll-margin-top:calc(var(--home-header-height, 112px) + 12px); }
 
 /* 오시는 길 카드: PC(780px 칸)에서 왼쪽에 붙어 있던 카드를 가운데로, 아래 빈 여백 96px → 48px */
@@ -122,15 +86,7 @@ html body #app .mobile-ar-solo .solo-map { padding-bottom: 48px !important; }
 /* POINT 05 · 녹음 메이킹 (2026-11-15) — POINT 01의 아치 사진·로즈 알약 톤을 따르되 가로 사진은 자르지 않는다 */
 @layer wistia-home-polish {
 /* 2026-11-15 지훈: 홈 이벤트 띠 = 메뉴바 아래 흰 띠 한 줄(40px), 반반 칸 가운데 정렬, 혜택 로즈 + 분홍 밑줄 */
-body:has(#siteHeader[data-home-event-rows="1"]), body:has(#siteHeader[data-home-event-rows="2"]) { --home-ribbon-height: 40px !important; }
-#siteHeader .home-event-strip { display:grid !important; grid-template-columns:repeat(var(--cells,2),minmax(0,1fr)) !important; gap:0 !important; padding:0 !important; height:var(--home-ribbon-height) !important; background:#fff !important; border-top:1px solid #eee3e6 !important; border-bottom:1px solid #eee3e6 !important; }
-#siteHeader[data-home-event-rows="1"] .home-event-strip { --cells:1; }
-#siteHeader .home-event-strip-cell { position:relative; display:flex !important; align-items:center; justify-content:center; gap:6px; min-width:0; color:#4a3036 !important; font-size:13px; font-weight:500; letter-spacing:-.01em; white-space:nowrap; text-decoration:none !important; }
-#siteHeader .home-event-strip-cell + .home-event-strip-cell::before { content:""; position:absolute; left:0; top:50%; width:1px; height:12px; margin-top:-6px; background:#e2d3d7; }
-#siteHeader .home-event-strip-cell b { color:#9d4e62 !important; font-weight:800; text-decoration:underline; text-decoration-color:#e7b3c0; text-decoration-thickness:1.5px; text-underline-offset:4px; }
-#siteHeader .home-event-strip-cell .home-event-strip-icon { display:grid; place-items:center; padding:0 !important; border:0 !important; color:#9d4e62 !important; }
-#siteHeader .home-event-strip-cell .home-event-strip-icon svg { width:16px; height:16px; }
-@media (max-width:340px) { #siteHeader .home-event-strip-cell { font-size:11.5px; gap:4px; } #siteHeader .home-event-strip-cell .home-event-strip-icon svg { width:14px; height:14px; } }
+
 /* 2026-11-15 지훈: 문의양식 시안 2 — 항목(fieldset)마다 떨어진 흰 카드, 크림 바탕, 번호는 로즈 동그라미 */
 html body:has(#app .wistia-wizard), html body #app#app .wistia-wizard { background:#f4ece8 !important; }
 html body #app#app .wistia-wizard #contactInquiryForm .wf-step { background:transparent !important; box-shadow:none !important; border:0 !important; padding:0 !important; }
@@ -283,7 +239,6 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body #app#app section#arcRecording#arcRecording .ed-madi .ed-heading { margin-bottom:22px !important; }
   html body #app#app section#arcRecording#arcRecording .ed-madi .ed-heading h2 b.ed-title { box-shadow:inset 0 -4.6px 0 #e8a7b5 !important; }
 }
-
 
 /* 2026-11-19 지훈: Point 1 시안 2 — 가사 + 디렉터 한마디 → 완성 음원 */
 @layer wistia-home-polish {
@@ -639,12 +594,6 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 }
 
 /* 2026-12-02 지훈: 이벤트 띠 3칸(첫 이용 · 평일 · 12월 방문) — 폰에서는 아이콘 빼고 글씨 줄여 한 줄 */
-#siteHeader[data-home-event-rows="3"] .home-event-strip { --cells:3; }
-@media (max-width:600px) {
-  #siteHeader[data-home-event-rows="3"] .home-event-strip-cell .home-event-strip-icon { display:none !important; }
-  #siteHeader[data-home-event-rows="3"] .home-event-strip-cell { gap:3px; font-size:clamp(10.5px,3.1vw,13px); white-space:nowrap; letter-spacing:-.03em; }
-  #siteHeader[data-home-event-rows="3"] .home-event-strip-cell b { text-underline-offset:3px; }
-}
 
 /* 2026-12-02 지훈: 구성 4칸 글씨가 폰(아이폰 글꼴)에서 두 줄로 깨지던 것 — 항상 한 줄, 폭에 맞춰 글씨 크기 조절, 아주 좁은 폰(<360)은 2×2 */
 @layer wistia-home-polish {
