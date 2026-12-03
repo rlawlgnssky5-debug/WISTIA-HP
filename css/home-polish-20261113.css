@@ -670,3 +670,13 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body #app#app#app .calendar-grid > .calendar-day.calendar-red-day:not(:disabled):not(.is-selected) span { color:#c0505c !important; -webkit-text-fill-color:#c0505c !important; }
   html body #app#app#app .calendar-weekdays > :is(:nth-child(1),:nth-child(7)) { color:#c0505c !important; -webkit-text-fill-color:#c0505c !important; }
 }
+
+/* 2026-12-03 지훈: POINT 01 녹음 시간 2시간 — 스톱워치 */
+@layer wistia-home-polish {
+  html body #app#app#app .ed-time { text-align:center !important; }
+  html body #app#app#app .ed-time .ed-time-watch { display:flex !important; justify-content:center; margin:22px 0 0 !important; }
+  html body #app#app#app .ed-time .ed-time-watch svg { display:block !important; width:200px !important; height:210px !important; max-width:none !important; }
+  html body #app#app#app .ed-time .ed-time-watch text { font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; }
+  html body #app#app#app .ed-time .ed-time-cap { margin:18px 0 0 !important; font-size:15px !important; line-height:1.6 !important; color:#5c474d !important; -webkit-text-fill-color:#5c474d !important; }
+  html body #app#app#app .ed-time .ed-time-cap b { color:#9b2f4c !important; -webkit-text-fill-color:#9b2f4c !important; font-weight:800 !important; }
+}

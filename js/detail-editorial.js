@@ -125,8 +125,14 @@
         compTakes() +
         '</div></section>'
     },
+    // 2026-12-03 지훈: 셀프 축가 POINT 01 — 녹음 시간 2시간(스톱워치 시안 5), 후킹 문구 5번. 기존 POINT는 하나씩 뒤로
+    time(point = 'POINT 01') {
+      return '<section class="arc-point ed-section ed-time" id="arcTime" data-svg-title="off">' + this.head(point, '급하게 부른 축가는', '다시 못 고쳐요') +
+        '<div class="ed-time-watch" role="img" aria-label="기본 녹음 시간 2시간"><svg viewBox="0 0 220 230" aria-hidden="true"><rect x="96" y="6" width="28" height="16" rx="4" fill="#e6a3b5"/><circle cx="110" cy="128" r="92" fill="#fff" stroke="#f0d3dc" stroke-width="8"/><circle cx="110" cy="128" r="92" fill="none" stroke="#c4566f" stroke-width="8" stroke-linecap="round"/><text x="110" y="138" text-anchor="middle" font-size="36" font-weight="900" fill="#9b2f4c">2:00:00</text><text x="110" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#8f777e">기본 녹음 시간</text></svg></div>' +
+        '<p class="ed-time-cap">그래서 위스티아는 <b>기본 2시간</b> 드려요.<br>결혼식은 한 번뿐이니까요.</p></section>'
+    },
     recording() {
-      return this.worries() + this.takes()
+      return this.worries() + this.time() + this.takes('POINT 02')
     },
     head(point, question, title) {
       return '<header class="ed-heading" data-svg-title="off">' + pointLabel(point) + '<h2><span>' + question + '</span><b class="ed-title">' + title + '</b></h2></header>'
@@ -134,7 +140,7 @@
     key() {
       return '<section class="arc-point arc-point-poster ed-section ed-key" id="arcKey" data-svg-title="off">' +
         // 2026-11-17 지훈: POINT 02는 0원 영수증 그림(시안 4) — 표·카드 대신 이미지처럼
-        '<div class="hg-key"><header class="ed-heading" data-svg-title="off">' + pointLabel('POINT 02') + '<h2><span>음원 편집 · 키 조절</span><b class="ed-title">추가 비용 없어요</b></h2></header>' +
+        '<div class="hg-key"><header class="ed-heading" data-svg-title="off">' + pointLabel('POINT 03') + '<h2><span>음원 편집 · 키 조절</span><b class="ed-title">추가 비용 없어요</b></h2></header>' +
         '<div class="ed-rcpt-wrap"><div class="ed-rcpt" role="img" aria-label="영수증: 음원 편집 0원, 키 조절 0원, 합계 0원"><b class="ed-rcpt-brand">WISTIA</b><i></i><p><span>음원 편집</span><b>0원</b></p><p><span>키 조절</span><b>0원</b></p><i></i><p class="ed-rcpt-sum"><span>합계</span><b>0원</b></p></div><span class="ed-rcpt-stamp" aria-hidden="true">무료</span></div>' +
         '<p class="ed-rcpt-cap">원하는 길이로 자르고, 내 키에 맞춰 드려요</p></div>' +
         '</section>'
@@ -142,15 +148,15 @@
     revision() {
       // 2026-11-16 지훈: 상세 마지막 POINT 06 무제한 수정 — 보통 vs 위스티아 비교 카드, 위스티아 칸에 ∞ (합본 시안 2, 도장 없음)
       return '<section class="arc-point ed-section ed-revision" id="arcRevision" data-svg-title="off">' +
-        heading('REVISION · POINT 05', '<span>혹시 마음에 안 들면 어떡하지?</span>걱정하지 마세요') +
+        heading('REVISION · POINT 06', '<span>혹시 마음에 안 들면 어떡하지?</span>걱정하지 마세요') +
         '<div class="ed-rev">' +
         '<div class="ed-rev-card"><div class="ed-rev-cols"><div class="ed-rev-col"><small>보통</small><s>수정 1~2회</s></div><div class="ed-rev-col is-us"><svg class="ed-rev-inf" viewBox="0 0 24 12" aria-hidden="true"><path d="M12 6C10 3.3 8 2 6 2a4 4 0 0 0 0 8c2 0 4-1.3 6-4zm0 0c2 2.7 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.3-6 4z"/></svg><b>무제한 수정</b></div></div><p>마음에 드실 때까지 고쳐 드려요</p></div></div></section>'
     },
     tuningHeader() {
-      return heading('VOCAL TUNING · POINT 03', '<span>음정·박자가 흔들려도</span>자연스럽게 다듬어 드려요')
+      return heading('VOCAL TUNING · POINT 04', '<span>음정·박자가 흔들려도</span>자연스럽게 다듬어 드려요')
     },
     ratioHeader() {
-      return heading('LIVE &amp; AR MIX · POINT 04', '<span>비율 고민하지 마세요!</span><b class="ed-title">30% 50% 70% 100% 비율 모두 다 드립니다!</b>', '그날 컨디션에 맞게 골라 쓰세요 :)')
+      return heading('LIVE &amp; AR MIX · POINT 05', '<span>비율 고민하지 마세요!</span><b class="ed-title">30% 50% 70% 100% 비율 모두 다 드립니다!</b>', '그날 컨디션에 맞게 골라 쓰세요 :)')
     },
     preparation() {
       return '<section data-svg-title="off" class="package-notices ed-preparation"><header class="ed-preparation-heading"><p>떨림은 덜고, 진심은 그대로</p><h2><span>위스티아에서</span><strong>함께 준비해요</strong></h2><p>내게 맞는 비율로<br>무대에 서세요</p></header><ol class="ed-preparation-list">' +
