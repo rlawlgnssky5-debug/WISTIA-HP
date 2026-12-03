@@ -664,3 +664,9 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   @keyframes perkTwinkle { 0%,100%{opacity:1} 50%{opacity:.45} }
   @media (prefers-reduced-motion:reduce){ html body #app#app#app .calendar-perk .perk-garland i { animation:none; } }
 }
+
+/* 2026-12-03 지훈: 토요일·공휴일(신정·설·대체공휴일 등, 관공서 공휴일 달력 기준)도 일요일처럼 빨간 숫자, 요일 줄 '일'·'토'도 빨간색 */
+@layer wistia-home-polish {
+  html body #app#app#app .calendar-grid > .calendar-day.calendar-red-day:not(:disabled):not(.is-selected) span { color:#c0505c !important; -webkit-text-fill-color:#c0505c !important; }
+  html body #app#app#app .calendar-weekdays > :is(:nth-child(1),:nth-child(7)) { color:#c0505c !important; -webkit-text-fill-color:#c0505c !important; }
+}
