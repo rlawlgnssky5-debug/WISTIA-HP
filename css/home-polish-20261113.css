@@ -512,7 +512,7 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 @layer wistia-home-polish {
   html body #app#app#app .wistia-wizard .wf-people-pick.wf-people-tabs { background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin:0 0 14px !important; }
   html body #app#app#app .wistia-wizard .wf-people-tabs fieldset { background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin:0 !important; }
-  html body #app#app#app .wistia-wizard .wf-people-tabs legend { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  html body #app#app#app .wistia-wizard .wf-people-tabs legend { position:absolute !important; width:1px !important; height:1px !important; max-width:1px !important; padding:0 !important; margin:-1px !important; border:0 !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; white-space:nowrap !important; }
   html body #app#app#app .wistia-wizard .wf-people-tabs .rc-pair { display:grid !important; grid-template-columns:1fr 1fr !important; gap:0 !important; background:#f3e8eb !important; border-radius:16px !important; padding:4px !important; }
   html body #app#app#app .wistia-wizard .wf-people-tabs .rc-pair label { position:relative; display:block !important; min-height:0 !important; text-align:center; padding:10px 0 !important; border:0 !important; border-radius:12px !important; background:transparent !important; box-shadow:none !important; color:#9a8288 !important; cursor:pointer; }
   html body #app#app#app .wistia-wizard .wf-people-tabs .rc-pair label input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
@@ -729,4 +729,23 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body #app#app#app .calendar-grid > .calendar-day.has-off:has(+ .calendar-day:not(.has-off))::before,
   html body #app#app#app .calendar-grid > .calendar-day:not(.has-off):has(+ .calendar-day.has-off)::before,
   html body #app#app#app .calendar-grid > .calendar-day:not(:has(+ .calendar-day))::before { display:none !important; }
+
+  /* 지훈 2026-12-03: 비율 원판 'AR MIX' 글씨가 원판 아래 끝에 닿아 작은 폰에서 잘릴 수 있어 살짝 올림 */
+  html body #app#app#app #soloPoint04 .ed-ratio-dial>span:not(.ed-ratio-disc) { top:90.5% !important; }
+
+  /* 지훈 2026-12-03: 아이폰 SE처럼 화면이 짧은 폰에서 프로포즈 팝업(할인 5개) 아래 글씨가 잘려 더 줄임 */
+  @media (max-height:620px){
+    html body dialog :is(.ep-deals,.xp-deals) .dp-circle { width:84px !important; height:84px !important; margin-top:4px !important; }
+    html body dialog :is(.ep-deals,.xp-deals) .dp-circle b { font-size:21px !important; }
+    html body dialog :is(.ep-deals,.xp-deals) .dp-circle :is(small,span,i) { font-size:10px !important; }
+    html body dialog.early-popup .ep-deals h2 { font-size:18px !important; margin-top:2px !important; }
+    html body dialog.early-popup .ep-poster.ep-deals { padding-top:14px !important; }
+    html body dialog :is(.ep-deals,.xp-deals) .dp-list { margin-top:6px !important; }
+    html body dialog :is(.ep-deals,.xp-deals) .dp-list li { padding:1px 0 !important; }
+    html body dialog :is(.ep-deals,.xp-deals) .dp-total { margin-top:6px !important; padding-top:6px !important; }
+    html body dialog :is(.ep-deals,.xp-deals) .dp-total b { font-size:20px !important; }
+  }
+
+  /* 지훈 2026-12-03: 아이폰 SE 폭(320)에서 프로포즈 필름 줄 '우리 둘의 사진·영상'이 칸 밖으로 10px 나가서 글씨만 살짝 줄임 */
+  @media (max-width:359px){ html body #app#app#app .pp-strip b { font-size:13.5px !important; letter-spacing:-.04em; } }
 }

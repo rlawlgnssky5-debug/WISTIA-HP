@@ -3,7 +3,7 @@
  const packages={
   A:{key:'A',name:'STANDARD',title:'50분 녹음에 전문 믹싱·마스터링이 필요하다면?',guide:'50분 녹음과 전문 믹싱·마스터링이 필요하다면? 기본에 충실한 스탠다드를 추천드려요!',price:90000,minutes:50,individual:90000,saving:0,tuning:false,mixing:true,delivery:'녹음일 기준 7일 이내 전달'},
   B:{key:'B',name:'DELUXE',title:'녹음부터 전문 믹싱·마스터링까지 한 번에 해결하고 싶다면?',guide:'1시간 30분의 여유로운 녹음부터 믹싱·마스터링까지! 완성도 높은 축가를 위한 올인원 패키지예요',price:170000,minutes:90,individual:210000,saving:40000,tuning:true,mixing:true,delivery:'녹음일 기준 7일 이내 전달'},
-  C:{key:'C',name:'PREMIUM',title:'넉넉한 녹음 시간에 완성도 높은 패키지를 원한다면?',guide:'노래에 조금 자신이 없는 분들을 위한 패키지! 2시간 30분의 넉넉한 녹음 시간으로 한 소절씩 여유롭게 완성해 보세요!',price:220000,minutes:150,individual:270000,saving:50000,tuning:true,mixing:true,delivery:'녹음일 기준 7일 이내 전달'},
+  C:{key:'C',name:'PREMIUM',title:'넉넉한 녹음 시간에 완성도 높은 패키지를 원한다면?',guide:'노래에 조금 자신이 없는 분들을 위한 패키지! 2시간 30분의 넉넉한 녹음 시간으로 한 마디씩 여유롭게 완성해 보세요!',price:220000,minutes:150,individual:270000,saving:50000,tuning:true,mixing:true,delivery:'녹음일 기준 7일 이내 전달'},
   // DUET bundles 2인 + 2시간 30분 녹음 + 보정 + 전문 믹싱 + 마스터링, list price 300,000
   D:{key:'D',name:'DUET',title:'두 사람이 함께 특별한 축가를 완성하고 싶다면?',guide:'두 분이 함께 부르는 축가라면? 2시간 30분의 넉넉한 녹음 시간에 믹싱·마스터링까지 포함된 듀엣 전용 올인원 패키지예요!',price:240000,minutes:150,individual:300000,saving:60000,tuning:true,mixing:true,duet:true,delivery:'녹음일 기준 7일 이내 전달'}
  }
@@ -67,7 +67,7 @@
   const offers=[{key:'first',label:'위스티아 첫 이용',discount:firstAmount(),detail:'별도 신청 없이 자동 적용'}]
   if(event)offers.push({key:'monthly',label:event.name,discount:event.amount,detail:event.detail})
   if(december())offers.push({key:'decRecording',label:'12월 방문',discount:20000,detail:'12월 안에 녹음하러 오시면 적용돼요'})
-  offers.push({key:'beforeAfter',label:'비포 애프터 SNS 업로드',discount:20000,detail:'얼굴 모자이크 처리 O · 문의양식에서 동의하면 적용돼요'})
+  offers.push({key:'beforeAfter',label:'비포 애프터 SNS 업로드',discount:20000,detail:'문의양식에서 동의하면 적용돼요 (얼굴 모자이크 처리 O)'})
   if(december())offers.push({key:'weekday',label:'평일 할인',discount:10000,detail:'주말·공휴일을 뺀 평일에 녹음하면 적용돼요'})
   // 2026-12-01 지훈: 12월부터 1개월 일찍 예약 할인도 없앤다 (12월 방문 2만원만)
   if(!december())offers.push({key:'advance1',label:'1개월 일찍 예약',discount:10000,detail:'예약하는 날에서 1개월 이후의 녹음 일정에 적용돼요'})
