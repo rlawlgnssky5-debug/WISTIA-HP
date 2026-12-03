@@ -200,6 +200,8 @@
   form.querySelector('[data-wf-step-label]').insertAdjacentHTML('beforebegin','<aside class="wf-location-bar" aria-label="녹음실 위치와 예약 소요 시간"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><strong>부천시청역 1번 출구 · 도보 약 300m</strong><small>경기도 부천시 석천로170번길 19, 부광프라자 2층</small></div><span data-wf-location-duration>1곡 · 2시간</span></aside>')
   root.querySelector('.wf-product-seg')?.addEventListener('click',event=>{const button=event.target.closest('[data-wf-product]');if(button&&button.getAttribute('aria-pressed')!=='true')switchProduct(form,button.dataset.wfProduct)})
   restoreDraft(form,state,onPeople);if(carrySchedule(form))state.step=1;if(state.step<1)state.step=1;onPeople(form.elements.people.value==='1'?'duo':'solo');state.draftReady=true
+  // 2026-12-03 지훈: 시간(낮·오후 타임)을 누르면 바로 다음 단계(확인)로 — 고른 표시가 잠깐 보이게 250ms 뒤
+  form.querySelector('[data-calendar-times]')?.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.disabled)return;setTimeout(()=>{if(state.step===1&&form.elements.timeStart?.value)navigate(form,state.step+1)},250)})
   form.addEventListener('change',event=>{
    event.stopPropagation();const el=event.target
    if(el.name==='people')onPeople(el.value==='1'?'duo':'solo')
