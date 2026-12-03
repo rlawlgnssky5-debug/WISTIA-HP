@@ -721,4 +721,12 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body #app#app#app .calendar-grid > .calendar-day:not(.is-selected):not(:disabled):hover { background:#fbeef2 !important; }
   html body #app#app#app .calendar-legend .legend-today { border:0 !important; background:none !important; width:auto !important; height:auto !important; }
   html body #app#app#app .calendar-legend .legend-today::before { content:"3"; font-style:normal; font-size:11px; font-weight:700; text-decoration:underline; text-underline-offset:2px; color:#5c474d; }
+
+  /* 지훈 2026-12-03: 날짜 사이 연한 세로 구분선 (평일 할인 박스 경계와 달 마지막 날 뒤에는 없음) */
+  html body #app#app#app .calendar-grid > .calendar-day { position:relative !important; }
+  html body #app#app#app .calendar-grid > .calendar-day::before { content:"" !important; position:absolute !important; right:-2.5px !important; top:28% !important; height:44% !important; width:1px !important; background:#f0d3dc !important; pointer-events:none !important; }
+  html body #app#app#app .calendar-grid > .calendar-day:nth-child(7n)::before,
+  html body #app#app#app .calendar-grid > .calendar-day.has-off:has(+ .calendar-day:not(.has-off))::before,
+  html body #app#app#app .calendar-grid > .calendar-day:not(.has-off):has(+ .calendar-day.has-off)::before,
+  html body #app#app#app .calendar-grid > .calendar-day:not(:has(+ .calendar-day))::before { display:none !important; }
 }
