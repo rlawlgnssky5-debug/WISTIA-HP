@@ -681,3 +681,12 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body #app#app#app .calendar-perk span { display:block; }
   html body #app#app#app .calendar-perk span + span { margin-top:3px; }
 }
+
+/* 2026-12-03 지훈: 날짜 눌렀을 때 색 — 진한 자주 대신 중간 분홍(시안 C) + 흰 숫자, 범례 '선택'도 같은 색 */
+@layer wistia-home-polish {
+  html body #app#app#app .calendar-day.is-selected:not(:disabled),
+  html body #app#app#app .wistia-wizard .calendar-day.is-selected:not(:disabled) { background:#e48aa3 !important; border-color:#e48aa3 !important; box-shadow:none !important; }
+  html body #app#app#app .calendar-day.is-selected:not(:disabled) > span,
+  html body #app#app#app .calendar-day.is-selected:not(:disabled) span { color:#fff !important; -webkit-text-fill-color:#fff !important; }
+  html body #app#app#app .calendar-legend .legend-selected { background:#e48aa3 !important; border:1.5px solid #e48aa3 !important; }
+}
