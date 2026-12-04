@@ -117,11 +117,10 @@
   const picked=input.form?.querySelector('input[name="package"]:checked')
   const minutes=input.form?.elements.recordingMinutes?.value
   const discounts=minutes?minutes!=='50':!picked||global.WistiaPackages?.packageFor?.(picked.value)?.key!=='A'
-  // 2026-12-03 지훈: 12월을 보고 있으면 달력 머리를 분홍 띠로 감싸고 '12월에 방문하면 모든 날 −2만원' (아이디어 2)
   const perk=calendar.querySelector('[data-calendar-perk]'),decOffer=global.WistiaPackages?.discountOffers?.find(offer=>offer.key==='decRecording')
-  // 2026-12-03 지훈: 12월은 전구 가랜드 + '반짝이는 12월, 방문하면 −2만원 할인', 아래 '🗓️ 평일에 방문하면 −1만원 할인' (1월부터는 평일 줄만)
+  // 2026-12-05 지훈: 2026년 12월·2027년 1월을 보고 있으면 달력 머리에 리본 띠(🎀) '12·1월에 방문하면 −2만원 할인', 아래 '🗓️ 평일에 방문하면 −1만원 할인' (그 뒤로는 평일 줄만)
   const weekOffer=global.WistiaPackages?.discountOffers?.find(offer=>offer.key==='weekday')
-  if(perk){const dec=discounts&&!!decOffer&&state.year===2026&&state.month===11,week=discounts&&!!weekOffer;perk.hidden=!dec&&!week;perk.classList.toggle('is-december',dec);perk.innerHTML=(dec?'<span class="perk-garland" aria-hidden="true"><svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M0 4Q75 26 150 6T300 4"/></svg>'+'<i></i>'.repeat(7)+'</span><span class="perk-main">반짝이는 12월, 방문하면 <b>−'+decOffer.discount/10000+'만원 할인</b></span>':'')+(week?'<span class="perk-sub">🗓️ 평일에 방문하면 <b>−'+weekOffer.discount/10000+'만원 할인</b></span>':'')}
+  if(perk){const dec=discounts&&!!decOffer&&((state.year===2026&&state.month===11)||(state.year===2027&&state.month===0)),week=discounts&&!!weekOffer;perk.hidden=!dec&&!week;perk.classList.toggle('is-december',dec);perk.innerHTML=(dec?'<span class="perk-ribbon"><span class="perk-bow" aria-hidden="true">🎀</span><span class="perk-main">12·1월에 방문하면 <b>−'+decOffer.discount/10000+'만원 할인</b></span></span>':'')+(week?'<span class="perk-sub">🗓️ 평일에 방문하면 <b>−'+weekOffer.discount/10000+'만원 할인</b></span>':'')}
   if(wkObserver&&key==='bookingDate'&&!grid.dataset.wkObserved){grid.dataset.wkObserved='1';wkObserver.observe(grid)}
   grid.innerHTML=calendarCells(state.year,state.month,key,selected,today,key==='bookingDate'?booking?.calendarBlocks(from,to)??null:null,booking?.calendarKey()||'solo',booking?.calendarRangeFailed?.(from,to)||false,discounts)
   if(key==='bookingDate')requestAnimationFrame(()=>weekdayBoxes(grid))

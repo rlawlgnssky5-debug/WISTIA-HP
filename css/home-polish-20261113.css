@@ -644,25 +644,12 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 @layer wistia-home-polish {
   html body #app#app#app .calendar-navigation:has(.calendar-perk:not([hidden])) { background:transparent !important; padding:0 !important; border-radius:0; }
   html body #app#app#app .calendar-perk { position:relative; }
-  html body #app#app#app .calendar-perk .perk-garland { position:relative; display:block !important; height:24px; margin:2px 0 0 !important; }
-  html body #app#app#app .calendar-perk .perk-garland svg { position:absolute !important; left:0 !important; top:0 !important; width:100% !important; height:22px !important; max-width:none !important; }
-  html body #app#app#app .calendar-perk .perk-garland path { fill:none; stroke:#cfa9b4; stroke-width:1.5; vector-effect:non-scaling-stroke; }
-  html body #app#app#app .calendar-perk .perk-garland i { position:absolute; top:var(--y); left:var(--x); width:9px; height:12px; margin-left:-4.5px; border-radius:50% 50% 50% 50%/60% 60% 40% 40%; background:var(--c); box-shadow:0 0 8px var(--c); animation:perkTwinkle 2.4s ease-in-out infinite; animation-delay:var(--d); }
-  html body #app#app#app .calendar-perk .perk-garland i:nth-of-type(1){--x:7%;--y:6px;--c:#e48aa3;--d:0s}
-  html body #app#app#app .calendar-perk .perk-garland i:nth-of-type(2){--x:21%;--y:13px;--c:#f6c86b;--d:.4s}
-  html body #app#app#app .calendar-perk .perk-garland i:nth-of-type(3){--x:36%;--y:14px;--c:#9fc7a8;--d:.8s}
-  html body #app#app#app .calendar-perk .perk-garland i:nth-of-type(4){--x:50%;--y:9px;--c:#e48aa3;--d:1.2s}
-  html body #app#app#app .calendar-perk .perk-garland i:nth-of-type(5){--x:64%;--y:5px;--c:#f6c86b;--d:1.6s}
-  html body #app#app#app .calendar-perk .perk-garland i:nth-of-type(6){--x:79%;--y:9px;--c:#9fc7a8;--d:2s}
-  html body #app#app#app .calendar-perk .perk-garland i:nth-of-type(7){--x:93%;--y:13px;--c:#e48aa3;--d:.6s}
   html body #app#app#app .calendar-perk .perk-main { display:block; margin-top:4px; font-size:14px !important; font-weight:600 !important; color:#5c474d !important; -webkit-text-fill-color:#5c474d !important; }
   html body #app#app#app .calendar-perk .perk-main b { font-size:19px !important; font-weight:900 !important; color:#9b2f4c !important; -webkit-text-fill-color:#9b2f4c !important; }
   html body #app#app#app .calendar-perk .perk-sub { display:block; margin-top:4px !important; font-size:12.5px !important; font-weight:500 !important; color:#8f777e !important; -webkit-text-fill-color:#8f777e !important; }
   html body #app#app#app .calendar-perk .perk-sub b { font-size:13px !important; font-weight:800 !important; color:#c4566f !important; -webkit-text-fill-color:#c4566f !important; }
   html body #app#app#app .calendar-perk:not(.is-december) .perk-sub { font-size:14px !important; color:#5c474d !important; -webkit-text-fill-color:#5c474d !important; }
   html body #app#app#app .calendar-perk:not(.is-december) .perk-sub b { font-size:16px !important; }
-  @keyframes perkTwinkle { 0%,100%{opacity:1} 50%{opacity:.45} }
-  @media (prefers-reduced-motion:reduce){ html body #app#app#app .calendar-perk .perk-garland i { animation:none; } }
 }
 
 /* 2026-12-03 지훈: 토요일·공휴일(신정·설·대체공휴일 등, 관공서 공휴일 달력 기준)도 일요일처럼 빨간 숫자, 요일 줄 '일'·'토'도 빨간색 */
@@ -748,4 +735,15 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 
   /* 지훈 2026-12-03: 아이폰 SE 폭(320)에서 프로포즈 필름 줄 '우리 둘의 사진·영상'이 칸 밖으로 10px 나가서 글씨만 살짝 줄임 */
   @media (max-width:359px){ html body #app#app#app .pp-strip b { font-size:13.5px !important; letter-spacing:-.04em; } }
+
+  /* 지훈 2026-12-05: 달력 머리 12·1월 방문 할인 — 전구 가랜드 대신 리본 띠(아이디어 2). 띠는 카드 양끝까지, 가운데 위 🎀 */
+  html body #app#app#app .wistia-wizard .wf-schedule:has(.calendar-perk) { padding-left:12px !important; padding-right:12px !important; }
+  @media (min-width:768px){ html body #app#app#app .wistia-wizard .wf-schedule:has(.calendar-perk) { padding-left:24px !important; padding-right:24px !important; } }
+  html body #app#app#app .calendar-perk .perk-ribbon { position:relative; display:block !important; margin:14px -13px 0 !important; padding:13px 10px 12px !important; background:#c4566f !important; box-shadow:0 8px 16px -10px rgba(140,40,70,.55); }
+  @media (min-width:768px){ html body #app#app#app .calendar-perk .perk-ribbon { margin-left:-25px !important; margin-right:-25px !important; } }
+  html body #app#app#app .calendar-perk .perk-bow { position:absolute !important; left:50%; top:-15px; transform:translateX(-50%); font-size:26px !important; line-height:1; filter:drop-shadow(0 2px 2px rgba(120,30,60,.25)); }
+  html body #app#app#app .calendar-perk .perk-ribbon .perk-main { margin:0 !important; font-size:15px !important; font-weight:700 !important; color:#fff !important; -webkit-text-fill-color:#fff !important; white-space:nowrap; }
+  html body #app#app#app .calendar-perk .perk-ribbon .perk-main b { font-size:20px !important; font-weight:900 !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+  html body #app#app#app .calendar-perk .perk-ribbon + .perk-sub { margin-top:10px !important; }
+  @media (max-width:359px){ html body #app#app#app .calendar-perk .perk-ribbon .perk-main { font-size:13.5px !important; } html body #app#app#app .calendar-perk .perk-ribbon .perk-main b { font-size:18px !important; } }
 }

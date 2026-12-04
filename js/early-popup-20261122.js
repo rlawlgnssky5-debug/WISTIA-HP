@@ -17,7 +17,7 @@
     dialog.className = 'early-popup'
     dialog.setAttribute('aria-labelledby', 'earlyPopupTitle')
     // 2026-12-01 지훈: 팝업 시안 C — 할인 내역 다 보이게(동그라미 최대 N만원 + 목록 + 최대 할인가). 이동 버튼은 그대로 없음
-    dialog.innerHTML = '<div class="ep-poster ep-deals" tabindex="-1" autofocus><p class="ep-pill">' + cal + (window.WistiaPackages?.december?.() ? '12월 할인' : '할인') + '</p>' +
+    dialog.innerHTML = '<div class="ep-poster ep-deals" tabindex="-1" autofocus><p class="ep-pill">' + cal + (window.WistiaPackages?.december?.() && window.WistiaPackages?.visitPerk?.() ? '12·1월 할인' : '할인') + '</p>' +
       '<h2 id="earlyPopupTitle">할인 다 받으면</h2>' + body + '</div>' +
       '<div class="ep-actions"><button type="button" class="ep-cta" data-ep-close>닫기</button>' +
       '<button type="button" class="ep-close" data-ep-day>오늘 하루 보지 않기</button></div>' +

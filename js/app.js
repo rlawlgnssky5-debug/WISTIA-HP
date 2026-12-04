@@ -1279,7 +1279,7 @@ function mobileArNotices(story=false){
 }
 // Read-only disclosure shares the calculator's approved benefit names, amounts and conditions.
 function mobileBenefitList(type){
- const short={yearEnd:window.WistiaPackages.yearEndCopy.visit+' · '+window.WistiaPackages.yearEndCopy.products,first:'별도 신청 없이 자동 적용',advance1:'사전 예약 · 예약하는 날에서 1개월 이후 녹음',weekday:'주말·공휴일을 뺀 평일 녹음',decRecording:'12월 안에 방문',advance2:'사전 예약 · 예약하는 날에서 2개월 이후 녹음',reaction:'가로 축가 완곡 풀영상 · 얼굴 공개·인스타 게시 동의 · 확인 후 환급'}
+ const short={yearEnd:window.WistiaPackages.yearEndCopy.visit+' · '+window.WistiaPackages.yearEndCopy.products,first:'별도 신청 없이 자동 적용',advance1:'사전 예약 · 예약하는 날에서 1개월 이후 녹음',weekday:'주말·공휴일을 뺀 평일 녹음',decRecording:'12월·1월 안에 방문',advance2:'사전 예약 · 예약하는 날에서 2개월 이후 녹음',reaction:'가로 축가 완곡 풀영상 · 얼굴 공개·인스타 게시 동의 · 확인 후 환급'}
  const items=type==='discount'?window.WistiaPackages.discountOffers:EVENTS.filter(event=>(event.type||'discount')===type)
  return '<ul class="ed-benefit-items" data-benefit-type="'+type+'">'+items.map(event=>'<li><span class="ebi-text"><strong>'+escapeHtml(event.label)+'</strong><small>'+String(short[event.key]||event.detail).split(' · ').map((part,k,all)=>'<span class="evd-seg">'+escapeHtml(part)+(k<all.length-1?' ·':'')+'</span>').join(' ')+'</small></span><b class="ebi-pill">'+(type==='payback'?'+':'−')+won(event.discount)+'</b></li>').join('')+'</ul>'
 }

@@ -40,8 +40,8 @@
   if(advance)discounts.push(advance)
   const weekday=prices.weekdayDiscount(v.bookingDate,date)
   if(weekday)discounts.push(weekday)
-  // 2026-12-01 지훈: 12월 안에 방문(녹음일 2026-12-xx)하면 −20,000 — 셀프 축가·프로포즈 모두
-  if(prices.december(date)&&/^2026-12-/.test(v.bookingDate||''))discounts.push({key:'decRecording',label:'12월 방문 할인',amount:20000})
+  // 2026-12-01 지훈: 12월 안에 방문하면 −20,000 — 셀프 축가·프로포즈 모두 (2026-12-05: 1월 녹음까지 늘림)
+  if(prices.december(date)&&prices.visitDate(v.bookingDate))discounts.push({key:'decRecording',label:'12·1월 방문 할인',amount:20000})
   // 2026-12-01 지훈: 비포 애프터 SNS 업로드 동의(얼굴 모자이크 처리)하면 −20,000 — 문의양식 확인 단계 체크, 셀프 축가·프로포즈 모두
   if(v.beforeAfter==='1')discounts.push({key:'beforeAfter',label:'비포 애프터 SNS 업로드 할인',amount:20000})
   const discount=discounts.reduce((sum,d)=>sum+d.amount,0)
@@ -64,8 +64,8 @@
   if(advance)discounts.push(advance)
   const weekday=prices.weekdayDiscount(v.bookingDate,date)
   if(weekday)discounts.push(weekday)
-  // 2026-12-01 지훈: 12월 안에 방문(녹음일 2026-12-xx)하면 −20,000 — 셀프 축가·프로포즈 모두
-  if(prices.december(date)&&/^2026-12-/.test(v.bookingDate||''))discounts.push({key:'decRecording',label:'12월 방문 할인',amount:20000})
+  // 2026-12-01 지훈: 12월 안에 방문하면 −20,000 — 셀프 축가·프로포즈 모두 (2026-12-05: 1월 녹음까지 늘림)
+  if(prices.december(date)&&prices.visitDate(v.bookingDate))discounts.push({key:'decRecording',label:'12·1월 방문 할인',amount:20000})
   // 2026-12-01 지훈: 비포 애프터 SNS 업로드 동의(얼굴 모자이크 처리)하면 −20,000 — 문의양식 확인 단계 체크, 셀프 축가·프로포즈 모두
   if(v.beforeAfter==='1')discounts.push({key:'beforeAfter',label:'비포 애프터 SNS 업로드 할인',amount:20000})
   const optionTotal=selected.reduce((sum,o)=>sum+o.price,0),discount=discounts.reduce((sum,d)=>sum+d.amount,0)
@@ -94,7 +94,7 @@ const priceCard=(duo,on)=>{const d=dealData(false,duo)
   return '<div class="rc-price-card rc-price-e rc-price-3" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><div class="rc-e-main"><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(d.full)+'</del><strong class="rc-e-price">'+d.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div>'+deals(duo)+INCL+'</div>'}
 // 2026-12-02 지훈: 목록 앞에 1·2·3·4 번호(테두리 동그라미 + 아이콘 유지, 번호 시안 2)
 // 2026-12-01 지훈: 가격 카드 안 할인 목록(시안 3) — 예약할 때 자동으로 빠지는 할인(한 달 일찍은 12월부터 없음, 목록에서 자동으로 빠짐). 12월 방문과 한 달 일찍은 같이 못 받아서 최대 할인은 큰 쪽만 더한다
-const DEAL={first:['🎁','첫 이용 할인','처음 오시면',''],yearEnd:['🎀','연말 기념 할인','12월 31일까지 프로포즈','프로포즈'],weekday:['🗓️','평일 녹음 할인','월~금, 공휴일 제외',''],decRecording:['🎄','12월 방문 할인','12월에 녹음하러 오시면','12월 녹음'],beforeAfter:['🎬','비포 애프터 SNS 업로드 할인','얼굴 모자이크 처리 O','모자이크 O'],advance1:['📅','한 달 일찍 할인','1월 이후 녹음이면','1월 이후']}
+const DEAL={first:['🎁','첫 이용 할인','처음 오시면',''],yearEnd:['🎀','연말 기념 할인','12월 31일까지 프로포즈','프로포즈'],weekday:['🗓️','평일 녹음 할인','월~금, 공휴일 제외',''],decRecording:['🎄','12·1월 방문 할인','12월·1월에 녹음하러 오시면','12·1월 녹음'],beforeAfter:['🎬','비포 애프터 SNS 업로드 할인','얼굴 모자이크 처리 O','모자이크 O'],advance1:['📅','한 달 일찍 할인','1월 이후 녹음이면','1월 이후']}
 function dealData(proposal=false,duo=false){
   const full=proposal?proposalList:list+(duo?duetFee:0)
   const offers=Object.keys(DEAL).map(key=>key==='yearEnd'?(proposal&&prices.today()<=yearEndUntil?{key,discount:20000}:null):prices.discountOffers.find(o=>o.key===key)).filter(Boolean)
@@ -105,7 +105,7 @@ function dealData(proposal=false,duo=false){
 function deals(duo,proposal=false){
   const d=dealData(proposal,duo)
   if(!d.offers.length)return ''
-  return '<div class="rc-deals"><p class="rc-deals-title">'+(prices.december()?'12월 할인':'할인')+' · 예약할 때 자동 적용</p><ul>'+d.offers.map((o,k)=>'<li><em class="rc-deal-num" aria-hidden="true">'+(k+1)+'</em><span><b class="deal-name"><i aria-hidden="true">'+o.icon+'</i> '+o.label+'</b><small>'+o.note+'</small></span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="rc-deals-total"><span>최대 '+(d.best/10000)+'만원 할인</span><strong>'+(d.price/10000)+'만원</strong></p></div>'
+  return '<div class="rc-deals"><p class="rc-deals-title">'+((prices.december()&&prices.visitPerk()?'12·1월 할인':'할인'))+' · 예약할 때 자동 적용</p><ul>'+d.offers.map((o,k)=>'<li><em class="rc-deal-num" aria-hidden="true">'+(k+1)+'</em><span><b class="deal-name"><i aria-hidden="true">'+o.icon+'</i> '+o.label+'</b><small>'+o.note+'</small></span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="rc-deals-total"><span>최대 '+(d.best/10000)+'만원 할인</span><strong>'+(d.price/10000)+'만원</strong></p></div>'
 }
 // 2026-12-01 지훈: 들어올 때·나갈 때 팝업 시안 C — 동그라미(최대 N만원) + 할인 목록 + 최대 할인가
 function dealPopup(proposal=false){
