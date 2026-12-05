@@ -21,90 +21,13 @@
     return '<header class="ed-heading" data-svg-title="off">' + (point ? pointLabel(point) : '') + '<h2>' + styledTitle + '</h2>' + (copy ? '<p class="ed-description">' + copy + '</p>' : '') + '</header>'
   }
   const editorial = {
+    // 2026-12-05 지훈: 후기는 말풍선 벽(시안 1) — 진한 민트 → 연민트 바탕, 별 다섯 개, '직접 불러 본 분들이 / 직접 남긴 말'.
+    // 말풍선 글은 review-sources.js의 title(카톡 원문 그대로), 누르면 app.js의 [data-review-full] 처리로 카톡 원본이 크게 열린다.
     reviews(items) {
       const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]))
-      const card = (item, index, clone = false) => '<div class="ed-review-slide' + (index === 0 && !clone ? ' is-current' : '') + '" data-review-slide-index="' + index + '"' + (clone ? ' data-review-clone' : '') + ' role="group" aria-roledescription="슬라이드" aria-label="' + (index + 1) + ' / ' + items.length + '"' + (clone || index !== 0 ? ' aria-hidden="true" inert' : '') + '><article class="ed-review-card"><div class="ed-review-thumb" role="button" tabindex="0" data-review-full="' + escape(item.src) + '" aria-label="' + escape(item.name) + ' 후기 카카오톡 원본 크게 보기"' + (item.highlight ? ' style="--hl-cy:' + ((item.highlight[1] + item.highlight[3] / 2) / 100) + '"' : '') + '><span class="ed-review-frame"><img src="' + escape(item.src) + '" alt="" loading="lazy" decoding="async">' + (item.highlight ? '<span class="ed-review-hl" aria-hidden="true" style="left:' + item.highlight[0] + '%;top:' + item.highlight[1] + '%;width:' + item.highlight[2] + '%;height:' + item.highlight[3] + '%"></span>' : '') + '</span></div><h3>' + escape(item.title) + '</h3></article></div>'
-      return '<section class="rv5 ed-reviews" id="reviews" data-solo-reviews aria-labelledby="soloReviewTitle" aria-roledescription="캐러셀" data-svg-title="off"><div class="rv5-in"><header class="ed-review-heading"><h2 id="soloReviewTitle" class="rv5-title">고객님들이 직접<br><strong>남겨주신 후기</strong></h2></header><div class="ed-review-viewport" tabindex="0" aria-label="후기 카드, 좌우 방향키로 넘기기"><div class="ed-review-track" style="--review-position:1">' + card(items.at(-1), items.length - 1, true) + items.map((item, index) => card(item, index)).join('') + card(items[0], 0, true) + '</div></div><nav class="ed-review-controls" aria-label="후기 넘기기"><button type="button" class="ed-review-arrow" data-ed-review-prev aria-label="이전 후기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><div class="ed-review-position"><div class="ed-review-dots">' + items.map((_, index) => '<button type="button" data-ed-review-dot="' + index + '" aria-label="' + (index + 1) + '번째 후기" aria-current="' + (index === 0) + '"><span></span></button>').join('') + '</div></div><button type="button" class="ed-review-arrow" data-ed-review-next aria-label="다음 후기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button></nav></div><dialog class="solo-review-dialog"><button type="button" class="solo-dialog-close" data-solo-dialog-close aria-label="닫기">닫기</button></dialog></section>'
-    },
-    createReviewRotation(count, paint, clock = global) {
-      let index = 0, position = 1, timer = null, destroyed = false, moving = false
-      const queued = []
-      const paused = new Set(['offscreen'])
-      const stop = () => { if (timer !== null) clock.clearTimeout(timer); timer = null }
-      const schedule = () => { stop(); if (!destroyed && !paused.size && count > 1) timer = clock.setTimeout(() => api.move(1), 6000) }
-      const show = animate => paint({ index, position, animate })
-      const api = {
-        move(delta) { if (destroyed) return; if (moving) { queued.push(() => api.move(delta)); return } moving = true; position = index + 1 + delta; index = (index + delta + count) % count; show(true); schedule() },
-        go(target) { if (destroyed) return; if (moving) { queued.push(() => api.go(target)); return } moving = true; index = (target + count) % count; position = index + 1; show(true); schedule() },
-        settle() { if (destroyed) return; moving = false; if (position === 0 || position === count + 1) { position = index + 1; show(false) } queued.shift()?.() },
-        pause(reason) { paused.add(reason); stop() },
-        resume(reason) { paused.delete(reason); schedule() },
-        destroy() { destroyed = true; queued.length = 0; stop() }
-      }
-      show(false)
-      return api
-    },
-    mountReviews(root) {
-      if (!root) return () => {}
-      const track = root.querySelector('.ed-review-track'), viewport = root.querySelector('.ed-review-viewport')
-      const slides = [...track.children], dots = [...root.querySelectorAll('[data-ed-review-dot]')]
-      const motion = global.matchMedia('(prefers-reduced-motion: reduce)'), removers = []
-      let settleTimer = null, down = null, swiped = false, userPaused = false
-      const on = (target, event, handler, options) => { target.addEventListener(event, handler, options); removers.push(() => target.removeEventListener(event, handler, options)) }
-      // 지금 보이는 카드 높이에 맞춰 캐러셀 높이를 정한다 (짧은 카드 아래가 비지 않게)
-      const fitTrack = () => { const current = track.querySelector('.ed-review-slide.is-current'); if (current) track.style.setProperty('height', current.offsetHeight + 'px', 'important') }
-      const rotation = editorial.createReviewRotation(dots.length, ({index, position, animate}) => {
-        global.clearTimeout(settleTimer)
-        track.classList.toggle('is-instant', !animate || motion.matches)
-        track.style.setProperty('--review-position', position)
-        // Commit the invisible clone reset before a queued navigation animates.
-        if (!animate) void track.offsetWidth
-        root.dataset.reviewIndex = index
-        slides.forEach((slide, i) => {
-          slide.classList.toggle('is-current', i === position)
-          slide.classList.toggle('is-prev', i === position - 1)
-          slide.classList.toggle('is-next', i === position + 1)
-          const readable = Number(slide.dataset.reviewSlideIndex) === index && !slide.hasAttribute('data-review-clone')
-          slide.inert = !readable
-          slide.setAttribute('aria-hidden', String(!readable))
-        })
-        dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)))
-        fitTrack()
-        const row = root.querySelector('.ed-review-dots'); if (row && dots[index]) { row.scrollLeft = Math.max(0, dots[index].offsetLeft + dots[index].offsetWidth / 2 - row.clientWidth / 2); row.classList.toggle('is-clipped', row.scrollLeft + row.clientWidth < row.scrollWidth - 1) }
-        if (animate) settleTimer = global.setTimeout(() => rotation.settle(), motion.matches ? 0 : 700)
-      })
-      // 후기 캡처 미리보기: 핵심 문장(빨간 박스)이 보이도록 높이·위치를 이미지 비율에 맞춘다
-      const fitThumb = thumb => { const img = thumb.querySelector('img'); if (!img || !img.naturalWidth) return; const ratio = img.naturalHeight / img.naturalWidth; thumb.style.setProperty('--ratio', ratio); thumb.style.height = Math.min(168, Math.round(thumb.clientWidth * ratio)) + 'px' ; fitTrack() }
-      root.querySelectorAll('.ed-review-thumb').forEach(thumb => { const img = thumb.querySelector('img'); if (img.complete) fitThumb(thumb); else on(img, 'load', () => fitThumb(thumb)); on(thumb, 'keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); thumb.click() } }) })
-      on(global, 'resize', () => { root.querySelectorAll('.ed-review-thumb').forEach(fitThumb); fitTrack() })
-      on(root.querySelector('[data-ed-review-prev]'), 'click', () => rotation.move(-1))
-      on(root.querySelector('[data-ed-review-next]'), 'click', () => rotation.move(1))
-      dots.forEach((dot, index) => on(dot, 'click', () => rotation.go(index)))
-      const dotRow = root.querySelector('.ed-review-dots'), clipDots = () => { if (dotRow) dotRow.classList.toggle('is-clipped', dotRow.scrollLeft + dotRow.clientWidth < dotRow.scrollWidth - 1) }
-      on(global, 'resize', clipDots); clipDots(); global.requestAnimationFrame(clipDots)
-      on(viewport, 'keydown', event => { if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); rotation.move(event.key === 'ArrowLeft' ? -1 : 1) } })
-      on(viewport, 'pointerdown', event => { swiped = false; if (event.isPrimary && !event.target.closest('button')) { down = {x:event.clientX, y:event.clientY, id:event.pointerId}; rotation.pause('pointer') } })
-      on(global, 'pointerup', event => {
-        if (!down || event.pointerId !== down.id) return
-        const dx = event.clientX - down.x, dy = event.clientY - down.y
-        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = true; rotation.move(dx < 0 ? 1 : -1) }
-        down = null; rotation.resume('pointer')
-      })
-      on(global, 'pointercancel', () => { down = null; rotation.resume('pointer') })
-      on(viewport, 'click', event => { if (swiped) { event.preventDefault(); event.stopPropagation(); swiped = false } }, true)
-      on(root, 'pointerenter', event => { if (event.pointerType === 'mouse') rotation.pause('hover') })
-      on(root, 'pointerleave', event => { if (event.pointerType === 'mouse') rotation.resume('hover') })
-      on(root, 'focusin', () => rotation.pause('focus'))
-      on(root, 'focusout', event => { if (!root.contains(event.relatedTarget)) rotation.resume('focus') })
-      const autoplay = root.querySelector('[data-ed-review-autoplay]')
-      if (autoplay) on(autoplay, 'click', () => { userPaused = !userPaused; rotation[userPaused ? 'pause' : 'resume']('user'); autoplay.setAttribute('aria-pressed', String(userPaused)); autoplay.textContent = userPaused ? '자동 넘김 시작' : '자동 넘김 정지' })
-      const syncMotion = () => { rotation[motion.matches ? 'pause' : 'resume']('reduced-motion'); if (autoplay) autoplay.hidden = motion.matches }
-      on(motion, 'change', syncMotion); syncMotion()
-      const visibility = () => rotation[global.document.hidden ? 'pause' : 'resume']('hidden')
-      on(global.document, 'visibilitychange', visibility); visibility()
-      const observer = new global.IntersectionObserver(entries => rotation[entries[0].intersectionRatio >= 0.25 ? 'resume' : 'pause']('offscreen'), {threshold:0.25})
-      observer.observe(root)
-      return () => { rotation.destroy(); observer.disconnect(); global.clearTimeout(settleTimer); removers.forEach(remove => remove()) }
+      const shown = items.filter(item => String(item.title || '').length <= 34)
+      const bubble = item => '<li><button type="button" class="mf-rv-bubble' + (/큰일날뻔/.test(item.title) ? ' is-hl' : '') + '" data-review-full="' + escape(item.src) + '" aria-label="' + escape(item.title) + ' — 카카오톡 원본 크게 보기">' + escape(item.title) + '</button></li>'
+      return '<section class="rv5 ed-reviews mf-rvwall" id="reviews" data-solo-reviews aria-labelledby="soloReviewTitle" data-svg-title="off"><div class="mf-rv-in"><p class="mf-rv-stars" aria-hidden="true">★★★★★</p><h2 id="soloReviewTitle" class="mf-rv-title">직접 불러 본 분들이<b>직접 남긴 말</b></h2><ul class="mf-rv-wall">' + shown.map(bubble).join('') + '</ul><p class="mf-rv-note">실제 카톡 후기에서 그대로 옮겼어요 · 말풍선을 누르면 원본이 열려요</p></div></section>'
     },
     ratioAtStep(step) { return [30, 50, 70, 100][Number(step)] ?? 50 },
     ratioAtValue(value) {

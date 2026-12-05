@@ -1393,7 +1393,8 @@ function mobileArSoloDetail(p,desktopHtml,key='solo'){
  const duet=key==='duo',people=duet?'2':'1',hours=duet?'2':'1',format=duet?'DUET':'SOLO',eventPrice=Math.max(0,p.normal-EVENTS.reduce((total,event)=>total+event.discount,0))
  const galleryOrder=duet?['duo','solo']:['solo','duo']
  // Hero: owner-approved studio facility photo slider (no video). Add more {src,alt} entries here to add slides.
- const galleryPhotos=[['/assets/img/hero-slides/1-bride-wedding-special-780.webp 780w, /assets/img/hero-slides/1-bride-wedding-special-1560.webp 1560w','/assets/img/hero-slides/1-bride-wedding-special-780.webp',1560,880,'노래에 자신 없어서 직접 부르는 축가를 망설였다면? 본식에서 축가를 부르는 신부'],['/assets/img/hero-slides/2-recording-room-soft-820.webp 820w, /assets/img/hero-slides/2-recording-room-soft-1640.webp 1640w','/assets/img/hero-slides/2-recording-room-soft-1640.webp',1640,923,'1:1 맞춤 디렉팅에 최적화된 Recording Room, 위스티아 녹음실'],['/assets/img/hero-slides/3-mixing-room-820.webp 820w, /assets/img/hero-slides/3-mixing-room-1640.webp 1640w','/assets/img/hero-slides/3-mixing-room-820.webp',1640,923,'보컬 보정·믹싱·마스터링에 최적화된 위스티아 Mixing Room'],['/assets/img/hero-slides/3-bride-to-groom-wide-780.webp 780w, /assets/img/hero-slides/3-bride-to-groom-wide-1560.webp 1560w','/assets/img/hero-slides/3-bride-to-groom-wide-780.webp',1560,878,'신랑에게 축가를 부르는 신부'],['/assets/img/hero-slides/4-bride-back-wide-780.webp 780w, /assets/img/hero-slides/4-bride-back-wide-1560.webp 1560w','/assets/img/hero-slides/4-bride-back-wide-780.webp',1560,878,'신랑을 바라보며 노래하는 신부의 뒷모습']].map(([srcset,src,w,h,alt])=>({srcset,src,w,h,alt}))
+ // 2026-12-05 지훈: 사진 넘김 없이 한 장 — 글자 없는 녹음실 사진(민트 톤은 mint-frost CSS가 입힘)
+ const galleryPhotos=[['/assets/img/studio-facility/facility-820.webp 820w, /assets/img/studio-facility/facility-1640.webp 1640w','/assets/img/studio-facility/facility-820.webp',1640,923,'위스티아 녹음실 — 소파와 마이크가 있는 밝은 녹음 공간']].map(([srcset,src,w,h,alt])=>({srcset,src,w,h,alt}))
  const galleryVideos=galleryPhotos.map((photo,index)=>'<div class="mas-gallery-slide hs-slide'+(photo.w>photo.h?' hs-landscape':'')+(index===0?' is-current':'')+'" id="masPhotoSlide'+index+'" data-mobile-slide role="group" aria-roledescription="slide" aria-label="'+(index+1)+' / '+galleryPhotos.length+'">'+(index!==0&&photo.w>photo.h?'<img class="hs-blur-backdrop" src="'+photo.src+'" alt="" aria-hidden="true" loading="lazy" decoding="async">':'')+(index===0?'<picture class="hs-picture">':'')+'<img class="hs-photo" src="'+photo.src+'" srcset="'+photo.srcset+'" sizes="(min-width: 780px) 780px, 100vw" width="'+photo.w+'" height="'+photo.h+'" alt="'+photo.alt+'" '+(index===0?'fetchpriority="high" decoding="async" style="object-fit:contain!important;object-position:center!important;transform:none!important"':'loading="lazy" decoding="async"')+' draggable="false">'+(index===0?'</picture>':'')+'</div>').join('')
  const info=[['상품','셀프 축가 AR 사전 녹음'],['인원 · 곡수',people+'인 · 1곡'],['녹음시간',hours+'시간 <small>안내·연습·부가 시간 포함</small>'],['포함 작업','녹음 · 보컬 디렉팅 · 전문 믹싱 · 마스터링 · 음정·박자 보정은 타입별'],['전달 파일','본식용 AR · 완성 음원'],['제작 기간','녹음일 기준 7일 이내']]
  const variants=['solo','duo'].map(option=>'<button type="button" class="wistia-person-button" data-detail-person="'+option+'" aria-pressed="'+(option===key)+'">'+(option==='duo'?'2인':'1인')+'</button>').join('')
@@ -2158,7 +2159,6 @@ function initSoloPoint04(){
  stop?.addEventListener('click',()=>{const request=++selection;root.querySelector('.solo-p4-tip')?.remove();if(audio.paused){buttons.forEach(item=>item.classList.toggle('is-playing',item.classList.contains('is-on')));if(error)error.hidden=true;window.wistiaClaimPlayback?.(audio);const pending=audio.play();if(pending)pending.catch(reason=>{if(request!==selection||reason?.name==='AbortError')return;onState();if(error)error.hidden=false;if(state)state.textContent='재생 오류'})}else{audio.pause();setTimeline(0);onTime();buttons.forEach(button=>button.classList.remove('is-playing'))}})
  soloPoint04Cleanup=()=>{selection++;pendingTime=null;adjust?.removeEventListener('input',onAdjust);adjust?.removeEventListener('keydown',onAdjustKey);audio.pause();audio.removeAttribute('src');audio.load();audio.removeEventListener('timeupdate',onTime);audio.removeEventListener('loadedmetadata',onMeta);audio.removeEventListener('ended',onEnded);audio.removeEventListener('play',onState);audio.removeEventListener('pause',onState)}
 }
-let editorialReviewsCleanup=null
 function initSoloReviewLightbox(){
  const root=document.querySelector('[data-solo-reviews]');if(!root)return
  const dialog=root.querySelector('dialog');if(!dialog)return
@@ -2220,7 +2220,7 @@ function route({preserveScroll=false,reuseEventForm=false,scrollAnchor=""}={}){
  inquiryObserver?.disconnect();inquiryObserver=null;document.body.classList.remove("inquiry-visible")
  const previousScrollY=preserveScroll?window.scrollY:0
  const previousAnchorTop=scrollAnchor?document.querySelector(scrollAnchor)?.getBoundingClientRect().top:null
- editorialReviewsCleanup?.();editorialReviewsCleanup=null;
+
  closeDialog();metaEngagementCleanup?.();metaEngagementCleanup=null;scrollMediaCleanup?.();scrollMediaCleanup=null;soloPoint04Cleanup?.();soloPoint04Cleanup=null;arCdRatioInstance?.destroy();arCdRatioInstance=null;beforeAfterInstance?.destroy();beforeAfterInstance=null;homeHighlightInstance?.destroy();homeHighlightInstance=null;const parts=routePath().split("/").filter(Boolean);const [type,key]=parts;
  const home=!type||type==="section"||type==="find";const rootSolo=!type;const detail=type==="detail"&&PRODUCTS[key];const choice=type==="choose"&&FILM_FORMAT_PRODUCTS.has(key);const ar=type==="ar"&&AR_PURPOSES[key];const event=type==="event"&&PRODUCTS[key];const eventsPage=type==="events";const info=type==="info"&&INFO_PAGES[key];const purpose=parts[2]||"";const validDetail=detail||choice;
  const reuseArPriceForm=reuseEventForm&&event&&["solo","duo"].includes(key)&&["solo","duo"].includes(currentEventProduct)&&Boolean(app.querySelector("#consultForm"));
@@ -2249,7 +2249,6 @@ function route({preserveScroll=false,reuseEventForm=false,scrollAnchor=""}={}){
  initSoloPoint04()
  initCompactKakao()
  initSoloReviewLightbox()
- editorialReviewsCleanup=WistiaEditorial.mountReviews(document.querySelector('.ed-reviews'))
  initSoloMapZoom()
  beforeAfterInstance=window.initWistiaBeforeAfter?.()||null
  homeHighlightInstance=window.initWistiaHomeHighlight?.()||null
