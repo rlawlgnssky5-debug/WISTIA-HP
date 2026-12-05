@@ -213,3 +213,7 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 /* 2026-12-06 지훈: 셀프 축가 '한눈에 보는 녹음 안내' 없앰 → 소개 글과 물결 사이 숨 쉴 틈 */
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > .ed-hero-lead + .ed-hero-actions { margin-top:18px !important; }
 }
+@layer wistia-home-polish {
+/* 2026-12-06 지훈: 포함 항목을 할인 목록 위로 올림 → 위아래 선 */
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .rc-price-3 .rc-e-incl { border-top:1px solid #f0e2e6 !important; border-bottom:1px solid #f0e2e6 !important; }
+}
