@@ -182,3 +182,7 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcWorries#arcWorries#arcWorries.mf-worry .mf-worry-box li svg { width:16px !important; height:16px !important; color:#c9b7bc !important; flex:none !important; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcWorries#arcWorries#arcWorries.mf-worry .mf-worry-box li b { color:#b14a66 !important; -webkit-text-fill-color:#b14a66 !important; font-weight:800 !important; background:none !important; }
 }
+@layer wistia-home-polish {
+/* 2026-12-06 지훈: 고민 칸 01 알약 */
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcWorries#arcWorries#arcWorries.mf-worry .mf-worry-pill { display:inline-block !important; margin:0 0 12px !important; }
+}

@@ -47,10 +47,29 @@
       }
     }
   }
+  // 2026-12-06 지훈: '이런 고민'부터 01 — 고민 칸에 01을 붙이고 아래 번호는 화면 순서대로 02, 03…
+  function renumber() {
+    var worry = document.querySelector('#arcWorries.mf-worry')
+    if (!worry) return
+    var head = worry.querySelector('.mf-worry-head')
+    if (head && !head.querySelector('.ed-point-pill')) {
+      var pill = document.createElement('span')
+      pill.className = 'ed-point ed-point-pill mf-worry-pill'
+      head.insertBefore(pill, head.firstChild)
+    }
+    var scope = worry.closest('.mobile-ar-solo') || document
+    var pills = Array.prototype.slice.call(scope.querySelectorAll('.ed-point-pill'))
+    var start = pills.indexOf(worry.querySelector('.ed-point-pill'))
+    pills.slice(start).forEach(function (el, i) {
+      var n = String(i + 1).padStart(2, '0')
+      if (el.textContent !== n) el.textContent = n
+      if (el.getAttribute('aria-label') !== 'POINT ' + n) el.setAttribute('aria-label', 'POINT ' + n)
+    })
+  }
   var queued = false
-  function schedule() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; apply() }) }
+  function schedule() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; apply(); renumber() }) }
   function start() {
-    apply()
+    apply(); renumber()
     var app = document.getElementById('app') || document.body
     new MutationObserver(schedule).observe(app, { childList: true, subtree: true })
   }
