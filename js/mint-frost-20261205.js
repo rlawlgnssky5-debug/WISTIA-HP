@@ -20,7 +20,9 @@
       date.hidden = !badge
     }
     var gallery = document.querySelector('.ed-hero-gallery')
-    var posterBox = document.querySelector('.mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mas-gallery-viewport')
+    var isProposal = location.pathname.indexOf('/proposal') === 0 || !!document.querySelector('.ed-hero-overview')?.closest('[class*="proposal"]')
+    // 2026-12-06 고침: 프로포즈 첫 화면에는 '축가' 포스터 글씨를 넣지 않는다(그 페이지 사진 글씨를 가림)
+    var posterBox = isProposal ? null : document.querySelector('.mobile-ar-solo:not(.mobile-story-film):not(.pp-scope) .ed-hero-gallery .mas-gallery-viewport')
     if (posterBox && !posterBox.querySelector('.mf-poster')) {
       // 2026-12-05 지훈 포스터 시안 가: 셀프 축가 첫 화면은 도장 대신 사진 위 글씨
       var deal = rec && rec.dealData ? rec.dealData(false, false).best : 0
@@ -33,8 +35,7 @@
       posterBox.appendChild(poster)
     }
     if (gallery && !posterBox && rec && rec.dealData && !gallery.querySelector('.mf-seal')) {
-      var proposal = !!document.querySelector('.ed-hero-overview')?.closest('[class*="proposal"]') || location.pathname.indexOf('/proposal') === 0
-      var best = rec.dealData(proposal, false).best
+      var best = rec.dealData(isProposal, false).best
       if (best > 0) {
         var period = pk && pk.visitPerk && pk.visitPerk() ? '12·1월' : '할인'
         var seal = document.createElement('div')
@@ -117,23 +118,25 @@
   })
 })()
 
-/* 2026-12-06 지훈: 폰 설정에서 글자를 키우면 화면이 좁게 그려져 후기 제목·탭이 줄바꿈된다.
-   후기 칸은 폭 393px 기준으로 통째로 줄여서(zoom, approved-mobile-layout의 #app * {zoom:1!important}를 이기려고 인라인 important) 어느 폰에서나 같은 모양으로 보이게 한다. */
+/* 2026-12-06 지훈: 폰 설정에서 글자를 키우면 화면이 좁게(393px보다 좁게) 그려져 제목·탭·가격이 줄바꿈된다.
+   페이지 전체(본문·위 머리·메뉴·카톡 버튼)를 폭 393px 기준으로 통째로 줄여서(zoom) 어느 폰에서나 같은 모양으로 보이게 한다.
+   approved-mobile-layout의 #app * {zoom:1!important}를 이기려고 인라인 important로 넣는다. */
 ;(function () {
   'use strict'
   var BASE = 393
   function fit() {
-    var box = document.getElementById('reviews')
-    if (!box || !box.classList.contains('mf-rvwall')) return
     var w = document.documentElement.clientWidth || window.innerWidth
     var z = w < BASE ? Math.max(0.6, w / BASE) : 1
     var v = z === 1 ? '' : String(Math.round(z * 1000) / 1000)
-    if (box.style.getPropertyValue('zoom') !== v) { if (v) box.style.setProperty('zoom', v, 'important'); else box.style.removeProperty('zoom') }
+    ;['app', 'siteHeader', 'mainMenu', 'floatingKakaoChat'].forEach(function (id) {
+      var el = document.getElementById(id); if (!el) return
+      if (el.style.getPropertyValue('zoom') === v) return
+      if (v) el.style.setProperty('zoom', v, 'important'); else el.style.removeProperty('zoom')
+    })
   }
   var q = false
   function later() { if (q) return; q = true; requestAnimationFrame(function () { q = false; fit() }) }
   window.addEventListener('resize', later)
-  function start() { fit(); new MutationObserver(later).observe(document.getElementById('app') || document.body, { childList: true, subtree: true }) }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start)
-  else start()
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fit)
+  else fit()
 })()
