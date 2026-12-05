@@ -5,80 +5,80 @@
   #app :is(.info-page-location,.info-page-faq) .info-page-intro {margin-bottom:26px!important;padding-bottom:0!important}
   #app :is(.info-page-location,.info-page-faq) .info-page-intro>p {max-width:32em!important;margin-inline:auto!important;line-height:1.8!important;word-break:keep-all!important;overflow-wrap:normal!important}
 
-  /* 2026-11-15: 모든 페이지 카드를 같은 평평한 크림 카드로 통일 (볼록한 클레이 효과 제거). 기준: 문의양식 큰 카드 #f9fefd · 1px #dae9e8 · 옅은 그림자 */
+  /* 2026-11-15: 모든 페이지 카드를 같은 평평한 크림 카드로 통일 (볼록한 클레이 효과 제거). 기준: 문의양식 큰 카드 #fbf9fe · 1px #e0dae9 · 옅은 그림자 */
   #app :is(.info-page-location,.info-page-faq,.wistia-events.ev2,.wistia-wizard) {
-    --clay-surface:#f9fefd;
+    --clay-surface:#fbf9fe;
     --clay-shadow:0 10px 25px #6b354314;
-    --clay-control:#f9fefd;
+    --clay-control:#fbf9fe;
     --clay-control-shadow:none;
-    --clay-selected:#d9f4f1;
-    background:#e4f1f0!important;color:#304643!important;
+    --clay-selected:#e3d9f4;
+    background:#e9e4f1!important;color:#494058!important;
   }
   #app .wistia-events.ev2 :is(.evd-card,.pb-card,.pb-summary,.pb-refund),
   #app .info-page-faq .info-faq-group,
   #app .wistia-wizard :is(.wf-schedule) {
-    border:1px solid #dae9e8!important;
+    border:1px solid #e0dae9!important;
     border-radius:26px!important;
     background:var(--clay-surface)!important;
     box-shadow:var(--clay-shadow)!important;
   }
   #app .wistia-events.ev2 :is(.ev2-hero,.events-discounts,.events-payback) {background:transparent!important}
-  #app .wistia-events.ev2 .pb-summary {background:#e5f8f6!important}
+  #app .wistia-events.ev2 .pb-summary {background:#ece5f8!important}
   #app .wistia-events.ev2 .pb-refund {padding:16px 18px!important}
-  #app .wistia-events.ev2 .pb-eligibility {background:#d6f1ef!important}
+  #app .wistia-events.ev2 .pb-eligibility {background:#e0d6f1!important}
   #app .wistia-events.ev2 .evd-icon {
     border:1px solid transparent!important;
     border-radius:15px!important;
-    background:#cfedea!important;
-    color:#2f534f!important;
+    background:#dacfed!important;
+    color:#4e3f67!important;
     box-shadow:none!important;
   }
-  #app .info-page-location .studio-address {display:block!important;margin:18px 0 8px!important;font-size:clamp(16px,4.6vw,20px)!important;line-height:1.65!important;font-weight:750!important;color:#2c3f3d!important;letter-spacing:-.04em!important;word-break:keep-all!important;overflow-wrap:normal!important}
+  #app .info-page-location .studio-address {display:block!important;margin:18px 0 8px!important;font-size:clamp(16px,4.6vw,20px)!important;line-height:1.65!important;font-weight:750!important;color:#433c51!important;letter-spacing:-.04em!important;word-break:keep-all!important;overflow-wrap:normal!important}
   #app .material-address-street {display:flex!important;flex-wrap:wrap!important;gap:0 .35em!important}
   #app .material-address-part {display:inline-block!important;white-space:nowrap!important}
-  #app .material-address-building {display:block!important;margin-top:2px!important;font-size:14px!important;font-weight:600!important;color:#4a7470!important}
+  #app .material-address-building {display:block!important;margin-top:2px!important;font-size:14px!important;font-weight:600!important;color:#6f5f8b!important}
 
   #app .info-page-faq .info-faq-group {padding:21px 18px!important;margin-bottom:24px!important}
   #app .info-page-faq .faq-group-heading {margin-bottom:4px!important;padding-bottom:18px!important;border-bottom:1px solid #d7ced55c!important}
   #app .info-page-faq .faq-group-heading h2 {font-size:17px!important;color:#695360!important}
   #app .info-page-faq .faq-group-heading p {font-size:12px!important;line-height:1.75!important;margin-left:0!important;word-break:keep-all!important;overflow-wrap:normal!important}
-  #app .info-page-faq .faq-group-q {display:inline-grid!important;place-items:center!important;width:26px!important;height:26px!important;min-width:26px!important;margin-right:8px!important;border-radius:10px!important;background:#61cdc2!important;box-shadow:var(--clay-control-shadow)!important}
+  #app .info-page-faq .faq-group-q {display:inline-grid!important;place-items:center!important;width:26px!important;height:26px!important;min-width:26px!important;margin-right:8px!important;border-radius:10px!important;background:#aa92d5!important;box-shadow:var(--clay-control-shadow)!important}
   #app .info-page-faq .faq-list details {margin:0!important;padding:16px 0!important;border:0!important;border-bottom:1px solid #d5cdd459!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
   #app .info-page-faq .faq-list details:last-child {border-bottom:0!important}
   #app .info-page-faq .faq-list summary {display:grid!important;grid-template-columns:minmax(0,1fr) 24px!important;column-gap:10px!important;align-items:center!important;padding:0!important;min-height:32px!important;font-size:13px!important;line-height:1.7!important;word-break:keep-all!important;overflow-wrap:normal!important;color:#66525f!important}
-  #app .info-page-faq .faq-list summary>span:last-child {display:grid!important;place-items:center!important;width:24px!important;height:24px!important;min-width:24px!important;border-radius:9px!important;background:var(--clay-control)!important;box-shadow:var(--clay-control-shadow)!important;color:#3b6f6a!important;font-size:17px!important}
-  #app .info-page-faq .faq-list details>p {margin:14px 0 0!important;padding:16px 14px!important;border-radius:16px!important;background:#dff2f0!important;box-shadow:inset 2px 2px 6px #b98b852b!important;font-size:12px!important;line-height:1.85!important;color:#796574!important;word-break:keep-all!important;overflow-wrap:normal!important}
+  #app .info-page-faq .faq-list summary>span:last-child {display:grid!important;place-items:center!important;width:24px!important;height:24px!important;min-width:24px!important;border-radius:9px!important;background:var(--clay-control)!important;box-shadow:var(--clay-control-shadow)!important;color:#624e85!important;font-size:17px!important}
+  #app .info-page-faq .faq-list details>p {margin:14px 0 0!important;padding:16px 14px!important;border-radius:16px!important;background:#e6dff2!important;box-shadow:inset 2px 2px 6px #b98b852b!important;font-size:12px!important;line-height:1.85!important;color:#796574!important;word-break:keep-all!important;overflow-wrap:normal!important}
 
   #app > .wistia-wizard {margin-top:0!important}
   #app .wistia-wizard .package-picker {
     box-sizing:border-box!important;
     padding:16px 8px 18px!important;
-    border:1px solid #dae9e8!important;
+    border:1px solid #e0dae9!important;
     border-radius:24px!important;
-    background:#f9fefd!important;
+    background:#fbf9fe!important;
     box-shadow:0 10px 25px #6b354314!important;
   }
   #app .wistia-wizard .package-cards {padding:clamp(6px,1.2vw,10px)!important;overflow:visible!important}
   #app .wistia-wizard :is(.package-cards,.package-selected-detail,.wf-schedule,.contact-calendar,.wf-review-group,.wf-location-bar,.wf-choice>span,.wf-check-row,[data-wf-time],.calendar-day,.calendar-nav,.calendar-header button,.wf-field textarea,.wf-nav) {backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   #app .wistia-wizard .wf-review {background:transparent!important;border:0!important;box-shadow:none!important}
   #app .wistia-wizard .wf-schedule {border-radius:22px!important;padding:16px 12px!important}
-  #app .wistia-wizard .wf-location-bar {padding:10px 8px!important;border:1px solid #dae9e8!important;border-radius:14px!important;background:var(--clay-control)!important;box-shadow:var(--clay-control-shadow)!important}
+  #app .wistia-wizard .wf-location-bar {padding:10px 8px!important;border:1px solid #e0dae9!important;border-radius:14px!important;background:var(--clay-control)!important;box-shadow:var(--clay-control-shadow)!important}
   #app .wistia-wizard .wf-schedule .wf-schedule {padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
   #app .wistia-wizard .wf-choice>span,
   #app .wistia-wizard .wf-check-row,
   #app .wistia-wizard :is([data-wf-time],.calendar-day,.calendar-nav,.calendar-header button):not(:disabled),
-  #app .wistia-wizard .wf-field textarea {border-color:#dae9e8!important;background:var(--clay-control)!important;box-shadow:var(--clay-control-shadow)!important}
+  #app .wistia-wizard .wf-field textarea {border-color:#e0dae9!important;background:var(--clay-control)!important;box-shadow:var(--clay-control-shadow)!important}
   #app .wistia-wizard .wf-choice:has(input:checked)>span,
   #app .wistia-wizard .wf-check-row:has(input:checked:not(:disabled)),
-  #app .wistia-wizard :is([data-wf-time],[data-calendar-day])[aria-pressed="true"]:not(:disabled) {border-color:#47ada3!important;background:var(--clay-selected)!important;color:#2d504d!important;box-shadow:var(--clay-control-shadow)!important}
+  #app .wistia-wizard :is([data-wf-time],[data-calendar-day])[aria-pressed="true"]:not(:disabled) {border-color:#896cb9!important;background:var(--clay-selected)!important;color:#4b3d63!important;box-shadow:var(--clay-control-shadow)!important}
   #app .wistia-wizard .wf-choice:has(input:checked)>span *,
   #app .wistia-wizard .wf-check-row:has(input:checked:not(:disabled)) .wf-check-label * {color:inherit!important}
-  #app .wistia-wizard .is-included .wf-check-row {background:#ddf0ee!important;box-shadow:inset 0 1px 0 #fff!important}
+  #app .wistia-wizard .is-included .wf-check-row {background:#e4ddf0!important;box-shadow:inset 0 1px 0 #fff!important}
   #app .wistia-wizard .is-included .wf-check-box svg {visibility:hidden!important}
-  #app .wistia-wizard .wf-nav {padding:10px!important;border:1px solid #dae9e8!important;border-radius:23px!important;background:var(--clay-surface)!important;box-shadow:var(--clay-shadow)!important}
-  #app .wistia-wizard .wf-nav [data-wf-next] {border:1px solid #44928a!important;border-radius:15px!important;background:#397d76!important;box-shadow:none!important}
-  #app .wistia-wizard .wf-nav [data-wf-prev] {border:1px solid #dae9e8!important;border-radius:15px!important;background:var(--clay-control)!important;box-shadow:var(--clay-control-shadow)!important}
-  #app :is(.info-page-location,.info-page-faq,.wistia-wizard) :is(a,button,summary,input,textarea):focus-visible {outline:2px solid #488c85!important;outline-offset:3px!important}
+  #app .wistia-wizard .wf-nav {padding:10px!important;border:1px solid #e0dae9!important;border-radius:23px!important;background:var(--clay-surface)!important;box-shadow:var(--clay-shadow)!important}
+  #app .wistia-wizard .wf-nav [data-wf-next] {border:1px solid #785ba9!important;border-radius:15px!important;background:#674d94!important;box-shadow:none!important}
+  #app .wistia-wizard .wf-nav [data-wf-prev] {border:1px solid #e0dae9!important;border-radius:15px!important;background:var(--clay-control)!important;box-shadow:var(--clay-control-shadow)!important}
+  #app :is(.info-page-location,.info-page-faq,.wistia-wizard) :is(a,button,summary,input,textarea):focus-visible {outline:2px solid #785fa3!important;outline-offset:3px!important}
 
 }
 
@@ -92,7 +92,7 @@
   #app .package-picker .package-card-sub-item[data-layout-plus] {padding-left:8px!important}
   #app .package-picker .package-card-sub-item[data-layout-plus]::before {left:2px!important}
   #app .type-select-prompt {display:flex!important;align-items:center!important;justify-content:center!important;gap:6px;margin:22px 0 0!important;padding:0!important;white-space:nowrap}
-  #app .type-select-prompt p {margin:0!important;font-size:13px!important;font-weight:700!important;line-height:1.5!important;color:#40817b!important}
+  #app .type-select-prompt p {margin:0!important;font-size:13px!important;font-weight:700!important;line-height:1.5!important;color:#6d5498!important}
   #app .type-select-prompt>span {font-size:16px!important;line-height:1.2!important}
   #app .mobile-ar-solo .ed-map-art {max-width:520px!important;margin-inline:auto!important}
   #app .mobile-ar-solo :is(.ed-map-route,.ed-map-parking,.solo-map-links) {max-width:520px!important;margin-inline:auto!important}
@@ -124,18 +124,18 @@
     color-scheme: only light !important;
   }
   #app .wistia-wizard {
-    --schedule-ink: #253836;
+    --schedule-ink: #3b3349;
     --schedule-muted: #78626a;
-    --schedule-accent: #2f716a;
-    --schedule-line: #dae9e8;
-    --schedule-surface: #f9fefd;
+    --schedule-accent: #5a4187;
+    --schedule-line: #e0dae9;
+    --schedule-surface: #fbf9fe;
     --schedule-shadow: 0 10px 25px #6b354314;
     --schedule-radius: 18px;
     --schedule-cell: transparent;
-    --schedule-cell-border: #d3e4e2;
+    --schedule-cell-border: #d9d3e4;
     --schedule-cell-radius: 8px;
     --schedule-time: #fffdfc;
-    --schedule-selected: #2f716a;
+    --schedule-selected: #5a4187;
     --schedule-selected-ink: #fff;
     --schedule-gutter: clamp(10px, 3vw, 23px);
   }
@@ -177,7 +177,7 @@
     width: 100% !important;
     padding: 5px 9px !important;
     border-radius: var(--schedule-cell-radius);
-    background: #e0f2f0;
+    background: #e7e0f2;
   }
   #app .wistia-wizard [data-wf-step="0"] :is(.rc-pair label, .rc-times, .rc-toggle) {
     background: var(--schedule-time) !important;
@@ -206,13 +206,13 @@
     outline-offset: -3px !important;
   }
   #app .wistia-wizard [data-wf-step="0"] .rc-toggle label:has(input[value="1"]) {
-    --rc-choice-tint: #ebf7f6;
-    --rc-choice-selected: #d4eeeb;
-    --rc-choice-ink: #305551;
+    --rc-choice-tint: #efebf7;
+    --rc-choice-selected: #ded4ee;
+    --rc-choice-ink: #4f4169;
   }
   #app .wistia-wizard [data-wf-step="0"] .rc-toggle label:has(input[value="0"]) {
-    --rc-choice-tint: #ebf0ef;
-    --rc-choice-selected: #dae2e1;
+    --rc-choice-tint: #edebf0;
+    --rc-choice-selected: #dddae2;
     --rc-choice-ink: #554b4e;
   }
   #app .wistia-wizard [data-wf-step="0"] .rc-toggle label:has(input) {
@@ -239,7 +239,7 @@
     box-shadow: none !important;
   }
   #app .wistia-wizard [data-wf-step="2"] .wf-final-total {
-    background: #e8f5f4 !important;
+    background: #ede8f5 !important;
     color: var(--schedule-accent) !important;
   }
   #app .wistia-wizard :is(.wf-final-total dd, .rc-sum-total strong) {
@@ -349,7 +349,7 @@
   #app .wistia-wizard .wf-earlybird-legend[hidden] { display: none !important; }
   #app .contact-calendar [data-calendar-day]:disabled > span { color: inherit !important; font-weight: inherit !important; }
   #app .contact-calendar [data-calendar-day]:disabled small { display: none !important; }
-  #app .contact-calendar .calendar-legend .legend-available { background: #fff !important; border: 1px solid var(--schedule-cell-border, #e0ebea) !important; }
+  #app .contact-calendar .calendar-legend .legend-available { background: #fff !important; border: 1px solid var(--schedule-cell-border, #e4e0eb) !important; }
   #app .contact-calendar .calendar-legend .legend-unavailable { width: auto !important; height: auto !important; background: none !important; border: 0 !important; color: #cfc3c7 !important; font-style: normal !important; font-weight: 600 !important; line-height: 1 !important; }
   #app .wistia-wizard :is([data-calendar-day], [data-wf-time]):disabled small {
     color: inherit !important;
@@ -419,7 +419,7 @@
     padding: 0 !important;
     border: 0 !important;
     border-radius: 999px !important;
-    background: #d7e2e1 !important;
+    background: #dbd7e2 !important;
     box-shadow: none !important;
     outline: 0 !important;
     transition: background-color .2s ease;
@@ -439,7 +439,7 @@
     z-index: 2;
   }
   #app .rc-toggle:has(input[value="1"]:checked),
-  #app .wistia-wizard [data-wf-step] .recording-config .rc-work .rc-toggle:has(input[value="1"]:checked) { background: #3d8b83 !important; }
+  #app .wistia-wizard [data-wf-step] .recording-config .rc-work .rc-toggle:has(input[value="1"]:checked) { background: #6f52a3 !important; }
   #app .rc-toggle:has(input[value="1"]:checked)::after { transform: translateX(22px); }
   #app .rc-toggle label,
   #app .wistia-wizard [data-wf-step] .recording-config .rc-work .rc-toggle label,
@@ -466,7 +466,7 @@
   #app .rc-toggle label:has(input:disabled) { cursor: default !important; }
   #app .rc-toggle input { position: absolute !important; width: 1px !important; height: 1px !important; margin: 0 !important; opacity: 0 !important; }
   #app .rc-toggle:has(input:focus-visible),
-  #app .wistia-wizard [data-wf-step] .recording-config .rc-work .rc-toggle:has(input:focus-visible) { outline: 2px solid #3d8b83 !important; outline-offset: 2px !important; }
+  #app .wistia-wizard [data-wf-step] .recording-config .rc-work .rc-toggle:has(input:focus-visible) { outline: 2px solid #6f52a3 !important; outline-offset: 2px !important; }
   #app .rc-toggle:has(input:disabled:not(:checked)) { opacity: .85; }
   @media (prefers-reduced-motion: reduce) { #app .rc-toggle, #app .rc-toggle::after { transition: none; } }
 }

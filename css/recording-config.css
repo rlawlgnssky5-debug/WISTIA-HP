@@ -1,69 +1,69 @@
-#app .recording-config {background:#f5fcfc;color:#1a1a1a;border:1px solid #d5e6e4;border-radius:14px;padding:clamp(12px,4vw,22px);margin-block:12px;text-align:left}
+#app .recording-config {background:#f8f5fc;color:#1a1a1a;border:1px solid #dbd5e6;border-radius:14px;padding:clamp(12px,4vw,22px);margin-block:12px;text-align:left}
 #app .recording-config fieldset {min-width:0;border:0;margin:0 0 16px;padding:0}
 #app .recording-config fieldset:last-child {margin-bottom:0}
 #app .recording-config legend {font-size:15px;font-weight:750;margin-bottom:7px;padding:0}
-#app .recording-config legend i {font-family:Georgia,serif;color:#315753;margin-right:4px}
+#app .recording-config legend i {font-family:Georgia,serif;color:#51426b;margin-right:4px}
 #app .recording-config small {font-size:11px;color:#665457}
 #app .recording-config label {position:relative;cursor:pointer}
 #app .recording-config input {position:absolute;opacity:0;width:1px;height:1px}
-#app .recording-config label:has(:focus-visible) {outline:2px solid #315753;outline-offset:-2px}
+#app .recording-config label:has(:focus-visible) {outline:2px solid #51426b;outline-offset:-2px}
 #app .recording-config label:has(:disabled) {opacity:.58;cursor:default}
 #app .rc-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#app .rc-pair label {display:grid;place-content:center;text-align:center;background:#fffdfb;border:1px solid #d5e6e4;border-radius:10px;min-height:48px;padding:4px}
-#app .rc-pair label:has(:checked),#app .rc-times label:has(:checked) {background:#ebf9f8;color:#315753;box-shadow:inset 0 0 0 1px #3f8b84}
-#app .rc-times {background:#fffdfb;border:1px solid #d5e6e4;border-radius:10px;overflow:hidden}
+#app .rc-pair label {display:grid;place-content:center;text-align:center;background:#fffdfb;border:1px solid #dbd5e6;border-radius:10px;min-height:48px;padding:4px}
+#app .rc-pair label:has(:checked),#app .rc-times label:has(:checked) {background:#f0ebf9;color:#51426b;box-shadow:inset 0 0 0 1px #7154a3}
+#app .rc-times {background:#fffdfb;border:1px solid #dbd5e6;border-radius:10px;overflow:hidden}
 #app .rc-times label {display:flex;align-items:center;justify-content:space-between;min-height:50px;gap:5px;padding:7px 10px;font-size:14px}
-#app .rc-times label+label,#app .rc-work {border-top:1px solid #d5e6e4}
+#app .rc-times label+label,#app .rc-work {border-top:1px solid #dbd5e6}
 #app .rc-rate {display:grid;justify-items:end;white-space:nowrap;font-variant-numeric:tabular-nums}
-#app .rc-rate b,#app [data-rc-free] b {color:#315753}
+#app .rc-rate b,#app [data-rc-free] b {color:#51426b}
 #app .rc-work {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px;padding:8px 0}
 #app .rc-work small:not([hidden]) {display:block}
-#app .rc-work [data-rc-event]:not([hidden]) {display:inline-block;white-space:nowrap;padding:1px 4px;border-radius:4px;color:#315753;background:#e3f3f1}
+#app .rc-work [data-rc-event]:not([hidden]) {display:inline-block;white-space:nowrap;padding:1px 4px;border-radius:4px;color:#51426b;background:#e9e3f3}
 #app .recording-config [hidden] {display:none!important}
-#app .rc-toggle {display:flex;gap:2px;background:#e7f1f0;border-radius:8px;padding:3px;white-space:nowrap}
+#app .rc-toggle {display:flex;gap:2px;background:#ebe7f1;border-radius:8px;padding:3px;white-space:nowrap}
 #app .rc-toggle label {display:grid;place-content:center;min-height:34px;padding:0 6px;font-size:11px}
-#app .rc-toggle label:has(:checked) {background:#fffdfb;border-radius:5px;font-weight:750;color:#315753}
-#app .rc-summary {margin:12px 0;padding:10px 12px;background:#fffdfb;border:1px solid #d5e6e4;border-radius:10px}
+#app .rc-toggle label:has(:checked) {background:#fffdfb;border-radius:5px;font-weight:750;color:#51426b}
+#app .rc-summary {margin:12px 0;padding:10px 12px;background:#fffdfb;border:1px solid #dbd5e6;border-radius:10px}
 #app .rc-summary div {display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:13px}
 #app .rc-summary dd {margin:0;white-space:nowrap}
-#app .rc-summary div:last-child {border-top:1px solid #d5e6e4;margin-top:5px;padding-top:7px;color:#315753}
+#app .rc-summary div:last-child {border-top:1px solid #dbd5e6;margin-top:5px;padding-top:7px;color:#51426b}
 #app .ed-hero-actions .rc-shortcuts {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
 @layer wistia-approved-layout {
   #app .ed-hero .ed-hero-types.rc-shortcuts {padding-top:10px;gap:8px!important;background:transparent!important;box-shadow:none!important}
   #app .ed-hero .ed-hero-types.rc-shortcuts .rc-price-card {
     position:relative;display:grid!important;align-content:center!important;min-width:0;min-height:100px!important;
-    border:1px solid #dde9e8!important;background:linear-gradient(150deg,#fff,#f9fefd)!important;color:#1e3533!important;font:inherit;white-space:nowrap;padding:14px clamp(7px,2.8vw,16px) 10px!important;
+    border:1px solid #e1dde9!important;background:linear-gradient(150deg,#fff,#fbf9fe)!important;color:#352b46!important;font:inherit;white-space:nowrap;padding:14px clamp(7px,2.8vw,16px) 10px!important;
     justify-items:start!important;text-align:left!important;gap:3px!important;border-radius:16px!important;
   }
   #app .ed-hero .ed-hero-types.rc-shortcuts .rc-price-card b {font-size:clamp(11px,3.15vw,14px)!important;font-weight:650!important}
   #app .ed-hero .ed-hero-types.rc-shortcuts .rc-price-card strong {
-    font-size:clamp(15px,4.7vw,22px)!important;line-height:1.2!important;color:#127e73!important;
+    font-size:clamp(15px,4.7vw,22px)!important;line-height:1.2!important;color:#4b2195!important;
   }
   #app .rc-shortcut-prices {display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 5px}
-  #app .rc-shortcut-arrow {color:#127e73}
+  #app .rc-shortcut-arrow {color:#4b2195}
   #app .ed-hero .ed-hero-types.rc-shortcuts .rc-shortcut-unit {font-size:.65em!important;color:inherit!important}
   #app .ed-hero .ed-hero-types.rc-shortcuts .rc-shortcut-original {font-size:clamp(10px,2.9vw,12px)!important;color:#705b5f!important}
   #app .ed-hero .ed-hero-types.rc-shortcuts .rc-shortcut-badge {
     position:absolute;top:0;left:50%;transform:translate(-50%,-50%);padding:3px 7px;
-    border-radius:999px;background:linear-gradient(#31a397,#147e74);color:#fff!important;font-size:11px!important;font-weight:750!important;line-height:1.2!important;
+    border-radius:999px;background:linear-gradient(#7247bb,#4d2395);color:#fff!important;font-size:11px!important;font-weight:750!important;line-height:1.2!important;
   }
 }
 
 @layer wistia-approved-layout {
   #app .wistia-wizard .rc-step-title {position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;margin:0!important;padding:0!important}
-  #app .wistia-wizard [data-wf-step="0"] .recording-config {background:#f5fcfc!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:16px 14px 12px!important}
-  #app .wistia-wizard .recording-config legend i {display:inline-grid;place-items:center;min-width:25px;height:21px;border-radius:5px;background:#e4f6f4;color:#315753}
+  #app .wistia-wizard [data-wf-step="0"] .recording-config {background:#f8f5fc!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:16px 14px 12px!important}
+  #app .wistia-wizard .recording-config legend i {display:inline-grid;place-items:center;min-width:25px;height:21px;border-radius:5px;background:#ebe4f6;color:#51426b}
   #app .wistia-wizard .rc-times label {display:grid!important;grid-template-columns:15px minmax(0,1fr) minmax(100px,max-content);min-height:52px;gap:8px}
   #app .wistia-wizard .rc-times label > span:first-of-type {justify-self:start;text-align:left!important}
-  #app .wistia-wizard .rc-times label::before {content:"";border:1px solid #547d79;border-radius:50%;width:13px;height:13px}
-  #app .wistia-wizard .rc-times label:has(:checked) {box-shadow:inset 3px 0 #3f8b84}
-  #app .wistia-wizard .rc-times label:has(:checked)::before {background:#2a746d;box-shadow:inset 0 0 0 3px #f5fdfc;border-color:#2a746d}
+  #app .wistia-wizard .rc-times label::before {content:"";border:1px solid #7a6a94;border-radius:50%;width:13px;height:13px}
+  #app .wistia-wizard .rc-times label:has(:checked) {box-shadow:inset 3px 0 #7154a3}
+  #app .wistia-wizard .rc-times label:has(:checked)::before {background:#583b8a;box-shadow:inset 0 0 0 3px #f8f5fd;border-color:#583b8a}
   #app .wistia-wizard .rc-times .rc-rate {justify-self:end;text-align:right;gap:3px}
   #app .wistia-wizard .rc-rate small {display:grid;grid-template-columns:28px 1fr;gap:5px;align-items:baseline;text-align:right}
   #app .wistia-wizard .rc-rate del {min-width:62px;text-align:right}
-  #app .wistia-wizard .rc-pair label:has(:checked) {border-color:#3f8b84}
-  #app .wistia-wizard .rc-work {border-top:0;border-bottom:1px solid #d5e6e4}
+  #app .wistia-wizard .rc-pair label:has(:checked) {border-color:#7154a3}
+  #app .wistia-wizard .rc-work {border-top:0;border-bottom:1px solid #dbd5e6}
   #app .wistia-wizard .rc-work > div > strong {font-size:14px}
-  #app .wistia-wizard .rc-toggle {border:1px solid #d9e9e7}
+  #app .wistia-wizard .rc-toggle {border:1px solid #dfd9e9}
   #app .wistia-wizard .rc-toggle label:has(:checked) {box-shadow:0 1px 4px #56343822}
 }

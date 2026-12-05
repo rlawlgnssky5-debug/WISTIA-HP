@@ -906,7 +906,7 @@ function renderInfoPage(key){
  const aboutContent='<div class="wistia-about"><section class="wistia-about-story"><div><h2 class="about-story-title about-specialist-title">목소리와 이야기를 담는 스튜디오</h2><p class="about-fixed-lines">말로 다 전하지 못한 마음을<br>직접 부른 노래에 담습니다</p><p class="about-fixed-lines about-long-lines">한 곡의 노래가 완성된 음원이 되기까지,<br>목소리에 담긴 마음이 자연스럽게 전해지도록<br>녹음부터 음원 보정, 믹싱까지 함께합니다</p></div><figure>'+img("assets/img/studio-facility/facility-1640.webp","위스티아 스튜디오 내부, 소파와 녹음 부스, 마이크",true).replace('<img ','<img srcset="assets/img/studio-facility/facility-820.webp 820w, assets/img/studio-facility/facility-1640.webp 1640w" sizes="(min-width: 780px) 560px, 100vw" ')+'</figure></section><section class="wistia-specialists" aria-labelledby="specialistTitle"><header><h2 id="specialistTitle" class="single-line-heading about-specialist-title">함께 완성하는 전문가들</h2></header><div class="wistia-specialist-grid"><article><span>01</span>'+img("assets/img/process-no-people/03.svg","1대1 보컬 디렉팅",true)+'<p>현장</p><h3 class="about-specialist-title">편안하게 부를 수 있도록</h3><small>1:1 보컬 디렉팅과 구간별 녹음으로 목소리의 장점을 찾습니다</small></article><article><span>02</span>'+img("assets/img/process-no-people/06.svg","음원 보정과 믹싱 작업",true)+'<p>음원</p><h3 class="about-specialist-title">내 목소리는 그대로, 더 안정적으로</h3><small>〈싱어게인2〉 등 방송 음악 작업에 참여한 엔지니어가 보정부터 믹싱·마스터링까지 완성합니다</small></article></div></section><blockquote class="wistia-about-closing"><p>노래를 얼마나 잘 부르는지보다<br><strong>그 안에 담긴 마음이 온전히 전해지는 것</strong></p><small>한 분 한 분의 목소리와 이야기에 귀 기울이겠습니다</small></blockquote></div>'
  const locationContent='<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo location-map-scope" data-ar-product="solo">'+soloMapSection({heading:false})+'</div>'
  const faqGroups=INFO_FAQ_GROUPS.map((group,index)=>index===0&&window.WistiaRecording?.monthly()?{...group,items:[["이번 달 이벤트 할인은 어떻게 적용되나요?",WistiaRecording.eventUntil()+" 예약하시면 최저가 보상 이벤트로 40,000원을 할인해 드려요<br>별도로 쿠폰을 받으실 필요는 없어요",true],...group.items]}:group)
- const faqContent='<div class="info-faq">'+faqGroups.map((group,index)=>'<section class="info-faq-group" aria-labelledby="infoFaqGroup'+index+'"><header class="faq-group-heading"><div><h2 id="infoFaqGroup'+index+'"><span class="faq-group-q" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" focusable="false"><circle cx="10" cy="10" r="10" fill="#55a79f"/><circle cx="9.6" cy="9.4" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><path d="M11.3 11.4l3 3" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg></span>'+group.title+'</h2><p>'+group.description+'</p></div></header>'+faq(group.items)+'</section>').join("")+'</div>'
+ const faqContent='<div class="info-faq">'+faqGroups.map((group,index)=>'<section class="info-faq-group" aria-labelledby="infoFaqGroup'+index+'"><header class="faq-group-heading"><div><h2 id="infoFaqGroup'+index+'"><span class="faq-group-q" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" focusable="false"><circle cx="10" cy="10" r="10" fill="#907bb4"/><circle cx="9.6" cy="9.4" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><path d="M11.3 11.4l3 3" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg></span>'+group.title+'</h2><p>'+group.description+'</p></div></header>'+faq(group.items)+'</section>').join("")+'</div>'
  const processContent='<div class="info-process"><ol class="we-process">'+[['상담·예약','원하는 곡과 상품, 본식 일정을 확인합니다'],['방문·녹음','부천 스튜디오에서 디렉팅을 받으며 녹음합니다'],['음원 작업','음정·박자 보정·전문 믹싱·마스터링까지 모두 진행해요'],['완성본 전달','최종 파일을 받고 예식장 재생 환경을 확인합니다']].map(([title,copy],i)=>'<li><span>0'+(i+1)+'</span><h2>'+title+'</h2><p>'+copy+'</p></li>').join('')+'</ol>'+bookingGuideSection()+'<div class="info-process-actions"><a href="/">AR 축가 알아보기 →</a></div></div>'
  const content=key==="faq"?faqContent:key==="process"?processContent:key==="location"?locationContent:aboutContent.replace('WEDDING VOCAL · FILM STUDIO','목소리와 이야기를 담는 스튜디오')
  const introduction=key==='about'?'<p class="about-fixed-lines">위스티아는 경기도 부천에 위치한<br>웨딩 축가 전문 스튜디오입니다</p><p class="about-fixed-lines about-intro-services"><strong>셀프 축가 AR 사전 녹음</strong>으로<br>본식에서 전할 노래를 함께 준비합니다</p>':'<p>'+sentenceBreaks(page.description)+'</p>'
@@ -1360,17 +1360,17 @@ function ensureHomeControlStyles(){
  const style=document.createElement('style')
  style.id='wistia-home-control-styles'
  style.textContent=`
-.home-story>summary,.home-story-close{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;margin:16px 16px 26px;border:1px solid #51a098;border-radius:8px;background:#fff;color:#2e524e;font-size:15px;font-weight:700}
+.home-story>summary,.home-story-close{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;margin:16px 16px 26px;border:1px solid #8973b0;border-radius:8px;background:#fff;color:#4d3e65;font-size:15px;font-weight:700}
 .home-story>summary::-webkit-details-marker{display:none}
 .home-story>summary::after,.home-story-close::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-4px}
 .home-story-close::after{transform:rotate(225deg);margin-top:4px}
 .home-story[open]>summary{display:none}
 .home-story-close{width:calc(100% - 32px);margin-bottom:56px}
-.home-dock{position:fixed;z-index:1000;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,780px);padding:0 0 env(safe-area-inset-bottom);background:#fff;border-top:1px solid #deeceb;box-shadow:0 -6px 25px #49223714;color:#2c4e4b}
+.home-dock{position:fixed;z-index:1000;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,780px);padding:0 0 env(safe-area-inset-bottom);background:#fff;border-top:1px solid #e3deec;box-shadow:0 -6px 25px #49223714;color:#4a3c61}
 .home-dock-row{padding:7px 12px}
 .home-dock button{cursor:pointer;font:inherit}
-.home-dock-row>a{display:grid;place-items:center;min-height:46px;padding:0 8px;border-radius:8px;background:#e4f5f3;border:1px solid #a0e4dd;color:#2c4f4b;text-decoration:none;font-size:15px;font-weight:750;white-space:nowrap}
-.home-offer{position:absolute;bottom:100%;left:12px;right:12px;margin-bottom:5px;display:flex;align-items:center;min-height:44px;border-radius:10px;background:#ecf8f7;border:1px solid #d2e9e6;color:#31504d;box-shadow:0 3px 12px #49223729}
+.home-dock-row>a{display:grid;place-items:center;min-height:46px;padding:0 8px;border-radius:8px;background:#eae4f5;border:1px solid #cbbbe7;color:#4a3c62;text-decoration:none;font-size:15px;font-weight:750;white-space:nowrap}
+.home-offer{position:absolute;bottom:100%;left:12px;right:12px;margin-bottom:5px;display:flex;align-items:center;min-height:44px;border-radius:10px;background:#f0ecf8;border:1px solid #dad2e9;color:#4e4263;box-shadow:0 3px 12px #49223729}
 .home-offer[hidden]{display:none}
 @media (prefers-reduced-motion:no-preference){
  .home-offer:not([hidden]){animation:home-offer-reveal 280ms ease-out both}
@@ -1382,8 +1382,8 @@ function ensureHomeControlStyles(){
 body.menu-open .home-dock,body:has(dialog[open]) .home-dock{visibility:hidden}
 body:has(.home-dock) #app{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 body:has(.home-dock) #floatingKakao{display:none!important}
-html body #app#app#app#app#app#app#app#app#app#app .home-dock-row>a{color:#2c4f4b!important;-webkit-text-fill-color:#2c4f4b!important}
-html body #app#app#app#app#app#app#app#app#app#app .home-offer,html body #app#app#app#app#app#app#app#app#app#app .home-offer :is(a,span,button){color:#31504d!important;-webkit-text-fill-color:#31504d!important}
+html body #app#app#app#app#app#app#app#app#app#app .home-dock-row>a{color:#4a3c62!important;-webkit-text-fill-color:#4a3c62!important}
+html body #app#app#app#app#app#app#app#app#app#app .home-offer,html body #app#app#app#app#app#app#app#app#app#app .home-offer :is(a,span,button){color:#4e4263!important;-webkit-text-fill-color:#4e4263!important}
 `
  document.head.append(style)
 }
