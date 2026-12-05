@@ -55,9 +55,12 @@
     },
     // 2026-11-20 지훈: 고민 검색창·한 마디씩 끊어 부르기 섹션은 프로포즈 상세에서도 그대로 쓴다
     worries(keyword = '축가', items = ['부탁할 사람이 마땅치 않아요', '노래를 잘 못해도 괜찮을까요?', '하객들 앞에서 너무 떨려요', '미리 녹음하면 티 나지 않을까요?']) {
-      // 2026-11-20 지훈 하단 시안 2: 검색창 → 말풍선(좌우 번갈아, 키워드 굵게 + 형광펜)
-      return '<section class="ed-worries ed-section" id="arcWorries" data-svg-title="off">' + heading("BRIDE’S WORRY", '<span>이런 고민,</span><b class="ed-title">있으셨죠?</b>') +
-        '<div class="ed-worry-chat">' + items.map((text, i) => '<p class="ed-bubble' + (i % 2 ? ' is-right' : '') + '"><b>' + keyword + '</b> ' + text + '</p>').join('') + '</div></section>'
+      // 2026-12-06 지훈: 검색창 자동완성(예전 시안 5-B)으로 되돌림 — 위 작은 글씨 '결혼식 축가', 큰 글씨 '이런 고민 있으셨죠?'
+      const topic = keyword === '축가' ? '결혼식 축가' : keyword
+      const glass = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
+      return '<section class="ed-worries ed-section mf-worry" id="arcWorries" data-svg-title="off"><header class="mf-worry-head"><p>' + topic + '</p><h2>이런 고민 있으셨죠?</h2></header>' +
+        '<div class="mf-worry-box"><div class="mf-worry-input" aria-hidden="true">' + topic + '<i></i>' + glass + '</div><ul>' +
+        items.map(text => '<li>' + glass + '<span><b>' + keyword + '</b> ' + text + '</span></li>').join('') + '</ul></div></section>'
     },
     takes(point = 'POINT 01') {
       return '<section class="arc-point arc-point-recording ed-section" id="arcRecording" data-svg-title="off">' +

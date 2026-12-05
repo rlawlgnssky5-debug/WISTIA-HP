@@ -360,18 +360,13 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-comp-final p { font-family:'Gowun Batang',serif !important; }
 
   /* 고민 말풍선 */
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-worry-chat { margin:22px auto 0 !important; max-width:520px !important; display:flex !important; flex-direction:column !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-bubble { width:fit-content !important; max-width:84% !important; margin:12px 0 0 !important; padding:14px 18px !important; background:#fff !important; border-radius:22px 22px 22px 6px !important; box-shadow:var(--dy-shadow) !important; font-size:14px !important; line-height:1.45 !important; color:#3a3336 !important; text-align:left !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-bubble.is-right { align-self:flex-end !important; border-radius:22px 22px 6px 22px !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-bubble b { font-weight:700 !important; color:var(--dy-ink) !important; box-shadow:inset 0 -6px rgba(177,74,102,.12) !important; }
 
   /* 자주 묻는 질문: 카드 대신 줄 */
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-heading h2 .ed-title { white-space:normal !important; word-break:keep-all !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-heading h2 .ed-title::after,html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-heading h2 .ed-title::before { display:none !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .solo-faq-list details { background:transparent !important; border:0 !important; border-bottom:1px solid rgba(177,74,102,.14) !important; border-radius:0 !important; box-shadow:none !important; margin:0 !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.pp-cta,.ar-faq-cta) { background:var(--dy-rose) !important; box-shadow:0 14px 30px -14px var(--dy-rose) !important; border-radius:99px !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-heading h2,.ed-heading h2 *,.ed-bubble,.ed-bubble b) { -webkit-text-fill-color:currentColor !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-bubble b { border:0 !important; background:none !important; text-decoration:none !important; padding:0 !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-heading h2,.ed-heading h2 *) { -webkit-text-fill-color:currentColor !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo #arcTuning #wistiaBeforeAfter { margin-top:44px !important; }
   /* 2026-11-20 지훈: 섹션은 흰 블록 / 핑크 블록 번갈아, 블록마다 위→아래 그라데이션(포스터 시안 2 느낌) */
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#arcWorries,#arcKey,#soloPoint04,#arcFaq) { background:linear-gradient(180deg,#fcecf0 0%,#fdf3f5 55%,#fffafb 100%) !important; }
@@ -389,18 +384,8 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   @keyframes smWrite { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
   @keyframes smPrint { from { clip-path:inset(0 0 100% 0); } to { clip-path:inset(0 0 -40px 0); } }
   @keyframes smStamp { 0% { opacity:0; scale:2.3; } 60% { opacity:1; scale:.9; } 100% { opacity:1; scale:1; } }
-  @keyframes smDots { 50% { translate:0 -4px; } }
   /* 1 가격 막대 */
   /* 2 고민 말풍선 */
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-worry-chat .ed-bubble:not(.sm-show) { visibility:hidden !important; position:relative !important; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-worry-chat .ed-bubble.sm-show { animation:smPop 0.25s cubic-bezier(.3,1.5,.5,1) both; transform-origin:left bottom; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-worry-chat .ed-bubble.sm-show.is-right { transform-origin:right bottom; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-worry-chat .sm-typing { visibility:visible; position:absolute; top:0; left:0; display:flex; gap:4px; padding:16px 18px; background:#fff; border-radius:22px 22px 22px 6px; box-shadow:var(--dy-shadow,0 12px 26px -16px rgba(143,53,80,.45)); }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-worry-chat .is-right .sm-typing { left:auto; right:0; border-radius:22px 22px 6px 22px; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-worry-chat .sm-show .sm-typing { display:none; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-worry-chat .sm-typing i { width:6px; height:6px; border-radius:50%; background:#dcbcc4; animation:smDots .6s infinite; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-worry-chat .sm-typing i:nth-child(2) { animation-delay:.15s; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-worry-chat .sm-typing i:nth-child(3) { animation-delay:.3s; }
   /* 3 가사 디렉팅 칩 */
   html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-comp:not(.sm-in) :is(.ed-comp-talk span,.ed-comp-join,.ed-comp-final) { opacity:0; }
   html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-comp.sm-in .ed-comp-talk span { animation:smUp 0.19s var(--sm-d,0s) both; }

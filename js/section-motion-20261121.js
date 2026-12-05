@@ -1,5 +1,5 @@
 /* 2026-11-21 지훈 움직임 시안 1~4: 섹션이 화면에 들어올 때 한 번만 움직임
-   (1 가격 막대는 12/01 가격 비교 섹션과 함께 없앰) · 2 고민 말풍선 입력중… 후 톡톡 · 3 가사 디렉팅 칩 순서대로 · 4 영수증 출력 + 무료 도장
+   (1 가격 막대는 12/01 가격 비교 섹션과 함께 없앰) · (2 고민 말풍선은 12/06 검색창으로 바꾸며 없앰) · 3 가사 디렉팅 칩 순서대로 · 4 영수증 출력 + 무료 도장
    2026-11-26 지훈: 더 빨리 — 화면에 조금만 보여도 시작, 시간은 약 절반
    움직임 줄이기를 켠 기기에서는 아무것도 하지 않는다 (CSS도 html.sm-ready일 때만 숨김) */
 (() => {
@@ -8,20 +8,6 @@
   document.documentElement.classList.add('sm-ready')
 
   const play = {
-    worries(root) {
-      const bubbles = [...root.querySelectorAll('.ed-bubble')]
-      let t = 80
-      bubbles.forEach(bubble => {
-        // 자리는 미리 잡아 두고(아래 내용이 밀리지 않게) 같은 자리에 입력중… 말풍선을 띄운다
-        const typing = document.createElement('span')
-        typing.className = 'sm-typing'
-        typing.setAttribute('aria-hidden', 'true')
-        typing.innerHTML = '<i></i><i></i><i></i>'
-        setTimeout(() => { bubble.append(typing) }, t)
-        setTimeout(() => { typing.remove(); bubble.classList.add('sm-show') }, t + 380)
-        t += 500
-      })
-    },
     comp(root) {
       let d = 0.15
       root.querySelectorAll('.ed-comp-part').forEach(part => {
@@ -33,7 +19,6 @@
     receipt() {}
   }
   const targets = [
-    ['.ed-worry-chat', 'worries'],
     ['.ed-comp', 'comp'],
     ['.ed-rcpt-wrap', 'receipt']
   ]
