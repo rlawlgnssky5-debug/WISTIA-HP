@@ -98,7 +98,20 @@
     if (card) { open(Number(card.getAttribute('data-review-slide-index'))); return true }
     return false
   }
-  document.addEventListener('click', from)
+  // 2026-12-06 지훈: 후기 걱정별 탭
+  function tab(btn) {
+    var box = btn.closest('.mf-rvwall'); if (!box) return
+    box.querySelectorAll('[data-mf-rv-tab]').forEach(function (b) {
+      var on = b === btn
+      b.setAttribute('aria-selected', String(on))
+      var panel = box.querySelector('#' + b.getAttribute('aria-controls')); if (panel) panel.hidden = !on
+    })
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-mf-rv-tab]')
+    if (t) { tab(t); return }
+    from(e)
+  })
   document.addEventListener('keydown', function (e) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.mf-rv-card[data-review-slide-index]')) { e.preventDefault(); from(e) }
   })

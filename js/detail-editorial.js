@@ -23,7 +23,7 @@
   const editorial = {
     reviews(items) {
       // 2026-12-05 지훈 후기 시안 가(참고: 어두운 사진 + 흰 카드): 카드 제목 = title, 본문 = 원문에서 title 앞뒤만 잘라 형광펜.
-      // 평점·후기 개수·이름은 지어내지 않는다(자료에 있는 name만). 앞 3개만 보이고(지훈: 전체 보기 없앰), 카드를 누르면 mint-frost-20261205.js가 팝업으로 전체 글을 띄운다.
+      // 평점·후기 개수·이름은 지어내지 않는다(자료에 있는 name만). 걱정별 탭마다 3개씩 보이고, 카드를 누르면 mint-frost-20261205.js가 팝업으로 전체 글을 띄운다.
       const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]))
       const excerpt = item => {
         const flat = String(item.body || '').replace(/\s*\n+\s*/g, ' ').trim()
@@ -33,15 +33,19 @@
         const before = flat.slice(Math.max(0, at - 45), at), after = flat.slice(at + title.length, at + title.length + 60)
         return (at > 45 ? '… ' : '') + escape(before) + '<mark>' + escape(title) + '</mark>' + escape(after) + (at + title.length + 60 < flat.length ? ' …' : '')
       }
-      const first = ['review-17', 'review-n7', 'review-14']
-      const order = items.map((item, index) => ({ item, index })).filter(({ item }) => String(item.title || '').length <= 34)
-      order.sort((a, b) => (first.indexOf(a.item.id) + 1 || 99) - (first.indexOf(b.item.id) + 1 || 99))
+      // 2026-12-06 지훈: 걱정별 3개씩(탭). 탭 바꾸기는 mint-frost-20261205.js
+      const groups = [
+        ['처음이라 떨려요', ['review-06', 'review-07', 'review-09']],
+        ['본식 괜찮을까', ['review-n7', 'review-14', 'review-17']],
+        ['결과 궁금해요', ['review-18', 'review-05', 'review-04']]
+      ]
+      const pick = id => { const index = items.findIndex(item => item.id === id); return index < 0 ? null : { item: items[index], index } }
       const card = ({ item, index }) => '<article class="mf-rv-card" data-review-slide-index="' + index + '" role="button" tabindex="0" aria-label="' + escape(item.title) + ' 후기 전체 보기"><h3>' + escape(item.title) + '</h3><p>' + excerpt(item) + '</p><footer><span>카카오톡 후기 · ' + escape(item.name || '고객님') + '</span><span class="mf-rv-open" aria-hidden="true">전체 보기 ›</span></footer>' +
         '<svg class="mf-rv-stamp" viewBox="0 0 100 100" aria-hidden="true"><path id="mfRvCir' + index + '" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0" fill="none"/><text><textPath href="#mfRvCir' + index + '">WISTIA · REAL REVIEW · WEDDING SONG ·</textPath></text></svg></article>'
-      const shown = order.slice(0, 3)
       return '<section class="rv5 ed-reviews mf-rvwall" id="reviews" data-solo-reviews aria-labelledby="soloReviewTitle" data-svg-title="off"><div class="mf-rv-in">' +
         '<p class="mf-rv-en" aria-hidden="true">Real review</p><h2 id="soloReviewTitle" class="mf-rv-title">직접 불러 본 분들의 <b>리얼 후기</b></h2><p class="mf-rv-sub">카카오톡으로 받은 후기를 그대로 옮겼어요</p><p class="mf-rv-stars" aria-hidden="true">★★★★★</p>' +
-        shown.map(card).join('') + '</div></section>'
+        '<div class="mf-rv-tabs" role="tablist" aria-label="걱정별 후기">' + groups.map(([label], g) => '<button type="button" role="tab" id="mfRvTab' + g + '" aria-controls="mfRvPanel' + g + '" aria-selected="' + (g === 0) + '" data-mf-rv-tab="' + g + '">' + escape(label) + '</button>').join('') + '</div>' +
+        groups.map(([, ids], g) => '<div class="mf-rv-panel" role="tabpanel" id="mfRvPanel' + g + '" aria-labelledby="mfRvTab' + g + '"' + (g ? ' hidden' : '') + '>' + ids.map(pick).filter(Boolean).map(card).join('') + '</div>').join('') + '</div></section>'
     },
     ratioAtStep(step) { return [30, 50, 70, 100][Number(step)] ?? 50 },
     ratioAtValue(value) {
