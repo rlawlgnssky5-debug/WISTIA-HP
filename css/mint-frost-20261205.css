@@ -122,13 +122,25 @@ html body .mf-rvp-foot { flex:none; padding:12px 18px 14px; background:#fff; box
 html body .mf-rvp-close { display:block; width:100%; height:56px; border:0; border-radius:14px; background:#b14a66; color:#fff; font-size:18px; font-weight:800; cursor:pointer; }
 html body .mf-rvp-x:focus:not(:focus-visible) { outline:none; box-shadow:none; }
 
+@layer wistia-home-polish {
 /* 2026-12-06 지훈: 후기 걱정별 탭(시안 '나') */
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-tabs { display:flex; gap:6px; justify-content:center; flex-wrap:nowrap; margin:22px 0 4px !important; }
-html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-tabs button { flex:1 1 0; min-width:0; white-space:nowrap; margin:0 !important; padding:10px 4px !important; border:1px solid rgba(255,255,255,.4) !important; border-radius:99px !important; background:rgba(255,255,255,.14) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; font-size:13px !important; letter-spacing:-.02em; font-weight:700 !important; line-height:1.2 !important; cursor:pointer; }
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-tabs button { flex:1 1 0; min-width:0; white-space:normal; word-break:keep-all; margin:0 !important; padding:10px 4px !important; border:1px solid rgba(255,255,255,.4) !important; border-radius:99px !important; background:rgba(255,255,255,.14) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; font-size:13px !important; letter-spacing:-.02em; font-weight:700 !important; line-height:1.2 !important; cursor:pointer; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-tabs button[aria-selected="true"] { background:#fff !important; border-color:#fff !important; color:#8f3550 !important; -webkit-text-fill-color:#8f3550 !important; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-tabs button:focus-visible { outline:3px solid #f6c9d5; outline-offset:2px; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-panel[hidden] { display:none !important; }
-
+}
+@layer wistia-home-polish {
 /* 2026-12-06 지훈 글자 크기 5안(가장 작게): 후기 카드 본문 11.5 흐린 회색, 아래 줄 10.5 */
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-card p { font-size:11.5px !important; line-height:1.6 !important; color:#8a7f82 !important; -webkit-text-fill-color:#8a7f82 !important; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-card footer, html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-card footer span { font-size:10.5px !important; }
+}
+@layer wistia-home-polish {
+/* 2026-12-06 지훈 폰에서 글자 크기를 키워 둔 경우(화면 폭이 좁아짐) 대비: 탭은 칸 안에서 줄바꿈, 제목은 고르게 줄바꿈 */
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-title { text-wrap:balance; word-break:keep-all; }
+@media (max-width:340px) {
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-tabs { gap:4px; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-tabs button { font-size:12px !important; padding:9px 2px !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-title { font-size:22px !important; }
+}
+}
