@@ -19,13 +19,13 @@ html body #app .option-explain>h2{
   font-weight:800;
   line-height:1.25;
   letter-spacing:-.04em;
-  color:#25222a;
+  color:#241c1e;
 }
 .ox-steps{display:flex;flex-direction:column;gap:0;overflow:visible}
 .ox-step{overflow:visible}
-.ox-step[data-ox="rose"]{--ox:#6f52a3}
+.ox-step[data-ox="rose"]{--ox:#A65A6C}
 .ox-step[data-ox="gold"]{--ox:#C9962A}
-.ox-step[data-ox="coral"]{--ox:#7e42e4}
+.ox-step[data-ox="coral"]{--ox:#E0705A}
 .ox-figure{
   display:flex;
   align-items:flex-start;
@@ -71,7 +71,7 @@ html body #app .option-explain>h2{
   line-height:1;
   letter-spacing:-.04em;
   white-space:nowrap;
-  box-shadow:0 4px 12px rgba(89,70,122,.08);
+  box-shadow:0 4px 12px rgba(122,74,88,.08);
 }
 .ox-status::after{
   content:"";
@@ -97,7 +97,7 @@ html body #app .option-explain>h2{
   margin:0;
   padding:5px 12px 6px;
   border-radius:14px;
-  background:#f4f1f8;
+  background:#F8F1F3;
   box-shadow:none;
 }
 .ox-card::before{
@@ -107,7 +107,7 @@ html body #app .option-explain>h2{
   left:50%;
   transform:translateX(-50%);
   border:8px solid transparent;
-  border-bottom-color:#f4f1f8;
+  border-bottom-color:#F8F1F3;
   border-top:0;
 }
 .ox-head{
@@ -153,7 +153,7 @@ html body #app .option-explain>h2{
 .ox-down{
   margin:0;
   text-align:center;
-  color:#ada4bd;
+  color:#c4b0b6;
   font-size:12px;
   line-height:1;
 }

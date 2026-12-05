@@ -51,7 +51,7 @@
     // 2026-12-03 지훈: 셀프 축가 POINT 01 — 녹음 시간 2시간(스톱워치 시안 5), 후킹 문구 5번. 기존 POINT는 하나씩 뒤로
     time(point = 'POINT 01') {
       return '<section class="arc-point ed-section ed-time" id="arcTime" data-svg-title="off">' + this.head(point, '급하게 부른 축가는', '다시 못 고쳐요') +
-        '<div class="ed-time-watch" role="img" aria-label="기본 녹음 시간 2시간"><svg viewBox="0 0 220 230" aria-hidden="true"><rect x="96" y="6" width="28" height="16" rx="4" fill="#c2aaec"/><circle cx="110" cy="128" r="92" fill="#fff" stroke="#ded4ef" stroke-width="8"/><circle cx="110" cy="128" r="92" fill="none" stroke="#7445c6" stroke-width="8" stroke-linecap="round"/><text x="110" y="138" text-anchor="middle" font-size="36" font-weight="900" fill="#53289d">2:00:00</text><text x="110" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#8f777e">기본 녹음 시간</text></svg></div>' +
+        '<div class="ed-time-watch" role="img" aria-label="기본 녹음 시간 2시간"><svg viewBox="0 0 220 230" aria-hidden="true"><rect x="96" y="6" width="28" height="16" rx="4" fill="#d9708b"/><circle cx="110" cy="128" r="92" fill="#fff" stroke="#fdecf1" stroke-width="8"/><circle cx="110" cy="128" r="92" fill="none" stroke="#d9708b" stroke-width="8" stroke-linecap="round"/><text x="110" y="138" text-anchor="middle" font-size="36" font-weight="900" fill="#b14a66">2:00:00</text><text x="110" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#8f777e">기본 녹음 시간</text></svg></div>' +
         '<p class="ed-time-cap">그래서 위스티아는 <b>기본 2시간</b> 드려요.<br>결혼식은 한 번뿐이니까요.</p></section>'
     },
     recording() {

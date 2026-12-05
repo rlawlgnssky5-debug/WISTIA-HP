@@ -25,19 +25,19 @@
  // from reading as one continuous sheet.
  const sectionTones=[
   ['.mas-intro','#FFFFFF'],
-  ['.mas-information','#F5F5F7'],
+  ['.mas-information','#fff5f8'],
   ['.arc-reviews','#FFFFFF'],
-  ['#arcRecording','#F5F5F7'],
+  ['#arcRecording','#fff5f8'],
   ['#arcKey','#FFFFFF'],
-  ['#arcTuning','#F5F5F7'],
+  ['#arcTuning','#fff5f8'],
   ['#soloPoint04','#FFFFFF'],
-  ['.solo-lyric-poster','#F5F5F7'],
+  ['.solo-lyric-poster','#fff5f8'],
   ['[data-tone-poster="point-adv"]','#FFFFFF'],
-  ['[data-tone-poster="point-price"]','#F5F5F7'],
+  ['[data-tone-poster="point-price"]','#fff5f8'],
   ['[data-tone-poster="cred-a2"]','#FFFFFF'],
-  ['#arcProcess','#F5F5F7'],
+  ['#arcProcess','#fff5f8'],
   ['#arcFaq','#FFFFFF'],
-  ['.solo-notice','#F5F5F7'],
+  ['.solo-notice','#fff5f8'],
   ['.solo-map','#FFFFFF']
  ]
  function numberSections(detail){

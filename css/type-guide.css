@@ -5,13 +5,13 @@
   html body #app .mobile-ar-solo > #packageSelection.type-unify {
     margin: 32px 12px 18px !important;
     padding: 36px 0 18px !important;
-    background: #f3eefb !important;
-    border: 1px solid #d1c4e8 !important;
+    background: #fef4eb !important;
+    border: 1px solid #e7c8d0 !important;
     border-radius: 180px 180px 28px 28px / 84px 84px 28px 28px !important;
     box-shadow: none !important;
     overflow: hidden !important;
-    --ed-surface: #f3eefb;
-    --ed-next-surface: #f3eefb;
+    --ed-surface: #fef4eb;
+    --ed-next-surface: #fef4eb;
   }
   html body #app .mobile-ar-solo > #packageSelection.type-unify::before {
     content: none !important;
@@ -169,7 +169,7 @@ html { scroll-behavior: smooth; }
   letter-spacing: -.045em;
 }
 .type-poster-standard span { display: block; white-space: nowrap; }
-.type-poster-standard b { color: #6d4ca6; font-weight: inherit; }
+.type-poster-standard b { color: #b14a66; font-weight: inherit; }
 
 #app .ed-monthly-slot {
   display: grid;
@@ -203,7 +203,7 @@ html { scroll-behavior: smooth; }
     padding: 0 18px !important;
     border: 0 !important;
     border-radius: 999px !important;
-    background: linear-gradient(180deg, #7d5db4 0%, #6c5199 58%, #61498a 100%) !important;
+    background: linear-gradient(180deg, #d9708b 0%, #9d596c 58%, #8c4e61 100%) !important;
     color: #fff !important;
     font-size: 15px !important;
     font-weight: 700 !important;
@@ -216,18 +216,18 @@ html { scroll-behavior: smooth; }
     line-height: 1 !important;
   }
   html body #app .mobile-ar-solo > .ed-engineer {
-    background: linear-gradient(180deg, #f7f5fa 0%, #ece9f2 100%) !important;
+    background: linear-gradient(180deg, #faf6f5 0%, #f3e8ea 100%) !important;
     color: #3c3034 !important;
-    --ed-surface: linear-gradient(180deg, #f7f5fa 0%, #ece9f2 100%) !important;
+    --ed-surface: linear-gradient(180deg, #faf6f5 0%, #f3e8ea 100%) !important;
     --ed-next-surface: #fff !important;
   }
   html body #app .mobile-ar-solo > .ed-engineer::before,
   html body #app .ed-engineer::before {
-    background: linear-gradient(180deg, #f7f5fa 0%, #ece9f2 100%) !important;
-    background-image: linear-gradient(180deg, #f7f5fa 0%, #ece9f2 100%) !important;
+    background: linear-gradient(180deg, #faf6f5 0%, #f3e8ea 100%) !important;
+    background-image: linear-gradient(180deg, #faf6f5 0%, #f3e8ea 100%) !important;
   }
   html body #app .mobile-ar-solo > .ed-preparation {
-    --ed-next-surface: #f7f5fa;
+    --ed-next-surface: #faf6f5;
   }
   html body #app .ed-engineer::after {
     content: none !important;
@@ -250,7 +250,7 @@ html { scroll-behavior: smooth; }
     margin: 0 !important;
   }
   html body #app .ed-engineer .ed-title {
-    box-shadow: inset 0 -0.28em #c9bbe2 !important;
+    box-shadow: inset 0 -0.28em #e4c4cc !important;
   }
   html body #app .ed-broadcast-logo {
     position: relative !important;
@@ -296,7 +296,7 @@ html body #app .wistia-wizard [data-wf-step="0"] .package-cards {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   gap: 0 !important;
-  border: 1.5px solid #d8cfe7 !important;
+  border: 1.5px solid #E8D2CE !important;
   border-radius: 16px !important;
   background: #FFFBFA !important;
   overflow: hidden !important;
@@ -323,7 +323,7 @@ html body #app .package-picker .package-card-was,
 html body #app .package-picker .package-card-was s {
   font-size: 11px !important;
   line-height: 1.25 !important;
-  color: #988cab !important;
+  color: #B39A9E !important;
   font-weight: 600 !important;
 }
 html body #app .package-picker .package-card-price {
@@ -358,9 +358,9 @@ html body #app .package-picker .package-card-sub-item {
   margin-top: 0 !important;
 }
 html body #app .package-picker .package-card[data-tier="A"] :is(.package-card-name, .package-card-price) { color: #8a7a72 !important; }
-html body #app .package-picker .package-card[data-tier="B"] :is(.package-card-name, .package-card-price) { color: #784bc6 !important; }
+html body #app .package-picker .package-card[data-tier="B"] :is(.package-card-name, .package-card-price) { color: #d9708b !important; }
 html body #app .package-picker .package-card[data-tier="C"] :is(.package-card-name, .package-card-price) { color: #D99A00 !important; }
-html body #app .package-picker .package-card[data-tier="D"] :is(.package-card-name, .package-card-price) { color: #7955b7 !important; }
+html body #app .package-picker .package-card[data-tier="D"] :is(.package-card-name, .package-card-price) { color: #3AA39A !important; }
 html body #app .package-picker .package-card:is(.is-selected, :has(input:checked)) {
   color: inherit !important;
   outline: none !important;
@@ -370,19 +370,19 @@ html body #app .package-picker .package-card:is(.is-selected, :has(input:checked
   z-index: 1 !important;
 }
 html body #app .package-picker .package-card[data-tier="A"]:is(.is-selected, :has(input:checked)) { background: #F7F1E4 !important; }
-html body #app .package-picker .package-card[data-tier="B"]:is(.is-selected, :has(input:checked)) { background: #eee9f7 !important; }
+html body #app .package-picker .package-card[data-tier="B"]:is(.is-selected, :has(input:checked)) { background: #F8E8ED !important; }
 html body #app .package-picker .package-card[data-tier="C"]:is(.is-selected, :has(input:checked)) { background: #F8F0DF !important; }
-html body #app .package-picker .package-card[data-tier="D"]:is(.is-selected, :has(input:checked)) { background: #ebe7f3 !important; }
+html body #app .package-picker .package-card[data-tier="D"]:is(.is-selected, :has(input:checked)) { background: #E7F3EE !important; }
 html body #app .package-picker .package-card[data-tier="A"]:is(.is-selected, :has(input:checked)) :is(.package-card-name, .package-card-price) { color: #8a7a72 !important; }
-html body #app .package-picker .package-card[data-tier="B"]:is(.is-selected, :has(input:checked)) :is(.package-card-name, .package-card-price) { color: #784bc6 !important; }
+html body #app .package-picker .package-card[data-tier="B"]:is(.is-selected, :has(input:checked)) :is(.package-card-name, .package-card-price) { color: #d9708b !important; }
 html body #app .package-picker .package-card[data-tier="C"]:is(.is-selected, :has(input:checked)) :is(.package-card-name, .package-card-price) { color: #D99A00 !important; }
-html body #app .package-picker .package-card[data-tier="D"]:is(.is-selected, :has(input:checked)) :is(.package-card-name, .package-card-price) { color: #7955b7 !important; }
+html body #app .package-picker .package-card[data-tier="D"]:is(.is-selected, :has(input:checked)) :is(.package-card-name, .package-card-price) { color: #3AA39A !important; }
 html body #app .package-picker .package-card:is(.is-selected, :has(input:checked)) .package-card-subtitle,
 html body #app .package-picker .package-card:is(.is-selected, :has(input:checked)) .package-card-sub-item {
   color: #8A7578 !important;
 }
 html body #app .package-picker .package-card:is(.is-selected, :has(input:checked)) .package-card-subtitle::before {
-  background: #c8b9e3 !important;
+  background: #e5c8c3 !important;
 }
 html body #app .package-picker .package-card:is(.is-selected, :has(input:checked))::after {
   content: none !important;
