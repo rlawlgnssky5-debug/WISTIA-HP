@@ -1,0 +1,83 @@
+/* 2026-12-05 지훈: 민트 + 보송한 테두리(서리 질감) 디자인 — 올리브영 아누아 상세페이지 톤앤매너 시안 적용.
+   색 자체는 각 파일의 핑크를 민트로 바꿔 두었고, 이 파일은 질감(진한 민트 띠, 보송한 흰 카드, 목도리 물결, 금빛 필기체, 눈송이, 도장)만 더한다.
+   home-polish와 같은 레이어 안에 두어야 !important 규칙끼리 겨룰 수 있다 (레이어 밖 !important는 진다). */
+@font-face { font-family:'WistiaScript'; src:url(/assets/fonts/great-vibes-400.woff2) format('woff2'); font-display:swap; }
+@layer wistia-home-polish {
+  :root { --mf-c:#33bdb2; --mf-d:#139a90; --mf-dd:#0c7a72; --mf-l:#e1f7f5; --mf-l2:#f2fcfb; --mf-ink:#22302f; }
+
+  /* ── 보송한 흰 카드: 9칸 그림(테두리가 눈처럼 번짐 + 은은한 빛) ── */
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app :is(.ed-hero-essentials,.ed-hero-types,.ed-time-watch,.wistia-ba-layout,.solo-p4-panel,.ed-rev-card,.solo-faq-list) {
+    position:relative !important; isolation:isolate; background:transparent !important; border-color:transparent !important; box-shadow:none !important;
+  }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app :is(.ed-hero-essentials,.ed-hero-types,.ed-time-watch,.wistia-ba-layout,.solo-p4-panel,.ed-rev-card,.solo-faq-list)::before {
+    content:"" !important; position:absolute !important; inset:-40px !important; z-index:-1 !important; pointer-events:none;
+    border:75px solid transparent; border-image:url(/assets/img/frost/frame-white.webp) 150 fill / 75px / 0 stretch;
+    background:none !important; border-radius:0 !important; opacity:1 !important; transform:none !important;
+  }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app :is(.ed-time-watch,.wistia-ba-layout,.solo-p4-panel,.ed-rev-card)::before { border-image-source:url(/assets/img/frost/frame-mint.webp); }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-time-watch { padding:16px 0 !important; margin-left:12px !important; margin-right:12px !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-rev-card { padding-top:14px !important; padding-bottom:14px !important; }
+
+  /* ── 소개 + 가격: 진한 민트 띠, 고운 입자 ── */
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview {
+    position:relative !important; overflow:hidden; background:radial-gradient(120% 40% at 50% 0%, #33bdb2, #139a90 70%, #0c7a72) !important;
+    padding-bottom:40px !important;
+  }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview::after {
+    content:""; position:absolute; inset:0; z-index:0; pointer-events:none; opacity:.35; mix-blend-mode:soft-light; background:url(/assets/img/frost/noise.webp) repeat;
+  }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > * { position:relative; z-index:1; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > :is(.ed-hero-brand,h1,.ed-hero-lead),
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > :is(.ed-hero-brand,h1,.ed-hero-lead) * { color:#fff !important; -webkit-text-fill-color:#fff !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview .ed-hero-brand span { background:rgba(255,255,255,.18) !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview h1 { text-shadow:0 2px 12px rgba(0,0,0,.12); }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > .ed-hero-lead { opacity:.9; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-essentials { margin-top:18px !important; padding:16px 16px 12px !important; }
+  /* 소개 띠 오른쪽 눈송이 */
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > .ed-hero-essentials::after {
+    content:""; position:absolute; right:-44px; bottom:-34px; width:92px; height:92px; z-index:2; pointer-events:none; background:url(/assets/img/frost/snowflake.webp) center/contain no-repeat;
+  }
+
+  /* 목도리 물결 → 금빛 필기체 → 노란 상자 (가격 앞, 글자 칸은 mint-frost.js가 넣음) */
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-price-head { display:block; text-align:center; margin:-6px 0 18px; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-price-head .mf-gold {
+    display:block; margin:0; font:400 58px/1.05 'WistiaScript',cursive !important; letter-spacing:0;
+    background:linear-gradient(180deg,#fff8d9 10%,#f3d77a 55%,#d9b24c); -webkit-background-clip:text; background-clip:text; color:transparent !important; -webkit-text-fill-color:transparent !important;
+    filter:drop-shadow(0 2px 6px rgba(0,0,0,.18));
+  }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-price-head .mf-date { display:inline-block; margin-top:8px; padding:4px 12px; background:#fff3a6; color:#3b3220 !important; -webkit-text-fill-color:#3b3220 !important; font-size:13.5px !important; font-weight:700 !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > .ed-hero-actions { margin-top:22px !important; padding-top:0 !important; text-align:center; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > .ed-hero-actions::before {
+    content:""; display:block; height:100px; margin:0 -200px 10px; background:url(/assets/img/frost/wave.webp) center/100% 100% no-repeat; -webkit-mask-image:linear-gradient(#000 55%,transparent); mask-image:linear-gradient(#000 55%,transparent);
+  }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > .ed-hero-actions > .ed-hero-types { margin-top:26px !important; padding:4px !important; }
+
+  /* ── 첫 화면 도장 ── */
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-seal {
+    position:absolute; z-index:6; right:14px; top:14px; width:92px; height:92px; border-radius:50%; display:grid; place-content:center; text-align:center; line-height:1.1; pointer-events:none;
+    color:#0c7a72; -webkit-text-fill-color:#0c7a72; font-weight:900;
+    background:radial-gradient(circle at 35% 30%,#fff,rgb(190,240,235) 70%);
+    box-shadow:0 0 0 5px rgba(255,255,255,.85),0 0 0 8px rgba(190,240,235,.95),0 0 24px 8px rgba(190,240,235,.9);
+  }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-seal small { display:block; font-size:11px; font-weight:700; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-seal b { display:block; font-size:21px; letter-spacing:-.04em; }
+
+  /* ── 섹션 배경: 연한 민트 / 흰색 번갈아 ── */
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #reviews#reviews#reviews,
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app :is(#arcWorries#arcWorries#arcWorries,#arcRecording#arcRecording#arcRecording,#arcTuning#arcTuning#arcTuning,#arcRevision#arcRevision#arcRevision) { background:linear-gradient(180deg,#e1f7f5,#f2fcfb) !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app :is(#arcTime#arcTime#arcTime,#arcKey#arcKey#arcKey,#soloPoint04#soloPoint04#soloPoint04) { background:#fff !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-point-pill { background:linear-gradient(180deg,#33bdb2,#139a90) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; border:0 !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.4) !important; }
+
+  /* ── 자주 묻는 질문: 진한 민트 띠 + 눈송이 ── */
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcFaq#arcFaq#arcFaq#arcFaq#arcFaq { position:relative !important; overflow:hidden; background:radial-gradient(120% 50% at 50% 0%, #33bdb2, #139a90 70%, #0c7a72) !important; padding-bottom:44px !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcFaq#arcFaq#arcFaq::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.35; mix-blend-mode:soft-light; background:url(/assets/img/frost/noise.webp) repeat; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcFaq#arcFaq#arcFaq::before { content:""; position:absolute; right:-24px; top:18px; width:88px; height:88px; z-index:2; pointer-events:none; background:url(/assets/img/frost/snowflake.webp) center/contain no-repeat; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcFaq#arcFaq#arcFaq .solo-faq-heading,
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcFaq#arcFaq#arcFaq .solo-faq-heading * { color:#fff !important; -webkit-text-fill-color:#fff !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcFaq#arcFaq#arcFaq .solo-faq-list { padding:6px 14px !important; margin-top:8px !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcFaq#arcFaq#arcFaq .ar-faq-cta { position:relative; z-index:1; margin-top:30px !important; background:#fff !important; color:#0c7a72 !important; -webkit-text-fill-color:#0c7a72 !important; border:0 !important; box-shadow:0 10px 24px -12px rgba(0,0,0,.35) !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcFaq#arcFaq#arcFaq .ar-faq-cta * { color:#0c7a72 !important; -webkit-text-fill-color:#0c7a72 !important; }
+
+  /* 하단 고정 '문의양식 작성하기'도 민트 광택 버튼 */
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .home-dock-row>a { background:linear-gradient(180deg,#33bdb2,#139a90) !important; border-color:transparent !important; color:#fff !important; -webkit-text-fill-color:#fff !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 18px -10px #0c7a72 !important; }
+}

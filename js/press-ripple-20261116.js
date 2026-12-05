@@ -28,7 +28,7 @@
     if (!layer) { layer = document.createElement('span'); layer.className = 'wpr-layer'; layer.setAttribute('aria-hidden', 'true'); el.appendChild(layer); }
     var r = el.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2, dot = document.createElement('span');
     dot.className = 'wpr-dot';
-    dot.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + ((x == null ? r.width / 2 : x - r.left) - s / 2) + 'px;top:' + ((y == null ? r.height / 2 : y - r.top) - s / 2) + 'px;background:' + (isDark(el) ? 'rgba(255,255,255,.32)' : 'rgba(226,103,127,.2)');
+    dot.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + ((x == null ? r.width / 2 : x - r.left) - s / 2) + 'px;top:' + ((y == null ? r.height / 2 : y - r.top) - s / 2) + 'px;background:' + (isDark(el) ? 'rgba(255,255,255,.32)' : 'rgba(16,240,218,.2)');
     layer.appendChild(dot);
     setTimeout(function () { dot.remove(); }, 600);
   }
