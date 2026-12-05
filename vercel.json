@@ -9,6 +9,9 @@
     { "source": "/detail/duo", "destination": "/", "permanent": true },
     { "source": "/detail/duo/", "destination": "/", "permanent": true },
     { "source": "/detail/duo.html", "destination": "/", "permanent": true },
+    { "source": "/detail/proposal", "destination": "/proposal", "permanent": true },
+    { "source": "/detail/proposal/", "destination": "/proposal", "permanent": true },
+    { "source": "/detail/proposal.html", "destination": "/proposal", "permanent": true },
     { "source": "/find/service", "destination": "/", "permanent": true },
     { "source": "/find/service/", "destination": "/", "permanent": true },
     { "source": "/find/service.html", "destination": "/", "permanent": true }

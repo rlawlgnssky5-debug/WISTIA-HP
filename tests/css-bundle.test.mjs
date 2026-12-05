@@ -55,7 +55,7 @@ test('regeneration, grouping, absolute paths, exclusions and failure before writ
   try {
     put('scripts/build-css-bundle.mjs', read('scripts/build-css-bundle.mjs'))
     put('scripts/mobile-canvas-css.mjs', read('scripts/mobile-canvas-css.mjs'))
-    for (const file of ['scripts/package-content.mjs', 'js/package-pricing.js', 'js/seo-meta.js']) put(file, read(file))
+    for (const file of ['scripts/package-content.mjs', 'scripts/seo-pages.mjs', 'js/package-pricing.js', 'js/seo-meta.js']) put(file, read(file))
     put('css/a.css', '@charset "UTF-8";\na{background:url(../image.png)}')
     put('css/b.css', '@charset "utf-8";\nb{}\n')
     const links = '<link rel="stylesheet" href="/css/a.css?v=1">\n  <script defer src="app.js"></script>\n  <link rel="stylesheet" href="/css/b.css?v=2">'
@@ -98,7 +98,7 @@ test('prerender expands the template sources and generates bundled route pages',
   const put = (file, text) => { const path = resolve(dir, file); mkdirSync(resolve(path, '..'), { recursive: true }); writeFileSync(path, text) }
   try {
     const manifest = JSON.parse(read('css/bundles.json'))
-    for (const file of ['scripts/prerender.mjs', 'scripts/build-css-bundle.mjs', 'scripts/mobile-canvas-css.mjs', 'scripts/package-content.mjs', 'js/package-pricing.js', 'js/seo-meta.js', 'index.html', 'css/bundles.json', ...Object.keys(manifest.bundles)]) put(file, read(file))
+    for (const file of ['scripts/prerender.mjs', 'scripts/build-css-bundle.mjs', 'scripts/mobile-canvas-css.mjs', 'scripts/package-content.mjs', 'scripts/seo-pages.mjs', 'js/package-pricing.js', 'js/seo-meta.js', 'index.html', 'css/bundles.json', ...Object.keys(manifest.bundles)]) put(file, read(file))
     for (const entry of Object.values(manifest.bundles)) for (const href of entry.sources) {
       const path = href.replace(/^\//, '').split('?')[0]
       put(path, read(path))

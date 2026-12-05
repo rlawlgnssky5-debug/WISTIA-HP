@@ -34,7 +34,7 @@ export function normalizePath(input) {
 const RETIRED_PATHS = new Set([
   '/film', '/film/extra', '/privacy', '/privacy/rights', '/song', '/before-after',
   '/ar/self', '/ar/friend', '/info/about', '/info/process', '/detail/wedding',
-  '/detail/proposal', '/detail/solo-film', '/detail/duet-film', '/event/wedding',
+  '/detail/solo-film', '/detail/duet-film', '/event/wedding',
   '/event/proposal', '/event/solo-film', '/event/duet-film', '/choose/wedding',
   '/choose/solo-film', '/find', '/find/role', '/find/people', '/section/homeServices',
   '/section/homeCases', '/section/homeLocation', '/section/homeProcess',
@@ -44,14 +44,14 @@ const RETIRED_PATHS = new Set([
 function isStaticAsset(path) {
   if (path.split('/').some(part => part.startsWith('.'))) return true
   if (/^\/(?:assets|css|js|api|tests|lib)(?:\/|$)/.test(path)) return true
-  if (path === '/robots.txt' || path === '/sitemap.xml' || path === '/favicon.ico' || path === '/wistia-config.json' || path === '/4b00b68f4bc3ad46fe8137c51fbcf8b3.txt') return true
+  if (path === '/robots.txt' || path === '/sitemap.xml' || path === '/rss.xml' || path === '/favicon.ico' || path === '/wistia-config.json' || path === '/4b00b68f4bc3ad46fe8137c51fbcf8b3.txt') return true
   return false
 }
 
 function isUnpublishedFile(path) {
   if (/\.(?:zip|md)$/i.test(path)) return true
   if (path.startsWith('/Claude outputs/') || path.startsWith('/tmp/')) return true
-  if (/^\/[^/]+\.[^/]+$/.test(path) && !['/robots.txt', '/sitemap.xml', '/favicon.ico', '/wistia-config.json', '/index.html', '/contact.html', '/events.html', '/proposal.html', '/4b00b68f4bc3ad46fe8137c51fbcf8b3.txt'].includes(path)) return true
+  if (/^\/[^/]+\.[^/]+$/.test(path) && !['/robots.txt', '/sitemap.xml', '/rss.xml', '/favicon.ico', '/wistia-config.json', '/index.html', '/contact.html', '/events.html', '/proposal.html', '/4b00b68f4bc3ad46fe8137c51fbcf8b3.txt'].includes(path)) return true
   return false
 }
 

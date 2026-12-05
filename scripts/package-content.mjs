@@ -1,4 +1,5 @@
 import {createRequire} from 'node:module'
+import {applySeo} from './seo-pages.mjs'
 const require=createRequire(import.meta.url)
 const pricing=require('../js/package-pricing.js')
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -16,7 +17,7 @@ function seoFallback(){
   '<p>부천시청역 1번 출구 도보 약 300m · 경기도 부천시 석천로170번길 19, 부광프라자 2층</p>',
   '<h2>녹음 2시간 + 보컬 튜닝 + 전문 믹싱 + 마스터링</h2>',
   '<section><h2>기본 구성</h2><ul>'+included.map(([label,price])=>'<li>'+esc(label)+' '+pricing.money(price)+'</li>').join('')+'<li>정가 '+pricing.money(list)+'</li></ul></section>',
-  '<section><h2>옵션</h2><ul><li>인원 추가 (듀엣곡) +40,000원</li><li>녹음 1시간 추가 +60,000원</li></ul></section>',
+  '<section><h2>옵션</h2><ul><li>인원 추가 (듀엣곡) +40,000원</li></ul></section>',
   '<section><h2>할인</h2><ul><li>첫 이용 20,000원 할인</li><li>이번 달 최저가 보상 이벤트 40,000원 할인</li><li>1개월 일찍 예약 10,000원 · 2개월 일찍 예약 20,000원 할인</li><li>첫 이용 기준 '+pricing.money(start)+'</li></ul></section>'
  ].join('')
 }
@@ -29,7 +30,7 @@ function recordingServices(){
   '@id':origin+'/#service-recording',
   name:'위스티아 축가 AR 사전 녹음 · 올인원 패키지 (녹음 2시간 + 보컬 튜닝 + 전문 믹싱 + 마스터링)',
   serviceType:'축가 AR 사전 녹음',
-  description:'1곡 · 녹음 2시간 · 보컬 튜닝·전문 믹싱·마스터링 포함 · 정가 240,000원 · 인원 추가 +40,000원 · 녹음 1시간 추가 +60,000원 · 1:1 디렉팅 · 전달 : 녹음일 기준 7일 이내',
+  description:'1곡 · 녹음 2시간 · 보컬 튜닝·전문 믹싱·마스터링 포함 · 정가 240,000원 · 인원 추가 +40,000원 · 1:1 디렉팅 · 전달 : 녹음일 기준 7일 이내',
   url,
   provider:{'@id':origin+'/#studio'},
   areaServed,
@@ -82,5 +83,6 @@ export function updatePackageHtml(html,file){
  if(!/\bid=["']app["']/.test(html))return html
  html=html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,(_,start,body,end)=>start+'\n'+updateJsonLd(body)+'\n'+end)
  html=html.replace(/(<div class="seo-fallback" data-seo-fallback[^>]*>)[\s\S]*?(<\/div><\/main>)/,(_,start,end)=>start+seoFallback()+end)
- return html
+ // 2026-12-06: 페이지별 SEO(제목·설명·키워드·JSON-LD·숨김 블록)는 seo-pages.mjs가 마지막에 덮어쓴다
+ return applySeo(html,file)
 }

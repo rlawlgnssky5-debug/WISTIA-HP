@@ -1175,7 +1175,7 @@ function soloChatFaq(){
  return '<section class="arc-section arc-faq solo-faq solo-shot solo-shot-narrow solo-faq-live" id="arcFaq" data-svg-title="off"><div class="solo-faq-html"><header class="solo-faq-heading"><h2>자주 묻는 질문을<br><strong>확인해 보세요</strong></h2></header><div class="solo-faq-list">'+questions.map(([q,a],index)=>'<details'+(index===0?' open':'')+'><summary><span>Q'+(index+1)+'. '+q+'</span><i aria-hidden="true"></i></summary><div class="solo-faq-answer">'+a.split('<br>').map(line=>'<p>'+line+'</p>').join('')+'</div></details>').join('')+'</div><a class="pp-cta ar-faq-cta" href="'+window.WistiaRecording.inquiryHref(window.WistiaRecording.selection(new URLSearchParams(location.search),false)).replace(/&/g,'&amp;')+'">문의양식 작성하기</a></div></section>'
 }
 function soloNoticeAndMap(){
- return '<section class="arc-section arc-notices solo-notice">'+detailPosterImage('assets/detail/notice-c.webp?v=20261105-notice-7d-1','예약 전에 확인하세요. 납기는 녹음일 기준 7일 이내, 빠른 작업은 요청 시 3일 이내 추가 3만원',860,1088)+'</section>'+
+ return '<section class="arc-section arc-notices solo-notice">'+detailPosterImage('assets/detail/notice-c.webp?v=20261105-notice-7d-1','예약 전에 확인하세요. 납기는 녹음일 기준 7일 이내',860,1088)+'</section>'+
   soloMapSection()
 }
 // 2026-11-19 지훈: 오시는 길은 홈과 오시는 길 페이지가 같은 모양(지도 → 지하철·도보·스튜디오·주차 → 네이버·카카오 → 운영 안내)
@@ -1352,7 +1352,7 @@ function optionExplainSection(){
  }).join('')
  return '<section class="option-explain" aria-labelledby="optionExplainTitle" data-svg-title="off"><h2 id="optionExplainTitle">옵션 설명!</h2><div class="ox-steps">'+items+'</div></section>'
 }
-function packageNotices(){return '<section data-svg-title="off" class="package-notices"><h2>예약 전에 확인하세요</h2><ul><li><strong>음원 전달</strong><span>녹음일 기준 7일 이내 전달</span></li><li><strong>녹음 시간</strong><span>2시간 기본 · 1시간 추가 +60,000원</span></li></ul></section>'}
+function packageNotices(){return '<section data-svg-title="off" class="package-notices"><h2>예약 전에 확인하세요</h2><ul><li><strong>음원 전달</strong><span>녹음일 기준 7일 이내 전달</span></li><li><strong>녹음 시간</strong><span>2시간 기본</span></li></ul></section>'}
 // Keep the home controls styled when client-side navigation starts on another page.
 function ensureHomeControlStyles(){
  if(document.getElementById('wistia-home-control-styles'))return
@@ -2033,11 +2033,11 @@ function initMetaEngagementTracking(pagePath,pricePage){
  return ()=>{window.removeEventListener("scroll",onScroll);timers.forEach(timer=>window.clearTimeout(timer))}
 }
 const SEO_HOME=window.WISTIA_SEO.home,SEO_DETAIL=window.WISTIA_SEO.detail,SEO_EVENT=window.WISTIA_SEO.event;
-const HOME_PAGE_META={title:"부천·인천 축가 AR · 축가 녹음 · 셀프 축가 | 위스티아",description:"부천·인천 축가 AR 녹음 스튜디오 위스티아 · 셀프 축가를 위한 축가 AR(AR 축가) 사전 녹음, 한 마디씩 1:1 맞춤 디렉팅과 자연스러운 보컬 보정, 30·50·70·100% 모든 비율 제공 · 부천시청역 1번 출구 도보 약 300m (인천·시흥·김포 인근)"}
-const EVENT_SOLO_TITLE="축가 AR 예약 문의 · 축가 녹음 가격 확인 | 부천 위스티아"
+const HOME_PAGE_META=SEO_HOME
+const EVENT_SOLO_TITLE=SEO_EVENT.title
 const LIVE_ROUTES=new Set(["/","/event/solo","/event/duo","/contact","/events","/proposal","/info/faq","/info/location"])
 function isLiveRoute(path){const clean=String(path||"/").split("?")[0].split("#")[0].replace(/\/$/,"")||"/";return LIVE_ROUTES.has(clean)}
-const ROUTE_META={"/proposal": ["프로포즈 · 답프로포즈 노래 필름 | 부천 위스티아", "직접 부른 노래와 우리의 추억으로 완성하는 프로포즈 필름 · 녹음 1시간 + 촬영 1시간 · 튜닝·믹싱·마스터링·필름 편집 포함 · 축가용 AR 버전 제공 · 부천 위스티아"],"/": ["부천·인천 축가 AR · 축가 녹음 · 셀프 축가 | 위스티아", "부천·인천 축가 AR 녹음 스튜디오 위스티아 · 셀프 축가를 위한 축가 AR(AR 축가) 사전 녹음, 한 마디씩 1:1 맞춤 디렉팅과 자연스러운 보컬 보정, 30·50·70·100% 모든 비율 제공 · 부천시청역 1번 출구 도보 약 300m (인천·시흥·김포 인근)"], "/event/solo": ["축가 AR 예약 문의 · 축가 녹음 가격 확인 | 부천 위스티아", "부천·인천 셀프 축가 AR 사전 녹음 예약 문의 · 녹음 날짜와 시작 시간을 고르면 예상 금액과 문의 내용을 카카오톡으로 바로 보낼 수 있어요 · 녹음 2시간 + 튜닝·믹싱·마스터링 포함 · 정가 240,000원"], "/event/duo": ["듀엣 축가 AR 녹음 문의 · 2인 축가 사전 녹음 | 부천 위스티아", "두 사람이 함께 부르는 2인·1곡 듀엣 셀프 축가 AR 사전 녹음 문의 · 녹음 날짜와 시작 시간을 고르면 예상 금액과 문의 내용을 카카오톡으로 보낼 수 있어요 · 부천·인천 축가 AR 녹음 위스티아"], "/contact": ["축가 AR 녹음 문의 양식 | 부천·인천 위스티아", "축가 AR 녹음 문의 · 녹음 날짜와 시작 시간을 고르면 예상 금액과 문의 내용을 카카오톡으로 바로 보낼 수 있어요"], "/events": ["축가 AR 녹음 할인 · 후기 페이백 이벤트 | 부천 위스티아", "위스티아 축가 AR 녹음 할인 이벤트와 후기 페이백 · 본식에서 가로로 찍은 축가 완곡 풀영상을 보내주시면 30,000원 페이백 · 확인 후 카카오톡으로 환급을 안내해 드려요"], "/info/faq": ["축가 AR 본식 사용법 · 축가 녹음 자주 묻는 질문 | 부천 위스티아", "부천·인천 축가 AR 녹음 스튜디오 위스티아 FAQ · 곡 선택과 녹음 준비부터 축가 AR 본식 사용, 보컬 비율, 완성 음원 전달과 수정, 스튜디오 위치·주차까지 확인해 보세요"], "/info/location": ["오시는 길 · 부천시청역 1번 출구 축가 AR 녹음 스튜디오 | 위스티아", "위스티아는 경기도 부천시 석천로170번길 19, 부광프라자 2층에 있어요 · 부천시청역 1번 출구에서 도보 약 300m, 바로 옆 공영주차장(유료) 이용 가능 · 인천·시흥·김포 인근 축가 AR 녹음"]}
+const ROUTE_META=Object.fromEntries(Object.entries(window.WISTIA_SEO.routes||{}).map(([path,m])=>[path,[m.title,m.description]]))
 function setPageMeta({title,description,image,robots=""}){
  {const fixed=ROUTE_META[location.pathname.replace(/\/$/,"")||"/"];if(fixed){title=fixed[0];description=fixed[1]}}
  document.title=title;
@@ -2228,7 +2228,7 @@ function route({preserveScroll=false,reuseEventForm=false,scrollAnchor=""}={}){
  const fallbackTitle=eventsPage?"이벤트 | WISTIA":info?INFO_PAGES[key].title.replace("\n"," ")+" | WISTIA":type==="before-after"?"보컬 보정 전후 비교 | WISTIA":(PRODUCTS[key]?.title||"축가 녹음 및 영상")+" | WISTIA";
  const path=routePath();
  const orphan=window.WISTIA_SEO.noindex?.[path];
- const recognized=home||validDetail||Boolean(event)||eventsPage||Boolean(info)||type==="contact";
+ const recognized=home||validDetail||Boolean(event)||eventsPage||Boolean(info)||type==="contact"||type==="proposal";
  const noindex=Boolean(orphan)||!recognized;
  const pageMeta=orphan||(path==="/"?HOME_PAGE_META:detail&&SEO_DETAIL[key]?SEO_DETAIL[key]:path==="/event/solo"?{...SEO_EVENT,title:EVENT_SOLO_TITLE}:event?SEO_EVENT:info&&key==="location"?window.WISTIA_SEO?.location||{title:fallbackTitle,description:INFO_PAGES.location.description}:{title:fallbackTitle,description:SEO_HOME.description});
  setPageMeta({...pageMeta,robots:noindex?"noindex, follow":""});
