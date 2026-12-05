@@ -21,16 +21,16 @@
     }
     var gallery = document.querySelector('.ed-hero-gallery')
     var isProposal = location.pathname.indexOf('/proposal') === 0 || !!document.querySelector('.ed-hero-overview')?.closest('[class*="proposal"]')
-    // 2026-12-06 고침: 프로포즈 첫 화면에는 '축가' 포스터 글씨를 넣지 않는다(그 페이지 사진 글씨를 가림)
-    var posterBox = isProposal ? null : document.querySelector('.mobile-ar-solo:not(.mobile-story-film):not(.pp-scope) .ed-hero-gallery .mas-gallery-viewport')
+    var posterBox = document.querySelector('.mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mas-gallery-viewport')
     if (posterBox && !posterBox.querySelector('.mf-poster')) {
       // 2026-12-05 지훈 포스터 시안 가: 셀프 축가 첫 화면은 도장 대신 사진 위 글씨
-      var deal = rec && rec.dealData ? rec.dealData(false, false).best : 0
+      var deal = rec && rec.dealData ? rec.dealData(isProposal, false).best : 0
       var dealText = deal > 0 ? ((pk && pk.visitPerk && pk.visitPerk() ? '12·1월 ' : '') + '최대 ' + Math.round(deal / 10000) + '만원 할인') : ''
       var poster = document.createElement('div')
       poster.className = 'mf-poster'
       poster.setAttribute('aria-hidden', 'true')
-      poster.innerHTML = '<i>Wedding Song</i><b>내 목소리로 부르는 축가</b>' + (dealText ? '<em>' + dealText + '</em>' : '')
+      // 2026-12-06 지훈: 프로포즈는 'Proposal Song · 내 목소리로 전하는 고백'
+      poster.innerHTML = (isProposal ? '<i>Proposal Song</i><b>내 목소리로 전하는 고백</b>' : '<i>Wedding Song</i><b>내 목소리로 부르는 축가</b>') + (dealText ? '<em>' + dealText + '</em>' : '')
       if (getComputedStyle(posterBox).position === 'static') posterBox.style.position = 'relative'
       posterBox.appendChild(poster)
     }
