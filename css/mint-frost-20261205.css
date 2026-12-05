@@ -128,3 +128,7 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-tabs button[aria-selected="true"] { background:#fff !important; border-color:#fff !important; color:#8f3550 !important; -webkit-text-fill-color:#8f3550 !important; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-tabs button:focus-visible { outline:3px solid #f6c9d5; outline-offset:2px; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-panel[hidden] { display:none !important; }
+
+/* 2026-12-06 지훈 글자 크기 5안(가장 작게): 후기 카드 본문 11.5 흐린 회색, 아래 줄 10.5 */
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-card p { font-size:11.5px !important; line-height:1.6 !important; color:#8a7f82 !important; -webkit-text-fill-color:#8a7f82 !important; }
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-card footer, html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-card footer span { font-size:10.5px !important; }
