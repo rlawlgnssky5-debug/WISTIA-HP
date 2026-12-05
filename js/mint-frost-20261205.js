@@ -56,3 +56,53 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start)
   else start()
 })()
+
+/* 2026-12-06 지훈: 후기 카드나 '후기 전체 보기'를 누르면 팝업으로 후기 전체 글을 띄운다. 팝업 안에서 스크롤, 닫기 버튼은 크게.
+   글은 review-sources.js(카톡 원문 그대로), 원본 캡처가 있는 후기는 아래에 캡처도 같이 보여 준다. */
+;(function () {
+  'use strict'
+  var dialog, list, lastFocus
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
+  function item(r) {
+    var body = esc(r.body), title = esc(r.title)
+    if (title && body.indexOf(title) >= 0) body = body.replace(title, '<mark>' + title + '</mark>')
+    return '<article class="mf-rvp-item"><h3>' + title + '</h3><p>' + body + '</p>' +
+      (r.src ? '<img src="/' + esc(String(r.src).replace(/^\//, '')) + '" alt="카카오톡 후기 원본" loading="lazy">' : '') +
+      '<footer>카카오톡 후기 · ' + esc(r.name || '고객님') + '</footer></article>'
+  }
+  function build() {
+    dialog = document.createElement('dialog')
+    dialog.className = 'mf-rvp'
+    dialog.setAttribute('aria-label', '후기 전체 보기')
+    dialog.innerHTML = '<div class="mf-rvp-head"><p class="mf-rvp-en">Real review</p><p class="mf-rvp-title">직접 불러 본 분들의 <b>리얼 후기</b></p>' +
+      '<button type="button" class="mf-rvp-x" data-mf-rvp-close aria-label="닫기">✕</button></div><div class="mf-rvp-list"></div>' +
+      '<div class="mf-rvp-foot"><button type="button" class="mf-rvp-close" data-mf-rvp-close>닫기</button></div>'
+    list = dialog.querySelector('.mf-rvp-list')
+    dialog.addEventListener('click', function (e) { if (e.target === dialog || e.target.closest('[data-mf-rvp-close]')) dialog.close() })
+    dialog.addEventListener('close', function () { document.documentElement.classList.remove('mf-rvp-lock'); if (lastFocus) lastFocus.focus() })
+    document.body.appendChild(dialog)
+  }
+  function open(startIndex, all) {
+    var src = window.WistiaReviewSources || []
+    if (!src.length) return
+    if (!dialog) build()
+    var picks = all ? src.map(function (r, i) { return i }) : [startIndex]
+    if (all) picks.sort(function (a, b) { return a === startIndex ? -1 : b === startIndex ? 1 : 0 })
+    list.innerHTML = picks.map(function (i) { return src[i] ? item(src[i]) : '' }).join('')
+    lastFocus = document.activeElement
+    document.documentElement.classList.add('mf-rvp-lock')
+    dialog.showModal()
+    list.scrollTop = 0
+  }
+  function from(e) {
+    var all = e.target.closest('[data-mf-review-all]')
+    if (all) { open(-1, true); return true }
+    var card = e.target.closest('.mf-rv-card[data-review-slide-index]')
+    if (card) { open(Number(card.getAttribute('data-review-slide-index')), false); return true }
+    return false
+  }
+  document.addEventListener('click', from)
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.mf-rv-card[data-review-slide-index]')) { e.preventDefault(); from(e) }
+  })
+})()

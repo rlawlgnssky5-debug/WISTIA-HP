@@ -2159,37 +2159,6 @@ function initSoloPoint04(){
  stop?.addEventListener('click',()=>{const request=++selection;root.querySelector('.solo-p4-tip')?.remove();if(audio.paused){buttons.forEach(item=>item.classList.toggle('is-playing',item.classList.contains('is-on')));if(error)error.hidden=true;window.wistiaClaimPlayback?.(audio);const pending=audio.play();if(pending)pending.catch(reason=>{if(request!==selection||reason?.name==='AbortError')return;onState();if(error)error.hidden=false;if(state)state.textContent='재생 오류'})}else{audio.pause();setTimeline(0);onTime();buttons.forEach(button=>button.classList.remove('is-playing'))}})
  soloPoint04Cleanup=()=>{selection++;pendingTime=null;adjust?.removeEventListener('input',onAdjust);adjust?.removeEventListener('keydown',onAdjustKey);audio.pause();audio.removeAttribute('src');audio.load();audio.removeEventListener('timeupdate',onTime);audio.removeEventListener('loadedmetadata',onMeta);audio.removeEventListener('ended',onEnded);audio.removeEventListener('play',onState);audio.removeEventListener('pause',onState)}
 }
-function initSoloReviewLightbox(){
- const root=document.querySelector('[data-solo-reviews]');if(!root)return
- const dialog=root.querySelector('dialog');if(!dialog)return
- let image,highlight
- const prepareCapture=()=>{
-  const capture=document.createElement('figure')
-  capture.className='solo-review-capture'
-  dialog.setAttribute('aria-label','카카오톡 후기 원본')
-  image=document.createElement('img');highlight=document.createElement('span')
-  image.alt='위스티아 카카오톡 후기 원본'
-  highlight.className='solo-review-highlight'
-  highlight.setAttribute('aria-hidden','true')
-  capture.append(image,highlight)
-  dialog.append(capture)
-  initSoloDialog(dialog)
- }
- root.addEventListener('click',event=>{
-  const button=event.target.closest('[data-review-full]');if(!button)return
-  if(!image)prepareCapture()
-  const item=WistiaReviewSources[Number(button.closest('[data-review-slide-index]').dataset.reviewSlideIndex)]
-  image.alt=item?.body||'카카오톡 후기 원문'
-  image.src=button.dataset.reviewFull
-  highlight.hidden=!item?.highlight
-  if(item?.highlight){
-   const [left,top,width,height]=item.highlight
-   Object.assign(highlight.style,{left:left+'%',top:top+'%',width:width+'%',height:height+'%'})
-  }
-  dialog.showModal()
-  dialog.scrollTop=0
- })
-}
 function initSoloMapZoom(){
  const root=document.querySelector('[data-solo-map]');if(!root)return
  const dialog=root.querySelector('dialog');if(!dialog)return
@@ -2248,7 +2217,6 @@ function route({preserveScroll=false,reuseEventForm=false,scrollAnchor=""}={}){
  arCdRatioInstance=window.initArCdRatio?.()||null
  initSoloPoint04()
  initCompactKakao()
- initSoloReviewLightbox()
  initSoloMapZoom()
  beforeAfterInstance=window.initWistiaBeforeAfter?.()||null
  homeHighlightInstance=window.initWistiaHomeHighlight?.()||null
