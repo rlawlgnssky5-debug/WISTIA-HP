@@ -69,11 +69,11 @@
         compTakes() +
         '</div></section>'
     },
-    // 2026-12-03 지훈: 셀프 축가 POINT 01 — 녹음 시간 2시간(스톱워치 시안 5), 후킹 문구 5번. 기존 POINT는 하나씩 뒤로
+    // 2026-12-06 지훈: 녹음 시간 칸 = 짙은 자주 바탕 + 큰 숫자 120분(시안 A)
     time(point = 'POINT 01') {
-      return '<section class="arc-point ed-section ed-time" id="arcTime" data-svg-title="off">' + this.head(point, '급하게 부른 축가는', '다시 못 고쳐요') +
-        '<div class="ed-time-watch" role="img" aria-label="기본 녹음 시간 2시간"><svg viewBox="0 0 220 230" aria-hidden="true"><rect x="96" y="6" width="28" height="16" rx="4" fill="#d9708b"/><circle cx="110" cy="128" r="92" fill="#fff" stroke="#fdecf1" stroke-width="8"/><circle cx="110" cy="128" r="92" fill="none" stroke="#d9708b" stroke-width="8" stroke-linecap="round"/><text x="110" y="138" text-anchor="middle" font-size="36" font-weight="900" fill="#b14a66">2:00:00</text><text x="110" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#8f777e">기본 녹음 시간</text></svg></div>' +
-        '<p class="ed-time-cap">그래서 위스티아는 <b>기본 2시간</b> 드려요.<br>결혼식은 한 번뿐이니까요.</p></section>'
+      return '<section class="arc-point ed-section ed-time mf-time" id="arcTime" data-svg-title="off">' + this.head(point, '노래 한 곡에', '120분을 드려요') +
+        '<p class="mf-time-big" role="img" aria-label="기본 녹음 시간 120분">120<small>분</small></p>' +
+        '<p class="mf-time-cap">어려운 구간은 <b>마음에 들 때까지</b> 다시 불러요<br>시간에 쫓기지 않아도 괜찮아요</p></section>'
     },
     recording() {
       return this.worries() + this.time() + this.takes('POINT 02')

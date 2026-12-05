@@ -645,12 +645,6 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 
 /* 2026-12-03 지훈: POINT 01 녹음 시간 2시간 — 스톱워치 */
 @layer wistia-home-polish {
-  html body #app#app#app .ed-time { text-align:center !important; }
-  html body #app#app#app .ed-time .ed-time-watch { display:flex !important; justify-content:center; margin:22px 0 0 !important; }
-  html body #app#app#app .ed-time .ed-time-watch svg { display:block !important; width:200px !important; height:210px !important; max-width:none !important; }
-  html body #app#app#app .ed-time .ed-time-watch text { font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif; }
-  html body #app#app#app .ed-time .ed-time-cap { margin:18px 0 0 !important; font-size:15px !important; line-height:1.6 !important; color:#5c474d !important; -webkit-text-fill-color:#5c474d !important; }
-  html body #app#app#app .ed-time .ed-time-cap b { color:#8f3550 !important; -webkit-text-fill-color:#8f3550 !important; font-weight:800 !important; }
 }
 
 /* 2026-12-03 지훈: ① 팝업이 짧은 폰에서 잘림 → 화면 높이 안에 맞추고 넘치면 안에서 스크롤, 낮은 화면은 동그라미·간격 줄임

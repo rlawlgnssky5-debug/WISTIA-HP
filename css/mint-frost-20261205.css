@@ -58,7 +58,7 @@
   /* ── 섹션 배경: 연한 민트 / 흰색 번갈아 ── */
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #reviews#reviews#reviews,
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app :is(#arcWorries#arcWorries#arcWorries,#arcRecording#arcRecording#arcRecording,#arcTuning#arcTuning#arcTuning,#arcRevision#arcRevision#arcRevision) { background:linear-gradient(180deg,#fdecf1,#fff5f8) !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app :is(#arcTime#arcTime#arcTime,#arcKey#arcKey#arcKey,#soloPoint04#soloPoint04#soloPoint04) { background:#fff !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app :is(#arcKey#arcKey#arcKey,#soloPoint04#soloPoint04#soloPoint04) { background:#fff !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-point-pill { background:linear-gradient(180deg,#d9708b,#b14a66) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; border:0 !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.4) !important; }
 
 
@@ -185,4 +185,15 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 @layer wistia-home-polish {
 /* 2026-12-06 지훈: 고민 칸 01 알약 */
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcWorries#arcWorries#arcWorries.mf-worry .mf-worry-pill { display:inline-block !important; margin:0 0 12px !important; }
+}
+@layer wistia-home-polish {
+/* 2026-12-06 지훈: 녹음 시간 칸 시안 A + 색 '다'(연한 블러시 + 로즈 숫자) */
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcTime#arcTime#arcTime.mf-time { background:#fdf0f3 !important; padding:52px 24px 56px !important; text-align:center !important; }
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcTime#arcTime#arcTime.mf-time .ed-heading h2, html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcTime#arcTime#arcTime.mf-time .ed-heading h2 span { color:#2b2326 !important; -webkit-text-fill-color:#2b2326 !important; }
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcTime#arcTime#arcTime.mf-time .ed-heading h2 .ed-title { color:#b14a66 !important; -webkit-text-fill-color:#b14a66 !important; }
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcTime#arcTime#arcTime.mf-time .ed-point-pill { background:#b14a66 !important; color:#fff !important; -webkit-text-fill-color:#fff !important; box-shadow:none !important; }
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcTime#arcTime#arcTime.mf-time .mf-time-big { margin:22px 0 0 !important; font:800 112px/1 'Noto Sans KR',sans-serif !important; letter-spacing:-.04em !important; background:linear-gradient(180deg,#d9708b,#8f3550) !important; -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important; -webkit-text-fill-color:transparent !important; }
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcTime#arcTime#arcTime.mf-time .mf-time-big small { font-size:28px !important; -webkit-text-fill-color:#8f3550 !important; color:#8f3550 !important; }
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcTime#arcTime#arcTime.mf-time .mf-time-cap { margin:14px 0 0 !important; font-size:14.5px !important; line-height:1.7 !important; color:#6b5a60 !important; -webkit-text-fill-color:#6b5a60 !important; }
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcTime#arcTime#arcTime.mf-time .mf-time-cap b { color:#8f3550 !important; -webkit-text-fill-color:#8f3550 !important; }
 }
