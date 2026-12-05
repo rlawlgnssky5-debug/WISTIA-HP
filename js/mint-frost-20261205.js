@@ -60,6 +60,17 @@
     var scope = worry.closest('.mobile-ar-solo') || document
     var pills = Array.prototype.slice.call(scope.querySelectorAll('.ed-point-pill'))
     var start = pills.indexOf(worry.querySelector('.ed-point-pill'))
+    // 2026-12-06 지훈: 붙어 있는 칸 배경이 비슷해 경계가 안 보임 → 고민 칸부터 흰색/분홍을 번갈아(칸 사이 배경 겹침 없게)
+    var secs = Array.prototype.slice.call(scope.querySelectorAll('section[id]')).filter(function (el) { return el.parentElement === worry.parentElement || el.closest('.mobile-ar-solo') === scope })
+    var after = false, tone = 0
+    secs.forEach(function (el) {
+      if (el === worry) after = true
+      if (!after || el.offsetHeight < 40) return
+      var t = el.id === 'wistiaBeforeAfter' ? (tone + 1) % 2 : tone % 2
+      var bg = t === 0 ? '#ffffff' : '#fbe7ed'
+      if (el.style.getPropertyValue('background') !== bg) el.style.setProperty('background', bg, 'important')
+      if (el.id !== 'wistiaBeforeAfter') tone++
+    })
     pills.slice(start).forEach(function (el, i) {
       var n = String(i + 1).padStart(2, '0')
       if (el.textContent !== n) el.textContent = n

@@ -209,3 +209,7 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcRecording#arcRecording .mf-comic-ft b { font:600 15px 'Noto Serif KR',serif !important; letter-spacing:.2em; color:#fff !important; -webkit-text-fill-color:#fff !important; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcRecording#arcRecording .mf-comic-ft span { font:400 20px 'WistiaPen',cursive !important; color:#f3b6c5 !important; -webkit-text-fill-color:#f3b6c5 !important; }
 }
+@layer wistia-home-polish {
+/* 2026-12-06 지훈: 셀프 축가 '한눈에 보는 녹음 안내' 없앰 → 소개 글과 물결 사이 숨 쉴 틈 */
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > .ed-hero-lead + .ed-hero-actions { margin-top:18px !important; }
+}
