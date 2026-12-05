@@ -23,7 +23,7 @@
   const editorial = {
     reviews(items) {
       // 2026-12-05 지훈 후기 시안 가(참고: 어두운 사진 + 흰 카드): 카드 제목 = title, 본문 = 원문에서 title 앞뒤만 잘라 형광펜.
-      // 평점·후기 개수·이름은 지어내지 않는다(자료에 있는 name만). 앞 3개만 보이고, 카드나 '후기 전체 보기'를 누르면 mint-frost-20261205.js가 팝업으로 전체 글을 띄운다.
+      // 평점·후기 개수·이름은 지어내지 않는다(자료에 있는 name만). 앞 3개만 보이고(지훈: 전체 보기 없앰), 카드를 누르면 mint-frost-20261205.js가 팝업으로 전체 글을 띄운다.
       const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]))
       const excerpt = item => {
         const flat = String(item.body || '').replace(/\s*\n+\s*/g, ' ').trim()
@@ -41,7 +41,7 @@
       const shown = order.slice(0, 3)
       return '<section class="rv5 ed-reviews mf-rvwall" id="reviews" data-solo-reviews aria-labelledby="soloReviewTitle" data-svg-title="off"><div class="mf-rv-in">' +
         '<p class="mf-rv-en" aria-hidden="true">Real review</p><h2 id="soloReviewTitle" class="mf-rv-title">직접 불러 본 분들의 <b>리얼 후기</b></h2><p class="mf-rv-sub">카카오톡으로 받은 후기를 그대로 옮겼어요</p><p class="mf-rv-stars" aria-hidden="true">★★★★★</p>' +
-        shown.map(card).join('') + (order.length > 3 ? '<button type="button" class="mf-rv-more" data-mf-review-all>후기 전체 보기</button>' : '') + '</div></section>'
+        shown.map(card).join('') + '</div></section>'
     },
     ratioAtStep(step) { return [30, 50, 70, 100][Number(step)] ?? 50 },
     ratioAtValue(value) {

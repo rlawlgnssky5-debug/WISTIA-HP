@@ -98,11 +98,10 @@
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mas-gallery-slide { position:relative; }
 }
 
-  /* 2026-12-06 지훈: 후기 카드 누르면 전체 글 팝업 — 카드 전체가 버튼, 아래 '후기 전체 보기' */
+  /* 2026-12-06 지훈: 후기 카드 누르면 전체 글 팝업 — 카드 전체가 버튼 */
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-card { cursor:pointer; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-card:focus-visible { outline:3px solid #f6c9d5; outline-offset:3px; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-open { font-weight:700 !important; color:#b14a66 !important; -webkit-text-fill-color:#b14a66 !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-more { display:block; width:max-content; margin:26px auto 0 !important; padding:13px 30px !important; border:1px solid rgba(255,255,255,.55) !important; border-radius:99px !important; background:rgba(255,255,255,.14) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; font-size:15px !important; font-weight:700 !important; cursor:pointer; }
 html.mf-rvp-lock, html.mf-rvp-lock body { overflow:hidden !important; }
 html body dialog.mf-rvp { position:fixed; inset:0; width:calc(100% - 32px); max-width:520px; height:auto; max-height:min(78vh,720px); margin:auto; padding:0; border:0; border-radius:20px; background:#fff; color:#2b2326; display:none; flex-direction:column; overflow:hidden; font-family:inherit; box-shadow:0 20px 60px rgba(0,0,0,.35); }
 html body dialog.mf-rvp[open] { display:flex; }

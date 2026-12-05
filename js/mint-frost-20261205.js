@@ -57,7 +57,7 @@
   else start()
 })()
 
-/* 2026-12-06 지훈: 후기 카드나 '후기 전체 보기'를 누르면 팝업으로 후기 전체 글을 띄운다. 팝업 안에서 스크롤, 닫기 버튼은 크게.
+/* 2026-12-06 지훈: 후기 카드를 누르면 팝업으로 그 후기 전체 글을 띄운다. 팝업 안에서 스크롤, 닫기 버튼은 크게.
    글은 review-sources.js(카톡 원문 그대로), 원본 캡처가 있는 후기는 아래에 캡처도 같이 보여 준다. */
 ;(function () {
   'use strict'
@@ -82,23 +82,20 @@
     dialog.addEventListener('close', function () { document.documentElement.classList.remove('mf-rvp-lock'); if (lastFocus) lastFocus.focus() })
     document.body.appendChild(dialog)
   }
-  function open(startIndex, all) {
+  function open(startIndex) {
     var src = window.WistiaReviewSources || []
     if (!src.length) return
     if (!dialog) build()
-    var picks = all ? src.map(function (r, i) { return i }) : [startIndex]
-    if (all) picks.sort(function (a, b) { return a === startIndex ? -1 : b === startIndex ? 1 : 0 })
-    list.innerHTML = picks.map(function (i) { return src[i] ? item(src[i]) : '' }).join('')
+    if (!src[startIndex]) return
+    list.innerHTML = item(src[startIndex])
     lastFocus = document.activeElement
     document.documentElement.classList.add('mf-rvp-lock')
     dialog.showModal()
     list.scrollTop = 0
   }
   function from(e) {
-    var all = e.target.closest('[data-mf-review-all]')
-    if (all) { open(-1, true); return true }
     var card = e.target.closest('.mf-rv-card[data-review-slide-index]')
-    if (card) { open(Number(card.getAttribute('data-review-slide-index')), false); return true }
+    if (card) { open(Number(card.getAttribute('data-review-slide-index'))); return true }
     return false
   }
   document.addEventListener('click', from)
