@@ -8,18 +8,9 @@
   document.documentElement.classList.add('sm-ready')
 
   const play = {
-    comp(root) {
-      let d = 0.15
-      root.querySelectorAll('.ed-comp-part').forEach(part => {
-        part.querySelectorAll('.ed-comp-talk span').forEach(span => { span.style.setProperty('--sm-d', d.toFixed(2) + 's'); d += 0.25 })
-        d += 0.12
-      })
-      root.querySelectorAll('.ed-comp-join, .ed-comp-final').forEach(el => { el.style.setProperty('--sm-d', d.toFixed(2) + 's'); d += 0.2 })
-    },
     receipt() {}
   }
   const targets = [
-    ['.ed-comp', 'comp'],
     ['.ed-rcpt-wrap', 'receipt']
   ]
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {

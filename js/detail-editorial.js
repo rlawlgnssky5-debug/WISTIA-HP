@@ -3,15 +3,6 @@
   'use strict'
   // 2026-11-19 지훈 시안 4: POINT 표시는 전부 손글씨 ‘Point 1.’ 가운데 정렬 (POINT 01~06 같은 모양)
   // 2026-11-19 지훈: Point 1 시안 2 — 가사마다 디렉터 한마디로 잘될 때까지 반복 → 이어 붙여 완성 음원
-  const compTakes = () => {
-    const part = (lyric, talks) => '<div class="ed-comp-part"><p class="ed-comp-lyric">' + lyric + '</p><p class="ed-comp-talk">' +
-      talks.map((t, i) => '<span' + (i === talks.length - 1 ? ' class="is-ok"' : '') + '>' + t + '</span>').join('') + '</p></div>'
-    return '<div class="ed-comp" role="img" aria-label="가사를 한 마디씩 끊어서 디렉팅을 받으며 잘될 때까지 반복 녹음한 뒤 이어 붙여 완성 음원을 만드는 예시">' +
-      part('사랑해 너를 사랑해', ['한 번 더 갈게요', '조금만 부드럽게', '좋아요! OK']) +
-      part('눈물 나도록 사랑해', ['다시 한 번', '숨 쉬고', '거의 왔어요', '한 번만 더', '완벽해요! OK']) +
-      '<p class="ed-comp-join">잘될 때까지 디렉팅하며 반복 ↓</p>' +
-      '<div class="ed-comp-final"><span>완성 음원 ♪</span><p>사랑해 너를 사랑해<br>눈물 나도록 사랑해</p></div></div>'
-  }
   // 2026-11-20 지훈 하단 시안 2(다이어리): Point 손글씨 → 번호 알약(01), 제목은 검정 한 줄 + 로즈 한 줄. 영어 소제목은 쓰지 않는다
   const pointLabel = point => '<span class="ed-point ed-point-pill" aria-label="' + point + '">' + String(Number(point.replace(/\D/g, ''))).padStart(2, '0') + '</span>'
   const heading = (eyebrow, title, copy = '') => {
@@ -19,6 +10,16 @@
     const styledTitle = point ? title.replace(/(<\/span>)?([^<>]+)$/, '$1<b class="ed-title">$2</b>') : title
     // 2026-11-19 지훈: 영어 소제목(VOCAL TUNING 등)은 쓰지 않는다
     return '<header class="ed-heading" data-svg-title="off">' + (point ? pointLabel(point) : '') + '<h2>' + styledTitle + '</h2>' + (copy ? '<p class="ed-description">' + copy + '</p>' : '') + '</header>'
+  }
+  // 2026-12-06 지훈: 03번 '한 마디씩' = 인생네컷 만화(위스티아 녹음실, 여자 엔지니어). 그림은 Figma AI로 그림, 대사는 지훈 대본
+  const comicStrip = () => {
+    const caps = ['녹음 당일, 두근두근', '한 마디씩 디렉팅', '어려운 마디는 될 때까지', '하나로 이어 듣는 순간']
+    const alts = ['녹음실에서 엔지니어가 "첫 마디부터 불러볼게요"라고 하자 신부가 "네!"라고 답하는 장면',
+      '노래하는 신부에게 엔지니어가 "\'사랑해\' 발음을 조금 더 살려볼까요?", 신부 "네!", 엔지니어 "좋아요! 다음 마디 갈게요"',
+      '엔지니어가 엄지를 들며 "여기는 고음이라, 잘 나올 때까지 반복해볼게요!", 신부 속마음 "계속 다시 할 수 있어서 다행이야…"',
+      '엔지니어가 "오늘 부른 걸 하나로 이어서 들어볼게요"라고 하자 신부가 "와! 나눠서 불렀는데 진짜 하나가 됐네요!!"라며 감동하는 장면']
+    return '<div class="mf-comic">' + caps.map((c, i) => '<figure><img src="/assets/img/comic/rec-' + (i + 1) + '-720.webp" srcset="/assets/img/comic/rec-' + (i + 1) + '-480.webp 480w, /assets/img/comic/rec-' + (i + 1) + '-720.webp 720w" sizes="(min-width:780px) 400px, 80vw" width="720" height="720" alt="' + alts[i] + '" loading="lazy" decoding="async"><figcaption><b>' + (i + 1) + '</b>' + c + '</figcaption></figure>').join('') +
+      '<p class="mf-comic-ft"><b>WISTIA</b><span>우리의 축가 녹음 ♡</span></p></div>'
   }
   const editorial = {
     reviews(items) {
@@ -65,8 +66,8 @@
     takes(point = 'POINT 01') {
       return '<section class="arc-point arc-point-recording ed-section" id="arcRecording" data-svg-title="off">' +
         // 2026-11-18 지훈: 한 소절이 아니라 한 마디씩 끊어서 부른다
-        '<div class="ed-madi"><header class="ed-heading" data-svg-title="off">' + pointLabel(point) + '<h2><span>노래 못하는데, 괜찮을까요?</span><b class="ed-title">한 마디씩 끊어서 불러요</b></h2></header>' +
-        compTakes() +
+        '<div class="ed-madi"><header class="ed-heading" data-svg-title="off">' + pointLabel(point) + '<h2><span>노래 못하는데, 괜찮을까요?</span><b class="ed-title">한 마디씩 끊어서 불러서 괜찮아요!</b></h2></header>' +
+        comicStrip() +
         '</div></section>'
     },
     // 2026-12-06 지훈: 녹음 시간 칸 = 짙은 자주 바탕 + 큰 숫자 120분(시안 A)

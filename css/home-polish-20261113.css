@@ -242,15 +242,6 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 
 /* 2026-11-19 지훈: Point 1 시안 2 — 가사 + 디렉터 한마디 → 완성 음원 */
 @layer wistia-home-polish {
-  html body #app#app #arcRecording .ed-comp-part { background:#fff; border-radius:16px; padding:14px 16px; margin-top:10px; box-shadow:0 4px 14px rgba(176,112,112,.12); }
-  html body #app#app #arcRecording .ed-comp-lyric { margin:0 !important; font-family:'Gowun Batang',serif !important; font-size:21px !important; font-weight:700; line-height:1.4; color:#2b2024 !important; -webkit-text-fill-color:#2b2024 !important; text-align:left !important; }
-  html body #app#app #arcRecording .ed-comp-talk { display:flex; flex-wrap:wrap; gap:5px; margin:8px 0 0 !important; text-align:left !important; }
-  html body #app#app #arcRecording .ed-comp-talk span { font-size:12.5px !important; line-height:1.4; padding:4px 10px; border-radius:12px 12px 12px 3px; background:#f6e6ea; color:#8f777e !important; -webkit-text-fill-color:#8f777e !important; white-space:nowrap; }
-  html body #app#app #arcRecording .ed-comp-talk span.is-ok { background:#d9708b; color:#fff !important; -webkit-text-fill-color:#fff !important; font-weight:800; }
-  html body #app#app #arcRecording .ed-comp-join { margin:12px 0 8px !important; text-align:center !important; font-size:14px !important; color:#8f777e !important; -webkit-text-fill-color:#8f777e !important; }
-  html body #app#app #arcRecording .ed-comp-final { background:#d9708b; border-radius:16px; padding:14px 16px; box-shadow:0 8px 20px rgba(217,112,139,.25); }
-  html body #app#app #arcRecording .ed-comp-final span { font-size:13px !important; font-weight:800; color:#ffe3e8 !important; -webkit-text-fill-color:#ffe3e8 !important; }
-  html body #app#app #arcRecording .ed-comp-final p { margin:4px 0 0 !important; font-family:'Gowun Batang',serif !important; font-size:21px !important; font-weight:700; line-height:1.45; color:#fff !important; -webkit-text-fill-color:#fff !important; text-align:left !important; }
 }
 
 /* 2026-11-19 지훈: 가격 카드 시안 E — 가운데 정렬, 가격 크게, 구성 아이콘 4칸 */
@@ -342,22 +333,12 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#soloReviewTitle,.solo-faq-heading h2,.pp-faq h2,#soloMapTitle) { font:700 22px/1.35 Pretendard,sans-serif !important; color:var(--dy-ink) !important; letter-spacing:-.02em !important; margin:0 !important; text-align:center !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-heading h2 > span { display:block !important; font:700 22px/1.35 Pretendard,sans-serif !important; color:var(--dy-ink) !important; margin:0 !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-heading h2 .ed-title,#soloReviewTitle strong,.solo-faq-heading h2 strong) { display:block !important; font:700 22px/1.35 Pretendard,sans-serif !important; color:var(--dy-rose) !important; background:none !important; box-shadow:none !important; text-decoration:none !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-heading .ed-description,.ed-rcpt-cap,.ed-comp-join) { font-size:13px !important; color:var(--dy-grey) !important; margin-top:12px !important; }
 
   /* 가격 비교 */
 
   /* 마스킹테이프 카드 */
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-comp-part,.ed-rcpt,.bap-player,.solo-p4-panel,.ed-rev-card)::before { content:'' !important; display:block !important; position:absolute !important; top:-10px !important; left:50% !important; width:74px !important; height:20px !important; margin-left:-37px !important; background:var(--dy-tape) !important; transform:rotate(-3deg) !important; z-index:3 !important; border:0 !important; border-radius:0 !important; pointer-events:none !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-comp-part,.ed-rcpt,.bap-player,.solo-p4-panel,.ed-rev-card) { position:relative !important; overflow:visible !important; border:0 !important; border-radius:3px !important; box-shadow:var(--dy-shadow) !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.ed-comp-part,.ed-rev-card) { background:#fff var(--dy-line) !important; }
 
   /* Point 1 가사 */
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-comp-part { padding:18px !important; margin-top:14px !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-comp-lyric { font:400 19px/1.5 'Gowun Batang',serif !important; color:var(--dy-ink) !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-comp-talk span { font-size:11px !important; padding:5px 10px !important; border-radius:99px !important; background:rgba(177,74,102,.07) !important; color:var(--dy-grey) !important; border:0 !important; box-shadow:none !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-comp-talk span.is-ok { background:var(--dy-rose) !important; color:#fff !important; font-weight:600 !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-comp-final { border-radius:3px !important; background:linear-gradient(135deg,var(--dy-rose),#d9708b) !important; box-shadow:var(--dy-shadow) !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-comp-final p { font-family:'Gowun Batang',serif !important; }
 
   /* 고민 말풍선 */
 
@@ -387,10 +368,6 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
   /* 1 가격 막대 */
   /* 2 고민 말풍선 */
   /* 3 가사 디렉팅 칩 */
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-comp:not(.sm-in) :is(.ed-comp-talk span,.ed-comp-join,.ed-comp-final) { opacity:0; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-comp.sm-in .ed-comp-talk span { animation:smUp 0.19s var(--sm-d,0s) both; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-comp.sm-in .ed-comp-talk span.is-ok { animation:smPop 0.28s var(--sm-d,0s) both; }
-  html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-comp.sm-in :is(.ed-comp-join,.ed-comp-final) { animation:smUp 0.3s var(--sm-d,0s) both; }
   /* 4 영수증 */
   html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-rcpt-wrap:not(.sm-in) :is(.ed-rcpt,.ed-rcpt-stamp) { opacity:0; }
   html.sm-ready body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo .ed-rcpt-wrap:not(.sm-in) .ed-rcpt p b { opacity:0; }
