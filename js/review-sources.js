@@ -7,7 +7,7 @@
   const captures = [
     {
       id: 'review-17', highlight: Object.freeze([11.9, 24.4, 39, 6]), title: '떨리는 느낌 사라져서 좋아요',
-      src: 'assets/img/reviews/review-17.webp?v=20261024-r26',
+      src: 'assets/img/reviews/review-17.webp?v=20261206-m',
       body: '앗 오늘 드디어 같이 들어봤습니다..!\n그 떨리는 느낌 사라져서 좋아요!!\n피드백 자세하게 드리지도 못했는데\n너무 찰떡같이 바꿔주셔서 감사합니다!\n진짜 마음에 들어요!!\n리허설날짜가 설레네요ㅎㅎㅎ\n진짜 가수를 만들어주셨네요\n제가 옆에서 들었던거랑^^..\nㅋㅋㅋㅋㅋㅋㅋ\n감사합니다!! 덕분에 안심하고 결혼할수있을거같습니다. 감사합니다!!! 🥹👍'
     },
     {
@@ -33,7 +33,7 @@
     {
       id: 'review-06', highlight: Object.freeze([16.3, 36.9, 65.9, 27.6]), title: '처음부터 끝까지 잘 알려주셔서 편하게 할 수 있었습니다',
       body: '녹음을 처음 해봤는데 처음부터 끝까지 잘 알려주셔서 편하게 할 수 있었습니다\n시간도 여유 있게 진행해 주셔서 감사합니다',
-      src: 'assets/img/reviews/review-06-clean.webp?v=20261024-r26'
+      src: 'assets/img/reviews/review-06-clean.webp?v=20261206-m'
     },
     {
       id: 'review-07', highlight: Object.freeze([20.5, 58.2, 43.3, 8]), title: '너무너무 즐거웠어요..🥹',
@@ -62,18 +62,18 @@
     {
       id: 'review-n7', highlight: Object.freeze([17.7, 24.9, 62.8, 5]), title: '축가 녹음 안했으면 큰일날뻔했어요!!!!',
       body: '안녕하세요!! 답이 넘 늦었네요ㅠㅠㅠ\n덕분에 축가 잘 진행했어요!!!!\n축가 녹음 안했으면 큰일날뻔했어요!!!!ㅋㅋㅋㅋ\n드레스도 쪼이고 떨리고 그러니까 목소리도 잘 안나오고ㅠㅠ ar덕분에 잘 진행했네요☺️\n사람들이 영상을 봐주니까 다행히 저는 신랑 얼굴만 보면서 좀 덜 떨렸던거 같아요 ㅎㅎ 신랑도 제가 울까봐 눈물 꼭 참으면서 들었대요~ 친구들,친척분들도 다들 좋았다고 말씀 많이 주셨습니다!! 축가 녹음과 영상제작까지 한 덕분에 한층 더 색다르고 재밌게 진행할 수 있었습니다!! 💗',
-      src: 'assets/detail/review-n7.webp?v=20261024-r26'
+      src: 'assets/detail/review-n7.webp?v=20261206-m'
     },
     {
-      id: 'review-18', highlight: Object.freeze([20.6, 60.8, 58.4, 2.2]), title: '10번 넘게 반복 재생하면서 듣고 그랬어요',
+      id: 'review-18', highlight: Object.freeze([20.6, 44.2, 58.4, 7.5]), title: '10번 넘게 반복 재생하면서 듣고 그랬어요',
       body: '안녕하세요~~ 신랑한테\n들려줬는데 완전 감탄했어요!!! ㅎㅎㅎ\n10번 넘게 반복 재생하면서 듣고 그랬어요\nㅋㅋㅋ\n약간 목상태가 좋았다면 더 잘하지\n않았을까.. 아쉽기도 하지만 그래도\n만족합니당 수정사항은 따로 없어요!!😊',
-      src: 'assets/img/reviews/review-18.webp?v=20261028-received-review-1'
+      src: 'assets/img/reviews/review-18.webp?v=20261206-m'
     }
   ]
   global.WistiaReviewSources = Object.freeze(captures.map(item => Object.freeze({
     ...item,
     name: item.name || '고객님',
     meta: '카카오톡 후기',
-    src: item.src || 'assets/img/reviews/' + item.id + '.webp?v=20261024-r26'
+    src: item.src || 'assets/img/reviews/' + item.id + '.webp?v=20261206-m'
   })))
 })(globalThis)

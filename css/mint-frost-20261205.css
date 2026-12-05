@@ -103,7 +103,7 @@
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-card:focus-visible { outline:3px solid #f6c9d5; outline-offset:3px; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-open { font-weight:700 !important; color:#b14a66 !important; -webkit-text-fill-color:#b14a66 !important; }
 html.mf-rvp-lock, html.mf-rvp-lock body { overflow:hidden !important; }
-html body dialog.mf-rvp { position:fixed; inset:0; width:calc(100% - 32px); max-width:520px; height:auto; max-height:min(78vh,720px); margin:auto; padding:0; border:0; border-radius:20px; background:#fff; color:#2b2326; display:none; flex-direction:column; overflow:hidden; font-family:inherit; box-shadow:0 20px 60px rgba(0,0,0,.35); }
+html body dialog.mf-rvp { position:fixed; inset:0; width:calc(100% - 32px); max-width:520px; height:fit-content; max-height:min(84vh,760px); margin:auto; padding:0; border:0; border-radius:20px; background:#fff; color:#2b2326; display:none; flex-direction:column; overflow:hidden; font-family:inherit; box-shadow:0 20px 60px rgba(0,0,0,.35); }
 html body dialog.mf-rvp[open] { display:flex; }
 html body dialog.mf-rvp::backdrop { background:rgba(28,20,24,.55); }
 html body .mf-rvp-head { position:relative; flex:none; padding:18px 70px 14px 20px; background:#2a1f23; color:#fff; }
@@ -112,11 +112,13 @@ html body .mf-rvp-title { margin:3px 0 0; font-size:15px; color:#fff; }
 html body .mf-rvp-title b { font-weight:800; }
 html body .mf-rvp-x { position:absolute; top:10px; right:10px; width:50px; height:50px; border:0; border-radius:50%; background:rgba(255,255,255,.16); color:#fff; font-size:24px; line-height:50px; cursor:pointer; }
 html body .mf-rvp-list { flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:6px 22px 20px; }
-html body .mf-rvp-item { padding:22px 0; border-bottom:1px solid #eee3e6; }
+html body .mf-rvp-item { padding:18px 0 6px; }
 html body .mf-rvp-item h3 { margin:0 0 10px; font-size:17px; line-height:1.4; font-weight:800; color:#2b2326; }
 html body .mf-rvp-item p { margin:0; font-size:15px; line-height:1.8; color:#3d3437; white-space:pre-line; word-break:keep-all; overflow-wrap:anywhere; }
 html body .mf-rvp-item mark { background:linear-gradient(transparent 58%,#f6c9d5 58%); color:#2b2326; font-weight:700; padding:0; }
-html body .mf-rvp-item img { display:block; width:100%; height:auto; margin-top:14px; border-radius:10px; border:1px solid #eee3e6; }
+html body .mf-rvp-shot { position:relative; margin-top:12px; border-radius:10px; overflow:hidden; border:1px solid #eee3e6; }
+html body .mf-rvp-shot img { display:block; width:100%; height:auto; }
+html body .mf-rvp-box { position:absolute; margin:-3px 0 0 -5px; padding:2px 5px; box-sizing:content-box; border:3px solid #e5383b; border-radius:8px; pointer-events:none; }
 html body .mf-rvp-item footer { margin-top:12px; font-size:13px; color:#9a8f92; }
 html body .mf-rvp-foot { flex:none; padding:12px 18px 14px; background:#fff; box-shadow:0 -6px 16px rgba(0,0,0,.06); }
 html body .mf-rvp-close { display:block; width:100%; height:56px; border:0; border-radius:14px; background:#b14a66; color:#fff; font-size:18px; font-weight:800; cursor:pointer; }

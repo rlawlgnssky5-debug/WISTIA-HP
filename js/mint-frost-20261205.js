@@ -58,18 +58,19 @@
   else start()
 })()
 
-/* 2026-12-06 지훈: 후기 카드를 누르면 팝업으로 그 후기 전체 글을 띄운다. 팝업 안에서 스크롤, 닫기 버튼은 크게.
-   글은 review-sources.js(카톡 원문 그대로), 원본 캡처가 있는 후기는 아래에 캡처도 같이 보여 준다. */
+/* 2026-12-06 지훈: 후기 카드를 누르면 팝업으로 그 후기의 카톡 원본(이름 모자이크)을 띄우고 핵심 줄에 빨간 박스. 팝업 높이는 내용에 맞춤, 닫기 버튼은 크게. */
 ;(function () {
   'use strict'
   var dialog, list, lastFocus
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
   function item(r) {
-    var body = esc(r.body), title = esc(r.title)
-    if (title && body.indexOf(title) >= 0) body = body.replace(title, '<mark>' + title + '</mark>')
-    return '<article class="mf-rvp-item"><h3>' + title + '</h3><p>' + body + '</p>' +
-      (r.src ? '<img src="/' + esc(String(r.src).replace(/^\//, '')) + '" alt="카카오톡 후기 원본" loading="lazy">' : '') +
-      '<footer>카카오톡 후기 · ' + esc(r.name || '고객님') + '</footer></article>'
+    // 2026-12-06 지훈: 원문과 똑같은 글을 또 쓰지 않는다 — 제목 + 카톡 원본(이름 모자이크)에 빨간 박스만
+    var title = esc(r.title), h = r.highlight
+    var shot = r.src
+      ? '<div class="mf-rvp-shot"><img src="/' + esc(String(r.src).replace(/^\//, '')) + '" alt="' + esc(r.body || '카카오톡 후기 원본') + '">' +
+        (h && h.length === 4 ? '<span class="mf-rvp-box" aria-hidden="true" style="left:' + h[0] + '%;top:' + h[1] + '%;width:' + h[2] + '%;height:' + h[3] + '%"></span>' : '') + '</div>'
+      : '<p>' + esc(r.body) + '</p>'
+    return '<article class="mf-rvp-item"><h3>' + title + '</h3>' + shot + '<footer>카카오톡 후기 · ' + esc(r.name || '고객님') + '</footer></article>'
   }
   function build() {
     dialog = document.createElement('dialog')
