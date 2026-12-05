@@ -36,8 +36,7 @@
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-price-head { display:block; text-align:center; margin:-6px 0 18px; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-price-head .mf-gold {
     display:block; margin:0; font:400 58px/1.05 'WistiaScript',cursive !important; letter-spacing:0;
-    background:linear-gradient(180deg,#e6be5a 10%,#c99a30 55%,#a87a1c); -webkit-background-clip:text; background-clip:text; color:transparent !important; -webkit-text-fill-color:transparent !important;
-    filter:drop-shadow(0 2px 6px rgba(0,0,0,.18));
+    color:#b14a66 !important; -webkit-text-fill-color:#b14a66 !important;
   }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-price-head .mf-date { display:inline-block; margin-top:8px; padding:4px 12px; background:#fff3a6; color:#3b3220 !important; -webkit-text-fill-color:#3b3220 !important; font-size:13.5px !important; font-weight:700 !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > .ed-hero-actions { margin-top:22px !important; padding-top:0 !important; text-align:center; }
@@ -85,8 +84,17 @@
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-note { margin:20px 0 0 !important; font-size:12.5px !important; color:#b14a66 !important; -webkit-text-fill-color:#b14a66 !important; }
 
     html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mas-gallery-viewport { aspect-ratio:1/1 !important; height:auto !important; max-height:none !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mas-gallery-slide img:not(.hs-blur-backdrop) { width:100% !important; height:100% !important; object-fit:cover !important; object-position:50% 38% !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mas-gallery-slide img:not(.hs-blur-backdrop) { width:100% !important; height:100% !important; object-fit:cover !important; object-position:50% 56% !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery :is(.hs-dots,.mas-gallery-count) { z-index:6 !important; }
+  /* 2026-12-05 지훈 포스터 시안 가: 사진 위 손글씨 제목 + 위아래 글씨, 슬라이드 점은 빼고 장 수는 오른쪽 위 */
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .hs-dots { display:none !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mas-gallery-count { top:12px !important; bottom:auto !important; right:12px !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mf-poster { position:absolute; inset:0; z-index:5; pointer-events:none; display:flex; flex-direction:column; align-items:center; padding-top:20px; text-align:center; text-shadow:0 2px 14px rgba(60,20,35,.4); }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mf-poster * { color:#fff !important; -webkit-text-fill-color:#fff !important; margin:0 !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mf-poster i { font:400 40px/1 'WistiaScript',cursive !important; font-style:normal !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mf-poster b { font:700 15px/1.4 MaruBuri,serif !important; letter-spacing:.35em !important; margin-top:6px !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mf-poster em { position:absolute; left:0; right:0; bottom:18px; font:400 13px/1.4 MaruBuri,serif !important; font-style:normal !important; letter-spacing:.12em !important; }
+
   /* 2026-12-05 지훈: 첫 화면 사진 3장(신부·신랑·듀엣) — 정사각형으로 자름, 그라데이션 없음 */
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mas-gallery-slide { position:relative; }
 }
