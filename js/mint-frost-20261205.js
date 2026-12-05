@@ -116,3 +116,24 @@
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.mf-rv-card[data-review-slide-index]')) { e.preventDefault(); from(e) }
   })
 })()
+
+/* 2026-12-06 지훈: 폰 설정에서 글자를 키우면 화면이 좁게 그려져 후기 제목·탭이 줄바꿈된다.
+   후기 칸은 폭 393px 기준으로 통째로 줄여서(zoom, approved-mobile-layout의 #app * {zoom:1!important}를 이기려고 인라인 important) 어느 폰에서나 같은 모양으로 보이게 한다. */
+;(function () {
+  'use strict'
+  var BASE = 393
+  function fit() {
+    var box = document.getElementById('reviews')
+    if (!box || !box.classList.contains('mf-rvwall')) return
+    var w = document.documentElement.clientWidth || window.innerWidth
+    var z = w < BASE ? Math.max(0.6, w / BASE) : 1
+    var v = z === 1 ? '' : String(Math.round(z * 1000) / 1000)
+    if (box.style.getPropertyValue('zoom') !== v) { if (v) box.style.setProperty('zoom', v, 'important'); else box.style.removeProperty('zoom') }
+  }
+  var q = false
+  function later() { if (q) return; q = true; requestAnimationFrame(function () { q = false; fit() }) }
+  window.addEventListener('resize', later)
+  function start() { fit(); new MutationObserver(later).observe(document.getElementById('app') || document.body, { childList: true, subtree: true }) }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start)
+  else start()
+})()

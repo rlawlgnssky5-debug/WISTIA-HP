@@ -17,7 +17,7 @@
 
   /* ── 소개 + 가격: 진한 민트 띠, 고운 입자 ── */
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview {
-    position:relative !important; overflow:hidden; background:radial-gradient(120% 40% at 50% 0%, #fde3ea, #f7c6d3 65%, #f1b2c3) !important;
+    position:relative !important; overflow:hidden; background:radial-gradient(120% 40% at 50% 0%, #e08aa1, #c0607a 65%, #ba5873) !important;
     padding-bottom:40px !important;
   }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview::after {
@@ -25,8 +25,8 @@
   }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > * { position:relative; z-index:1; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > :is(.ed-hero-brand,h1,.ed-hero-lead),
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > :is(.ed-hero-brand,h1,.ed-hero-lead) * { color:#8f3550 !important; -webkit-text-fill-color:#8f3550 !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview .ed-hero-brand span { background:rgba(255,255,255,.6) !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > :is(.ed-hero-brand,h1,.ed-hero-lead) * { color:#fff !important; -webkit-text-fill-color:#fff !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview .ed-hero-brand span { background:rgba(255,255,255,.2) !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview h1 {  }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > .ed-hero-lead { opacity:.9; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-essentials { margin-top:18px !important; padding:16px 18px 12px !important; background:#fff !important; border:0 !important; border-radius:18px !important; box-shadow:0 10px 24px -14px rgba(0,0,0,.35) !important; }
@@ -36,12 +36,12 @@
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-price-head { display:block; text-align:center; margin:-6px 0 18px; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-price-head .mf-gold {
     display:block; margin:0; font:400 58px/1.05 'WistiaScript',cursive !important; letter-spacing:0;
-    color:#b14a66 !important; -webkit-text-fill-color:#b14a66 !important;
+    color:#fff !important; -webkit-text-fill-color:#fff !important; text-shadow:0 2px 10px rgba(110,30,55,.25);
   }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-price-head .mf-date { display:inline-block; margin-top:8px; padding:4px 12px; background:#fff3a6; color:#3b3220 !important; -webkit-text-fill-color:#3b3220 !important; font-size:13.5px !important; font-weight:700 !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > .ed-hero-actions { margin-top:22px !important; padding-top:0 !important; text-align:center; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > .ed-hero-actions::before {
-    content:""; display:block; height:100px; margin:0 -200px 10px; background:url(/assets/img/frost/wave.webp?v=r2) center/100% 100% no-repeat; -webkit-mask-image:linear-gradient(#000 55%,transparent); mask-image:linear-gradient(#000 55%,transparent);
+    content:""; display:block; height:100px; margin:0 -200px 10px; background:url(/assets/img/frost/wave.webp?v=r3) center/100% 100% no-repeat; -webkit-mask-image:linear-gradient(#000 55%,transparent); mask-image:linear-gradient(#000 55%,transparent);
   }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > .ed-hero-actions > .ed-hero-types { margin-top:26px !important; padding:4px !important; }
 
@@ -136,11 +136,11 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-card footer, html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-card footer span { font-size:10.5px !important; }
 }
 @layer wistia-home-polish {
-/* 2026-12-06 지훈 폰에서 글자 크기를 키워 둔 경우(화면 폭이 좁아짐) 대비: 탭은 칸 안에서 줄바꿈, 제목은 고르게 줄바꿈 */
+/* 2026-12-06 좁은 화면은 js(zoom)로 통째로 줄임 — 여기선 제목 고르게 줄바꿈만 */
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-title { text-wrap:balance; word-break:keep-all; }
-@media (max-width:340px) {
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-tabs { gap:4px; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-tabs button { font-size:12px !important; padding:9px 2px !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-title { font-size:22px !important; }
 }
+@layer wistia-home-polish {
+/* 2026-12-06 지훈: 동그란 도장이 카드 밖으로 나가고 글 위로 겹침 → 카드 안 오른쪽 위(제목 옆)로, 작게 */
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-stamp { top:10px !important; right:10px !important; bottom:auto !important; width:56px !important; height:56px !important; opacity:.45 !important; }
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mf-rvwall .mf-rv-card h3 { padding-right:60px !important; min-height:58px; }
 }
