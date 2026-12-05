@@ -3,6 +3,14 @@
 (function () {
   'use strict'
   function apply() {
+    // 2026-12-06 지훈 제목 칸 시안 4: 브랜드·제목·소개를 테이프 붙인 메모 카드로 묶기
+    var ov = document.querySelector('.ed-hero-overview')
+    if (ov && !ov.querySelector(':scope > .mf-memo')) {
+      var memo = document.createElement('div')
+      memo.className = 'mf-memo'
+      ;['.ed-hero-brand', 'h1', '.ed-hero-lead'].forEach(function (sel) { var el = ov.querySelector(':scope > ' + sel); if (el) memo.appendChild(el) })
+      if (memo.children.length) ov.insertBefore(memo, ov.firstChild)
+    }
     var rec = window.WistiaRecording, pk = window.WistiaPackages
     var actions = document.querySelector('.ed-hero-overview > .ed-hero-actions')
     if (actions) {
