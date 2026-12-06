@@ -98,9 +98,9 @@
         '<div class="ed-rev-card"><div class="ed-rev-cols"><div class="ed-rev-col"><small>보통</small><s>수정 1~2회</s></div><div class="ed-rev-col is-us"><svg class="ed-rev-inf" viewBox="0 0 24 12" aria-hidden="true"><path d="M12 6C10 3.3 8 2 6 2a4 4 0 0 0 0 8c2 0 4-1.3 6-4zm0 0c2 2.7 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.3-6 4z"/></svg><b>무제한 수정</b></div></div><p>마음에 드실 때까지 고쳐 드려요</p></div></div></section>'
     },
     tuningHeader() {
-      // 2026-12-06 지훈: 음정·박자 칸 — 질문을 가장 크게, '네! 음정·박자 다 맡겨 주세요' + 작은 줄 (발음·'보정 전후 직접' 문구 뺌)
+      // 2026-12-06 지훈: 음정·박자 칸 — 질문을 가장 크게, '네! 음정·박자 다 맡겨 주세요' + 작은 한 줄 '발음 하나하나 수작업으로 보정해 드려요'
       return heading('VOCAL TUNING · POINT 04', '<b class="ed-title mf-tq">음치여도 괜찮을까요?</b><span class="mf-ta"><em>네!</em> 음정·박자 다 맡겨 주세요</span>',
-        '<span class="mf-tune-s">하나하나 손으로 보정해 드려요</span>')
+        '<span class="mf-tune-s">발음 하나하나 수작업으로 보정해 드려요</span>')
     },
     ratioHeader() {
       return heading('LIVE &amp; AR MIX · POINT 05', '<span>비율 고민하지 마세요!</span><b class="ed-title">30% 50% 70% 100% 비율 모두 다 드립니다!</b>', '그날 컨디션에 맞게 골라 쓰세요 :)')
