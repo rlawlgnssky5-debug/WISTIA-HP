@@ -64,9 +64,9 @@
    '</dl><p class="rc-rcpt-total"><span>합계</span><strong>'+money(q.total)+'</strong></p></div>'
  }
  function text(form){
-  // 2026-12-03 지훈: 카톡 문의 메시지 최종 형식 — 특이사항 → 예약 내용 → 금액·할인 내역 → 예약금·계좌 → 환불·일정 변경 안내
+  // 2026-12-06 지훈: 카톡 문의 메시지 형식 — 특이사항 → 예약 내용 → 금액 → 🎁 할인 내역 → 총 할인 🎉 → ━ → 👉 최종 금액 (예약금·계좌·환불 안내는 뺌)
   const v=values(form),q=recording.quote(v),notes=String(v.specialNotes||'').trim().replace(/\r\n?/g,'\n')
-  const won=n=>Number(n).toLocaleString('ko-KR')+'원',deposit=50000
+  const won=n=>Number(n).toLocaleString('ko-KR')+'원'
   const date=v.bookingDate?(()=>{const d=new Date(v.bookingDate+'T12:00:00Z');return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 ('+['일','월','화','수','목','금','토'][d.getUTCDay()]+')'})():'미정'
   const clock=(minutes,withPeriod)=>{const h=Math.floor(minutes/60)%24,m=minutes%60;return (withPeriod?(h<12?'오전 ':'오후 '):'')+(h%12||12)+'시'+(m?' '+m+'분':'')}
   const time=(()=>{if(!/^\d{2}:\d{2}$/.test(v.timeStart||''))return '미정';const [h,m]=v.timeStart.split(':').map(Number),start=h*60+m,end=start+Number(q.bookingMinutes||120);return clock(start,true)+' ~ '+clock(end,(start<720)!==(end<720))})()
@@ -77,15 +77,9 @@
   return [q.proposal?'💍 위스티아 | 프로포즈 필름 상담 신청':'🎙️ 위스티아 | 신규 상담 신청','',
    '📝 특이사항',...(notes?notes.split('\n'):['없음']),'',
    '📅 예약 내용','상품 : '+product,...extras,'날짜 : '+date,'시간 : '+time,...(form.dataset.scheduleState==='unavailable'?['일정 : 자동 확인이 안 돼서 상담 후 확정']:[]),'',
-   '💰 금액','정가 '+won(q.list+q.optionTotal),...(discounts.length?['','할인 내역',...discounts.map(d=>'· '+(short[d.key]||d.label.replace(/ 할인$/,''))+' −'+won(d.amount)),'','총 '+won(off)+' 할인 🎁']:[]),'',
-   '👉 최종 금액 '+won(q.total),'',
-   '━━━━━━━','',
-   '예약금 입금 후 입금자명을 남겨 주시면','확인하는 대로 예약이 확정됩니다 🎉','',
-   '🌸 예약금 '+won(deposit),'카카오뱅크 79422010572 (김지훈)','',
-   '━━━━━━━','',
-   '나머지 '+won(Math.max(0,q.total-deposit))+'은 녹음 당일에 같은 계좌로 보내 주세요 🙂','',
-   '📌 환불 및 일정 변경','· 예약금은 녹음일 14일 전까지 전액 환불해 드려요','  (이후에는 환불이 어려워요🙏)','· 일정 변경은 녹음일 7일 전까지 1회 가능해요','  (일정 변경 후 취소하시면 예약금 환불이 어려운 점 양해 부탁드려요🙏)','',
-   '평생 간직하실 음원인 만큼','정성을 다해 준비하겠습니다 🤍'].join('\n')
+   '💰 금액','정가 '+won(q.list+q.optionTotal),...(discounts.length?['','🎁 할인 내역',...discounts.map(d=>'· '+(short[d.key]||d.label.replace(/ 할인$/,''))+' −'+won(d.amount)),'','총 '+won(off)+' 할인 🎉']:[]),
+   '━━━━━━━',
+   '👉 최종 금액 '+won(q.total)].join('\n')
  }
  // The one place price views are reported (GA4 view_price + pixel ViewPrice); trackers dedupe per product per page
  function trackPriceView(q){const payload={content_name:q.package.name+' · '+q.package.title,content_ids:[q.package.name.toLowerCase()],content_type:'product',value:q.total,currency:'KRW'};try{global.wistiaAnalytics?.trackViewPrice?.(payload)}catch{}try{global.wistiaMeta?.trackViewPrice?.(payload)}catch{}}
