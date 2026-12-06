@@ -230,3 +230,9 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > .mf-memo .ed-hero-lead { font:500 15px/1.5 'Noto Serif KR',serif !important; margin:6px 0 0 !important; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-hero-overview > .mf-memo + .ed-hero-actions { margin-top:22px !important; }
 }
+@layer wistia-home-polish {
+/* 2026-12-06 지훈: 음정·박자 칸 설명 세 줄 */
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcTuning .ed-heading .ed-description { display:block !important; margin:14px 0 0 !important; text-align:center !important; }
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcTuning .ed-heading .mf-tune-l { display:block; font-size:14.5px !important; line-height:1.7 !important; color:#6b5a60 !important; -webkit-text-fill-color:#6b5a60 !important; }
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcTuning .ed-heading .mf-tune-b { margin-top:6px; font-weight:800 !important; color:#8f3550 !important; -webkit-text-fill-color:#8f3550 !important; }
+}
