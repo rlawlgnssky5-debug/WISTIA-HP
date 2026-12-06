@@ -98,9 +98,9 @@
         '<div class="ed-rev-card"><div class="ed-rev-cols"><div class="ed-rev-col"><small>보통</small><s>수정 1~2회</s></div><div class="ed-rev-col is-us"><svg class="ed-rev-inf" viewBox="0 0 24 12" aria-hidden="true"><path d="M12 6C10 3.3 8 2 6 2a4 4 0 0 0 0 8c2 0 4-1.3 6-4zm0 0c2 2.7 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.3-6 4z"/></svg><b>무제한 수정</b></div></div><p>마음에 드실 때까지 고쳐 드려요</p></div></div></section>'
     },
     tuningHeader() {
-      // 2026-12-06 지훈: 음정·박자 칸 문구 — 위스티아에 맡겨 주세요 + 수작업 보정 + 직접 들어 보기
-      return heading('VOCAL TUNING · POINT 04', '<span>음정·박자는</span>위스티아에 맡겨 주세요',
-        '<span class="mf-tune-l">보정 전후 차이, 직접 듣고 판단해 주세요!</span><span class="mf-tune-l">같은 목소리, 보정 전과 후가 이렇게 달라요 👇</span><span class="mf-tune-l mf-tune-b">위스티아는 발음 하나하나, 수작업으로 보정합니다</span>')
+      // 2026-12-06 지훈: 음정·박자 칸 — '음치여도 괜찮을까요?' + 음정·박자·발음 수작업 보정 + 전후 듣기
+      return heading('VOCAL TUNING · POINT 04', '<span>음치여도 괜찮을까요?</span><b class="ed-title">음정·박자·발음 하나하나<br>수작업으로 보정해 드려요</b>',
+        '<span class="mf-tune-l">보정 전후, 직접 들어 보세요 👇</span>')
     },
     ratioHeader() {
       return heading('LIVE &amp; AR MIX · POINT 05', '<span>비율 고민하지 마세요!</span><b class="ed-title">30% 50% 70% 100% 비율 모두 다 드립니다!</b>', '그날 컨디션에 맞게 골라 쓰세요 :)')
