@@ -154,6 +154,8 @@ function fitDealNames(){
     list.style.removeProperty('--deal-fs');let ratio=1
     names.forEach(name=>{const room=name.parentElement.clientWidth,need=name.scrollWidth;if(need>room&&need)ratio=Math.min(ratio,room/need)})
     if(ratio<1)list.style.setProperty('--deal-fs',Math.max(10,Math.floor(14.5*ratio*10)/10)+'px')
+    // 2026-12-07 지훈: 최소 글씨(10px)로도 안 들어가면(큰 글씨 설정 폰) 한 줄 고집하지 않고 줄바꿈 — 금액과 겹치지 않게
+    list.classList.toggle('deal-wrap',names.some(name=>name.scrollWidth>name.parentElement.clientWidth+1))
   })
 }
 if(global.document&&typeof MutationObserver==='function'){let queued=false;const run=()=>{if(queued)return;queued=true;global.requestAnimationFrame(()=>{queued=false;fitDealNames()})};new MutationObserver(run).observe(global.document.documentElement,{childList:true,subtree:true});global.addEventListener('resize',run);global.document.addEventListener('click',()=>setTimeout(run,60))}
