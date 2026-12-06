@@ -37,31 +37,115 @@ W.wistiaReportError=function(m,s){send('custom',m,s)};
 }catch(e){}})();</script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <base href="/">
+  <!-- home-first-paint:start -->
+  <style>@layer wistia-home-first-frame;</style>
+  <style>
+    :root:has([data-home-first-paint]) {
+      --home-first-width: 780px;
+      --home-first-font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+    .home-first-header, .home-first-header *, [data-home-first-paint], [data-home-first-paint] * { box-sizing: border-box; }
+    .home-first-header {
+      display: flex; align-items: center; justify-content: space-between; height: 40px;
+      padding-inline: clamp(9px, calc(10vw - 30px), 50px);
+      background: radial-gradient(at 10% 0%, #ffffffd9, transparent 65%), linear-gradient(120deg, #f3f2f7, #e8ebf4);
+    }
+    .home-first-brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      color: #383037; text-decoration: none; font: 24px/1 Georgia, serif; letter-spacing: .04em;
+    }
+    .home-first-brand img { width: 28px; height: 28px; object-fit: contain; }
+    .home-first-menu {
+      width: 32px; height: 32px; display: grid; place-items: center; color: #5d4c5d;
+      border: 1px solid #fff; border-radius: 50%; background: #ffffff70;
+    }
+    [data-home-first-paint] { font: 15px/1.65 var(--home-first-font); }
+    .home-first-photo { position: relative; aspect-ratio: 1; margin: 0; overflow: hidden; background: #f5f4f0; }
+    .home-first-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; }
+    .home-first-photo figcaption {
+      position: absolute; top: 12px; right: 12px; padding: 3px 8px;
+      border: 1px solid #ffffff55; border-radius: 999px; background: #342630b3;
+      color: #fff; font: 11px/1.5 var(--home-first-font); letter-spacing: .02em;
+    }
+    .home-first-poster {
+      position: absolute; inset: 20px 0 auto; display: grid; justify-items: center;
+      gap: 6px; color: #fff; text-align: center; text-shadow: 0 2px 14px #3c142366;
+    }
+    .home-first-poster i { font: 20px/1 WistiaScript, cursive; }
+    .home-first-poster b { font: 700 15px/1.4 MaruBuri, serif; letter-spacing: .35em; }
+    .home-first-hero {
+      min-height: 430px; padding: 31px clamp(30px, calc(11.282vw + 2px), 90px) 44px; text-align: center;
+      background: radial-gradient(120% 135% at 50% 0%, #e08aa1, #c0607a 76%, #ba5873);
+    }
+    .home-first-memo {
+      position: relative; padding: 22px 18px 18px; transform: rotate(-2deg);
+      background: #fffaf2; box-shadow: 0 10px 20px #3c141e33;
+    }
+    .home-first-memo::before {
+      content: ""; position: absolute; top: -10px; left: calc(50% - 45px);
+      width: 90px; height: 22px; background: #f3b6c5d9; transform: rotate(3deg);
+    }
+    .home-first-studio {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px;
+      margin: 0; color: #b14a66; font: 700 13px/1.8 var(--home-first-font); letter-spacing: .12em;
+    }
+    .home-first-studio span {
+      padding: 3px 7px; border-radius: 8px; background: #fbe7ed;
+      font: 600 11px/1.35 var(--home-first-font); letter-spacing: 0;
+    }
+    .home-first-memo h1 {
+      margin: 4px 0 0; color: #2b2326; font: 800 26px/1.22 var(--home-first-font); letter-spacing: -.055em;
+    }
+    .home-first-lead { margin: 6px 0 0; color: #8f3550; font: 500 15px/1.5 "Noto Serif KR", serif; }
+    .home-first-contact {
+      position: fixed; z-index: 12; bottom: max(8px, env(safe-area-inset-bottom));
+      left: 50%; transform: translateX(-50%); width: min(calc(100% - 24px), 756px);
+      padding: 11px 16px; border: 1px solid #e391a8; border-radius: 999px;
+      background: linear-gradient(180deg, #d9708f, #ab4664); color: #fff;
+      text-decoration: none; text-align: center; font: 800 16px/1.4 var(--home-first-font);
+    }
+  </style>
+  <style>
+    @layer wistia-home-first-frame {
+      html:has([data-home-first-paint]) { margin: 0 !important; padding: 0 !important; overflow-x: clip !important; }
+      html body:has([data-home-first-paint]) {
+        position: static !important; margin: 0 !important; padding: 0 !important; transform: none !important;
+      }
+      body:has([data-home-first-paint]) :is(#siteHeader, #app) {
+        position: relative !important; inset: auto !important; transform: none !important;
+        width: 100% !important; max-width: var(--home-first-width) !important;
+        margin: 0 auto !important; padding: 0 !important;
+      }
+      body:has([data-home-first-paint]) #siteHeader { height: 40px !important; min-height: 40px !important; }
+      .home-first-brand {
+        font: 24px/1 Georgia, serif !important; color: #383037 !important; -webkit-text-fill-color: currentColor !important;
+      }
+      .home-first-brand img { mix-blend-mode: multiply; }
+      .home-first-photo :is(figcaption, .home-first-poster *, .home-first-poster),
+      .home-first-contact, .home-first-price {
+        color: #fff !important; -webkit-text-fill-color: #fff !important;
+      }
+      .home-first-photo figcaption { font: 11px/1.5 var(--home-first-font) !important; }
+      .home-first-poster i { font: 20px/1 WistiaScript, cursive !important; }
+      .home-first-poster b { font: 700 15px/1.4 MaruBuri, serif !important; }
+      .home-first-studio, .home-first-studio span { color: #b14a66 !important; -webkit-text-fill-color: #b14a66 !important; }
+      .home-first-memo h1 {
+        font: 800 clamp(23px, 6.667vw, 26px)/1.22 var(--home-first-font) !important;
+        color: #2b2326 !important; -webkit-text-fill-color: #2b2326 !important;
+      }
+      .home-first-lead {
+        font: 500 15px/1.5 "Noto Serif KR", serif !important;
+        color: #8f3550 !important; -webkit-text-fill-color: #8f3550 !important;
+      }
+      .home-first-price { margin: 68px 0 0 !important; font: 50px/1.05 WistiaScript, cursive !important; }
+    }
+  </style>
+  <link rel="preload" as="image" href="/assets/img/hero-slides/1-bride-solo-940.webp"
+    imagesrcset="/assets/img/hero-slides/1-bride-solo-600.webp 600w, /assets/img/hero-slides/1-bride-solo-940.webp 940w"
+    imagesizes="(min-width: 780px) 780px, 100vw" fetchpriority="high">
+  <!-- home-first-paint:end -->
   <style>@layer wistia-home-polish;</style>
   <style>@layer wistia-home-detail-glass;</style>
-  <!-- home-first-paint:start -->
-  <style>
-html body:has([data-home-first-paint]){margin:0;padding-top:0!important;background:#fff;color:#8f3550;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-body:has([data-home-first-paint]) :is(.skip-link,#floatingKakaoChat){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-body:has([data-home-first-paint]) .skip-link:focus{clip-path:none;width:auto;height:auto;z-index:2}
-body:has([data-home-first-paint]) :is(#siteHeader,#app){width:100%;max-width:780px;margin-inline:auto}
-html body:has([data-home-first-paint]) #siteHeader{position:relative!important;height:40px!important;min-height:40px!important}
-.home-first-header,.home-first-hero{box-sizing:border-box}
-.home-first-header{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 14px;background:linear-gradient(120deg,#faf9fa,#fdecf1);border-bottom:1px solid #fff5f8}
-.home-first-brand{display:inline-flex;align-items:center;gap:12px;color:#392e35;text-decoration:none;font:24px/1 Georgia,serif;letter-spacing:.06em}
-.home-first-brand img{width:28px;height:28px;object-fit:contain}
-.home-first-menu{width:36px;height:36px;display:grid;place-items:center;color:#b14a66;border:1px solid #fff;border-radius:50%;background:#ffffff70}
-.home-first-photo{position:relative;aspect-ratio:16/9;margin:0;background:#fdecf1}
-.home-first-photo img{display:block;width:100%;height:100%;object-fit:contain}
-.home-first-photo figcaption{position:absolute;bottom:11px;right:12px;padding:4px 8px;border-radius:20px;color:#fff;background:#342630b3;font-size:11px}
-.home-first-hero{padding:21px clamp(22px,calc(11.282051vw - 16px),72px) 24px;background:#fff;text-align:left}
-.home-first-studio{display:flex;align-items:center;gap:9px;margin:0 0 10px;color:#b14a66;font:700 12px/1.4 Georgia,serif;letter-spacing:.12em}
-.home-first-studio span{padding:3px 7px;border-radius:6px;background:#fdecf1;font:600 11px/1.35 Pretendard,sans-serif;letter-spacing:0}
-.home-first-hero h1{margin:0;font-size:clamp(24px,6.7vw,39px);line-height:1.22;letter-spacing:-.055em}
-.home-first-lead{margin:8px 0 16px;color:#b14a66;font-size:13px;line-height:1.65;word-break:keep-all}
-  </style>
-  <link rel="preload" as="image" href="/assets/img/hero-slides/1-bride-wedding-special-780.webp" imagesrcset="/assets/img/hero-slides/1-bride-wedding-special-780.webp 780w, /assets/img/hero-slides/1-bride-wedding-special-1560.webp 1560w" imagesizes="(min-width: 780px) 780px, 100vw" fetchpriority="high">
-  <!-- home-first-paint:end -->
   <link rel="preload" as="style" data-home-style href="/css/page-materials-20261113-rose-editorial.css?v=20261206-rose-33" onload="this.onload=null;this.rel='stylesheet'" onerror="this.dataset.homeStyleFailed='true'"><noscript><link rel="stylesheet" href="/css/page-materials-20261113-rose-editorial.css?v=20261206-rose-33"></noscript>
   <script src="/js/page-materials-20261109.js?v=20261206-rose-33" defer></script>
   <link rel="preload" as="style" data-home-style href="/css/approved-mobile-layout-20261109.css?v=20261206-rose-33" onload="this.onload=null;this.rel='stylesheet'" onerror="this.dataset.homeStyleFailed='true'"><noscript><link rel="stylesheet" href="/css/approved-mobile-layout-20261109.css?v=20261206-rose-33"></noscript>
@@ -533,14 +617,43 @@ html body:has([data-home-first-paint]) #siteHeader{position:relative!important;h
   <a class="skip-link" href="#app">본문으로 바로가기</a>
   <header id="siteHeader">
   <!-- home-first-paint:start -->
-    <div class="home-first-header"><a class="home-first-brand" href="/" aria-label="WISTIA 홈"><img src="/assets/img/wistia-logo-small.webp" width="28" height="28" alt="위스티아">WISTIA</a><span class="home-first-menu" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"><path d="M5 7h14M5 12h14M5 17h14"/></svg></span></div>
+    <div class="home-first-header">
+      <a class="home-first-brand" href="/" aria-label="WISTIA 홈">
+        <img src="/assets/img/wistia-logo-small.webp" width="28" height="28" alt="">WISTIA
+      </a>
+      <span class="home-first-menu" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </span>
+    </div>
   <!-- home-first-paint:end -->
   </header>
 <a class="floating-kakao-pill" id="floatingKakaoChat" href="https://pf.kakao.com/_GbExjX/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 문의" aria-haspopup="dialog" aria-controls="mediaDialog"><svg class="kakao-bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.77 5 4.44 6.33l-.8 3c-.13.5.18.5.38.36l3.56-2.42c.62.09 1.26.14 1.92.14 5.25 0 9.5-3.36 9.5-7.5s-4.25-7.5-9.5-7.5Z" fill="currentColor"/></svg><span>카카오톡 문의</span></a>
   <main id="app" tabindex="-1">
   <!-- home-first-paint:start -->
-    <div data-home-first-paint><figure class="home-first-photo"><img src="/assets/img/hero-slides/1-bride-wedding-special-780.webp" srcset="/assets/img/hero-slides/1-bride-wedding-special-780.webp 780w, /assets/img/hero-slides/1-bride-wedding-special-1560.webp 1560w" sizes="(min-width: 780px) 780px, 100vw" width="1560" height="880" fetchpriority="high" alt="노래에 자신 없어서 직접 부르는 축가를 망설였다면? 본식에서 축가를 부르는 신부"><figcaption>01 / 05</figcaption></figure>
-    <section class="home-first-hero"><p class="home-first-studio">WISTIA <span>웨딩 축가 전문 스튜디오</span></p><h1>셀프 축가 AR 사전 녹음</h1><p class="home-first-lead">내 목소리로 미리 준비하는 축가</p></section></div>
+    <div data-home-first-paint>
+      <figure class="home-first-photo">
+        <img src="/assets/img/hero-slides/1-bride-solo-940.webp"
+          srcset="/assets/img/hero-slides/1-bride-solo-600.webp 600w, /assets/img/hero-slides/1-bride-solo-940.webp 940w"
+          sizes="(min-width: 780px) 780px, 100vw" width="940" height="1670"
+          fetchpriority="high" decoding="async" alt="본식에서 축가를 부르는 신부">
+        <figcaption>01 / 03</figcaption>
+        <div class="home-first-poster" aria-hidden="true">
+          <i>Wedding Song</i>
+          <b>내 목소리로 부르는 축가</b>
+        </div>
+      </figure>
+      <section class="home-first-hero">
+        <div class="home-first-memo">
+          <p class="home-first-studio">WISTIA <span>웨딩 축가 전문 스튜디오</span></p>
+          <h1>셀프 축가 AR 사전 녹음</h1>
+          <p class="home-first-lead">내 목소리로 미리 준비하는 축가</p>
+        </div>
+        <p class="home-first-price" aria-hidden="true">Price</p>
+      </section>
+      <a class="home-first-contact" href="/event/solo?firstUse=1&amp;people=0&amp;recordingMinutes=120">문의양식 작성하기</a>
+    </div>
   <!-- home-first-paint:end -->
   <div class="seo-fallback" data-seo-fallback style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0"><p>웨딩 축가 전문 스튜디오</p><p>내 목소리로 미리 준비하는 축가</p><h2>Price</h2><p>솔로 1인 · 1곡</p><p>듀엣 2인 · 1곡</p><p>솔로 올인원 패키지 240,000원</p><ul><li>녹음 2시간</li><li>음정·박자 보정</li><li>전문 믹싱</li><li>마스터링</li></ul><h2>이런 고민 있으셨죠?</h2><ul><li>축가 부탁할 사람이 마땅치 않아요</li><li>축가 노래를 잘 못해도 괜찮을까요?</li><li>축가 하객들 앞에서 너무 떨려요</li><li>축가 미리 녹음하면 티 나지 않을까요?</li></ul><h2>노래 한 곡에 120분을 드려요</h2><p>어려운 구간은 마음에 들 때까지 다시 불러요</p><h2>노래 못하는데, 괜찮을까요?</h2><p>한 마디씩 끊어서 불러서 괜찮아요!</p><ul><li>녹음 당일, 두근두근</li><li>한 마디씩 디렉팅</li><li>어려운 마디는 될 때까지</li><li>하나로 이어 듣는 순간</li></ul><h2>음원 편집 · 키 조절 추가 비용 없어요</h2><p>원하는 길이로 자르고, 내 키에 맞춰 드려요</p><h2>음치여도 괜찮을까요?</h2><p>네! 음정·박자 다 맡겨 주세요</p><p>발음 하나하나 수작업으로 보정해 드려요</p><p>보정 전과 후는 같은 녹음본입니다</p><h2>비율 고민하지 마세요!</h2><p>30% 50% 70% 100% 비율 모두 다 드립니다!</p><h2>혹시 마음에 안 들면 어떡하지?</h2><p>마음에 드실 때까지 고쳐 드려요</p><h2>자주 묻는 질문을 확인해 보세요</h2><h3>노래를 잘 못해도 괜찮을까요?</h3><p>물론이에요! 한 마디씩 나누어 녹음하고, 옆에서 1:1 맞춤 디렉팅으로 차근차근 도와드려요</p><h3>어려운 부분은 다시 부를 수 있나요?</h3><p>네! 어려운 구간은 충분히 반복해서 녹음할 수 있어요 마음에 드는 결과가 나올 수 있도록 함께 맞춰가요</p><h3>원곡의 키가 너무 높은데 괜찮을까요?</h3><p>원곡의 키가 높거나 낮아도 괜찮아요 녹음 전 직접 불러보면서 목소리에 가장 편안한 키로 조절해 드려요</p><h3>완성 음원은 언제 받을 수 있나요?</h3><p>녹음일 기준 7일 이내에 전달해 드려요</p><h3>본식에서는 어떻게 사용하나요?</h3><p>예식장에서 완성된 AR 음원을 재생하고, 그 위에 직접 노래하시면 돼요 본식 전 예식장 담당자에게 음원을 전달하고, 재생 및 마이크 리허설 가능 여부를 확인해 주세요</p><h3>녹음한 목소리의 비율도 고를 수 있나요?</h3><p>네! 보컬 밸런스를 30%, 50%, 70%, 100% 등 다양한 비율로 모두 준비해 드려요 본식 당일 컨디션에 맞춰 가장 편안한 버전을 선택하시면 돼요</p><h2>오시는 길</h2><ul><li>부천시청역 1번 출구</li><li>도보 약 300m</li><li>위스티아 스튜디오</li><li>경기도 부천시 석천로170번길 19, 부광프라자 2층</li><li>스튜디오 바로 옆 공영주차장</li><li>주차 요금 별도 · 주차비 지원 불가</li></ul><p>WISTIA 웨딩 축가 전문 스튜디오</p><p>완성도는 높이고, 부담은 줄인 가격을 약속드립니다</p></div></main>
   <dialog id="mediaDialog" aria-label="영상, 고객 후기 및 상담 내용"></dialog>
