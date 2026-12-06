@@ -45,12 +45,12 @@
   grid.querySelectorAll('.wk-box').forEach(box=>box.remove())
   const cells=[...grid.querySelectorAll('.calendar-day.has-off')];grid.classList.toggle('has-wk-box',cells.length>0)
   if(!cells.length||!grid.offsetWidth)return
-  const base=grid.getBoundingClientRect(),rows=new Map()
+  const base=grid.getBoundingClientRect(),rows=new Map(),z=base.width/grid.offsetWidth||1 // 2026-12-07 지훈: 좁은 폰 확대(zoom) 때 화면 좌표 ÷ 배율로 박스 자리 맞춤
   cells.forEach(cell=>{const rect=cell.getBoundingClientRect(),key=Math.round(rect.top);if(!rows.has(key))rows.set(key,[]);rows.get(key).push(rect)})
   rows.forEach(list=>{
    list.sort((a,b)=>a.left-b.left)
    const runs=[];list.forEach(rect=>{const last=runs[runs.length-1];if(last&&rect.left-last[last.length-1].right<rect.width*.5)last.push(rect);else runs.push([rect])})
-   runs.forEach(run=>{const left=run[0].left,right=run[run.length-1].right,box=document.createElement('div');box.className='wk-box';box.setAttribute('aria-hidden','true');box.style.cssText='left:'+(left-base.left-3)+'px;top:'+(run[0].top-base.top-3)+'px;width:'+(right-left+6)+'px;height:'+(run[0].height+6)+'px';box.innerHTML='<span>평일 할인</span>';grid.appendChild(box)})
+   runs.forEach(run=>{const left=run[0].left,right=run[run.length-1].right,box=document.createElement('div');box.className='wk-box';box.setAttribute('aria-hidden','true');box.style.cssText='left:'+((left-base.left)/z-3)+'px;top:'+((run[0].top-base.top)/z-3)+'px;width:'+((right-left)/z+6)+'px;height:'+(run[0].height/z+6)+'px';box.innerHTML='<span>평일 할인</span>';grid.appendChild(box)})
   })
  }
  const wkObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>entries.forEach(entry=>weekdayBoxes(entry.target))):null
