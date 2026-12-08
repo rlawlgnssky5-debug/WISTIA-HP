@@ -55,7 +55,7 @@
       }
     }
   }
-  // 2026-12-06 지훈: '이런 고민'부터 01 — 고민 칸에 01을 붙이고 아래 번호는 화면 순서대로 02, 03…
+  // 표시 번호는 화면에 배치된 섹션 순서대로 붙인다.
   function renumber() {
     var worry = document.querySelector('#arcWorries.mf-worry')
     if (!worry) return
@@ -66,10 +66,14 @@
       head.insertBefore(pill, head.firstChild)
     }
     var scope = worry.closest('.mobile-ar-solo') || document
-    var pills = Array.prototype.slice.call(scope.querySelectorAll('.ed-point-pill'))
-    var start = pills.indexOf(worry.querySelector('.ed-point-pill'))
+    var tuning = location.pathname === '/' ? scope.querySelector('#arcDetails > #arcTuning') : null
     // 2026-12-06 지훈: 붙어 있는 칸 배경이 비슷해 경계가 안 보임 → 고민 칸부터 흰색/분홍을 번갈아(칸 사이 배경 겹침 없게)
     var secs = Array.prototype.slice.call(scope.querySelectorAll('section[id]')).filter(function (el) { return el.parentElement === worry.parentElement || el.closest('.mobile-ar-solo') === scope })
+    // Keep the original section colors when the tuning demo moves ahead of the worries.
+    if (tuning && tuning.nextElementSibling === worry) {
+      secs.splice(secs.indexOf(tuning), 1)
+      secs.splice(secs.indexOf(scope.querySelector('#arcKey')) + 1, 0, tuning)
+    }
     var after = false, tone = 0
     secs.forEach(function (el) {
       if (el === worry) after = true
@@ -79,7 +83,10 @@
       if (el.style.getPropertyValue('background') !== bg) el.style.setProperty('background', bg, 'important')
       if (el.id !== 'wistiaBeforeAfter') tone++
     })
-    pills.slice(start).forEach(function (el, i) {
+    if (tuning && tuning.nextElementSibling !== worry) worry.before(tuning)
+    var pills = Array.prototype.slice.call(scope.querySelectorAll('.ed-point-pill'))
+    var firstPill = (tuning || worry).querySelector('.ed-point-pill')
+    pills.slice(pills.indexOf(firstPill)).forEach(function (el, i) {
       var n = String(i + 1).padStart(2, '0')
       if (el.textContent !== n) el.textContent = n
       if (el.getAttribute('aria-label') !== 'POINT ' + n) el.setAttribute('aria-label', 'POINT ' + n)
