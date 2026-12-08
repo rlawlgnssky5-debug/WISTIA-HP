@@ -55,6 +55,25 @@
       }
     }
   }
+  function underlineTuningHeading(heading) {
+    if (!heading || heading.classList.contains('mf-underlined-heading')) return
+    const question = heading.querySelector('.mf-tq')
+    const answer = heading.querySelector('.mf-ta')
+    const description = heading.querySelector('.ed-description')
+    const firstWord = '음치여도'
+    if (!question?.textContent.startsWith(firstWord) || !answer || !description) return
+
+    const underline = document.createElement('span')
+    underline.className = 'mf-question-mark'
+    underline.textContent = firstWord
+    question.replaceChildren(underline, question.textContent.slice(firstWord.length))
+
+    const response = document.createElement('div')
+    response.className = 'mf-tuning-response'
+    description.before(response)
+    response.append(answer, description)
+    heading.classList.add('mf-underlined-heading')
+  }
   // 표시 번호는 화면에 배치된 섹션 순서대로 붙인다.
   function renumber() {
     var worry = document.querySelector('#arcWorries.mf-worry')
@@ -83,7 +102,10 @@
       if (el.style.getPropertyValue('background') !== bg) el.style.setProperty('background', bg, 'important')
       if (el.id !== 'wistiaBeforeAfter') tone++
     })
-    if (tuning && tuning.nextElementSibling !== worry) worry.before(tuning)
+    if (tuning) {
+      underlineTuningHeading(tuning.querySelector(':scope > .ed-heading'))
+      if (tuning.nextElementSibling !== worry) worry.before(tuning)
+    }
     var pills = Array.prototype.slice.call(scope.querySelectorAll('.ed-point-pill'))
     var firstPill = (tuning || worry).querySelector('.ed-point-pill')
     pills.slice(pills.indexOf(firstPill)).forEach(function (el, i) {

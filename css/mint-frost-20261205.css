@@ -247,3 +247,88 @@ html body dialog :is(.rc-deals ul,.dp-list).deal-wrap .deal-name { white-space:n
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .wistia-wizard .wf-progress.wf-progress-three li:not(:last-child) { width:auto !important; min-width:62px !important; padding-right:16px !important; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .wistia-wizard .wf-progress.wf-progress-three button>small { white-space:nowrap !important; }
 }
+
+@layer wistia-tuning-heading {
+  #arcTuning > .mf-underlined-heading {
+    text-align: center;
+  }
+  .mf-underlined-heading > .ed-point-pill {
+    display: table !important;
+    margin: 0 auto 11px !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    height: auto !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #923b55 !important;
+    -webkit-text-fill-color: #923b55 !important;
+    font: 500 16px/1.25 Georgia, serif !important;
+    letter-spacing: .06em !important;
+  }
+  .mf-underlined-heading > h2 {
+    margin: 0 !important;
+  }
+  .mf-underlined-heading .mf-tq {
+    font-size: clamp(23px, 7.8vw, 32px) !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+    word-break: keep-all;
+    text-wrap: balance;
+  }
+  .mf-underlined-heading .mf-question-mark {
+    display: inline !important;
+    position: relative;
+    isolation: isolate;
+    font: inherit !important;
+    letter-spacing: inherit !important;
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+    background: none !important;
+  }
+  .mf-question-mark::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto -2px 2px;
+    height: .34em;
+    transform: rotate(-3deg);
+    background: #edc3ce;
+    border-radius: 45% 10% 38% 12%;
+  }
+  .mf-underlined-heading > .mf-tuning-response {
+    width: min(100%, 320px);
+    margin: 13px auto 0;
+    padding: 9px 8px;
+    background: #f8e9e8;
+  }
+  .mf-tuning-response > .mf-ta {
+    display: block;
+    color: #3a2d32;
+    font-size: 16px;
+    line-height: 1.25;
+    letter-spacing: -.035em;
+    word-break: keep-all;
+  }
+  .mf-tuning-response > .mf-ta em {
+    display: inline-block;
+    margin-right: .17em;
+    color: #9c425d !important;
+    -webkit-text-fill-color: #9c425d !important;
+    font-size: 30px !important;
+    font-style: normal !important;
+    font-weight: 850 !important;
+    vertical-align: middle;
+  }
+  .mf-tuning-response > .ed-description {
+    margin-top: 4px !important;
+  }
+  .mf-tuning-response .mf-tune-s {
+    color: #784851 !important;
+    -webkit-text-fill-color: #784851 !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+    word-break: keep-all;
+  }
+}
