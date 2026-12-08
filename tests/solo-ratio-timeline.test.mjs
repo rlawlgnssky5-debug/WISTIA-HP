@@ -14,14 +14,16 @@ Object.defineProperties(audio,{src:{get:()=>src,set(value){src=value;position=0;
 const buttons=[30,50,70,100].map(value=>Object.assign(element(),{dataset:{soloRatio:String(value)}}))
 const nodes=Object.fromEntries(['.solo-p4-card','.solo-p4-seek','.solo-p4-stop','[data-solo-mix]','[data-solo-current]','[data-solo-duration]','[data-solo-live]','[data-solo-ar]','[data-solo-live-label]','[data-solo-ar-label]','.solo-p4-error','[data-solo-state]'].map(s=>[s,element()]))
 nodes['[data-solo-audio]']=audio
-const root=element();root.querySelector=s=>nodes[s];root.querySelectorAll=()=>buttons
+const root=element();root.classList.toggle('solo-p4-listening',true);root.querySelector=s=>nodes[s];root.querySelectorAll=()=>buttons
 const scope={document:{querySelector:()=>root},window:{},soloPoint04Cleanup:null,ratioSource:r=>'ratio-'+r+'.wav'}
-runInNewContext(source.slice(source.indexOf('function initSoloPoint04(){'),source.indexOf('function initSoloReviewLightbox(){')),scope)
+runInNewContext(source.slice(source.indexOf('function initSoloPoint04(){'),source.indexOf('function initSoloMapZoom(){')),scope)
 scope.initSoloPoint04()
 const meta=(duration=32)=>{audio.readyState=1;audio.duration=duration;audio.fire('loadedmetadata')}
 const seek=nodes['.solo-p4-seek'],stop=nodes['.solo-p4-stop']
 
-buttons[0].click();meta();audio.currentTime=12.5;audio.fire('timeupdate')
+buttons[0].click();meta();
+assert.equal(audio.paused,false,'a listening row starts playing immediately')
+audio.currentTime=12.5;audio.fire('timeupdate')
 buttons[1].click()
 audio.fire('timeupdate');audio.fire('loadedmetadata')
 assert.equal(nodes['[data-solo-current]'].textContent,'0:12','loading keeps elapsed display')
@@ -31,6 +33,7 @@ meta();assert.equal(audio.currentTime,12.5,'playing ratio change restores exact 
 assert.equal(audio.paused,false)
 audio.currentTime=15;buttons[1].click()
 assert.equal(audio.currentTime,15,'clicking the selected ratio does not reload its source')
+assert.equal(audio.paused,true,'tapping the active listening row pauses it')
 audio.pause();audio.currentTime=18.25;buttons[2].click();meta()
 assert.equal(audio.currentTime,18.25,'paused ratio click starts from the paused timeline')
 assert.equal(audio.paused,false,'user ratio click retains autoplay intent')

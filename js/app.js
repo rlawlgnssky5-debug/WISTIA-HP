@@ -1141,8 +1141,23 @@ function arRecordingPoster(){
 function detailPosterImage(src,alt,width,height){
  return '<img class="detail-poster-image" src="'+src+'" alt="'+escapeHtml(alt)+'" width="'+width+'" height="'+height+'" loading="lazy" decoding="async">'
 }
+function ratioListeningList(labels){
+ const tracks=[30,50,70,100].map(ratio=>{
+  const label=labels[ratio]
+  return '<li><button type="button" class="ratio-list-row'+(ratio===50?' is-on':'')+'" data-solo-ratio="'+ratio+'" data-solo-label="'+label+'" aria-pressed="'+(ratio===50)+'" aria-label="'+ratio+'% '+label+' 들어보기"><strong>'+ratio+'%</strong><span>'+label+'</span><i class="ratio-list-play" aria-hidden="true"></i></button></li>'
+ }).join('')
+ return '<section class="arc-point arc-point-ratio solo-p4-listening" id="soloPoint04" aria-label="본식 AR 비율 체험" data-svg-title="off">'+
+  '<div class="ratio-list-shell"><div class="ratio-list-memo">'+WistiaEditorial.ratioHeader()+'</div>'+
+  '<div class="ratio-list-player"><p class="ratio-list-hint">비율을 고르고 재생 버튼을 눌러 들어보세요</p>'+
+  '<ul class="ratio-list-tracks" aria-label="비율별 음원">'+tracks+'</ul>'+
+  '<div class="ratio-list-time"><span>지금 이 비율로 들어보기</span><span><span data-solo-current>0:00</span> / <span data-solo-duration>0:00</span></span></div>'+
+  '<input class="ratio-list-seek" data-solo-seek type="range" min="0" max="0" step="0.1" value="0" aria-label="재생 위치">'+
+  '<p class="solo-p4-error" role="status" hidden>음원을 불러오지 못했습니다</p>'+
+  '<audio data-solo-audio preload="none" data-duration-hint="32.75" src="'+ratioSource(50)+'"></audio></div></div></section>'
+}
 function soloPoint04Section(){
  const labels={30:'라이브 중심',50:'반반 균형',70:'든든하게',100:'완벽하게'}
+ if(routePath()==='/')return ratioListeningList(labels)
  const buttons=[30,50,70,100].map(value=>'<button type="button" class="solo-p4-ratio'+(value===50?' is-on':'')+'" data-solo-ratio="'+value+'" aria-pressed="'+(value===50)+'"><span class="solo-p4-eq" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor" focusable="false"><rect x="1" y="7" width="3" height="8" rx="1.5"/><rect x="6" y="2" width="3" height="13" rx="1.5"/><rect x="11" y="5" width="3" height="10" rx="1.5"/></svg></span><b>'+value+'<small>%</small></b><span>'+labels[value]+'</span></button>').join('')
  return '<section class="arc-point arc-point-ratio solo-p4 solo-shot solo-shot-narrow" id="soloPoint04" aria-label="본식 AR 비율 체험" data-svg-title="off">'+
   WistiaEditorial.ratioHeader()+
@@ -2107,13 +2122,14 @@ function initSoloPoint04(){
  soloPoint04Cleanup?.();soloPoint04Cleanup=null
  const root=document.querySelector('#soloPoint04')
  if(!root)return
- const audio=root.querySelector('[data-solo-audio]'),card=root.querySelector('.solo-p4-card'),buttons=[...root.querySelectorAll('[data-solo-ratio]')]
- const seek=root.querySelector('.solo-p4-seek'),stop=root.querySelector('.solo-p4-stop'),mix=root.querySelector('[data-solo-mix]')
+ const audio=root.querySelector('[data-solo-audio]'),buttons=[...root.querySelectorAll('[data-solo-ratio]')]
+ const listeningList=root.classList.contains('solo-p4-listening')
+ const seek=root.querySelector('[data-solo-seek]')||root.querySelector('.solo-p4-seek'),stop=root.querySelector('.solo-p4-stop'),mix=root.querySelector('[data-solo-mix]')
  const current=root.querySelector('[data-solo-current]'),durationEl=root.querySelector('[data-solo-duration]')
  const liveBar=root.querySelector('[data-solo-live]'),arBar=root.querySelector('[data-solo-ar]')
  const liveLabel=root.querySelector('[data-solo-live-label]'),arLabel=root.querySelector('[data-solo-ar-label]'),error=root.querySelector('.solo-p4-error')
  const adjust=root.querySelector('[data-ratio-adjust]'),ratioOutput=root.querySelector('[data-ratio-output]')
- let pendingTime=null,selection=0,selectedSource=ratioSource(50)
+ let pendingTime=null,selection=0,selectedSource=ratioSource(50),loadingPlayback=false
  let knownDuration=Number.isFinite(audio.duration)?audio.duration:Number(audio.dataset?.durationHint)||0
  const timeline=()=>pendingTime??(Number.isFinite(audio.currentTime)?audio.currentTime:0)
  // A new src resets the media clock before metadata arrives. Keep the requested
@@ -2128,33 +2144,89 @@ function initSoloPoint04(){
  const paint=ratio=>{const ar=Number(ratio)||0,live=Math.max(0,100-ar);root.style.setProperty('--mix-ratio',ar+'%');if(liveBar)liveBar.style.flexGrow=String(live||0.001);if(arBar)arBar.style.flexGrow=String(ar||0.001);if(liveLabel)liveLabel.textContent='현장 라이브 보컬 '+live;if(arLabel)arLabel.textContent='미리 녹음한 AR 보컬 '+ar;if(mix)mix.textContent='AR '+ar+'%';if(adjust){adjust.value=String(ar);adjust.setAttribute('aria-valuetext','AR '+ar+'%, 현장 라이브 '+live+'%')}if(ratioOutput)ratioOutput.innerHTML=ar+'<small>%</small>'}
  const onTime=()=>{const time=timeline(),duration=Number.isFinite(audio.duration)?audio.duration:knownDuration;if(current&&current.textContent!==fmt(time))current.textContent=fmt(time);if(seek){seek.max=String(duration);seek.value=String(time);seek.style.setProperty('--progress',(time/(duration||1)*100)+'%')}}
  const onMeta=()=>{if(audio.readyState===0)return;knownDuration=Number.isFinite(audio.duration)?audio.duration:knownDuration;if(pendingTime!==null)setTimeline(pendingTime);if(durationEl)durationEl.textContent=fmt(knownDuration);onTime()}
- const state=root.querySelector('[data-solo-state]');const onState=()=>{if(state)state.textContent=audio.paused?'재생 대기':'재생 중';if(stop){stop.setAttribute('aria-label',audio.paused?'재생':'정지');stop.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">'+(audio.paused?'<path d="M2 1v10l9-5Z" fill="currentColor"/>':'<rect width="12" height="12" rx="2" fill="currentColor"/>')+'</svg><span>'+(audio.paused?'재생':'정지')+'</span>'}buttons.forEach(button=>button.classList.toggle('is-playing',!audio.paused&&button.classList.contains('is-on')))};const onEnded=onState
+ const state=root.querySelector('[data-solo-state]');const onState=()=>{if(state)state.textContent=audio.paused?'재생 대기':'재생 중';if(stop){stop.setAttribute('aria-label',audio.paused?'재생':'정지');stop.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">'+(audio.paused?'<path d="M2 1v10l9-5Z" fill="currentColor"/>':'<rect width="12" height="12" rx="2" fill="currentColor"/>')+'</svg><span>'+(audio.paused?'재생':'정지')+'</span>'}buttons.forEach(button=>{
+  const playing=(!audio.paused||loadingPlayback)&&button.classList.contains('is-on')
+  button.classList.toggle('is-playing',playing)
+  if(listeningList)button.setAttribute('aria-label',button.dataset.soloRatio+'% '+button.dataset.soloLabel+(playing?' 일시 정지':' 들어보기'))
+ })};const onEnded=onState
  audio.addEventListener('play',onState);audio.addEventListener('pause',onState)
  audio.addEventListener('timeupdate',onTime);audio.addEventListener('loadedmetadata',onMeta);audio.addEventListener('ended',onEnded);paint(50);onState()
  // WAV is fetched on the first tap only; show the known 0:32 total meanwhile so the card looks the same as after metadata loads
  const durationHint=Number(audio.dataset?.durationHint);if(durationHint&&!(audio.duration>0)){if(durationEl)durationEl.textContent=fmt(durationHint);if(seek)seek.max=String(durationHint)}
+ const playbackError=(request,reason)=>{
+  if(request!==selection||reason?.name==='AbortError')return
+  loadingPlayback=false
+  pendingTime=null
+  onState()
+  if(error)error.hidden=false
+  if(state)state.textContent='재생 오류'
+ }
+ const startPlayback=request=>{
+  window.wistiaClaimPlayback?.(audio)
+  audio.play()?.catch(reason=>playbackError(request,reason))
+ }
+ // The static WAV responses may arrive without byte ranges. A local URL keeps
+ // the listening list seekable, and is needed only after a seek or track switch.
+ const loadSeekable=(ratio,time,shouldPlay,request)=>{
+  loadingPlayback=shouldPlay
+  pendingTime=time
+  audio.pause()
+  onState()
+  onTime()
+  if(state)state.textContent='불러오는 중'
+  ratioBlobSource(ratio).then(url=>{
+   if(request!==selection)return
+   loadingPlayback=false
+   selectedSource=ratioSource(ratio)
+   audio.src=url
+   if(shouldPlay)startPlayback(request)
+   else audio.load()
+  }).catch(reason=>playbackError(request,reason))
+ }
  buttons.forEach(button=>button.addEventListener('click',()=>{
   const ratio=button.dataset.soloRatio
+  const wasPlaying=!audio.paused||loadingPlayback
+  if(listeningList&&wasPlaying&&button.classList.contains('is-on')){
+   selection++
+   loadingPlayback=false
+   if(audio.paused)pendingTime=null
+   audio.pause()
+   onState()
+   return
+  }
   buttons.forEach(item=>{const on=item===button;item.classList.toggle('is-on',on);item.classList.toggle('is-playing',on);item.setAttribute('aria-pressed',String(on))})
-  // 2026-11-19 지훈: 비율만 눌러서는 소리가 나지 않게 — 재생 중일 때만 새 비율로 이어서 재생
-  const wasPlaying=!audio.paused
+  // Only the homepage listening rows act as play buttons. The dial elsewhere selects silently.
   paint(ratio);if(error)error.hidden=true
-  const request=++selection,source=ratioSource(ratio),time=timeline()
-  if(source!==selectedSource){selectedSource=source;pendingTime=time;audio.src=source;setTimeline(time)}
+  const request=++selection,source=ratioSource(ratio),time=audio.ended?0:timeline()
+  if(listeningList&&audio.seekable&&time>0&&source!==selectedSource){
+   loadSeekable(ratio,time,true,request)
+   return
+  }
+  loadingPlayback=false
+  if(source!==selectedSource){selectedSource=source;pendingTime=time;audio.src=source}
   onTime()
-  if(!wasPlaying){buttons.forEach(item=>item.classList.remove('is-playing'));return}
+  if(!wasPlaying&&!listeningList){buttons.forEach(item=>item.classList.remove('is-playing'));return}
   if(state)state.textContent='불러오는 중'
-  window.wistiaClaimPlayback?.(audio)
-  const pending=audio.play();if(pending)pending.catch(reason=>{if(request!==selection||reason?.name==='AbortError')return;if(error)error.hidden=false;if(state)state.textContent='재생 오류';buttons.forEach(button=>button.classList.remove('is-playing'))})
+  startPlayback(request)
  }))
  const selectRatio=ratio=>{const button=buttons.find(item=>Number(item.dataset.soloRatio)===ratio);if(button&&!button.classList.contains('is-on'))button.click();else paint(ratio)}
  const onAdjust=()=>selectRatio(WistiaEditorial.ratioAtValue(adjust.value))
  const onAdjustKey=event=>{const steps=[30,50,70,100],index=steps.indexOf(Number(adjust.value));let next;if(['ArrowRight','ArrowUp','PageUp'].includes(event.key))next=Math.min(3,index+1);else if(['ArrowLeft','ArrowDown','PageDown'].includes(event.key))next=Math.max(0,index-1);else if(event.key==='Home')next=0;else if(event.key==='End')next=3;else return;event.preventDefault();selectRatio(WistiaEditorial.ratioAtStep(next))}
  adjust?.addEventListener('input',onAdjust)
  adjust?.addEventListener('keydown',onAdjustKey)
- seek?.addEventListener('input',()=>{setTimeline(seek.value);onTime()})
+ seek?.addEventListener('input',()=>{
+  const time=Number(seek.value)
+  const seekable=audio.seekable
+  if(listeningList&&seekable&&time>0&&(!seekable.length||time>seekable.end(seekable.length-1))){
+   const ratio=buttons.find(button=>button.classList.contains('is-on')).dataset.soloRatio
+   loadSeekable(ratio,time,!audio.paused||loadingPlayback,++selection)
+   return
+  }
+  setTimeline(time)
+  onTime()
+ })
  stop?.addEventListener('click',()=>{const request=++selection;root.querySelector('.solo-p4-tip')?.remove();if(audio.paused){buttons.forEach(item=>item.classList.toggle('is-playing',item.classList.contains('is-on')));if(error)error.hidden=true;window.wistiaClaimPlayback?.(audio);const pending=audio.play();if(pending)pending.catch(reason=>{if(request!==selection||reason?.name==='AbortError')return;onState();if(error)error.hidden=false;if(state)state.textContent='재생 오류'})}else{audio.pause();setTimeline(0);onTime();buttons.forEach(button=>button.classList.remove('is-playing'))}})
- soloPoint04Cleanup=()=>{selection++;pendingTime=null;adjust?.removeEventListener('input',onAdjust);adjust?.removeEventListener('keydown',onAdjustKey);audio.pause();audio.removeAttribute('src');audio.load();audio.removeEventListener('timeupdate',onTime);audio.removeEventListener('loadedmetadata',onMeta);audio.removeEventListener('ended',onEnded);audio.removeEventListener('play',onState);audio.removeEventListener('pause',onState)}
+ soloPoint04Cleanup=()=>{selection++;pendingTime=null;loadingPlayback=false;adjust?.removeEventListener('input',onAdjust);adjust?.removeEventListener('keydown',onAdjustKey);audio.pause();audio.removeAttribute('src');audio.load();audio.removeEventListener('timeupdate',onTime);audio.removeEventListener('loadedmetadata',onMeta);audio.removeEventListener('ended',onEnded);audio.removeEventListener('play',onState);audio.removeEventListener('pause',onState)}
 }
 function initSoloMapZoom(){
  const root=document.querySelector('[data-solo-map]');if(!root)return
@@ -2190,7 +2262,7 @@ function route({preserveScroll=false,reuseEventForm=false,scrollAnchor=""}={}){
  closeDialog();metaEngagementCleanup?.();metaEngagementCleanup=null;scrollMediaCleanup?.();scrollMediaCleanup=null;soloPoint04Cleanup?.();soloPoint04Cleanup=null;arCdRatioInstance?.destroy();arCdRatioInstance=null;beforeAfterInstance?.destroy();beforeAfterInstance=null;homeHighlightInstance?.destroy();homeHighlightInstance=null;const parts=routePath().split("/").filter(Boolean);const [type,key]=parts;
  const home=!type||type==="section"||type==="find";const rootSolo=!type;const detail=type==="detail"&&PRODUCTS[key];const choice=type==="choose"&&FILM_FORMAT_PRODUCTS.has(key);const ar=type==="ar"&&AR_PURPOSES[key];const event=type==="event"&&PRODUCTS[key];const eventsPage=type==="events";const info=type==="info"&&INFO_PAGES[key];const purpose=parts[2]||"";const validDetail=detail||choice;
  const reuseArPriceForm=reuseEventForm&&event&&["solo","duo"].includes(key)&&["solo","duo"].includes(currentEventProduct)&&Boolean(app.querySelector("#consultForm"));
- const nextHasRatio=Boolean(rootSolo||ar||(detail&&(key==="solo"||PRODUCTS[key]?.category==="song")));if(document.querySelector("#ratioAudio")&&!nextHasRatio)releaseRatioAudioSources()
+ const nextHasRatio=Boolean(rootSolo||ar||(detail&&(key==="solo"||PRODUCTS[key]?.category==="song")));if(document.querySelector("#ratioAudio, .solo-p4-listening [data-solo-audio]")&&!nextHasRatio)releaseRatioAudioSources()
  const unifiedDetail=Boolean(validDetail&&AR_DETAIL_CONTENT[key]),arDetail=Boolean(detail&&["solo","duo"].includes(key));const proposalPage=type==="proposal";document.body.dataset.page=rootSolo||proposalPage?"detail":home?"home":type==="contact"?"event":event?"event":eventsPage?"events":validDetail?"detail":info?"info":"inner";document.body.classList.toggle("is-solo-detail",unifiedDetail||rootSolo||proposalPage);document.body.classList.toggle("is-ar-detail",arDetail||rootSolo||proposalPage);document.body.classList.toggle("is-event-inquiry",Boolean(event));
  document.body.classList.remove("menu-open");document.querySelector("#menuToggle")?.setAttribute("aria-expanded","false");document.querySelector("#menuToggle")?.setAttribute("aria-label","메뉴 열기");
  const headerBack=document.querySelector("#headerBack");if(headerBack)headerBack.hidden=home&&type!=="find";
