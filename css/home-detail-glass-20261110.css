@@ -138,6 +138,7 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .solo-detail-scope #arcTuning .bap-body { background: transparent !important; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .solo-detail-scope #arcTuning .bap-controls { margin: 4px 0 14px !important; padding: 0 !important; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .solo-detail-scope #arcTuning .bap-badge { margin: 0 0 6px !important; background: rgba(255,255,255,.7) !important; border: 1px solid #d9708b !important; font-size: 12px !important; }
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .solo-detail-scope #arcDetails > #arcTuning .bap-badge { width: 100% !important; margin-inline: auto !important; text-align: center !important; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .solo-detail-scope #arcTuning .bap-wave { width: 100% !important; border-radius: 12px !important; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .solo-detail-scope #arcTuning .bap-tabs { margin: 14px 0 0 !important; width: 100% !important; box-sizing: border-box !important; }
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .solo-detail-scope #arcTuning .bap-tab strong { font-size: 15px !important; }
