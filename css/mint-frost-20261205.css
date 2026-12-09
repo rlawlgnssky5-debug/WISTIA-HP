@@ -341,7 +341,7 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
     --ratio-rose: #a54561;
     --ratio-ink: #33272c;
     --ratio-muted: #745761;
-    padding: 25px 16px 17px;
+    padding: clamp(52px, 15vw, 72px) 16px;
     background: radial-gradient(105% 47% at 46% 0%, #f1b9c5 0%, #f6d6e0 56%, transparent 100%), #fbe7ed;
   }
   .solo-p4-listening :is(.ratio-list-memo, .ratio-list-player) {
