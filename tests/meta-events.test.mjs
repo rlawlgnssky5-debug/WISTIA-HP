@@ -151,6 +151,14 @@ try {
   };
   assert.equal((await handler(testRequest, createResponse())).statusCode, 200);
   assert.equal(JSON.parse(outgoing[1].body).test_event_code, "TEST50039");
+  const popupRequest = { ...request, body: { ...request.body, kind: "inquiry_submit_popup" } };
+  assert.equal((await handler(popupRequest, createResponse())).statusCode, 200);
+  const popupEvents = JSON.parse(outgoing[1].body).data;
+  assert.deepEqual(popupEvents.map(event => [event.event_name, event.event_id]), [
+    ["InquirySubmit", request.body.event_id], ["InquirySubmitPopup", request.body.event_id]
+  ]);
+  const discarded = await handler({ ...popupRequest, body: { ...popupRequest.body, test: true } }, createResponse());
+  assert.deepEqual(discarded.body, { ok: true, skipped: "test" });
   const invalidTestRequest = {
     ...request,
     body: { ...request.body, event_source_url: "https://www.wistiastudio.com/event/solo?meta_test_code=wrong" }

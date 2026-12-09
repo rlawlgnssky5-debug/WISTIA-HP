@@ -83,11 +83,12 @@
           payload.field_value = value;
         }
       }
-      // The server copy of InquirySubmit must go out even when the browser pixel is blocked
-      const submitEventId = name === "inquiry_submit_popup" ? sendServerEvent("inquiry_submit") : "";
+      // Both inquiry success events have a server copy, even if the browser pixel is blocked.
+      const submitEventId = name === "inquiry_submit_popup" ? sendServerEvent("inquiry_submit_popup") : "";
       const openEventId = name === "inquiry_open" ? sendServerEvent("inquiry_open") : "";
       if (typeof window.fbq !== "function") return false;
       if (openEventId) window.fbq("trackCustom", definition[0], { ...payload, visitor_id: window.wistiaVisitorId() }, { eventID: openEventId });
+      else if (submitEventId) window.fbq("trackCustom", definition[0], { ...payload, visitor_id: window.wistiaVisitorId() }, { eventID: submitEventId });
       else window.fbq("trackCustom", definition[0], { ...payload, visitor_id: window.wistiaVisitorId() });
       if (name === "inquiry_submit_popup") {
         window.fbq("trackCustom", "InquirySubmit", { page_path: pagePath }, { eventID: submitEventId });

@@ -22,6 +22,8 @@ test("inquiry_submit_popup also sends InquirySubmit once with no personal data",
   const submit = calls.filter(call => call[1] === "InquirySubmit");
   assert.equal(submit.length, 1);
   assert.equal(submit[0][0], "trackCustom");
+  assert.ok(submit[0][3].eventID);
+  assert.equal(calls.find(call => call[1] === "InquirySubmitPopup")[3].eventID, submit[0][3].eventID);
   assert.deepEqual(JSON.parse(JSON.stringify(submit[0][2])), { page_path: "/contact" });
   assert.ok(!names.includes("KakaoTalkClick") && !names.includes("InquiryOpen") && !names.includes("Contact"));
 });
