@@ -88,10 +88,10 @@
  }
  function inquiryHref(v){return "/event/"+(v.people==="1"?"duo":"solo")+"?"+query(v)}
  // 2026-11-30 지훈: 상세 가격 카드 시안 A — 위 탭(솔로 | 듀엣)으로 카드가 바뀌고, 아래 문의양식 버튼도 고른 쪽(1인/2인)으로 간다
- const INCL='<ul class="rc-e-incl"><li><i aria-hidden="true">🎙️</i>녹음 2시간</li><li><i aria-hidden="true">🎚️</i>음정·박자 보정</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul>'
+ const priceInclusions=duo=>'<ul class="rc-e-incl">'+(duo?'<li><i aria-hidden="true">👥</i>2인</li>':'')+'<li><i aria-hidden="true">🎙️</i>녹음 2시간</li><li><i aria-hidden="true">🎚️</i>음정·박자 보정</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul>'
 // 2026-12-01 지훈: 상세 가격 칸 시안 3 — 왼쪽 가격, 오른쪽 할인 목록(PC), 폰은 위아래. 아래 구성 4칸
 const priceCard=(duo,on)=>{const d=dealData(false,duo)
-  return '<div class="rc-price-card rc-price-e rc-price-3" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><div class="rc-e-main"><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(d.full)+'</del><strong class="rc-e-price">'+d.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div>'+INCL+deals(duo)+'</div>'} // 2026-12-06 지훈: 포함 항목(녹음 2시간…)을 할인 목록 위로
+  return '<div class="rc-price-card rc-price-e rc-price-3" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><div class="rc-e-main"><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(d.full)+'</del><strong class="rc-e-price">'+d.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div>'+priceInclusions(duo)+deals(duo)+'</div>'} // 모바일에서 포함 항목은 할인 목록 위에 표시
 // 2026-12-02 지훈: 목록 앞에 1·2·3·4 번호(테두리 동그라미 + 아이콘 유지, 번호 시안 2)
 // 2026-12-01 지훈: 가격 카드 안 할인 목록(시안 3) — 예약할 때 자동으로 빠지는 할인(한 달 일찍은 12월부터 없음, 목록에서 자동으로 빠짐). 12월 방문과 한 달 일찍은 같이 못 받아서 최대 할인은 큰 쪽만 더한다
 const DEAL={first:['🎁','첫 이용 할인','처음 오시면',''],yearEnd:['🎀','연말 기념 할인','12월 31일까지 프로포즈','프로포즈'],weekday:['🗓️','평일 녹음 할인','월~금, 공휴일 제외',''],decRecording:['🎄','12·1월 방문 할인','12월·1월에 녹음하러 오시면','12·1월 녹음'],beforeAfter:['🎬','비포 애프터 SNS 업로드 할인','얼굴 모자이크 처리 O','모자이크 O'],advance1:['📅','한 달 일찍 할인','1월 이후 녹음이면','1월 이후']}
