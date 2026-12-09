@@ -84,7 +84,7 @@
         ['live', '본식 무대에서 마이크를 들고 숨을 고르는 모습', '본식 라이브·컨디션이 걱정인 분']
       ]
       return '<section class="home-photo-recommendations" id="homePhotoRecommendations" data-svg-title="off" aria-labelledby="homeRecommendationsTitle">' +
-        '<header><span class="home-photo-point" aria-hidden="true">02</span><h2 id="homeRecommendationsTitle">이런 분께 <strong>추천드립니다</strong></h2></header>' +
+        '<header>' + pointLabel('POINT 02') + '<h2 id="homeRecommendationsTitle">이런 분께 <strong>추천드립니다</strong></h2></header>' +
         '<ul>' + entries.map(([photo, alt, text]) => '<li><img src="/assets/img/home-recommendations/' + photo + '.jpg" width="640" height="640" alt="' + alt + '" loading="lazy" decoding="async"><p>' + text + '</p></li>').join('') +
         '</ul></section>'
     },

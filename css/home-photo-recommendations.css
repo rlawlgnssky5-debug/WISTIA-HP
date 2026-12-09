@@ -7,13 +7,17 @@
   text-align: center;
 }
 
-#homePhotoRecommendations .home-photo-point {
-  display: inline-block;
-  border: 1px solid #b47980;
+#homePhotoRecommendations .ed-point-pill {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  min-height: 23px;
+  border: 0;
   border-radius: 99px;
-  padding: 4px 15px;
-  color: #8b4350;
-  font: 15px/1.2 Georgia, serif;
+  padding: 4px 9px;
+  background: linear-gradient(150deg, #c9758f, #a74661);
+  color: #fff;
+  font: 500 12px/1 Georgia, serif;
 }
 
 #homePhotoRecommendations h2 {

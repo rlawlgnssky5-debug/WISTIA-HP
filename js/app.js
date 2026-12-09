@@ -1444,10 +1444,19 @@ details=details.replace(/<section class="arc-point arc-point-key"[\s\S]*?<\/sect
  const intro='<section class="mas-intro package-intro ed-hero" aria-labelledby="arcProductTitle" data-svg-title="off">'+gallery+heroCopy+'</section>'
  details=details.replace(/<img[^>]*src="assets\/detail\/point03-bottom\.webp[^>]*>/,'')
  details=details.replace(/href="\/event\/(solo|duo)"/g,(_,product)=>'href="'+packageInquiryHref(product)+'"')
- // Keep POINT 01 recording → 02 key → 03 tuning → 04 ratio in the original order
  const detailParts=document.createElement('template');detailParts.innerHTML=details
+ const recommendations=detailParts.content.querySelector('#homePhotoRecommendations')
  const tuning=detailParts.content.querySelector('#arcTuning')
-  const benefitIcons=['microphone','tune','clock']
+ if(recommendations&&tuning){
+  recommendations.before(tuning)
+  const badges=Array.from(detailParts.content.children,section=>section.querySelector('.ed-point-pill')).filter(Boolean)
+  badges.forEach((badge,index)=>{
+   const number=String(index+1).padStart(2,'0')
+   badge.textContent=number
+   badge.setAttribute('aria-label','POINT '+number)
+  })
+ }
+ const benefitIcons=['microphone','tune','clock']
  detailParts.content.querySelectorAll('.package-notices>ul>li').forEach((item,index)=>{item.insertAdjacentHTML('afterbegin','<span class="ed-benefit-icon" aria-hidden="true">'+studioIcon(benefitIcons[index%benefitIcons.length])+'</span>')})
  details=detailParts.innerHTML
  return '<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo" data-ar-product="'+key+'">'+

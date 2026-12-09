@@ -76,6 +76,11 @@
   }
   // 표시 번호는 화면에 배치된 섹션 순서대로 붙인다.
   function renumber() {
+    var homeStory = document.querySelector('.mobile-ar-solo #arcDetails.home-story')
+    if (homeStory?.querySelector('#homePhotoRecommendations')) {
+      underlineTuningHeading(homeStory.querySelector(':scope > #arcTuning > .ed-heading'))
+      return
+    }
     var worry = document.querySelector('#arcWorries.mf-worry')
     if (!worry) return
     var head = worry.querySelector('.mf-worry-head')
