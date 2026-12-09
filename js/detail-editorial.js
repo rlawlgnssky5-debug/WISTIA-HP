@@ -76,8 +76,20 @@
         '<p class="mf-time-big" role="img" aria-label="기본 녹음 시간 120분">120<small>분</small></p>' +
         '<p class="mf-time-cap">어려운 구간은 <b>마음에 들 때까지</b> 다시 불러요<br>시간에 쫓기지 않아도 괜찮아요</p></section>'
     },
-    recording() {
-      return this.worries() + this.time() + this.takes('POINT 02')
+    photoRecommendations() {
+      const entries = [
+        ['voice', '녹음 전에 가사지를 내려다보는 모습', '노래에 자신이 없는 분'],
+        ['booking', '휴대폰을 보며 축가 섭외를 고민하는 모습', '친구 부탁·가수 섭외가 부담스러운 분'],
+        ['song', '녹음실에서 디렉터와 부를 곡을 살펴보는 모습', '부르고 싶은 곡이 어려운 분'],
+        ['live', '본식 무대에서 마이크를 들고 숨을 고르는 모습', '본식 라이브·컨디션이 걱정인 분']
+      ]
+      return '<section class="home-photo-recommendations" id="homePhotoRecommendations" data-svg-title="off" aria-labelledby="homeRecommendationsTitle">' +
+        '<header><span class="home-photo-point" aria-hidden="true">02</span><h2 id="homeRecommendationsTitle">이런 분께 <strong>추천드립니다</strong></h2></header>' +
+        '<ul>' + entries.map(([photo, alt, text]) => '<li><img src="/assets/img/home-recommendations/' + photo + '.jpg" width="640" height="640" alt="' + alt + '" loading="lazy" decoding="async"><p>' + text + '</p></li>').join('') +
+        '</ul></section>'
+    },
+    recording({ home = false } = {}) {
+      return (home ? this.photoRecommendations() : this.worries()) + this.time() + this.takes('POINT 02')
     },
     head(point, question, title) {
       return '<header class="ed-heading" data-svg-title="off">' + pointLabel(point) + '<h2><span>' + question + '</span><b class="ed-title">' + title + '</b></h2></header>'

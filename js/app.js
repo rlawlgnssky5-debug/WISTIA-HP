@@ -1136,7 +1136,7 @@ return '<div class="solo-detail-scope ar-detail-scope ar-commerce-detail film-co
 }
 // Conversion helpers are reused unchanged, consultation first goes to the calculator
 function arRecordingPoster(){
- return WistiaEditorial.recording()
+ return WistiaEditorial.recording({home:routePath()==='/'})
 }
 function detailPosterImage(src,alt,width,height){
  return '<img class="detail-poster-image" src="'+src+'" alt="'+escapeHtml(alt)+'" width="'+width+'" height="'+height+'" loading="lazy" decoding="async">'
@@ -1412,7 +1412,7 @@ function mobileArSoloDetail(p,desktopHtml,key='solo'){
  const info=[['상품','셀프 축가 AR 사전 녹음'],['인원 · 곡수',people+'인 · 1곡'],['녹음시간',hours+'시간 <small>안내·연습·부가 시간 포함</small>'],['포함 작업','녹음 · 보컬 디렉팅 · 전문 믹싱 · 마스터링 · 음정·박자 보정은 타입별'],['전달 파일','본식용 AR · 완성 음원'],['제작 기간','녹음일 기준 7일 이내']]
  const variants=['solo','duo'].map(option=>'<button type="button" class="wistia-person-button" data-detail-person="'+option+'" aria-pressed="'+(option===key)+'">'+(option==='duo'?'2인':'1인')+'</button>').join('')
  // Reuse the existing media, POINTs, FAQ and notices without duplicating player IDs.
- const worryStart=desktopHtml.indexOf('<section class="ed-worries')
+ const worryStart=desktopHtml.search(/<section class="(?:ed-worries|home-photo-recommendations)\b/)
  let details=desktopHtml.slice(worryStart>=0?worryStart:desktopHtml.indexOf('<section class="arc-point arc-point-recording'),desktopHtml.indexOf('<aside class="arc-bottom"'))
  details=details.replace(/<section class="arc-section arc-time-guide">[\s\S]*?<\/section>/,'').replace(/<section class="arc-section arc-final">[\s\S]*?<\/section>/,'')
  details=details.replace('처음부터 끝까지 완벽하게 부를 필요 없이 구간별 녹음과 1:1 디렉팅으로 차근차근 완성합니다','한 구간씩 녹음하고, 1:1로 방향을 잡습니다').replace('녹음 후에는 음정·박자를 수작업으로 세밀하게 보정해 원래 목소리의 느낌은 살리고 더욱 자연스럽게 완성합니다','보정·믹싱의 마법, 티 나지 않게 자연스럽게')
