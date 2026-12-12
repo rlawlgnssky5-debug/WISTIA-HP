@@ -13,11 +13,11 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..')
 const origin='https://www.wistiastudio.com'
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const won=n=>n.toLocaleString('en-US')+'원'
-const SOLO=240000,DUET_FEE=40000,PROPOSAL=300000,DUET_FILM=400000
+const SOLO=240000,DUET_FEE=40000,PROPOSAL=300000,DUET_FILM=400000,ENTRANCE=160000
 
 export const PAGES={
  'index.html':'/','event/solo.html':'/event/solo','event/duo.html':'/event/duo','events.html':'/events',
- 'info/faq.html':'/info/faq','info/location.html':'/info/location','proposal.html':'/proposal','duet.html':'/duet','contact.html':'/contact'
+ 'info/faq.html':'/info/faq','info/location.html':'/info/location','proposal.html':'/proposal','duet.html':'/duet','entrance.html':'/entrance','contact.html':'/contact'
 }
 
 const ul=items=>'<ul>'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'
@@ -70,6 +70,12 @@ function fallback(file,html){
    qa(faq),FOOTER].join('')
   case 'info/location.html': return [
    '<h1>오시는 길</h1><p>녹음을 위해 방문하실 때 아래 주소를 확인해 주세요</p>'+ul(ADDRESS_LINES),'<p>예약 및 방문은 정상적으로 운영되고 있어요</p>',FOOTER].join('')
+  // 2026-12-13 지훈: 입장곡 패키지 상세 (정가 160,000)
+  case 'entrance.html': return [
+   '<h1>입장곡 패키지</h1><p>신부 · 부모님 감사 · 신랑 입장곡을 내 목소리로</p>',
+   '<h2>Price</h2><p>입장곡 패키지 (1인 1절) '+won(ENTRANCE)+'</p>'+ul(['녹음 1시간','음정·박자 보정','전문 믹싱','마스터링']),
+   '<h2>노래 1절에 60분을 드려요</h2><p>어려운 구간은 마음에 들 때까지 다시 불러요</p>',
+   FOOTER].join('')
   // 2026-12-12 지훈: 듀엣 식전 영상 상세 (정가 400,000)
   case 'duet.html': return [
    '<h1>듀엣 식전 영상</h1><p>둘이 함께 부른 노래와 우리 이야기로 완성하는 식전 영상</p>',

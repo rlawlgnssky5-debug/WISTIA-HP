@@ -34,13 +34,13 @@
       // 2026-12-05 지훈 포스터 시안 가: 셀프 축가 첫 화면은 도장 대신 사진 위 글씨
       // 2026-12-11 지훈: 듀엣 식전 영상은 'Duet Song · 둘이 함께 부르는 식전 영상' (2026-12-12 정가 40만 원 확정, 할인 줄도 표시)
       var isDuet = location.pathname.indexOf('/duet') === 0
-      var deal = rec && rec.dealData ? (isDuet ? rec.dealData(false, false, true).best : rec.dealData(isProposal, false).best) : 0
+      var deal = rec && rec.dealData ? (location.pathname.indexOf('/entrance') === 0 ? rec.dealData(false, false, false, true).best : isDuet ? rec.dealData(false, false, true).best : rec.dealData(isProposal, false).best) : 0
       var dealText = deal > 0 ? ((pk && pk.visitPerk && pk.visitPerk() ? '12·1월 ' : '') + '최대 ' + Math.round(deal / 10000) + '만원 할인') : ''
       var poster = document.createElement('div')
       poster.className = 'mf-poster'
       poster.setAttribute('aria-hidden', 'true')
       // 2026-12-06 지훈: 프로포즈는 'Proposal Song · 내 목소리로 전하는 고백'
-      poster.innerHTML = (isDuet ? '<i>Duet Song</i><b>둘이 함께 부르는 식전 영상</b>' : isProposal ? '<i>Proposal Song</i><b>내 목소리로 전하는 고백</b>' : '<i>Wedding Song</i><b>내 목소리로 부르는 축가</b>') + (dealText ? '<em>' + dealText + '</em>' : '')
+      poster.innerHTML = (location.pathname.indexOf('/entrance') === 0 ? '<i>Entrance Song</i><b>내 목소리로 걷는 입장</b>' : isDuet ? '<i>Duet Song</i><b>둘이 함께 부르는 식전 영상</b>' : isProposal ? '<i>Proposal Song</i><b>내 목소리로 전하는 고백</b>' : '<i>Wedding Song</i><b>내 목소리로 부르는 축가</b>') + (dealText ? '<em>' + dealText + '</em>' : '')
       if (getComputedStyle(posterBox).position === 'static') posterBox.style.position = 'relative'
       posterBox.appendChild(poster)
     }

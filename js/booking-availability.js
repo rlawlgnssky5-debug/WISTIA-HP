@@ -5,8 +5,11 @@
  const slotStarts=['13:00','16:00']
  // 2026-12-12 지훈: 3시간 상품(듀엣 식전 영상)은 12~15시 · 16~19시 — 앞뒤 정리 시간 포함 4시간을 잡는다
  const longStarts=['12:00','16:00']
- function startsFor(minutes){return Number(minutes)>=180?longStarts:slotStarts}
- function dayStarts(date,key){return key===undefined?slotStarts:startsFor(duration(key))}
+ // 2026-12-13 지훈: 입장곡 패키지(녹음 1시간, 키 ar-60)는 14~15시 · 16~17시
+ const entranceStarts=['14:00','16:00']
+ function startsFor(minutes){const m=Number(minutes);return m>=180?longStarts:m===60?['13:00','14:00','16:00']:slotStarts}
+ function keyStarts(key){if(key==='ar-60')return entranceStarts;const m=duration(key);return m>=180?longStarts:slotStarts}
+ function dayStarts(date,key){return key===undefined?slotStarts:keyStarts(key)}
  function validDate(value){
   if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false
   const parsed=new Date(value+'T12:00:00Z')
@@ -15,7 +18,7 @@
  function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
  function isOperatingDay(date){return validDate(date)&&operatingDays.includes(new Date(date+'T12:00:00Z').getUTCDay())}
  function duration(key){const selected=/^ar-(\d+)$/.exec(String(key));if(selected&&Number(selected[1])>=30&&Number(selected[1])<=600)return Number(selected[1]);return key==='duo'?120:['duet-film','wedding','proposal','solo-film'].includes(key)?180:60}
- function timeWindows(key){const minutes=duration(key);return startsFor(minutes).map(value=>({value,label:value,minutes}))}
+ function timeWindows(key){const minutes=duration(key);return keyStarts(key).map(value=>({value,label:value,minutes}))}
  // Server blocks are each booking's occupied window: start to stored end (which already
  // holds its 30-minute extra time) plus 30 minutes of preparation for the next customer.
  function cellBooked(date,time,blocks){const start=Date.parse(date+'T'+time+':00+09:00');return blocks.some(block=>start<Date.parse(block.end)&&start+30*60000>Date.parse(block.start))}
@@ -44,7 +47,7 @@ function teamsRemaining(date,key,blocks,now=Date.now()){
  if(!validDate(date)||!isOperatingDay(date)||!Array.isArray(blocks))return 0
  return dayStarts(date,key).filter(time=>Date.parse(date+'T'+time+':00+09:00')>=now&&!slotBlocked(date,time,duration(key),blocks)).length
 }
- const rules={startsFor,longStarts,validDate,validRange,today,isOperatingDay,duration,timeWindows,slotBlocked,cellBooked,dayClosed,teamsRemaining,offSlot,dayStarts,slotStarts,operatingDays}
+ const rules={startsFor,keyStarts,longStarts,entranceStarts,validDate,validRange,today,isOperatingDay,duration,timeWindows,slotBlocked,cellBooked,dayClosed,teamsRemaining,offSlot,dayStarts,slotStarts,operatingDays}
  if(typeof module==='object'&&module.exports)module.exports=rules
  if(!global.document)return
  // Every check ends in a rendered schedule, a closed/unknown notice, or the Kakao fallback.

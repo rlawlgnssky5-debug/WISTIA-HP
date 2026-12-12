@@ -14,12 +14,12 @@
  function bookingDateField(){return global.WistiaContact.dateField('bookingDate','녹음 날짜').replace('<legend>② 녹음 날짜</legend>','<legend class="sr-only">녹음 날짜 선택</legend>').replace('name="bookingDateMode" value="date"','name="bookingDateMode" value="date" checked').replace('value="unknown" data-contact-date-mode="bookingDate" checked','value="unknown" data-contact-date-mode="bookingDate"').replace('data-contact-date-panel="bookingDate" hidden','data-contact-date-panel="bookingDate"').replace('tabindex="-1" disabled data-calendar-value','tabindex="-1" data-calendar-value').replace('data-calendar="bookingDate" role="dialog"','data-calendar="bookingDate" data-calendar-immediate="true" role="group"').replace('aria-label="녹음 날짜 달력" hidden','aria-label="녹음 날짜 달력"').replace(/<button type="button" class="calendar-close"[\s\S]*?<\/button>/,'')}
  // 2026-11-20 지훈: 프로포즈 필름 문의(?product=proposal)는 고를 옵션이 없어 바로 날짜부터 — 1단계는 숨긴 값만
  // 2026-12-12 지훈: 듀엣 식전 영상(?product=duetfilm)도 프로포즈처럼 고를 옵션 없이 날짜부터
- const isProposal=form=>['proposal','duetfilm'].includes(form?.dataset.product)
- const FILM_PRODUCTS=['proposal','duetfilm']
+ const isProposal=form=>['proposal','duetfilm','entrance'].includes(form?.dataset.product)
+ const FILM_PRODUCTS=['proposal','duetfilm','entrance']
  const urlProduct=()=>{const p=new URLSearchParams(global.location.search).get('product');return FILM_PRODUCTS.includes(p)?p:'solo'}
  // 2026-11-23 지훈: 문의양식 맨 위에서 셀프 축가 AR ↔ 프로포즈 필름 바로 고르기(시안 1 알약 탭) — 고른 날짜·시간은 그대로 가져간다
  const SWITCH_KEY='wistia_product_switch'
- function productSwitch(current){return '<p class="wf-product-sub">어떤 상품으로 문의하시나요?</p><div class="wf-product-seg" role="group" aria-label="문의 상품">'+[['solo','셀프 축가 AR'],['proposal','프로포즈 필름'],['duetfilm','듀엣 식전 영상']].map(([key,label])=>{const on=key===current;return '<button type="button" data-wf-product="'+key+'" aria-pressed="'+on+'"'+(on?' class="is-on"':'')+'>'+label+'</button>'}).join('')+'</div>'}
+ function productSwitch(current){return '<p class="wf-product-sub">어떤 상품으로 문의하시나요?</p><div class="wf-product-seg" role="group" aria-label="문의 상품">'+[['solo','셀프 축가 AR'],['entrance','입장곡'],['proposal','프로포즈 필름'],['duetfilm','듀엣 식전 영상']].map(([key,label])=>{const on=key===current;return '<button type="button" data-wf-product="'+key+'" aria-pressed="'+on+'"'+(on?' class="is-on"':'')+'>'+label+'</button>'}).join('')+'</div>'}
  function switchProduct(form,key){
   const date=form.querySelector('#contact-bookingDate')?.value||'',time=form.querySelector('#contact-time')?.value||''
   try{if(date)global.sessionStorage.setItem(SWITCH_KEY,JSON.stringify({date,time}))}catch{}
@@ -34,21 +34,21 @@
   date.value=carry.date;time.value=carry.time||'';return true
  }
  function render(key){
-  const product=urlProduct(),proposal=product!=='solo',film=product==='duetfilm'
+  const product=urlProduct(),proposal=product!=='solo',film=product==='duetfilm',entrance=product==='entrance'
   const selected=recording.selection(new URLSearchParams(global.location.search),key==='duo')
   const sections=[
-   proposal?recording.proposalEditor(selected,film):recording.editor(selected),
+   proposal?recording.proposalEditor(selected,film,entrance):recording.editor(selected),
    (proposal?'':recording.peoplePicker(selected))+'<div class="wf-schedule" data-wf-date-view>'+discountDates()+bookingDateField()+'<p class="wf-discount-banner" data-wf-advance-note aria-live="polite" hidden></p>'+error('bookingDate')+'<div class="wf-schedule wf-time-view" data-wf-time-view><div class="wf-schedule-heading"><p data-wf-selected-date tabindex="-1"></p><button type="button" data-wf-change-date>'+icon('calendar')+'날짜 다시 고르기</button></div>'+global.WistiaContact.timeField().replace('role="radiogroup"','role="group"').replace('<legend>방문 희망 시간</legend>','<legend>시작 시간 <small data-wf-duration>2시간 진행</small></legend><p class="wf-recording-range" data-wf-recording-range aria-live="polite"></p>')+error('timeStart')+'</div></div>',
    '<label class="wf-consent"><input type="checkbox" name="beforeAfter" value="1"><span><b>비포 애프터 SNS 업로드 동의하고 2만원 할인</b><small>얼굴 모자이크 처리 O</small></span></label><label class="wf-field wf-notes-field">특이사항 (선택)<textarea name="specialNotes" rows="3" maxlength="2000" placeholder="궁금한 사항이나 고민되는 부분을&#10;편하게 적어 주세요"></textarea></label><div class="wf-review" data-wf-review></div><p class="wf-payment">결제는 카카오톡에서 맞춤 상담 진행 후 진행돼요</p>'
   ]
-  return '<section class="wistia-wizard"><h1>문의하기</h1>'+productSwitch(product)+'<form id="contactInquiryForm" data-wizard="true"'+(proposal?' data-product="'+product+'"':'')+' data-step-total="'+steps.length+'" data-booking-calendar-opened="true" novalidate><p class="wf-step-label sr-only" data-wf-step-label aria-live="polite"></p><ol class="wf-progress wf-progress-three" aria-label="문의 단계" data-wf-progress-list>'+steps.map((title,i)=>i===0?'':'<li data-wf-progress="'+i+'"><button type="button" data-wf-goto="'+i+'" aria-label="'+i+'단계 '+title+'"><span>'+i+'</span><small>'+title+'</small></button></li>').join('')+'</ol>'+sections.map((body,i)=>'<section class="wf-step" data-wf-step="'+i+'"'+(i?' hidden':'')+'>'+('<h2 tabindex="-1"'+(i===0?' class="rc-step-title"':'')+'>'+(proposal&&i===0?(film?'듀엣 식전 영상 구성':'프로포즈 필름 구성'):titles[i])+'</h2>')+body+'</section>').join('')+'<div class="wf-nav"><p data-wf-next-hint aria-live="polite" hidden>다음단계 눌러주세요!</p><button type="button" data-wf-prev>이전</button><button type="button" data-wf-next>다음 단계</button><button type="submit" class="wf-submit" hidden>작성한 내용으로 문의하기</button></div><p data-wf-submit-status role="status" hidden></p></form></section>'
+  return '<section class="wistia-wizard"><h1>문의하기</h1>'+productSwitch(product)+'<form id="contactInquiryForm" data-wizard="true"'+(proposal?' data-product="'+product+'"':'')+' data-step-total="'+steps.length+'" data-booking-calendar-opened="true" novalidate><p class="wf-step-label sr-only" data-wf-step-label aria-live="polite"></p><ol class="wf-progress wf-progress-three" aria-label="문의 단계" data-wf-progress-list>'+steps.map((title,i)=>i===0?'':'<li data-wf-progress="'+i+'"><button type="button" data-wf-goto="'+i+'" aria-label="'+i+'단계 '+title+'"><span>'+i+'</span><small>'+title+'</small></button></li>').join('')+'</ol>'+sections.map((body,i)=>'<section class="wf-step" data-wf-step="'+i+'"'+(i?' hidden':'')+'>'+('<h2 tabindex="-1"'+(i===0?' class="rc-step-title"':'')+'>'+(proposal&&i===0?(entrance?'입장곡 패키지 구성':film?'듀엣 식전 영상 구성':'프로포즈 필름 구성'):titles[i])+'</h2>')+body+'</section>').join('')+'<div class="wf-nav"><p data-wf-next-hint aria-live="polite" hidden>다음단계 눌러주세요!</p><button type="button" data-wf-prev>이전</button><button type="button" data-wf-next>다음 단계</button><button type="submit" class="wf-submit" hidden>작성한 내용으로 문의하기</button></div><p data-wf-submit-status role="status" hidden></p></form></section>'
  }
  function values(form){const v=Object.fromEntries(new FormData(form));v.firstVisit=recording.firstVisit();delete v.eventDate;delete v.eventDateMode;delete v.paybackBlog;delete v.paybackReaction;return v}
  function quote(form){const v=values(form),q=recording.quote(v);return {...q,v,options:q.options.map(o=>[o.label,o.price])}}
  function range(time,minutes=60){if(!time)return '미정';const start=Number(time.slice(0,2))*60+Number(time.slice(3)),clock=m=>(m>=1440?'다음 날 ':'')+String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');return clock(start)+'~'+clock(start+minutes)}
  // 2026-12-02 지훈: 영수증·카톡 문의 내용 할인 줄은 만원 단위(−2만원)
  const man=n=>n%10000===0?(n/10000)+'만원':money(n)
- function rows(form){const q=quote(form),v=q.v;return [['타입',q.package.name+' | '+q.package.title],['인원',q.film?'2인 · 1곡':q.proposal?'1곡':v.people==='1'?'2인(듀엣곡) · 1곡':'1인 · 1곡'],['소요 시간',hours(q.bookingMinutes)],['녹음 날짜',v.bookingDate||'미정'],[scheduleLabel(q),range(v.timeStart,q.bookingMinutes)],['추가 옵션',q.options.map(o=>o[0]+' '+'+'+money(o[1])).join('\n')||'없음'],['할인',(q.allDiscounts||q.discounts).map(d=>d.label+' −'+money(d.amount)).join('\n')||'없음'],['음원 전달',q.delivery],['총 금액',money(q.total)]]}
+ function rows(form){const q=quote(form),v=q.v;return [['타입',q.package.name+' | '+q.package.title],['인원',q.entrance?'1인 · 1절':q.film?'2인 · 1곡':q.proposal?'1곡':v.people==='1'?'2인(듀엣곡) · 1곡':'1인 · 1곡'],['소요 시간',hours(q.bookingMinutes)],['녹음 날짜',v.bookingDate||'미정'],[scheduleLabel(q),range(v.timeStart,q.bookingMinutes)],['추가 옵션',q.options.map(o=>o[0]+' '+'+'+money(o[1])).join('\n')||'없음'],['할인',(q.allDiscounts||q.discounts).map(d=>d.label+' −'+money(d.amount)).join('\n')||'없음'],['음원 전달',q.delivery],['총 금액',money(q.total)]]}
  // Display only: the Kakao text still comes from rows() unchanged
  // 2026-11-19 지훈: 3단계 확인 영수증 시안 3 — 📅 녹음 예약 / 📦 구성 / 💰 금액 아이콘 소제목으로 구분, 합계는 맨 아래
  function reviewHtml(form,q){
@@ -57,7 +57,7 @@
   const head=(icon,title)=>'<p class="wf-rcpt-head"><span aria-hidden="true">'+icon+'</span>'+title+'</p>'
   const unavailable=form.dataset.scheduleState==='unavailable'
   const included=(q.included||global.WistiaRecording.included||[]).map(item=>line(item[1],'포함','is-muted')).join('')
-  return '<div class="rc-receipt wf-review-receipt" style="display:block !important;grid-template-columns:none !important;padding:18px 18px 16px !important;background:#fff !important;border:0 !important"><p class="rc-rcpt-brand">WISTIA · '+(q.film?'듀엣 식전 영상':q.proposal?'프로포즈 필름':'축가 녹음')+' 영수증</p>'+
+  return '<div class="rc-receipt wf-review-receipt" style="display:block !important;grid-template-columns:none !important;padding:18px 18px 16px !important;background:#fff !important;border:0 !important"><p class="rc-rcpt-brand">WISTIA · '+(q.entrance?'입장곡':q.film?'듀엣 식전 영상':q.proposal?'프로포즈 필름':'축가 녹음')+' 영수증</p>'+
    head('📅','녹음 예약')+'<dl>'+line('날짜',esc(d['녹음 날짜']),'is-key')+line('시간',esc(d[scheduleLabel(q)]),'is-key')+(unavailable?line('일정 확인','상담 후 확정','is-key'):'')+'</dl>'+
    head('📦','구성')+'<dl>'+included+(q.proposal?'':line('인원',esc(d['인원']),'is-key'))+
    q.options.map(([label,price])=>line(label,'+'+money(price),'is-key')).join('')+
@@ -73,11 +73,11 @@
   const date=v.bookingDate?(()=>{const d=new Date(v.bookingDate+'T12:00:00Z');return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 ('+['일','월','화','수','목','금','토'][d.getUTCDay()]+')'})():'미정'
   const clock=(minutes,withPeriod)=>{const h=Math.floor(minutes/60)%24,m=minutes%60;return (withPeriod?(h<12?'오전 ':'오후 '):'')+(h%12||12)+'시'+(m?' '+m+'분':'')}
   const time=(()=>{if(!/^\d{2}:\d{2}$/.test(v.timeStart||''))return '미정';const [h,m]=v.timeStart.split(':').map(Number),start=h*60+m,end=start+Number(q.bookingMinutes||120);return clock(start,true)+' ~ '+clock(end,(start<720)!==(end<720))})()
-  const product=q.film?'듀엣 식전 영상 패키지 (2인 · 1곡)':q.proposal?'프로포즈 필름 패키지':(v.people==='1'?'듀엣 올인원 패키지 (2인 · 1곡)':'솔로 올인원 패키지 (1인 · 1곡)')
+  const product=q.entrance?'입장곡 패키지 (1인 · 1절)':q.film?'듀엣 식전 영상 패키지 (2인 · 1곡)':q.proposal?'프로포즈 필름 패키지':(v.people==='1'?'듀엣 올인원 패키지 (2인 · 1곡)':'솔로 올인원 패키지 (1인 · 1곡)')
   const short={first:'첫 이용',weekday:'평일',decRecording:'12·1월 방문',beforeAfter:'SNS 업로드',yearEnd:'연말 기념'}
   const discounts=q.allDiscounts||q.discounts,off=discounts.reduce((sum,d)=>sum+d.amount,0)
   const extras=q.proposal?q.options.map(o=>'추가 옵션 : '+o.label+' +'+won(o.price)):[]
-  return [q.film?'🎬 위스티아 | 듀엣 식전 영상 상담 신청':q.proposal?'💍 위스티아 | 프로포즈 필름 상담 신청':'🎙️ 위스티아 | 신규 상담 신청','',
+  return [q.entrance?'👰 위스티아 | 입장곡 상담 신청':q.film?'🎬 위스티아 | 듀엣 식전 영상 상담 신청':q.proposal?'💍 위스티아 | 프로포즈 필름 상담 신청':'🎙️ 위스티아 | 신규 상담 신청','',
    '📝 특이사항',...(notes?notes.split('\n'):['없음']),'',
    '📅 예약 내용','상품 : '+product,...extras,'날짜 : '+date,'시간 : '+time,...(form.dataset.scheduleState==='unavailable'?['일정 : 자동 확인이 안 돼서 상담 후 확정']:[]),'',
    '💰 금액','정가 '+won(q.list+q.optionTotal),...(discounts.length?['','🎁 할인 내역',...discounts.map(d=>'· '+(short[d.key]||d.label.replace(/ 할인$/,''))+' −'+won(d.amount)),'','총 '+won(off)+' 할인 🎉']:[]),
@@ -110,7 +110,7 @@
   const q=quote(form)
   form.querySelector('[data-rc-summary]').innerHTML=recording.summary(q)
   const totalEl=form.querySelector('[data-rc-total]');if(totalEl)roll(state,'summary',totalEl,q.total)
-  form.querySelector('[data-wf-location-duration]').textContent='1곡 · '+hours(q.bookingMinutes)
+  form.querySelector('[data-wf-location-duration]').textContent=(q.entrance?'1절 · ':'1곡 · ')+hours(q.bookingMinutes)
   const advance=q.advance,note=form.querySelector('[data-wf-advance-note]')
   note.hidden=!advance;note.textContent=advance?money(advance.amount)+' 할인 적용돼요!':'';note.classList.toggle('is-applied',!!advance)
   const dateNow=q.v.bookingDate||'',timeNow=q.v.timeStart||''
@@ -181,7 +181,7 @@
  function syncSchedule(form){const date=form.querySelector('#contact-bookingDate');form.dataset.wfScheduleView='date';const timeView=form.querySelector('[data-wf-time-view]');if(timeView)timeView.hidden=!date.value;form.querySelector('[data-wf-selected-date]').textContent=date.value?global.WistiaContact.calendar.displayDate(date.value):'녹음 날짜를 먼저 선택해 주세요'}
  // 2026-11-26 지훈: 시간 선택 시안 3 — 낮·오후 타임 카드(아이콘 + 이름 + 시간 + 상태), 2026-12-01부터 매일 13·16시
  const SUN='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',SUNSET='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 17a7 7 0 0 1 14 0M2.5 17h19M12 4v3M5.2 8.2l1.6 1.6M18.8 8.2l-1.6 1.6M7 21h10"/></svg>'
- const SLOTS=[['12:00','낮 타임','12:00 ~ 15:00',SUN],['13:00','낮 타임','13:00 ~ 15:00',SUN],['16:00','오후 타임','16:00 ~ 18:00',SUNSET]]
+ const SLOTS=[['12:00','낮 타임','12:00 ~ 15:00',SUN],['14:00','낮 타임','14:00 ~ 15:00',SUN],['13:00','낮 타임','13:00 ~ 15:00',SUN],['16:00','오후 타임','16:00 ~ 18:00',SUNSET]]
  function syncTimes(form){
   const list=form.querySelector('[data-calendar-times]'),time=form.querySelector('#contact-time'),date=form.querySelector('#contact-bookingDate');if(!list||!time||!date)return
   const focused=list.contains(global.document.activeElement)?global.document.activeElement.dataset.wfTime:null

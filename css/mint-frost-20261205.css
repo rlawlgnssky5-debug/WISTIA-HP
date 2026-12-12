@@ -550,6 +550,11 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 
 /* 2026-12-12 지훈: 문의양식 상품 탭 3개(셀프 축가 AR · 프로포즈 필름 · 듀엣 식전 영상) — 큰 글씨에서도 칸 안에서 줄바꿈 */
 @layer wistia-home-polish {
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .wf-product-seg { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .wf-product-seg { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .wf-product-seg > button { min-width: 0 !important; white-space: normal !important; word-break: keep-all !important; line-height: 1.25 !important; }
+}
+
+/* 2026-12-13 지훈: 입장곡 패키지 첫 화면 사진마다 이름표(신부 입장곡 · 부모님 감사 입장곡 · 신랑 입장곡) */
+@layer wistia-home-polish {
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ent-slide-label { position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%); z-index: 3; padding: 6px 16px; border-radius: 999px; background: rgba(255,255,255,.92); color: #8f2f52; font-size: 14px; font-weight: 800; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.12); pointer-events: none; }
 }

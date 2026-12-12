@@ -972,6 +972,28 @@ function renderDuetPage(){
  const items=['사진만 나오는 식전 영상은 평범해요','둘 다 노래에 자신이 없어요','너무 오글거릴까 걱정돼요','축가 섭외 없이 특별하게 하고 싶어요']
  app.innerHTML='<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo pp-scope duet-scope" data-ar-product="solo">'+hero+soloReviewGrid()+WistiaEditorial.worries('식전 영상',items)+film+WistiaEditorial.takes('POINT 02')+tuning+letter+use+faq+soloMapSection()+footer()+'<div class="home-dock" aria-label="예약 안내" data-dock-href="'+duetInquiryHref()+'"><div class="home-offer" hidden><a data-home-offer-link><em aria-hidden="true">✦</em><span>예약 가능 날짜 보기</span><i aria-hidden="true">›</i></a></div><div class="home-dock-row"><a data-package-inquiry href="'+duetInquiryHref()+'">문의양식 작성하기</a></div></div></div>'
 }
+// 2026-12-13 지훈: 입장곡 패키지 상세 /entrance — 셀프 축가 AR 상세와 같은 틀, 1인 1절 · 녹음 1시간, 정가 160,000(할인은 셀프 축가와 같음)
+// 첫 화면 사진 3장 순서: 신부 입장곡 → 부모님 감사 입장곡 → 신랑 입장곡, 예약은 14~15시 · 16~17시
+function entranceInquiryHref(){return '/event/solo?product=entrance'}
+function renderEntrancePage(){
+ const R=window.WistiaRecording,shortcuts=R.shortcuts()
+ let html=arCommerceDetail(PRODUCTS.solo,'solo')
+ const E='/assets/img/entrance/',photos=[['1-bride','신부 입장곡','버진로드를 걸어 입장하는 신부'],['2-parents','부모님 감사 입장곡','팔짱을 끼고 입장하는 부모님'],['3-groom','신랑 입장곡','박수 속에 입장하는 신랑']]
+ const slides=photos.map(([f,label,alt],i)=>'<div class="mas-gallery-slide hs-slide'+(i===0?' is-current':'')+'" id="masPhotoSlide'+i+'" data-mobile-slide role="group" aria-roledescription="slide" aria-label="'+(i+1)+' / 3 '+label+'">'+(i===0?'<picture class="hs-picture">':'')+'<img class="hs-photo" src="'+E+f+'-1024.webp" srcset="'+E+f+'-600.webp 600w, '+E+f+'-1024.webp 1024w" sizes="(min-width: 780px) 780px, 100vw" width="1024" height="1024" alt="'+alt+'" '+(i===0?'fetchpriority="high" decoding="async"':'loading="lazy" decoding="async"')+' draggable="false">'+(i===0?'</picture>':'')+'<span class="ent-slide-label">'+label+'</span></div>').join('')
+ const trackOpen='<div class="mas-gallery-track hs-track" tabindex="0" aria-label="스튜디오 사진, 좌우로 넘겨 보세요">'
+ const a=html.indexOf(trackOpen),b=html.indexOf('</div><span class="mas-gallery-count',a)
+ if(a>=0&&b>a)html=html.slice(0,a)+trackOpen.replace('스튜디오 사진','입장곡 사진')+slides+html.slice(b)
+ const d=R.dealData(false,false,false,true)
+ const card='<div class="ed-hero-types rc-shortcuts rc-shortcuts-one" id="heroBenefitsTitle" role="group" aria-label="입장곡 패키지 가격"><div class="rc-price-card rc-price-e rc-price-3"><div class="rc-e-main"><b>입장곡 패키지 (1인 1절)</b><del class="rc-shortcut-original">'+d.full.toLocaleString('ko-KR')+'원</del><strong class="rc-e-price">'+d.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div><ul class="rc-e-incl"><li><i aria-hidden="true">🎙️</i>녹음 1시간</li><li><i aria-hidden="true">🎚️</i>음정·박자 보정</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul>'+R.deals(false,false,false,true)+'</div></div>'
+ html=html.replace(shortcuts,card)
+ html=html.replace('<h1 id="arcProductTitle">셀프 축가 AR 사전 녹음</h1><p class="ed-hero-lead">내 목소리로 미리 준비하는 축가</p>','<h1 id="arcProductTitle">입장곡 패키지</h1><p class="ed-hero-lead">신부 · 부모님 감사 · 신랑 입장곡을 내 목소리로</p>')
+ html=html.replace('노래 한 곡에','노래 1절에').replace('120분을 드려요','60분을 드려요').replace('aria-label="기본 녹음 시간 120분">120<small>','aria-label="기본 녹음 시간 60분">60<small>')
+ const worryA=html.indexOf('<section class="ed-worries'),worryB=worryA>=0?html.indexOf('</section>',worryA)+10:-1
+ if(worryA>=0)html=html.slice(0,worryA)+WistiaEditorial.worries('입장곡',['내 목소리로 해도 괜찮을까요?','노래를 잘 못해도 괜찮을까요?','부모님께 감사 마음을 전하고 싶어요','1절만 녹음해도 되나요?'])+html.slice(worryB)
+ html=html.replace(/href="\/event\/solo(\?[^"]*)?"/g,'href="'+entranceInquiryHref()+'"')
+ app.innerHTML=html
+ const dock=document.querySelector('.home-dock');if(dock){dock.dataset.dockHref=entranceInquiryHref();dock.querySelectorAll('[data-package-inquiry],[data-home-offer-link]').forEach(x=>{x.href=entranceInquiryHref()})}
+}
 function renderEventsPage(){
  const items=EVENTS.filter(item=>(item.type||'discount')==='payback'),maximum=items.reduce((t,i)=>t+i.discount,0)
  const discounts=eventsDiscounts()
@@ -2082,7 +2104,7 @@ function initMetaEngagementTracking(pagePath,pricePage){
 const SEO_HOME=window.WISTIA_SEO.home,SEO_DETAIL=window.WISTIA_SEO.detail,SEO_EVENT=window.WISTIA_SEO.event;
 const HOME_PAGE_META=SEO_HOME
 const EVENT_SOLO_TITLE=SEO_EVENT.title
-const LIVE_ROUTES=new Set(["/","/event/solo","/event/duo","/contact","/events","/proposal","/duet","/info/faq","/info/location"])
+const LIVE_ROUTES=new Set(["/","/event/solo","/event/duo","/contact","/events","/proposal","/duet","/entrance","/info/faq","/info/location"])
 function isLiveRoute(path){const clean=String(path||"/").split("?")[0].split("#")[0].replace(/\/$/,"")||"/";return LIVE_ROUTES.has(clean)}
 const ROUTE_META=Object.fromEntries(Object.entries(window.WISTIA_SEO.routes||{}).map(([path,m])=>[path,[m.title,m.description]]))
 function setPageMeta({title,description,image,robots=""}){
@@ -2295,11 +2317,11 @@ function route({preserveScroll=false,reuseEventForm=false,scrollAnchor=""}={}){
  closeDialog();metaEngagementCleanup?.();metaEngagementCleanup=null;scrollMediaCleanup?.();scrollMediaCleanup=null;soloPoint04Cleanup?.();soloPoint04Cleanup=null;arCdRatioInstance?.destroy();arCdRatioInstance=null;beforeAfterInstance?.destroy();beforeAfterInstance=null;homeHighlightInstance?.destroy();homeHighlightInstance=null;const parts=routePath().split("/").filter(Boolean);const [type,key]=parts;
  const home=!type||type==="section"||type==="find";const rootSolo=!type;const detail=type==="detail"&&PRODUCTS[key];const choice=type==="choose"&&FILM_FORMAT_PRODUCTS.has(key);const ar=type==="ar"&&AR_PURPOSES[key];const event=type==="event"&&PRODUCTS[key];const eventsPage=type==="events";const info=type==="info"&&INFO_PAGES[key];const purpose=parts[2]||"";const validDetail=detail||choice;
  const reuseArPriceForm=reuseEventForm&&event&&["solo","duo"].includes(key)&&["solo","duo"].includes(currentEventProduct)&&Boolean(app.querySelector("#consultForm"));
- const nextHasRatio=Boolean(rootSolo||ar||(detail&&(key==="solo"||PRODUCTS[key]?.category==="song")));if(document.querySelector("#ratioAudio, .solo-p4-listening [data-solo-audio]")&&!nextHasRatio)releaseRatioAudioSources()
- const unifiedDetail=Boolean(validDetail&&AR_DETAIL_CONTENT[key]),arDetail=Boolean(detail&&["solo","duo"].includes(key));const proposalPage=type==="proposal"||type==="duet";document.body.dataset.page=rootSolo||proposalPage?"detail":home?"home":type==="contact"?"event":event?"event":eventsPage?"events":validDetail?"detail":info?"info":"inner";document.body.classList.toggle("is-solo-detail",unifiedDetail||rootSolo||proposalPage);document.body.classList.toggle("is-ar-detail",arDetail||rootSolo||proposalPage);document.body.classList.toggle("is-event-inquiry",Boolean(event));
+ const nextHasRatio=Boolean(rootSolo||type==="entrance"||ar||(detail&&(key==="solo"||PRODUCTS[key]?.category==="song")));if(document.querySelector("#ratioAudio, .solo-p4-listening [data-solo-audio]")&&!nextHasRatio)releaseRatioAudioSources()
+ const unifiedDetail=Boolean(validDetail&&AR_DETAIL_CONTENT[key]),arDetail=Boolean(detail&&["solo","duo"].includes(key));const proposalPage=type==="proposal"||type==="duet"||type==="entrance";document.body.dataset.page=rootSolo||proposalPage?"detail":home?"home":type==="contact"?"event":event?"event":eventsPage?"events":validDetail?"detail":info?"info":"inner";document.body.classList.toggle("is-solo-detail",unifiedDetail||rootSolo||proposalPage);document.body.classList.toggle("is-ar-detail",arDetail||rootSolo||proposalPage);document.body.classList.toggle("is-event-inquiry",Boolean(event));
  document.body.classList.remove("menu-open");document.querySelector("#menuToggle")?.setAttribute("aria-expanded","false");document.querySelector("#menuToggle")?.setAttribute("aria-label","메뉴 열기");
  const headerBack=document.querySelector("#headerBack");if(headerBack)headerBack.hidden=home&&type!=="find";
- if(home)renderDetail("solo");else if(type==="contact")renderContactPage();else if(eventsPage)renderEventsPage();else if(choice)renderDetail(key);else if(detail)renderDetail(key,purpose);else if(event){if(reuseArPriceForm){currentEventProduct=key;currentEventPurpose=purpose;updatePrice()}else renderEvent(key,purpose)}else if(type==="proposal")renderProposalPage();else if(type==="duet")renderDuetPage();else if(info)renderInfoPage(key);else app.innerHTML='<section class="shell section"><h1>찾으시는 페이지가 없습니다</h1><p>상품 목록에서 준비 중인 순간을 다시 찾아보세요</p>'+cta("상품 찾아보기","#/")+'</section>'+footer();
+ if(home)renderDetail("solo");else if(type==="contact")renderContactPage();else if(eventsPage)renderEventsPage();else if(choice)renderDetail(key);else if(detail)renderDetail(key,purpose);else if(event){if(reuseArPriceForm){currentEventProduct=key;currentEventPurpose=purpose;updatePrice()}else renderEvent(key,purpose)}else if(type==="proposal")renderProposalPage();else if(type==="duet")renderDuetPage();else if(type==="entrance")renderEntrancePage();else if(info)renderInfoPage(key);else app.innerHTML='<section class="shell section"><h1>찾으시는 페이지가 없습니다</h1><p>상품 목록에서 준비 중인 순간을 다시 찾아보세요</p>'+cta("상품 찾아보기","#/")+'</section>'+footer();
  syncHomeEventRibbon()
  window.WistiaGuide?.destroy?.()
  document.querySelector('#guideLayer')?.remove()
