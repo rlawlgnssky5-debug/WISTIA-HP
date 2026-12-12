@@ -7,6 +7,7 @@ export const LIVE_PATHS = new Set([
   '/contact',
   '/events',
   '/proposal',
+  '/duet',
   '/info/faq',
   '/info/location',
 ])
@@ -18,6 +19,7 @@ export const LIVE_FILES = new Set([
   '/contact.html',
   '/events.html',
   '/proposal.html',
+  '/duet.html',
   '/info/faq.html',
   '/info/location.html',
 ])

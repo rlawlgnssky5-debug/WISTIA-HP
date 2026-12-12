@@ -13,11 +13,11 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..')
 const origin='https://www.wistiastudio.com'
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const won=n=>n.toLocaleString('en-US')+'원'
-const SOLO=240000,DUET_FEE=40000,PROPOSAL=300000
+const SOLO=240000,DUET_FEE=40000,PROPOSAL=300000,DUET_FILM=400000
 
 export const PAGES={
  'index.html':'/','event/solo.html':'/event/solo','event/duo.html':'/event/duo','events.html':'/events',
- 'info/faq.html':'/info/faq','info/location.html':'/info/location','proposal.html':'/proposal','contact.html':'/contact'
+ 'info/faq.html':'/info/faq','info/location.html':'/info/location','proposal.html':'/proposal','duet.html':'/duet','contact.html':'/contact'
 }
 
 const ul=items=>'<ul>'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'
@@ -70,6 +70,12 @@ function fallback(file,html){
    qa(faq),FOOTER].join('')
   case 'info/location.html': return [
    '<h1>오시는 길</h1><p>녹음을 위해 방문하실 때 아래 주소를 확인해 주세요</p>'+ul(ADDRESS_LINES),'<p>예약 및 방문은 정상적으로 운영되고 있어요</p>',FOOTER].join('')
+  // 2026-12-12 지훈: 듀엣 식전 영상 상세 (정가 400,000)
+  case 'duet.html': return [
+   '<h1>듀엣 식전 영상</h1><p>둘이 함께 부른 노래와 우리 이야기로 완성하는 식전 영상</p>',
+   '<h2>Price</h2><p>듀엣 식전 영상 패키지 '+won(DUET_FILM)+'</p>'+ul(['함께 녹음','인터뷰·뮤비','튜닝·믹싱','피부 보정']),
+   '<h2>한 편의 영화처럼 이렇게 흘러가요</h2>'+ul(['하객 메시지 와 주신 분들께 건네는 첫인사','두 사람의 인터뷰 처음 만난 날부터 지금까지','립싱크 뮤직비디오 직접 부른 노래에 맞춰 둘이 함께','우리 둘의 사진 함께한 순간들을 노래와 함께','서로에게 전하는 편지 노래로 다 못한 진심']),
+   FOOTER].join('')
   case 'proposal.html': return [
    '<h1>프로포즈 · 답프로포즈</h1><p>직접 부른 노래와 우리의 추억으로 완성하는 한 편의 필름</p>',
    '<h2>Price</h2><p>프로포즈 필름 패키지 '+won(PROPOSAL)+'</p>'+ul(['녹음 1시간','촬영 1시간','튜닝·믹싱','필름 편집']),

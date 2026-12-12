@@ -95,15 +95,17 @@ const priceCard=(duo,on)=>{const d=dealData(false,duo)
 // 2026-12-02 지훈: 목록 앞에 1·2·3·4 번호(테두리 동그라미 + 아이콘 유지, 번호 시안 2)
 // 2026-12-01 지훈: 가격 카드 안 할인 목록(시안 3) — 예약할 때 자동으로 빠지는 할인(한 달 일찍은 12월부터 없음, 목록에서 자동으로 빠짐). 12월 방문과 한 달 일찍은 같이 못 받아서 최대 할인은 큰 쪽만 더한다
 const DEAL={first:['🎁','첫 이용 할인','처음 오시면',''],yearEnd:['🎀','연말 기념 할인','12월 31일까지 프로포즈','프로포즈'],weekday:['🗓️','평일 녹음 할인','월~금, 공휴일 제외',''],decRecording:['🎄','12·1월 방문 할인','12월·1월에 녹음하러 오시면','12·1월 녹음'],beforeAfter:['🎬','비포 애프터 SNS 업로드 할인','얼굴 모자이크 처리 O','모자이크 O'],advance1:['📅','한 달 일찍 할인','1월 이후 녹음이면','1월 이후']}
-function dealData(proposal=false,duo=false){
-  const full=proposal?proposalList:list+(duo?duetFee:0)
+// 2026-12-12 지훈: 듀엣 식전 영상 정가 400,000 = 녹음 2시간 12만 + 튠·믹싱·마스터 12만 + 촬영 1시간 6만 + 필름 편집 1시간 6만 + 인원 추가 4만 — 할인은 셀프 축가와 같음(연말 기념은 프로포즈만)
+const duetFilmList=400000
+function dealData(proposal=false,duo=false,film=false){
+  const full=film?duetFilmList:proposal?proposalList:list+(duo?duetFee:0)
   const offers=Object.keys(DEAL).map(key=>key==='yearEnd'?(proposal&&prices.today()<=yearEndUntil?{key,discount:20000}:null):prices.discountOffers.find(o=>o.key===key)).filter(Boolean)
   const amount=key=>offers.find(o=>o.key===key)?.discount||0
   const best=amount('first')+amount('yearEnd')+amount('weekday')+amount('beforeAfter')+Math.max(amount('decRecording'),amount('advance1'))
   return {full,offers:offers.map(o=>{const [icon,label,note,short]=DEAL[o.key];return {key:o.key,discount:o.discount,icon,label,note,short}}),best,price:full-best}
 }
-function deals(duo,proposal=false){
-  const d=dealData(proposal,duo)
+function deals(duo,proposal=false,film=false){
+  const d=dealData(proposal,duo,film)
   if(!d.offers.length)return ''
   return '<div class="rc-deals"><p class="rc-deals-title">'+((prices.december()&&prices.visitPerk()?'12·1월 할인':'할인'))+' · 예약할 때 자동 적용</p><ul>'+d.offers.map((o,k)=>'<li><em class="rc-deal-num" aria-hidden="true">'+(k+1)+'</em><span><b class="deal-name"><i aria-hidden="true">'+o.icon+'</i> '+o.label+'</b><small>'+o.note+'</small></span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="rc-deals-total"><span>최대 '+(d.best/10000)+'만원 할인</span><strong>'+(d.price/10000)+'만원</strong></p></div>'
 }
@@ -159,5 +161,5 @@ function fitDealNames(){
   })
 }
 if(global.document&&typeof MutationObserver==='function'){let queued=false;const run=()=>{if(queued)return;queued=true;global.requestAnimationFrame(()=>{queued=false;fitDealNames()})};new MutationObserver(run).observe(global.document.documentElement,{childList:true,subtree:true});global.addEventListener('resize',run);global.document.addEventListener('click',()=>setTimeout(run,60))}
-global.WistiaRecording={deals,dealData,dealPopup,proposalEditor,peoplePicker,keys,list,included,monthly,eventMonth,eventUntil,eventLabel,eventAmount,startPrice,preset,selection,quote,editor,shortcuts,inquiryHref,summary,query,firstVisit,preferences}
+global.WistiaRecording={duetFilmList,deals,dealData,dealPopup,proposalEditor,peoplePicker,keys,list,included,monthly,eventMonth,eventUntil,eventLabel,eventAmount,startPrice,preset,selection,quote,editor,shortcuts,inquiryHref,summary,query,firstVisit,preferences}
 })(window)
