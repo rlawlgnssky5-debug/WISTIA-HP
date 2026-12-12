@@ -547,3 +547,9 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
     .ratio-list-tracks button.ratio-list-row { gap: 5px; }
   }
 }
+
+/* 2026-12-12 지훈: 문의양식 상품 탭 3개(셀프 축가 AR · 프로포즈 필름 · 듀엣 식전 영상) — 큰 글씨에서도 칸 안에서 줄바꿈 */
+@layer wistia-home-polish {
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .wf-product-seg { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .wf-product-seg > button { min-width: 0 !important; white-space: normal !important; word-break: keep-all !important; line-height: 1.25 !important; }
+}

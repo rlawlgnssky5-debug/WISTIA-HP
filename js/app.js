@@ -949,8 +949,8 @@ function renderProposalPage(){
  app.innerHTML='<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo pp-scope" data-ar-product="solo">'+hero+soloReviewGrid()+WistiaEditorial.worries('프로포즈',items)+film+WistiaEditorial.takes('POINT 02')+tuning+letter+ar+faq+soloMapSection()+footer()+'<div class="home-dock" aria-label="예약 안내" data-dock-href="'+proposalInquiryHref()+'"><div class="home-offer" hidden><a data-home-offer-link><em aria-hidden="true">✦</em><span><b>할인가</b>로 예약 가능 날짜 보기</span><i aria-hidden="true">›</i></a></div><div class="home-dock-row"><a data-package-inquiry href="'+proposalInquiryHref()+'">문의양식 작성하기</a></div></div></div>'
 }
 // 2026-12-11 지훈: 듀엣 식전 영상 상세 다시 열기 — 프로포즈 상세와 같은 틀, 구성 5가지(녹음 메이킹은 뺌), 가격은 지훈이 정하면 넣기
-// 2026-12-12 지훈: 문의양식은 아직 듀엣 식전 영상(녹음 2시간 + 촬영 1시간)을 못 받아서 카카오톡 상담으로 연결
-function duetInquiryHref(){return kakao()}
+// 2026-12-12 지훈: 문의양식에 듀엣 식전 영상(?product=duetfilm, 12~15시·16~19시) 추가
+function duetInquiryHref(){return '/event/solo?product=duetfilm'}
 function renderDuetPage(){
  ensureHomeControlStyles()
  const W='assets/img/wedding/'
@@ -968,9 +968,9 @@ function renderDuetPage(){
  const letter='<section class="ed-section pp-letter" id="ppLetter" data-svg-title="off">'+WistiaEditorial.head('POINT 04','노래로 다 못한 말은','서로에게 편지로')+'<figure><img src="'+W+'06-letter.webp" alt="카메라를 보고 편지를 전하는 장면" loading="lazy" decoding="async"></figure><p class="pp-note">신랑·신부가 각자 카메라를 보고 건네는 한마디로 마무리해요</p></section>'
  const use='<section class="ed-section pp-ar" id="ppAr" data-svg-title="off">'+WistiaEditorial.head('POINT 05','식전에도, 축가 순서에도','한 편으로 두 번 써요')+'<div class="pp-ar-cards"><div><i aria-hidden="true">🎬</i><b>예식 전</b><span>하객이 기다리는 동안 식전 영상</span></div><div><i aria-hidden="true">🎤</i><b>축가 순서</b><span>둘이 준비한 듀엣 축가로</span></div></div></section>'
  const faqItems=[['준비해야 할 사진이 있나요?','두 분의 사진과 넣고 싶은 문구는 상담 후 목록으로 안내해 드려요'],['둘 다 노래를 못해도 괜찮을까요?','파트를 나눠 한 마디씩 끊어서 디렉팅을 받으며 녹음하고, 음정·박자 보정으로 자연스럽게 다듬어요'],['얼굴 보정도 해 주나요?','네, 영상 속 피부 보정은 기본으로 해 드려요'],['너무 오글거리지 않을까요?','담백한 분위기부터 감성적인 연출까지 두 분에게 맞춰 조절해요'],['녹음과 촬영은 같은 날 하나요?','예약 상황을 보고 두 분에게 맞는 녹음·촬영 일정을 상담에서 안내해 드려요'],['예식장에서 바로 틀 수 있나요?','예식장에서 바로 재생할 수 있는 상영용 영상과 완성 음원을 함께 드려요']]
- const faq='<section class="ed-section pp-faq" id="ppFaq" data-svg-title="off"><header class="ed-heading" data-svg-title="off"><h2>자주 묻는 질문</h2></header>'+faqItems.map(([q,a],i)=>'<details'+(i===0?' open':'')+'><summary>Q. '+q+'</summary><p>'+a+'</p></details>').join('')+'<a class="pp-cta" href="'+duetInquiryHref()+'" target="_blank" rel="noopener">카카오톡으로 상담하기</a></section>'
+ const faq='<section class="ed-section pp-faq" id="ppFaq" data-svg-title="off"><header class="ed-heading" data-svg-title="off"><h2>자주 묻는 질문</h2></header>'+faqItems.map(([q,a],i)=>'<details'+(i===0?' open':'')+'><summary>Q. '+q+'</summary><p>'+a+'</p></details>').join('')+'<a class="pp-cta" href="'+duetInquiryHref()+'">문의양식 작성하기</a></section>'
  const items=['사진만 나오는 식전 영상은 평범해요','둘 다 노래에 자신이 없어요','너무 오글거릴까 걱정돼요','축가 섭외 없이 특별하게 하고 싶어요']
- app.innerHTML='<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo pp-scope duet-scope" data-ar-product="solo">'+hero+soloReviewGrid()+WistiaEditorial.worries('식전 영상',items)+film+WistiaEditorial.takes('POINT 02')+tuning+letter+use+faq+soloMapSection()+footer()+'<div class="home-dock" aria-label="예약 안내" data-dock-href="'+duetInquiryHref()+'"><div class="home-offer" hidden><a data-home-offer-link><em aria-hidden="true">✦</em><span>예약 가능 날짜 보기</span><i aria-hidden="true">›</i></a></div><div class="home-dock-row"><a data-package-inquiry href="'+duetInquiryHref()+'" target="_blank" rel="noopener">카카오톡으로 상담하기</a></div></div></div>'
+ app.innerHTML='<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo pp-scope duet-scope" data-ar-product="solo">'+hero+soloReviewGrid()+WistiaEditorial.worries('식전 영상',items)+film+WistiaEditorial.takes('POINT 02')+tuning+letter+use+faq+soloMapSection()+footer()+'<div class="home-dock" aria-label="예약 안내" data-dock-href="'+duetInquiryHref()+'"><div class="home-offer" hidden><a data-home-offer-link><em aria-hidden="true">✦</em><span>예약 가능 날짜 보기</span><i aria-hidden="true">›</i></a></div><div class="home-dock-row"><a data-package-inquiry href="'+duetInquiryHref()+'">문의양식 작성하기</a></div></div></div>'
 }
 function renderEventsPage(){
  const items=EVENTS.filter(item=>(item.type||'discount')==='payback'),maximum=items.reduce((t,i)=>t+i.discount,0)

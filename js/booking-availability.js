@@ -3,7 +3,10 @@
  const operatingDays=[0,1,2,3,4,5,6] // 2026-12-01 지훈: 월~일 매일
  // 2026-12-01 지훈: 매일 낮 13~15 · 오후 16~18 두 타임 고정 (저녁 타임 없음)
  const slotStarts=['13:00','16:00']
- function dayStarts(){return slotStarts}
+ // 2026-12-12 지훈: 3시간 상품(듀엣 식전 영상)은 12~15시 · 16~19시 — 앞뒤 정리 시간 포함 4시간을 잡는다
+ const longStarts=['12:00','16:00']
+ function startsFor(minutes){return Number(minutes)>=180?longStarts:slotStarts}
+ function dayStarts(date,key){return key===undefined?slotStarts:startsFor(duration(key))}
  function validDate(value){
   if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false
   const parsed=new Date(value+'T12:00:00Z')
@@ -12,15 +15,16 @@
  function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
  function isOperatingDay(date){return validDate(date)&&operatingDays.includes(new Date(date+'T12:00:00Z').getUTCDay())}
  function duration(key){const selected=/^ar-(\d+)$/.exec(String(key));if(selected&&Number(selected[1])>=30&&Number(selected[1])<=600)return Number(selected[1]);return key==='duo'?120:['duet-film','wedding','proposal','solo-film'].includes(key)?180:60}
- function timeWindows(key){const minutes=duration(key);return slotStarts.map(value=>({value,label:value,minutes}))}
+ function timeWindows(key){const minutes=duration(key);return startsFor(minutes).map(value=>({value,label:value,minutes}))}
  // Server blocks are each booking's occupied window: start to stored end (which already
  // holds its 30-minute extra time) plus 30 minutes of preparation for the next customer.
  function cellBooked(date,time,blocks){const start=Date.parse(date+'T'+time+':00+09:00');return blocks.some(block=>start<Date.parse(block.end)&&start+30*60000>Date.parse(block.start))}
  // 정해진 타임 시작 시각이 아니거나 그날 열지 않는 타임이면 막는다
- function offSlot(date,time){if(!validDate(date)||!/^\d{2}:\d{2}$/.test(time||''))return false;return !dayStarts(date).includes(time)}
+ function offSlot(date,time,minutes){if(!validDate(date)||!/^\d{2}:\d{2}$/.test(time||''))return false;return !startsFor(minutes).includes(time)}
  function slotBlocked(date,time,minutes,blocks){
-  if(!validDate(date)||!/^\d{2}:\d{2}$/.test(time)||!Number.isFinite(minutes)||minutes<=0)return true
-  if(offSlot(date,time))return true
+  if(!validDate(date)||!/^\d{2}:\d{2}$/.test(time)||!Number.isFinite(minutes)||minutes<=0)return true
+
+  if(offSlot(date,time,minutes))return true
   // A new booking occupies its recording length + 30 min extra time + 30 min preparation.
   const start=Date.parse(date+'T'+time+':00+09:00'),end=start+(minutes+60)*60000
   if(!Number.isFinite(start))return true
@@ -38,9 +42,9 @@
 // 남은 팀 = 그날 아직 고를 수 있는 타임 수(최대 3)
 function teamsRemaining(date,key,blocks,now=Date.now()){
  if(!validDate(date)||!isOperatingDay(date)||!Array.isArray(blocks))return 0
- return dayStarts(date).filter(time=>Date.parse(date+'T'+time+':00+09:00')>=now&&!slotBlocked(date,time,duration(key),blocks)).length
+ return dayStarts(date,key).filter(time=>Date.parse(date+'T'+time+':00+09:00')>=now&&!slotBlocked(date,time,duration(key),blocks)).length
 }
- const rules={validDate,validRange,today,isOperatingDay,duration,timeWindows,slotBlocked,cellBooked,dayClosed,teamsRemaining,offSlot,dayStarts,slotStarts,operatingDays}
+ const rules={startsFor,longStarts,validDate,validRange,today,isOperatingDay,duration,timeWindows,slotBlocked,cellBooked,dayClosed,teamsRemaining,offSlot,dayStarts,slotStarts,operatingDays}
  if(typeof module==='object'&&module.exports)module.exports=rules
  if(!global.document)return
  // Every check ends in a rendered schedule, a closed/unknown notice, or the Kakao fallback.
@@ -93,7 +97,7 @@ function teamsRemaining(date,key,blocks,now=Date.now()){
   for(const option of ui.time.options){
    if(!option.value)continue
    const clock=Number(option.value.slice(0,2))*60+Number(option.value.slice(3))
-   const reason=offSlot(ui.date.value,option.value)?'slot':cellBooked(ui.date.value,option.value,blocks)?'booking':clock>23*60?'hours':Date.parse(ui.date.value+'T'+option.value+':00+09:00')<Date.now()?'past':slotBlocked(ui.date.value,option.value,minutes,blocks)?'duration':''
+   const reason=offSlot(ui.date.value,option.value,minutes)?'slot':cellBooked(ui.date.value,option.value,blocks)?'booking':clock>23*60?'hours':Date.parse(ui.date.value+'T'+option.value+':00+09:00')<Date.now()?'past':slotBlocked(ui.date.value,option.value,minutes,blocks)?'duration':''
    option.dataset.disabledReason=reason;option.disabled=!!reason
    if(reason==='booking')option.textContent=option.dataset.originalLabel+' · 마감'
   }

@@ -224,7 +224,7 @@
   const help=form.querySelector('[data-time-help]')
   help.classList.toggle('has-time-selection',validSelection)
   help.textContent=validSelection?clockLabel(start)+'~'+clockLabel(start+minutes):'시작 시간을 고르시면 상품 시간만큼 함께 선택돼요'
-  const days=global.WistiaBooking?.dayStarts?.(date?.value)
+  const days=global.WistiaBooking?.dayStarts?.(date?.value,global.WistiaBooking?.calendarKey?.())
   list.innerHTML=[...time.options].filter(option=>!option.value||!days||days.includes(option.value)).map(option=>{
    const minute=clock(option.value),covered=validSelection&&!!option.value&&minute>=start&&minute<start+minutes,explain=known&&option.disabled&&['hours','duration'].includes(option.dataset.disabledReason)
    const closedReason=option.dataset.disabledReason==='booking'||option.dataset.disabledReason==='sunday'

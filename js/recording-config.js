@@ -32,10 +32,12 @@
  // 2026-11-20 지훈: 가격 기준은 10분당 1만원(그래서 녹음 1시간 추가 = 60,000) — 프로포즈 필름 정가 300,000 → 첫 이용 −20,000 · 최저가 보상 −40,000 = 240,000, 연말 기념 −20,000 더해 220,000
  const proposalList=300000
  const yearEndUntil='2026-12-31'
- function proposalQuote(v,date){
+ // 2026-12-12 지훈: 듀엣 식전 영상(product=duetfilm) — 녹음 2시간 + 촬영 1시간, 예약은 12~15시·16~19시, 연말 기념 할인 없음
+ const duetFilmIncluded=[['recording','녹음 2시간'],['filming','촬영 1시간'],['tuning','보컬 튜닝 · 전문 믹싱 · 마스터링'],['film','필름 편집 · 피부 보정']]
+ function proposalQuote(v,date,film=false){
   const discounts=[{key:'first',label:'첫 이용 할인',amount:prices.firstAmount(date)}]
   if(monthly(date))discounts.push({key:'monthly',label:eventLabel(date),amount:eventAmount})
-  if(date<=yearEndUntil)discounts.push({key:'yearEnd',label:'연말 기념 프로포즈 할인',amount:20000})
+  if(!film&&date<=yearEndUntil)discounts.push({key:'yearEnd',label:'연말 기념 프로포즈 할인',amount:20000})
   const advance=prices.advanceDiscount(v.bookingDate,date)
   if(advance)discounts.push(advance)
   const weekday=prices.weekdayDiscount(v.bookingDate,date)
@@ -46,12 +48,14 @@
   if(v.beforeAfter==='1')discounts.push({key:'beforeAfter',label:'비포 애프터 SNS 업로드 할인',amount:20000})
   const discount=discounts.reduce((sum,d)=>sum+d.amount,0)
   // 2026-11-26 지훈: 예약은 2시간 고정 타임(매일 13·16시) — 녹음 1시간 + 촬영 1시간, 녹음 시간 추가는 없다
-  const minutes=60,options=[]
+  const minutes=film?120:60,options=[]
   const optionTotal=options.reduce((sum,o)=>sum+o.price,0)
-  return {v,minutes,recordingMinutes:minutes,filmingMinutes:60,making:false,bookingMinutes:minutes+60,offer:true,advance,list:proposalList,base:proposalList,options,optionTotal,discounts,discount,total:proposalList+optionTotal-discount,delivery:'녹음일 기준 7일 이내',proposal:true,included:proposalIncluded,package:{key:'proposal',name:'프로포즈 필름',title:'녹음 1시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}}
+  const listPrice=film?duetFilmList:proposalList
+  return {v,minutes,recordingMinutes:minutes,filmingMinutes:60,making:false,bookingMinutes:minutes+60,offer:true,advance,list:listPrice,base:listPrice,options,optionTotal,discounts,discount,total:listPrice+optionTotal-discount,delivery:'녹음일 기준 7일 이내',proposal:true,film,included:film?duetFilmIncluded:proposalIncluded,package:film?{key:'duetfilm',name:'듀엣 식전 영상',title:'녹음 2시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}:{key:'proposal',name:'프로포즈 필름',title:'녹음 1시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}}
  }
  function quote(v,date=prices.today()){
   if(v.product==='proposal')return proposalQuote(v,date)
+  if(v.product==='duetfilm')return proposalQuote(v,date,true)
   // 2026-11-26 지훈: 녹음 2시간 고정(3타임), 녹음 1시간 추가는 없다
   const minutes=baseMinutes, duet=v.people==='1'
   const selected=[]
@@ -128,12 +132,12 @@ function shortcuts(){
   const href=inquiryHref({...preset('',duo),people:duo?'1':'0'}),dock=global.document.querySelector('.home-dock')
   if(dock){dock.dataset.dockHref=href;dock.querySelectorAll('[data-package-inquiry],[data-home-offer-link]').forEach(a=>{a.href=href})}
  })
- function proposalEditor(v){
-  return '<div class="recording-config" hidden><input type="hidden" name="product" value="proposal"><input type="hidden" name="firstUse" value="1"><input type="hidden" name="people" value="0">'+hiddenMinutes+'<div class="rc-receipt-slot" data-rc-summary></div></div>'
+ function proposalEditor(v,film=false){
+  return '<div class="recording-config" hidden><input type="hidden" name="product" value="'+(film?'duetfilm':'proposal')+'"><input type="hidden" name="firstUse" value="1"><input type="hidden" name="people" value="0">'+hiddenMinutes+'<div class="rc-receipt-slot" data-rc-summary></div></div>'
  }
  function summary(q){
   const line=(label,value,cls='')=>'<div class="rc-rcpt-line'+(cls?' '+cls:'')+'"><dt>'+label+'</dt><dd>'+value+'</dd></div>'
-  return '<div class="rc-receipt"><p class="rc-rcpt-brand">WISTIA · '+(q.proposal?'프로포즈 필름 영수증':'내 축가 영수증')+'</p><dl>'+
+  return '<div class="rc-receipt"><p class="rc-rcpt-brand">WISTIA · '+(q.film?'듀엣 식전 영상 영수증':q.proposal?'프로포즈 필름 영수증':'내 축가 영수증')+'</p><dl>'+
    (q.included||included).map(item=>line(item[1],'포함','is-included')).join('')+
    q.options.map(o=>Array.isArray(o)?{label:o[0],price:o[1]}:o).map(o=>line(o.label,'+'+money(o.price),'is-option')).join('')+
    line('정가','<s>'+money(q.list+q.optionTotal)+'</s>','is-list')+
