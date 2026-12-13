@@ -40,7 +40,7 @@
       poster.className = 'mf-poster'
       poster.setAttribute('aria-hidden', 'true')
       // 2026-12-06 지훈: 프로포즈는 'Proposal Song · 내 목소리로 전하는 고백'
-      poster.innerHTML = (location.pathname.indexOf('/entrance') === 0 ? '<i>Entrance Song</i><b>내 목소리로 걷는 입장</b>' : isDuet ? '<i>Duet Song</i><b>둘이 함께 부르는 식전 영상</b>' : isProposal ? '<i>Proposal Song</i><b>내 목소리로 전하는 고백</b>' : '<i>Wedding Song</i><b>내 목소리로 부르는 축가</b>') + (dealText ? '<em>' + dealText + '</em>' : '')
+      poster.innerHTML = (location.pathname.indexOf('/entrance') === 0 ? '<i>Entrance Song</i><b>내 목소리로 걷는 입장</b>' : isDuet ? '<i>Duet Song</i><b>둘이 함께 부른 한 곡으로<br>축가도, 식전 영상도</b>' : isProposal ? '<i>Proposal Song</i><b>내 목소리로 전하는 고백</b>' : '<i>Wedding Song</i><b>내 목소리로 부르는 축가</b>') + (dealText ? '<em>' + dealText + '</em>' : '')
       if (getComputedStyle(posterBox).position === 'static') posterBox.style.position = 'relative'
       posterBox.appendChild(poster)
     }
