@@ -951,15 +951,32 @@ function renderProposalPage(){
 // 2026-12-11 지훈: 듀엣 식전 영상 상세 다시 열기 — 프로포즈 상세와 같은 틀, 구성 5가지(녹음 메이킹은 뺌), 가격은 지훈이 정하면 넣기
 // 2026-12-12 지훈: 문의양식에 듀엣 식전 영상(?product=duetfilm, 12~15시·16~19시) 추가
 function duetInquiryHref(){return '/event/solo?product=duetfilm'}
+
+function weddingPoster(kind,photos,deal){
+ const entrance=kind==='entrance'
+ const offer=deal.best>0?(window.WistiaPackages.visitPerk()?'12·1월 ':'')+'최대 '+Math.round(deal.best/10000)+'만원 할인':''
+ const tiles=photos.map(([file,alt,label],i)=>{
+  const src=entrance?'/assets/img/entrance/'+file:'/assets/img/wedding/'+file
+  const image=entrance?'src="'+src+'-1024.webp" srcset="'+src+'-600.webp 600w, '+src+'-1024.webp 1024w" sizes="(min-width:780px) 680px, 87vw"':'src="'+src+'"'
+  return '<figure><img '+image+' alt="'+alt+'" decoding="async" '+(i===0?'fetchpriority="high"':'')+'>'+(label?'<figcaption>'+label+'</figcaption>':'')+'</figure>'
+ }).join('')
+ return '<div class="ws-poster ws-'+kind+'"><div class="ws-scenes">'+tiles+'</div><div class="ws-title"><i>'+(entrance?'Entrance Song':'Duet Song')+'</i><b>'+(entrance?'내 목소리로 걷는 입장':'둘이 함께 부르는 식전 영상')+'</b></div>'+(offer?'<div class="ws-offer">'+offer+'</div>':'')+'</div>'
+}
+function duetSamples(){
+ const ids=['AQ9Z1flOUPo','aSKrlQwmnHI','5ZuTmQWCRJk']
+ return '<section class="ws-samples" aria-label="듀엣 식전 영상 샘플" data-svg-title="off"><div class="ws-heading">듀엣 식전 영상 샘플</div>'+ids.map((id,i)=>{
+  const label='샘플 0'+(i+1)
+  return '<div class="ws-example"><div class="ws-player"><button type="button" data-inline-youtube="https://www.youtube.com/embed/'+id+'?rel=0" aria-label="듀엣 식전 영상 '+label+' 재생"><img loading="lazy" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt=""></button></div><div class="ws-caption"><b>'+label+'</b><a href="https://youtu.be/'+id+'" target="_blank" rel="noopener" aria-label="'+label+' 유튜브에서 보기">YouTube에서 보기 ↗</a></div></div>'
+ }).join('')+'</section>'
+}
 function renderDuetPage(){
  ensureHomeControlStyles()
  const W='assets/img/wedding/'
  const steps=[['하객 메시지','와 주신 분들께 건네는 첫인사','01-guest-message.webp'],['두 사람의 인터뷰','처음 만난 날부터 지금까지','02-interview.webp'],['립싱크 뮤직비디오','직접 부른 노래에 맞춰 둘이 함께','03-lipsync-mv.webp'],['우리 둘의 사진','함께한 순간들을 노래와 함께','05-couple-memories.webp'],['서로에게 전하는 편지','노래로 다 못한 진심','06-letter.webp']]
  const icons=[['🎙️','함께 녹음'],['🎬','인터뷰·뮤비'],['🎚️','튜닝·믹싱'],['✨','피부 보정']]
  const photos=[['03-lipsync-mv.webp','둘이 함께 노래하는 뮤직비디오 장면'],['02-interview.webp','두 사람의 인터뷰 장면'],['01-guest-message.webp','하객에게 인사하는 장면'],['06-letter.webp','편지를 전하는 장면']]
- const slides=photos.map(([f,alt],index)=>'<div class="mas-gallery-slide hs-slide hs-landscape'+(index===0?' is-current':'')+'" id="masPhotoSlide'+index+'" data-mobile-slide role="group" aria-roledescription="slide" aria-label="'+(index+1)+' / '+photos.length+'">'+(index?'<img class="hs-blur-backdrop" src="'+W+f+'" alt="" aria-hidden="true" loading="lazy" decoding="async">':'')+'<img class="hs-photo" src="'+W+f+'" alt="'+alt+'" '+(index===0?'fetchpriority="high" decoding="async"':'loading="lazy" decoding="async"')+'></div>').join('')
- const gallery='<div class="mas-gallery hs-gallery ed-hero-gallery" aria-label="듀엣 식전 영상 사진" aria-roledescription="carousel" data-mobile-gallery data-mobile-gallery-start="0"><div class="mas-gallery-viewport"><div class="mas-gallery-track hs-track" tabindex="0" aria-label="듀엣 식전 영상 사진, 좌우로 넘겨 보세요">'+slides+'</div><span class="mas-gallery-count hs-count" aria-live="polite">01 / '+String(photos.length).padStart(2,'0')+'</span></div></div>'
  const R=window.WistiaRecording,dd=R.dealData(false,false,true)
+ const gallery=weddingPoster('duet',photos,dd)
  const priceCard='<div class="ed-hero-types rc-shortcuts rc-shortcuts-one" id="heroBenefitsTitle" role="group" aria-label="듀엣 식전 영상 가격"><div class="rc-price-card rc-price-e rc-price-3"><div class="rc-e-main"><b>듀엣 식전 영상 패키지</b><del class="rc-shortcut-original">'+won(dd.full)+'</del><strong class="rc-e-price">'+dd.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div><ul class="rc-e-incl">'+icons.map(([i,t])=>'<li><i aria-hidden="true">'+i+'</i>'+t+'</li>').join('')+'</ul>'+R.deals(false,false,true)+'</div></div>'
  const heroCopy='<div class="ed-hero-overview"><p class="ed-hero-brand">WISTIA <span>웨딩 축가 전문 스튜디오</span></p><h1 id="arcProductTitle">듀엣 식전 영상</h1><p class="ed-hero-lead">둘이 함께 부른 노래와 우리 이야기로 완성하는 식전 영상</p><div class="ed-hero-actions">'+priceCard+'</div></div>'
  const hero='<section class="mas-intro package-intro ed-hero" aria-labelledby="arcProductTitle" data-svg-title="off">'+gallery+heroCopy+'</section>'
@@ -970,20 +987,16 @@ function renderDuetPage(){
  const faqItems=[['준비해야 할 사진이 있나요?','두 분의 사진과 넣고 싶은 문구는 상담 후 목록으로 안내해 드려요'],['둘 다 노래를 못해도 괜찮을까요?','파트를 나눠 한 마디씩 끊어서 디렉팅을 받으며 녹음하고, 음정·박자 보정으로 자연스럽게 다듬어요'],['얼굴 보정도 해 주나요?','네, 영상 속 피부 보정은 기본으로 해 드려요'],['너무 오글거리지 않을까요?','담백한 분위기부터 감성적인 연출까지 두 분에게 맞춰 조절해요'],['녹음과 촬영은 같은 날 하나요?','예약 상황을 보고 두 분에게 맞는 녹음·촬영 일정을 상담에서 안내해 드려요'],['예식장에서 바로 틀 수 있나요?','예식장에서 바로 재생할 수 있는 상영용 영상과 완성 음원을 함께 드려요']]
  const faq='<section class="ed-section pp-faq" id="ppFaq" data-svg-title="off"><header class="ed-heading" data-svg-title="off"><h2>자주 묻는 질문</h2></header>'+faqItems.map(([q,a],i)=>'<details'+(i===0?' open':'')+'><summary>Q. '+q+'</summary><p>'+a+'</p></details>').join('')+'<a class="pp-cta" href="'+duetInquiryHref()+'">문의양식 작성하기</a></section>'
  const items=['사진만 나오는 식전 영상은 평범해요','둘 다 노래에 자신이 없어요','너무 오글거릴까 걱정돼요','축가 섭외 없이 특별하게 하고 싶어요']
- app.innerHTML='<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo pp-scope duet-scope" data-ar-product="solo">'+hero+soloReviewGrid()+WistiaEditorial.worries('식전 영상',items)+film+WistiaEditorial.takes('POINT 02')+tuning+letter+use+faq+soloMapSection()+footer()+'<div class="home-dock" aria-label="예약 안내" data-dock-href="'+duetInquiryHref()+'"><div class="home-offer" hidden><a data-home-offer-link><em aria-hidden="true">✦</em><span>예약 가능 날짜 보기</span><i aria-hidden="true">›</i></a></div><div class="home-dock-row"><a data-package-inquiry href="'+duetInquiryHref()+'">문의양식 작성하기</a></div></div></div>'
+ app.innerHTML='<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo pp-scope duet-scope" data-ar-product="solo">'+hero+duetSamples()+soloReviewGrid()+WistiaEditorial.worries('식전 영상',items)+film+WistiaEditorial.takes('POINT 02')+tuning+letter+use+faq+soloMapSection()+footer()+'<div class="home-dock" aria-label="예약 안내" data-dock-href="'+duetInquiryHref()+'"><div class="home-offer" hidden><a data-home-offer-link><em aria-hidden="true">✦</em><span>예약 가능 날짜 보기</span><i aria-hidden="true">›</i></a></div><div class="home-dock-row"><a data-package-inquiry href="'+duetInquiryHref()+'">문의양식 작성하기</a></div></div></div>'
 }
 // 2026-12-13 지훈: 셀프 입장곡 녹음 상세 /entrance — 셀프 축가 AR 상세와 같은 틀, 1인 1절 · 녹음 1시간, 정가 160,000(할인은 셀프 축가와 같음)
 // 첫 화면 사진 3장 순서: 신부 입장곡 → 부모님 감사 입장곡 → 신랑 입장곡, 예약은 14~15시 · 16~17시
 function entranceInquiryHref(){return '/event/solo?product=entrance'}
 function renderEntrancePage(){
  const R=window.WistiaRecording,shortcuts=R.shortcuts()
- let html=arCommerceDetail(PRODUCTS.solo,'solo')
- const E='/assets/img/entrance/',photos=[['1-bride','신부 입장곡','버진로드를 걸어 입장하는 신부'],['2-parents','부모님 감사 입장곡','팔짱을 끼고 입장하는 부모님'],['3-groom','신랑 입장곡','박수 속에 입장하는 신랑']]
- const slides=photos.map(([f,label,alt],i)=>'<div class="mas-gallery-slide hs-slide'+(i===0?' is-current':'')+'" id="masPhotoSlide'+i+'" data-mobile-slide role="group" aria-roledescription="slide" aria-label="'+(i+1)+' / 3 '+label+'">'+(i===0?'<picture class="hs-picture">':'')+'<img class="hs-photo" src="'+E+f+'-1024.webp" srcset="'+E+f+'-600.webp 600w, '+E+f+'-1024.webp 1024w" sizes="(min-width: 780px) 780px, 100vw" width="1024" height="1024" alt="'+alt+'" '+(i===0?'fetchpriority="high" decoding="async"':'loading="lazy" decoding="async"')+' draggable="false">'+(i===0?'</picture>':'')+'<span class="ent-slide-label">'+label+'</span></div>').join('')
- const trackOpen='<div class="mas-gallery-track hs-track" tabindex="0" aria-label="스튜디오 사진, 좌우로 넘겨 보세요">'
- const a=html.indexOf(trackOpen),b=html.indexOf('</div><span class="mas-gallery-count',a)
- if(a>=0&&b>a)html=html.slice(0,a)+trackOpen.replace('스튜디오 사진','입장곡 사진')+slides+html.slice(b)
+ const photos=[['1-bride','버진로드를 걸어 입장하는 신부','신부 입장곡'],['2-parents','팔짱을 끼고 입장하는 부모님','부모님 감사 입장곡'],['3-groom','박수 속에 입장하는 신랑','신랑 입장곡']]
  const d=R.dealData(false,false,false,true)
+ let html=arCommerceDetail(PRODUCTS.solo,'solo',weddingPoster('entrance',photos,d))
  const card='<div class="ed-hero-types rc-shortcuts rc-shortcuts-one" id="heroBenefitsTitle" role="group" aria-label="셀프 입장곡 녹음 가격"><div class="rc-price-card rc-price-e rc-price-3"><div class="rc-e-main"><b>셀프 입장곡 (1인 · 1곡 · 1절)</b><del class="rc-shortcut-original">'+d.full.toLocaleString('ko-KR')+'원</del><strong class="rc-e-price">'+d.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div><ul class="rc-e-incl"><li><i aria-hidden="true">🎙️</i>녹음 1시간</li><li><i aria-hidden="true">🎚️</i>음정·박자 보정</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul>'+R.deals(false,false,false,true)+'</div></div>'
  html=html.replace(shortcuts,card)
  html=html.replace('<h1 id="arcProductTitle">셀프 축가 AR 사전 녹음</h1><p class="ed-hero-lead">내 목소리로 미리 준비하는 축가</p>','<h1 id="arcProductTitle">셀프 입장곡 녹음</h1><p class="ed-hero-lead" style="font-size:13px!important;letter-spacing:-.04em!important">신부 입장곡 · 부모님 감사 입장곡 · 신랑 입장곡<br>원하는 1곡을 내 목소리로</p>')
@@ -1277,7 +1290,7 @@ function updateArCustomerVideo(root,key){
  control?.setAttribute('aria-label','영상 재생')
  video.load()
 }
-function arCommerceDetail(p,key="solo"){
+function arCommerceDetail(p,key="solo",poster=""){
  const hours=key==='duo'?'2':'1',amount=(p.normal||90000).toLocaleString('ko-KR'),content=AR_DETAIL_CONTENT[key]||AR_DETAIL_CONTENT.solo
  const action=(text,consult=false)=>'<a class="arc-button'+(consult?' is-primary':'')+'" href="/event/'+key+'" data-ar-price-link>'+text+'</a>'
  const point=(number,title,copy,photo,alt)=>'<section class="arc-point arc-point-key" id="arcKey"><header><span class="arc-kicker detail-point-label">POINT '+number+'</span><h2>'+title+'</h2><p>'+copy+'</p><p class="arc-free-edit"><strong>음원 편집 · 키 조절 무료</strong><span>추가금 없음</span></p></header><figure>'+img(photo,alt)+'<figcaption>목소리에 맞춰 녹음 방향을 상담하는 과정 예시</figcaption></figure></section>'
@@ -1320,7 +1333,7 @@ function arCommerceDetail(p,key="solo"){
  '<section class="arc-section arc-final"><h2>축가는 직접,<br>준비는 위스티아와 함께</h2><p>선택한 구성과 가격을 복사한 뒤<br>카카오톡에서 일정을 확인하세요</p><div class="arc-actions">'+action('가격·옵션 확인')+'</div></section>'+footer()+
  '<aside class="arc-bottom" aria-label="상품 가격과 상담"><span><small>AR 축가 · <span data-ar-hours>'+hours+'</span>시간</small><b><span data-ar-price>'+amount+'</span>원</b></span>'+action('가격 보기')+action('카카오톡 상담',true)+'</aside></div>'
  // The approved mobile composition is canonical at every width; CSS handles sizing only.
- return ['solo','duo'].includes(key)?mobileArSoloDetail(p,desktopHtml,key):desktopHtml
+ return ['solo','duo'].includes(key)?mobileArSoloDetail(p,desktopHtml,key,poster):desktopHtml
 }
 function mobileArDesignIcon(name){
  return studioIcon(name==='record'?'microphone':name)
@@ -1446,7 +1459,7 @@ html body #app#app#app#app#app#app#app#app#app#app .home-offer,html body #app#ap
 `
  document.head.append(style)
 }
-function mobileArSoloDetail(p,desktopHtml,key='solo'){
+function mobileArSoloDetail(p,desktopHtml,key='solo',poster=''){
  ensureHomeControlStyles()
  // SOLO and DUET share one compact mobile sales layout while desktop keeps its existing renderer.
  const duet=key==='duo',people=duet?'2':'1',hours=duet?'2':'1',format=duet?'DUET':'SOLO',eventPrice=Math.max(0,p.normal-EVENTS.reduce((total,event)=>total+event.discount,0))
@@ -1483,7 +1496,7 @@ details=details.replace(/<section class="arc-point arc-point-key"[\s\S]*?<\/sect
  const mobileReviews=soloReviewCarousel().replace('<span data-solo-kicker>고객 후기</span>','').replace('<p data-solo-sub>카카오톡으로 받은 후기 원문 그대로예요</p>','').replace(/<div class="review-carousel-controls">[\s\S]*?<\/div>/,'')
  const heroCopy='<div class="ed-hero-overview"><p class="ed-hero-brand">WISTIA <span>웨딩 축가 전문 스튜디오</span></p><h1 id="arcProductTitle">셀프 축가 AR 사전 녹음</h1><p class="ed-hero-lead">내 목소리로 미리 준비하는 축가</p>'+
   '<div class="ed-hero-actions">'+window.WistiaRecording.shortcuts()+'</div>'+'</div>'
- const gallery='<div class="mas-gallery hs-gallery ed-hero-gallery" aria-label="위스티아 스튜디오 사진" aria-roledescription="carousel" data-mobile-gallery data-mobile-gallery-start="0"><div class="mas-gallery-viewport"><div class="mas-gallery-track hs-track" tabindex="0" aria-label="스튜디오 사진, 좌우로 넘겨 보세요">'+galleryVideos+'</div>'+'<span class="mas-gallery-count hs-count" aria-live="polite">01 / '+String(galleryPhotos.length).padStart(2,'0')+'</span></div></div>'
+ const gallery=poster||'<div class="mas-gallery hs-gallery ed-hero-gallery" aria-label="위스티아 스튜디오 사진" aria-roledescription="carousel" data-mobile-gallery data-mobile-gallery-start="0"><div class="mas-gallery-viewport"><div class="mas-gallery-track hs-track" tabindex="0" aria-label="스튜디오 사진, 좌우로 넘겨 보세요">'+galleryVideos+'</div>'+'<span class="mas-gallery-count hs-count" aria-live="polite">01 / '+String(galleryPhotos.length).padStart(2,'0')+'</span></div></div>'
  const summary=mobileStudioBrand()+'<h1 id="arcProductTitle">셀프 축가 AR 사전 녹음<br><span>'+format+' · '+people+'인</span></h1><p class="mas-description">'+(duet?'우리 목소리로':'내 목소리로')+' 완성하는 본식 AR 축가</p><p class="mas-included"><span>구간별 1:1 디렉팅</span><span>전문 믹싱·마스터링</span></p><p class="mas-price"><strong>'+p.normal.toLocaleString('ko-KR')+'<small>원</small></strong><span>(1곡 · '+people+'인 · '+hours+'시간)</span></p>'
  const selection='<section class="mas-selection" aria-labelledby="masSelectionTitle"><h2 id="masSelectionTitle" class="solo-selection-title">'+mobileArDesignIcon('people')+'인원 선택</h2>'+variants+'</section>'
  const shot=key==='duo'?'assets/16j/duo/':'assets/detail-solo-16j/'

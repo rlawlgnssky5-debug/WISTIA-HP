@@ -558,3 +558,40 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 @layer wistia-home-polish {
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ent-slide-label { position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%); z-index: 3; padding: 6px 16px; border-radius: 999px; background: rgba(255,255,255,.92); color: #8f2f52; font-size: 14px; font-weight: 800; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.12); pointer-events: none; }
 }
+
+/* Entrance and duet still posters */
+#app .ws-poster{position:relative;container-type:inline-size;aspect-ratio:1;width:100%;overflow:hidden;background:#382d26;color:#fffcf4;text-align:center;isolation:isolate}
+#app .ws-scenes{position:absolute;inset:13% 0 0;display:grid;grid-template-columns:29fr 40fr 29fr;gap:.5cqw;background:#fff5ec}
+#app .ws-scenes figure{margin:0;padding:0;position:relative;min-width:0;min-height:0;overflow:hidden}
+#app .ws-scenes figure img,#app .ws-player button img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;border-radius:0!important}
+#app .ws-scenes figure:after{content:"";position:absolute;inset:0;background:linear-gradient(#25180d99,transparent 35%,transparent 56%,#21140edb 93%)}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-scenes figcaption{position:absolute;bottom:17%;width:100%;z-index:1;font:600 3.25cqw/1.6 Pretendard,sans-serif!important;letter-spacing:-.065em;white-space:nowrap;color:#fff!important}
+#app .ws-title{position:absolute;inset:0 0 auto;height:30%;padding-top:3%;z-index:2;background:linear-gradient(#382d26 44%,transparent);text-shadow:0 1px 8px #27180d80}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-title i{display:block;font:400 13cqw/1.14 WistiaScript,cursive!important;color:#fffcf4!important}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-title b{font:700 5cqw/1.5 Batang,'Noto Serif KR',serif!important;letter-spacing:.035em;color:#fffcf4!important}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-offer{position:absolute;bottom:1%;left:6%;width:88%;border-top:1px solid #fff7;font:600 3.6cqw/12cqw Pretendard,sans-serif!important;letter-spacing:.03em;color:white!important}
+#app .ws-duet .ws-scenes{inset:0;grid-template-columns:repeat(3,1fr);grid-template-rows:61% 39%}
+#app .ws-duet figure:first-child{grid-column:1/-1}
+#app .ws-duet .ws-title{background:linear-gradient(#23383ed9,transparent);padding-top:2%}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet .ws-title i{font-size:10cqw!important}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet .ws-title b{font-size:4.4cqw!important}
+#app .ws-duet figure:first-child:after{background:linear-gradient(#293d4977,transparent 44%,transparent 83%,#22303d70)}
+#app .ws-duet figure:not(:first-child):after{background:linear-gradient(transparent 42%,#17232fe6)}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet .ws-offer{border:0;bottom:0;line-height:9cqw!important;text-shadow:0 1px 4px #152535}
+#app .ws-samples{background:#fffbfa;padding:40px 5% 24px;text-align:center}
+#app .ws-heading{font:700 22px/1.45 Pretendard,sans-serif!important;letter-spacing:-.05em;margin-bottom:22px;color:#422c32}
+#app .ws-example{max-width:600px;margin:0 auto 16px}
+#app .ws-player{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#33252b}
+#app .ws-player :is(button,.detail-inline-video,iframe){position:absolute!important;inset:0!important;margin:0!important;width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;border:0!important;padding:0!important;background:transparent!important;cursor:pointer}
+#app .ws-caption{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#a03e59}
+#app .ws-caption a{font-size:13px;color:#684d55;padding:13px 0}
+
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-poster :is(.ws-title i,.ws-title b,figcaption,.ws-offer){
+ color:#fffcf4!important;-webkit-text-fill-color:#fffcf4!important;text-shadow:0 1px 5px #241910aa!important
+}
+#app .ws-duet .ws-scenes{grid-template-columns:40fr 32fr 28fr}
+#app .ws-duet .ws-title{padding-top:1%}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet .ws-title i{font-size:9cqw!important}
+#app .ws-duet figure:not(:first-child):after{background:linear-gradient(transparent 42%,#17232f 96%)}
+#app .ws-player button:after{content:"";position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(47,20,31,.74);border:1px solid #fffd;z-index:2}
+#app .ws-player button:before{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;transform:translateX(2px);z-index:3}
