@@ -3,7 +3,7 @@
 (() => {
   const STORAGE_KEY = "wistia:wedding-hero-draft:v1"
   const defaults = [
-    {id:"title",kind:"title",text:"듀엣 식전 영상",x:3,y:18,w:43,h:16},
+    {id:"title",kind:"title",text:"듀엣 축가 OR 식전 영상",x:3,y:18,w:43,h:16},
     {id:"intro",kind:"intro",text:"직접 부른 노래와 두 분의 이야기를 원하는 영상 구성에 맞춰 한 편의 웨딩 필름으로 완성합니다",x:3,y:39,w:43,h:27},
     {id:"timing",kind:"fact",text:"사용 시점\n예식 시작 전",x:3,y:75,w:17,h:12},
     {id:"people",kind:"fact",text:"참여 인원\n신랑신부 두 사람",x:23,y:75,w:19,h:12},
@@ -85,7 +85,7 @@
       if (item.kind === "video") {
         const image = document.createElement("img")
         image.src = item.src
-        image.alt = "듀엣 식전 영상 미리보기"
+        image.alt = "듀엣 축가 OR 식전 영상 미리보기"
         image.draggable = false
         content.append(image)
         const play = document.createElement("span")
@@ -180,7 +180,7 @@
     const editor = document.createElement("section")
     editor.id = "weddingHeroEditor"
     editor.className = "hero-editor"
-    editor.innerHTML = '<div class="hero-editor-bar"><div><strong>듀엣 식전 영상 · 상단 편집</strong><span id="heroEditorStatus">이 브라우저에 자동 저장됨</span></div><div class="hero-editor-actions"><button type="button" data-editor-toolbar="add">텍스트 추가</button><button type="button" data-editor-toolbar="preview">미리보기</button><button type="button" data-editor-toolbar="export">초안 파일 저장</button><a href="'+normalLink()+'">편집 끝내기</a></div></div><p class="hero-editor-help">요소를 누른 뒤 ‘이동’을 끌어 위치를 바꾸고, 오른쪽 아래 ↘를 끌어 크기를 조정하세요 · 공개 홈페이지는 바뀌지 않습니다</p><div class="hero-editor-scroll"><div class="hero-editor-canvas" id="heroEditorCanvas"></div></div><div class="hero-editor-bottom"><span>숨긴 요소</span><div id="heroEditorHidden"></div></div>'
+    editor.innerHTML = '<div class="hero-editor-bar"><div><strong>듀엣 축가 OR 식전 영상 · 상단 편집</strong><span id="heroEditorStatus">이 브라우저에 자동 저장됨</span></div><div class="hero-editor-actions"><button type="button" data-editor-toolbar="add">텍스트 추가</button><button type="button" data-editor-toolbar="preview">미리보기</button><button type="button" data-editor-toolbar="export">초안 파일 저장</button><a href="'+normalLink()+'">편집 끝내기</a></div></div><p class="hero-editor-help">요소를 누른 뒤 ‘이동’을 끌어 위치를 바꾸고, 오른쪽 아래 ↘를 끌어 크기를 조정하세요 · 공개 홈페이지는 바뀌지 않습니다</p><div class="hero-editor-scroll"><div class="hero-editor-canvas" id="heroEditorCanvas"></div></div><div class="hero-editor-bottom"><span>숨긴 요소</span><div id="heroEditorHidden"></div></div>'
     hero.replaceWith(editor)
     const canvas = editor.querySelector("#heroEditorCanvas")
     startPointerEditing(canvas)

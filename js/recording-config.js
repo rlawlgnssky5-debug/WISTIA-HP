@@ -53,7 +53,7 @@
   if(entrance){const total=entranceList-discount;return {v,minutes:60,recordingMinutes:60,filmingMinutes:0,making:false,bookingMinutes:60,offer:true,advance,list:entranceList,base:entranceList,options,optionTotal:0,discounts,discount,total,delivery:'녹음일 기준 7일 이내',proposal:true,entrance:true,included:entranceIncluded,package:{key:'entrance',name:'셀프 입장곡 녹음',title:'1인 · 1곡 · 1절 · 녹음 1시간 + 튜닝·믹싱·마스터링'}}}
   const optionTotal=options.reduce((sum,o)=>sum+o.price,0)
   const listPrice=film?duetFilmList:proposalList
-  return {v,minutes,recordingMinutes:minutes,filmingMinutes:60,making:false,bookingMinutes:minutes+60,offer:true,advance,list:listPrice,base:listPrice,options,optionTotal,discounts,discount,total:listPrice+optionTotal-discount,delivery:'녹음일 기준 7일 이내',proposal:true,film,included:film?duetFilmIncluded:proposalIncluded,package:film?{key:'duetfilm',name:'듀엣 식전 영상',title:'녹음 2시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}:{key:'proposal',name:'프로포즈 필름',title:'녹음 1시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}}
+  return {v,minutes,recordingMinutes:minutes,filmingMinutes:60,making:false,bookingMinutes:minutes+60,offer:true,advance,list:listPrice,base:listPrice,options,optionTotal,discounts,discount,total:listPrice+optionTotal-discount,delivery:'녹음일 기준 7일 이내',proposal:true,film,included:film?duetFilmIncluded:proposalIncluded,package:film?{key:'duetfilm',name:'듀엣 축가 OR 식전 영상',title:'녹음 2시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}:{key:'proposal',name:'프로포즈 필름',title:'녹음 1시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}}
  }
  function quote(v,date=prices.today()){
   if(v.product==='proposal')return proposalQuote(v,date)
@@ -142,7 +142,7 @@ function shortcuts(){
  }
  function summary(q){
   const line=(label,value,cls='')=>'<div class="rc-rcpt-line'+(cls?' '+cls:'')+'"><dt>'+label+'</dt><dd>'+value+'</dd></div>'
-  return '<div class="rc-receipt"><p class="rc-rcpt-brand">WISTIA · '+(q.entrance?'셀프 입장곡 녹음 영수증':q.film?'듀엣 식전 영상 영수증':q.proposal?'프로포즈 필름 영수증':'내 축가 영수증')+'</p><dl>'+
+  return '<div class="rc-receipt"><p class="rc-rcpt-brand">WISTIA · '+(q.entrance?'셀프 입장곡 녹음 영수증':q.film?'듀엣 축가 OR 식전 영상 영수증':q.proposal?'프로포즈 필름 영수증':'내 축가 영수증')+'</p><dl>'+
    (q.included||included).map(item=>line(item[1],'포함','is-included')).join('')+
    q.options.map(o=>Array.isArray(o)?{label:o[0],price:o[1]}:o).map(o=>line(o.label,'+'+money(o.price),'is-option')).join('')+
    line('정가','<s>'+money(q.list+q.optionTotal)+'</s>','is-list')+

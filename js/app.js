@@ -966,9 +966,9 @@ function weddingPoster(kind,photos,deal){
 }
 function duetSamples(){
  const ids=duetVideoIds
- return '<section class="ws-samples" aria-label="듀엣 식전 영상 샘플" data-svg-title="off"><div class="ws-heading">듀엣 식전 영상 샘플</div>'+ids.map((id,i)=>{
+ return '<section class="ws-samples" aria-label="듀엣 축가 OR 식전 영상 샘플" data-svg-title="off"><div class="ws-heading">듀엣 축가 OR 식전 영상 샘플</div>'+ids.map((id,i)=>{
   const label='샘플 0'+(i+1)
-  return '<div class="ws-example"><div class="ws-player"><button type="button" data-inline-youtube="https://www.youtube.com/embed/'+id+'?rel=0" aria-label="듀엣 식전 영상 '+label+' 재생"><img loading="lazy" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt=""></button></div><div class="ws-caption"><b>'+label+'</b><a href="https://youtu.be/'+id+'" target="_blank" rel="noopener" aria-label="'+label+' 유튜브에서 보기">YouTube에서 보기 ↗</a></div></div>'
+  return '<div class="ws-example"><div class="ws-player"><button type="button" data-inline-youtube="https://www.youtube.com/embed/'+id+'?rel=0" aria-label="듀엣 축가 OR 식전 영상 '+label+' 재생"><img loading="lazy" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt=""></button></div><div class="ws-caption"><b>'+label+'</b><a href="https://youtu.be/'+id+'" target="_blank" rel="noopener" aria-label="'+label+' 유튜브에서 보기">YouTube에서 보기 ↗</a></div></div>'
  }).join('')+'</section>'
 }
 function renderDuetPage(){
@@ -976,11 +976,11 @@ function renderDuetPage(){
  const W='assets/img/wedding/'
  const steps=[['하객 메시지','와 주신 분들께 건네는 첫인사','01-guest-message.webp'],['두 사람의 인터뷰','처음 만난 날부터 지금까지','02-interview.webp'],['립싱크 뮤직비디오','직접 부른 노래에 맞춰 둘이 함께','03-lipsync-mv.webp'],['우리 둘의 사진','함께한 순간들을 노래와 함께','05-couple-memories.webp'],['서로에게 전하는 편지','노래로 다 못한 진심','06-letter.webp']]
  const icons=[['🎙️','함께 녹음'],['🎬','인터뷰·뮤비'],['🎚️','튜닝·믹싱'],['✨','피부 보정']]
- const photos=duetVideoIds.map((id,i)=>[id+'.jpg','듀엣 식전 영상 샘플 0'+(i+1)])
+ const photos=duetVideoIds.map((id,i)=>[id+'.jpg','듀엣 축가 OR 식전 영상 샘플 0'+(i+1)])
  const R=window.WistiaRecording,dd=R.dealData(false,false,true)
  const gallery=weddingPoster('duet',photos,dd)
- const priceCard='<div class="ed-hero-types rc-shortcuts rc-shortcuts-one" id="heroBenefitsTitle" role="group" aria-label="듀엣 식전 영상 가격"><div class="rc-price-card rc-price-e rc-price-3"><div class="rc-e-main"><b>듀엣 식전 영상 패키지</b><del class="rc-shortcut-original">'+won(dd.full)+'</del><strong class="rc-e-price">'+dd.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div><ul class="rc-e-incl">'+icons.map(([i,t])=>'<li><i aria-hidden="true">'+i+'</i>'+t+'</li>').join('')+'</ul>'+R.deals(false,false,true)+'</div></div>'
- const heroCopy='<div class="ed-hero-overview"><p class="ed-hero-brand">WISTIA <span>웨딩 축가 전문 스튜디오</span></p><h1 id="arcProductTitle">듀엣 식전 영상</h1><p class="ed-hero-lead">둘이 함께 부른 노래와 우리 이야기로 완성하는 식전 영상</p><div class="ed-hero-actions">'+priceCard+'</div></div>'
+ const priceCard='<div class="ed-hero-types rc-shortcuts rc-shortcuts-one" id="heroBenefitsTitle" role="group" aria-label="듀엣 축가 OR 식전 영상 가격"><div class="rc-price-card rc-price-e rc-price-3"><div class="rc-e-main"><b>듀엣 축가 OR 식전 영상 패키지</b><del class="rc-shortcut-original">'+won(dd.full)+'</del><strong class="rc-e-price">'+dd.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div><ul class="rc-e-incl">'+icons.map(([i,t])=>'<li><i aria-hidden="true">'+i+'</i>'+t+'</li>').join('')+'</ul>'+R.deals(false,false,true)+'</div></div>'
+ const heroCopy='<div class="ed-hero-overview"><p class="ed-hero-brand">WISTIA <span>웨딩 축가 전문 스튜디오</span></p><h1 id="arcProductTitle">듀엣 축가 OR 식전 영상</h1><p class="ed-hero-lead">둘이 함께 부른 노래와 우리 이야기로 완성하는 식전 영상</p><div class="ed-hero-actions">'+priceCard+'</div></div>'
  const hero='<section class="mas-intro package-intro ed-hero" aria-labelledby="arcProductTitle" data-svg-title="off">'+gallery+heroCopy+'</section>'
  const film='<section class="ed-section pp-film" id="ppFilm" data-svg-title="off">'+WistiaEditorial.head('POINT 01','한 편의 영화처럼','이렇게 흘러가요')+'<ol class="pp-strip">'+steps.map(([t,d,f],i)=>'<li><img src="'+W+f+'" alt="'+t+' 장면 예시" loading="lazy" decoding="async"><div><small>0'+(i+1)+'</small><b>'+t+'</b><span>'+d+'</span></div></li>').join('')+'</ol><p class="pp-note">구성은 1:1 맞춤으로 맞춰 드리고, 피부 보정은 기본으로 해 드려요</p></section>'
  const tuning='<section class="arc-point arc-point-tuning arc-point-tuning-rose ed-section" id="arcTuning" aria-label="보컬 보정 전후 듣기" data-svg-title="off">'+WistiaEditorial.tuningHeader()+wistiaBeforeAfterSection(true,true)+'</section>'
@@ -2030,7 +2030,7 @@ async function copyConsultationAndShowChoice(text){
  showDialog(copied?'<span class="contact-ok-mark" aria-hidden="true">✓</span><h2>문의 내용이 복사되었어요</h2><p>카톡 채팅창에 붙여넣어 보내면 문의 끝</p>'+chat+ok:'<h2>문의 내용을 자동으로 복사하지 못했어요</h2><p>아래 내용을 길게 눌러 전체 복사한 뒤 카톡 채팅창에 붙여넣어 보내 주세요</p><textarea class="consult-copy-fallback" readonly aria-label="직접 복사할 문의 내용">'+escapeHtml(text)+'</textarea>'+chat+ok,'contact-ok-dialog')
  dialog.setAttribute('aria-label','문의 내용 복사 완료')
 }
-function navigationMenu(){const groups=[{label:'서비스',items:[['셀프 축가 AR 사전 녹음','/'],['셀프 입장곡 녹음','/entrance'],['프로포즈 · 답프로포즈','/proposal'],['듀엣 식전 영상','/duet']]},{label:'위스티아',items:[['이벤트','/events'],['자주 묻는 질문','/info/faq'],['오시는 길','/info/location']]}];return '<nav id="mainMenu" aria-label="전체 메뉴"><p class="menu-title">메뉴</p>'+groups.map(group=>'<section class="menu-group"><p class="menu-group-label">'+group.label+'</p><div class="menu-group-items">'+group.items.map(([title,href])=>'<a class="menu-item" href="'+href+'"><strong>'+title+'</strong></a>').join('')+'</div></section>').join('')+'</nav>'}
+function navigationMenu(){const groups=[{label:'서비스',items:[['셀프 축가 AR 사전 녹음','/'],['셀프 입장곡 녹음','/entrance'],['프로포즈 · 답프로포즈','/proposal'],['듀엣 축가 OR 식전 영상','/duet']]},{label:'위스티아',items:[['이벤트','/events'],['자주 묻는 질문','/info/faq'],['오시는 길','/info/location']]}];return '<nav id="mainMenu" aria-label="전체 메뉴"><p class="menu-title">메뉴</p>'+groups.map(group=>'<section class="menu-group"><p class="menu-group-label">'+group.label+'</p><div class="menu-group-items">'+group.items.map(([title,href])=>'<a class="menu-item" href="'+href+'"><strong>'+title+'</strong></a>').join('')+'</div></section>').join('')+'</nav>'}
 function header(){
  document.querySelector("#floatingKakaoChat").href=kakao()
  document.querySelector("#mainMenu")?.remove()
