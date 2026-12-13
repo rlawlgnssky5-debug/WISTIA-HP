@@ -34,7 +34,7 @@
  const yearEndUntil='2026-12-31'
  // 2026-12-12 지훈: 듀엣 식전 영상(product=duetfilm) — 녹음 2시간 + 촬영 1시간, 예약은 12~15시·16~19시, 연말 기념 할인 없음
  const duetFilmIncluded=[['recording','녹음 2시간'],['filming','촬영 1시간'],['tuning','보컬 튜닝 · 전문 믹싱 · 마스터링'],['film','필름 편집 · 피부 보정']]
- const entranceIncluded=[['recording','녹음 1시간 (1인 1절)'],['tuning','보컬 튜닝 · 전문 믹싱 · 마스터링']]
+ const entranceIncluded=[['recording','녹음 1시간 (1인 · 1곡 · 1절)'],['tuning','보컬 튜닝 · 전문 믹싱 · 마스터링']]
  function proposalQuote(v,date,film=false,entrance=false){
   const discounts=[{key:'first',label:'첫 이용 할인',amount:prices.firstAmount(date)}]
   if(monthly(date))discounts.push({key:'monthly',label:eventLabel(date),amount:eventAmount})
@@ -50,7 +50,7 @@
   const discount=discounts.reduce((sum,d)=>sum+d.amount,0)
   // 2026-11-26 지훈: 예약은 2시간 고정 타임(매일 13·16시) — 녹음 1시간 + 촬영 1시간, 녹음 시간 추가는 없다
   const minutes=film?120:60,options=[]
-  if(entrance){const total=entranceList-discount;return {v,minutes:60,recordingMinutes:60,filmingMinutes:0,making:false,bookingMinutes:60,offer:true,advance,list:entranceList,base:entranceList,options,optionTotal:0,discounts,discount,total,delivery:'녹음일 기준 7일 이내',proposal:true,entrance:true,included:entranceIncluded,package:{key:'entrance',name:'입장곡 패키지',title:'신부 · 부모님 감사 · 신랑 입장곡 · 1인 1절 · 녹음 1시간 + 튜닝·믹싱·마스터링'}}}
+  if(entrance){const total=entranceList-discount;return {v,minutes:60,recordingMinutes:60,filmingMinutes:0,making:false,bookingMinutes:60,offer:true,advance,list:entranceList,base:entranceList,options,optionTotal:0,discounts,discount,total,delivery:'녹음일 기준 7일 이내',proposal:true,entrance:true,included:entranceIncluded,package:{key:'entrance',name:'셀프 입장곡 녹음',title:'1인 · 1곡 · 1절 · 녹음 1시간 + 튜닝·믹싱·마스터링'}}}
   const optionTotal=options.reduce((sum,o)=>sum+o.price,0)
   const listPrice=film?duetFilmList:proposalList
   return {v,minutes,recordingMinutes:minutes,filmingMinutes:60,making:false,bookingMinutes:minutes+60,offer:true,advance,list:listPrice,base:listPrice,options,optionTotal,discounts,discount,total:listPrice+optionTotal-discount,delivery:'녹음일 기준 7일 이내',proposal:true,film,included:film?duetFilmIncluded:proposalIncluded,package:film?{key:'duetfilm',name:'듀엣 식전 영상',title:'녹음 2시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}:{key:'proposal',name:'프로포즈 필름',title:'녹음 1시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}}
@@ -104,7 +104,7 @@ const priceCard=(duo,on)=>{const d=dealData(false,duo)
 const DEAL={first:['🎁','첫 이용 할인','처음 오시면',''],yearEnd:['🎀','연말 기념 할인','12월 31일까지 프로포즈','프로포즈'],weekday:['🗓️','평일 녹음 할인','월~금, 공휴일 제외',''],decRecording:['🎄','12·1월 방문 할인','12월·1월에 녹음하러 오시면','12·1월 녹음'],beforeAfter:['🎬','비포 애프터 SNS 업로드 할인','얼굴 모자이크 처리 O','모자이크 O'],advance1:['📅','한 달 일찍 할인','1월 이후 녹음이면','1월 이후']}
 // 2026-12-12 지훈: 듀엣 식전 영상 정가 400,000 = 녹음 2시간 12만 + 튠·믹싱·마스터 12만 + 촬영 1시간 6만 + 필름 편집 1시간 6만 + 인원 추가 4만 — 할인은 셀프 축가와 같음(연말 기념은 프로포즈만)
 const duetFilmList=400000
-// 2026-12-13 지훈: 입장곡 패키지(신부·부모님 감사·신랑 입장곡, 1인 1절) 정가 160,000 = 녹음 1시간 6만 + 보컬 튜닝(1절) 2만 + 전문 믹싱 4만 + 마스터링 4만, 할인은 셀프 축가와 같음
+// 2026-12-13 지훈: 셀프 입장곡 녹음(신부·부모님 감사·신랑 입장곡, 1인 1절) 정가 160,000 = 녹음 1시간 6만 + 보컬 튜닝(1절) 2만 + 전문 믹싱 4만 + 마스터링 4만, 할인은 셀프 축가와 같음
 const entranceList=160000
 function dealData(proposal=false,duo=false,film=false,entrance=false){
   const full=entrance?entranceList:film?duetFilmList:proposal?proposalList:list+(duo?duetFee:0)
@@ -142,7 +142,7 @@ function shortcuts(){
  }
  function summary(q){
   const line=(label,value,cls='')=>'<div class="rc-rcpt-line'+(cls?' '+cls:'')+'"><dt>'+label+'</dt><dd>'+value+'</dd></div>'
-  return '<div class="rc-receipt"><p class="rc-rcpt-brand">WISTIA · '+(q.entrance?'입장곡 영수증':q.film?'듀엣 식전 영상 영수증':q.proposal?'프로포즈 필름 영수증':'내 축가 영수증')+'</p><dl>'+
+  return '<div class="rc-receipt"><p class="rc-rcpt-brand">WISTIA · '+(q.entrance?'셀프 입장곡 녹음 영수증':q.film?'듀엣 식전 영상 영수증':q.proposal?'프로포즈 필름 영수증':'내 축가 영수증')+'</p><dl>'+
    (q.included||included).map(item=>line(item[1],'포함','is-included')).join('')+
    q.options.map(o=>Array.isArray(o)?{label:o[0],price:o[1]}:o).map(o=>line(o.label,'+'+money(o.price),'is-option')).join('')+
    line('정가','<s>'+money(q.list+q.optionTotal)+'</s>','is-list')+

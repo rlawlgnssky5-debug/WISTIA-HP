@@ -972,7 +972,7 @@ function renderDuetPage(){
  const items=['사진만 나오는 식전 영상은 평범해요','둘 다 노래에 자신이 없어요','너무 오글거릴까 걱정돼요','축가 섭외 없이 특별하게 하고 싶어요']
  app.innerHTML='<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo pp-scope duet-scope" data-ar-product="solo">'+hero+soloReviewGrid()+WistiaEditorial.worries('식전 영상',items)+film+WistiaEditorial.takes('POINT 02')+tuning+letter+use+faq+soloMapSection()+footer()+'<div class="home-dock" aria-label="예약 안내" data-dock-href="'+duetInquiryHref()+'"><div class="home-offer" hidden><a data-home-offer-link><em aria-hidden="true">✦</em><span>예약 가능 날짜 보기</span><i aria-hidden="true">›</i></a></div><div class="home-dock-row"><a data-package-inquiry href="'+duetInquiryHref()+'">문의양식 작성하기</a></div></div></div>'
 }
-// 2026-12-13 지훈: 입장곡 패키지 상세 /entrance — 셀프 축가 AR 상세와 같은 틀, 1인 1절 · 녹음 1시간, 정가 160,000(할인은 셀프 축가와 같음)
+// 2026-12-13 지훈: 셀프 입장곡 녹음 상세 /entrance — 셀프 축가 AR 상세와 같은 틀, 1인 1절 · 녹음 1시간, 정가 160,000(할인은 셀프 축가와 같음)
 // 첫 화면 사진 3장 순서: 신부 입장곡 → 부모님 감사 입장곡 → 신랑 입장곡, 예약은 14~15시 · 16~17시
 function entranceInquiryHref(){return '/event/solo?product=entrance'}
 function renderEntrancePage(){
@@ -984,9 +984,9 @@ function renderEntrancePage(){
  const a=html.indexOf(trackOpen),b=html.indexOf('</div><span class="mas-gallery-count',a)
  if(a>=0&&b>a)html=html.slice(0,a)+trackOpen.replace('스튜디오 사진','입장곡 사진')+slides+html.slice(b)
  const d=R.dealData(false,false,false,true)
- const card='<div class="ed-hero-types rc-shortcuts rc-shortcuts-one" id="heroBenefitsTitle" role="group" aria-label="입장곡 패키지 가격"><div class="rc-price-card rc-price-e rc-price-3"><div class="rc-e-main"><b>입장곡 패키지 (1인 1절)</b><del class="rc-shortcut-original">'+d.full.toLocaleString('ko-KR')+'원</del><strong class="rc-e-price">'+d.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div><ul class="rc-e-incl"><li><i aria-hidden="true">🎙️</i>녹음 1시간</li><li><i aria-hidden="true">🎚️</i>음정·박자 보정</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul>'+R.deals(false,false,false,true)+'</div></div>'
+ const card='<div class="ed-hero-types rc-shortcuts rc-shortcuts-one" id="heroBenefitsTitle" role="group" aria-label="셀프 입장곡 녹음 가격"><div class="rc-price-card rc-price-e rc-price-3"><div class="rc-e-main"><b>셀프 입장곡 (1인 · 1곡 · 1절)</b><del class="rc-shortcut-original">'+d.full.toLocaleString('ko-KR')+'원</del><strong class="rc-e-price">'+d.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div><ul class="rc-e-incl"><li><i aria-hidden="true">🎙️</i>녹음 1시간</li><li><i aria-hidden="true">🎚️</i>음정·박자 보정</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul>'+R.deals(false,false,false,true)+'</div></div>'
  html=html.replace(shortcuts,card)
- html=html.replace('<h1 id="arcProductTitle">셀프 축가 AR 사전 녹음</h1><p class="ed-hero-lead">내 목소리로 미리 준비하는 축가</p>','<h1 id="arcProductTitle">입장곡 패키지</h1><p class="ed-hero-lead">신부 · 부모님 감사 · 신랑 입장곡을 내 목소리로</p>')
+ html=html.replace('<h1 id="arcProductTitle">셀프 축가 AR 사전 녹음</h1><p class="ed-hero-lead">내 목소리로 미리 준비하는 축가</p>','<h1 id="arcProductTitle">셀프 입장곡 녹음</h1><p class="ed-hero-lead" style="font-size:13px!important;letter-spacing:-.04em!important">신부 입장곡 · 부모님 감사 입장곡 · 신랑 입장곡<br>원하는 1곡을 내 목소리로</p>')
  html=html.replace('노래 한 곡에','노래 1절에').replace('120분을 드려요','60분을 드려요').replace('aria-label="기본 녹음 시간 120분">120<small>','aria-label="기본 녹음 시간 60분">60<small>')
  const worryA=html.indexOf('<section class="ed-worries'),worryB=worryA>=0?html.indexOf('</section>',worryA)+10:-1
  if(worryA>=0)html=html.slice(0,worryA)+WistiaEditorial.worries('입장곡',['내 목소리로 해도 괜찮을까요?','노래를 잘 못해도 괜찮을까요?','부모님께 감사 마음을 전하고 싶어요','1절만 녹음해도 되나요?'])+html.slice(worryB)
