@@ -570,14 +570,6 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-title i{display:block;font:400 13cqw/1.14 WistiaScript,cursive!important;color:#fffcf4!important}
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-title b{font:700 5cqw/1.5 Batang,'Noto Serif KR',serif!important;letter-spacing:.035em;color:#fffcf4!important}
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-offer{position:absolute;bottom:1%;left:6%;width:88%;border-top:1px solid #fff7;font:600 3.6cqw/12cqw Pretendard,sans-serif!important;letter-spacing:.03em;color:white!important}
-#app .ws-duet .ws-scenes{inset:0;grid-template-columns:repeat(3,1fr);grid-template-rows:61% 39%}
-#app .ws-duet figure:first-child{grid-column:1/-1}
-#app .ws-duet .ws-title{background:linear-gradient(#23383ed9,transparent);padding-top:2%}
-html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet .ws-title i{font-size:10cqw!important}
-html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet .ws-title b{font-size:4.4cqw!important}
-#app .ws-duet figure:first-child:after{background:linear-gradient(#293d4977,transparent 44%,transparent 83%,#22303d70)}
-#app .ws-duet figure:not(:first-child):after{background:linear-gradient(transparent 42%,#17232fe6)}
-html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet .ws-offer{border:0;bottom:0;line-height:9cqw!important;text-shadow:0 1px 4px #152535}
 #app .ws-samples{background:#fffbfa;padding:40px 5% 24px;text-align:center}
 #app .ws-heading{font:700 22px/1.45 Pretendard,sans-serif!important;letter-spacing:-.05em;margin-bottom:22px;color:#422c32}
 #app .ws-example{max-width:600px;margin:0 auto 16px}
@@ -586,12 +578,22 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 #app .ws-caption{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#a03e59}
 #app .ws-caption a{font-size:13px;color:#684d55;padding:13px 0}
 
-html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-poster :is(.ws-title i,.ws-title b,figcaption,.ws-offer){
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-entrance :is(.ws-title i,.ws-title b,figcaption,.ws-offer){
  color:#fffcf4!important;-webkit-text-fill-color:#fffcf4!important;text-shadow:0 1px 5px #241910aa!important
 }
-#app .ws-duet .ws-scenes{grid-template-columns:40fr 32fr 28fr}
-#app .ws-duet .ws-title{padding-top:1%}
-html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet .ws-title i{font-size:9cqw!important}
-#app .ws-duet figure:not(:first-child):after{background:linear-gradient(transparent 42%,#17232f 96%)}
 #app .ws-player button:after{content:"";position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(47,20,31,.74);border:1px solid #fffd;z-index:2}
 #app .ws-player button:before{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;transform:translateX(2px);z-index:3}
+
+/* Duet album: the title and the five film chapters share a two-column grid. */
+#app .ws-duet{background:#f8e9e5}
+#app .ws-album{position:absolute;inset:4% 5% 11%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:2.25cqw}
+#app .ws-album figure{margin:0;padding:0;position:relative;background:#fffcf7;box-shadow:0 .6cqw 1.5cqw #64313818}
+#app .ws-album figure img{position:absolute!important;left:3%!important;top:4%!important;width:94%!important;height:71%!important;object-fit:cover!important;object-position:50% 43%!important;border-radius:0!important}
+#app .ws-album-title{transform:rotate(-4deg);padding-top:3cqw}
+#app .ws-ribbon{position:absolute;bottom:0;left:0;width:100%;background:#a84b62}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet :is(i,b,figcaption,em,.ws-ribbon){-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet .ws-album-title i{display:block;font:400 9cqw/1.04 WistiaScript,cursive!important;color:#953e52!important}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet .ws-album-title b{display:block;margin-top:1cqw;font:700 4cqw/1.18 Batang,'Noto Serif KR',serif!important;color:#953e52!important;letter-spacing:.035em}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet figcaption{position:absolute;bottom:0;width:100%;height:25%;display:flex;align-items:center;justify-content:center;gap:1.5cqw;white-space:nowrap;letter-spacing:-.06em;font:700 3.32cqw/1.5 Pretendard,sans-serif!important;color:#532b32!important}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet figcaption em{font:italic 1.1em Georgia,serif!important;color:#a13955!important;letter-spacing:0}
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet .ws-ribbon{font:700 3.55cqw/9cqw Pretendard,sans-serif!important;color:#fff!important;letter-spacing:.025em}

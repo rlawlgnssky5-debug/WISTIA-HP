@@ -958,9 +958,10 @@ function weddingPoster(kind,photos,deal){
  const tiles=photos.map(([file,alt,label],i)=>{
   const src=entrance?'/assets/img/entrance/'+file:'/assets/img/wedding/'+file
   const image=entrance?'src="'+src+'-1024.webp" srcset="'+src+'-600.webp 600w, '+src+'-1024.webp 1024w" sizes="(min-width:780px) 680px, 87vw"':'src="'+src+'"'
-  return '<figure><img '+image+' alt="'+alt+'" decoding="async" '+(i===0?'fetchpriority="high"':'')+'>'+(label?'<figcaption>'+label+'</figcaption>':'')+'</figure>'
+  return '<figure><img '+image+' alt="'+alt+'" decoding="async" '+(i===0?'fetchpriority="high"':'')+'>'+(label?'<figcaption>'+(entrance?'':'<em>0'+(i+1)+'</em>')+label+'</figcaption>':'')+'</figure>'
  }).join('')
- return '<div class="ws-poster ws-'+kind+'"><div class="ws-scenes">'+tiles+'</div><div class="ws-title"><i>'+(entrance?'Entrance Song':'Duet Song')+'</i><b>'+(entrance?'내 목소리로 걷는 입장':'둘이 함께 부르는 식전 영상')+'</b></div>'+(offer?'<div class="ws-offer">'+offer+'</div>':'')+'</div>'
+ if(!entrance)return '<div class="ws-poster ws-duet"><div class="ws-album"><div class="ws-album-title"><i>Duet Song</i><b>둘이 함께<br>부르는 식전<br>영상</b></div>'+tiles+'</div>'+(offer?'<div class="ws-ribbon">'+offer+'</div>':'')+'</div>'
+ return '<div class="ws-poster ws-'+kind+'"><div class="ws-scenes">'+tiles+'</div><div class="ws-title"><i>Entrance Song</i><b>내 목소리로 걷는 입장</b></div>'+(offer?'<div class="ws-offer">'+offer+'</div>':'')+'</div>'
 }
 function duetSamples(){
  const ids=['AQ9Z1flOUPo','aSKrlQwmnHI','5ZuTmQWCRJk']
@@ -974,7 +975,7 @@ function renderDuetPage(){
  const W='assets/img/wedding/'
  const steps=[['하객 메시지','와 주신 분들께 건네는 첫인사','01-guest-message.webp'],['두 사람의 인터뷰','처음 만난 날부터 지금까지','02-interview.webp'],['립싱크 뮤직비디오','직접 부른 노래에 맞춰 둘이 함께','03-lipsync-mv.webp'],['우리 둘의 사진','함께한 순간들을 노래와 함께','05-couple-memories.webp'],['서로에게 전하는 편지','노래로 다 못한 진심','06-letter.webp']]
  const icons=[['🎙️','함께 녹음'],['🎬','인터뷰·뮤비'],['🎚️','튜닝·믹싱'],['✨','피부 보정']]
- const photos=[['03-lipsync-mv.webp','둘이 함께 노래하는 뮤직비디오 장면'],['02-interview.webp','두 사람의 인터뷰 장면'],['01-guest-message.webp','하객에게 인사하는 장면'],['06-letter.webp','편지를 전하는 장면']]
+ const photos=steps.map(([label,,file])=>[file,'',label])
  const R=window.WistiaRecording,dd=R.dealData(false,false,true)
  const gallery=weddingPoster('duet',photos,dd)
  const priceCard='<div class="ed-hero-types rc-shortcuts rc-shortcuts-one" id="heroBenefitsTitle" role="group" aria-label="듀엣 식전 영상 가격"><div class="rc-price-card rc-price-e rc-price-3"><div class="rc-e-main"><b>듀엣 식전 영상 패키지</b><del class="rc-shortcut-original">'+won(dd.full)+'</del><strong class="rc-e-price">'+dd.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div><ul class="rc-e-incl">'+icons.map(([i,t])=>'<li><i aria-hidden="true">'+i+'</i>'+t+'</li>').join('')+'</ul>'+R.deals(false,false,true)+'</div></div>'
