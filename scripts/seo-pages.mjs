@@ -3,6 +3,7 @@
 // 숨김 블록에는 JS가 그린 화면(또는 펼친 FAQ)에 실제로 있는 문장만 넣는다 — 화면에 없는 키워드 나열 금지.
 // 가격은 js/recording-config.js 정가(솔로 240,000 · 듀엣 +40,000 · 프로포즈 300,000)만 쓴다. 할인은 달마다 바뀌어 고정 숫자로 넣지 않는다.
 // 전화번호(telephone)·별점(aggregateRating)은 넣지 않는다. 실행: node scripts/seo-pages.mjs
+// 2026-12-16 지훈 요청: 경기도 축가 키워드 추가 (JSON-LD 지역·키워드만, 화면 문구·숨김 블록은 그대로)
 import {readFileSync,writeFileSync} from 'node:fs'
 import {resolve,dirname} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -93,9 +94,9 @@ function fallback(file,html){
 }
 
 // ---------- JSON-LD ----------
-const cities=['부천시','인천광역시','시흥시','김포시','서울특별시'].map(name=>({'@type':'City',name}))
-const KNOWS=['축가 녹음','축가 AR 녹음','AR 축가','셀프 축가','셀프 축가 녹음','축가 사전녹음','결혼식 축가 녹음','신랑 축가','신부 축가','듀엣 축가','프로포즈 노래 녹음','보컬 녹음','보컬 보정','믹싱','마스터링']
-const STUDIO_KEYWORDS='축가 녹음, 부천 축가 녹음, 인천 축가 녹음, 셀프 축가, 축가 AR 녹음, 축가 사전녹음, 결혼식 축가 녹음, 듀엣 축가, 프로포즈 노래 녹음, 부천 녹음실, 부천 노래 녹음'
+const cities=[...['부천시','인천광역시','시흥시','김포시','서울특별시'].map(name=>({'@type':'City',name})),{'@type':'AdministrativeArea',name:'경기도'}]
+const KNOWS=['축가 녹음','경기도 축가','경기도 축가 녹음','축가 AR 녹음','AR 축가','셀프 축가','셀프 축가 녹음','축가 사전녹음','결혼식 축가 녹음','신랑 축가','신부 축가','듀엣 축가','프로포즈 노래 녹음','보컬 녹음','보컬 보정','믹싱','마스터링']
+const STUDIO_KEYWORDS='축가 녹음, 경기도 축가, 경기도 축가 녹음, 경기도 셀프 축가, 부천 축가 녹음, 인천 축가 녹음, 셀프 축가, 축가 AR 녹음, 축가 사전녹음, 결혼식 축가 녹음, 듀엣 축가, 프로포즈 노래 녹음, 부천 녹음실, 부천 노래 녹음'
 const NAVER_BLOG='https://blog.naver.com/wistia_studio'
 function services(){
  const provider={'@id':origin+'/#studio'}
@@ -119,7 +120,7 @@ function updateGraph(body,path){
    item.sameAs=[...new Set([...(item.sameAs||[]),NAVER_BLOG])]
   }
   if(t==='ProfessionalService'||t==='LocalBusiness'){
-   item.description='부천·인천 축가 녹음 스튜디오 · 셀프 축가 AR 사전녹음 · 듀엣 축가 · 프로포즈 노래 녹음 · 한 마디씩 1:1 디렉팅, 음정·박자 보정, 전문 믹싱·마스터링, 30·50·70·100% 보컬 비율 제공'
+   item.description='부천·인천·경기도 축가 녹음 스튜디오 · 셀프 축가 AR 사전녹음 · 듀엣 축가 · 프로포즈 노래 녹음 · 한 마디씩 1:1 디렉팅, 음정·박자 보정, 전문 믹싱·마스터링, 30·50·70·100% 보컬 비율 제공'
    item.address={'@type':'PostalAddress',streetAddress:'석천로170번길 19, 부광프라자 2층',addressLocality:'부천시 원미구',addressRegion:'경기도',addressCountry:'KR'}
    item.geo={'@type':'GeoCoordinates',latitude:37.50266428733948,longitude:126.76395112958605}
    item.areaServed=cities
