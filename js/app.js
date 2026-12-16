@@ -260,19 +260,7 @@ const PRODUCTS = {
   }
 }
 
-const EVENTS = [
-  { key: "reaction", type: "payback", label: "본식 현장 영상", discount: 30000, detail: "가로로 찍은 축가 완곡 풀영상 · 얼굴 공개·공식 인스타 게시 동의 · 카카오톡으로 전달 · 조건 확인 후 30,000원 환급" },
-]
-
-// Approved full event copy, shared with the existing events-page card layout
-const PAYBACK_EVENT_GUIDE = {
- reaction: [
-  ['', ['열심히 준비한 축가가 결혼식장에서 울려 퍼지던 그 순간, 위스티아와 함께 보고 싶어요!', '본식에서 촬영된 축가 현장 영상이 있다면 편하게 보내주세요']],
-  ['참여 조건', ['가로로 촬영한 축가 풀영상 (처음부터 끝까지 완곡)']],
-  ['참여 방법', ['본식에서 가로로 촬영한 축가 완곡 풀영상을 카카오톡으로 보내주세요', '위스티아에서 필요한 부분을 편집해 공식 인스타그램에 소개', '얼굴 공개 및 인스타그램 게시에 동의하시는 경우 참여 가능']]
- ],
- notes: ['고객님께서 나눠주시는 소중한 경험 하나하나가 위스티아를 알리는 데 정말 큰 도움이 됩니다', '함께해 주시는 모든 분께 진심으로 감사드립니다', '페이백은 결제 금액에서 미리 차감하지 않으며, 참여 자료와 조건 확인 후 카카오톡으로 환급 절차를 안내해 드립니다']
-}
+const EVENTS = []
 
 const ACTUAL_REVIEW_IMAGES = [...[1,2,3,4,5,6,7,8,9,12,13,14].map(n => n===6?"assets/img/reviews/review-06-clean.webp?v=20261206-m":`assets/img/reviews/review-${String(n).padStart(2, "0")}.webp?v=20261206-m`),"assets/img/reviews/review-18.webp?v=20261206-m"]
 
@@ -910,10 +898,6 @@ function renderInfoPage(key){
  const introduction=key==='about'?'<p class="about-fixed-lines">위스티아는 경기도 부천에 위치한<br>웨딩 축가 전문 스튜디오입니다</p><p class="about-fixed-lines about-intro-services"><strong>셀프 축가 AR 사전 녹음</strong>으로<br>본식에서 전할 노래를 함께 준비합니다</p>':'<p>'+sentenceBreaks(page.description)+'</p>'
  app.innerHTML='<section class="shell section info-page info-page-'+key+'" aria-labelledby="infoPageTitle"><header class="info-page-intro">'+(page.eyebrow?label(page.eyebrow):'')+'<h1 id="infoPageTitle">'+page.title.replace("\n","<br>")+'</h1>'+introduction+'</header>'+content+'</section>'+footer()
 }
-function paybackSection(items,maximum){
- const cards=items.map(item=>'<article class="pb-card"><header><h3 data-svg-title="off">'+escapeHtml(item.label)+'</h3><strong>'+won(item.discount)+'</strong></header>'+PAYBACK_EVENT_GUIDE[item.key].map(([title,lines])=>title==='참여 방법'?'<div class="pb-steps"><h4 data-svg-title="off">'+escapeHtml(title)+'</h4><ol>'+lines.map(line=>'<li>'+escapeHtml(line)+'</li>').join('')+'</ol></div>':title?'<div class="pb-eligibility"><h4 data-svg-title="off">'+escapeHtml(title)+'</h4><p>'+lines.map(escapeHtml).join('<br>')+'</p></div>':'<p class="pb-description">'+lines.map(escapeHtml).join('<br>')+'</p>').join('')+'</article>').join('')
- return '<section class="events-payback pb-clean" aria-labelledby="paybackTitle"><header class="pb-heading"><h2 id="paybackTitle">후기 참여 페이백 이벤트</h2><p>소중한 경험을 나눠주신 분께 감사의 마음을 돌려드려요</p></header><div class="pb-summary"><span>본식 현장 영상을 보내주시면</span><strong>'+won(maximum)+' 페이백</strong><p>가로로 찍은 축가 완곡 풀영상일 때 적용돼요</p></div><div class="pb-cards">'+cards+'</div><aside class="pb-refund"><strong>참여 자료와 조건 확인 후 환급해 드려요</strong><p>결제 금액에서 미리 차감하지 않으며<br>확인 후 카카오톡으로 환급 절차를 안내해 드립니다</p></aside></section>'
-}
 function eventsDiscounts(){
  const iconFor={first:'gift',monthly:'gift',decRecording:'gift',beforeAfter:'gift',weekday:'calendar',advance1:'calendar',advance2:'calendar'}
  const offers=window.WistiaPackages.discountOffers.filter(item=>item.key!=='monthly')
@@ -1010,9 +994,8 @@ function renderEntrancePage(){
  const dock=document.querySelector('.home-dock');if(dock){dock.dataset.dockHref=entranceInquiryHref();dock.querySelectorAll('[data-package-inquiry],[data-home-offer-link]').forEach(x=>{x.href=entranceInquiryHref()})}
 }
 function renderEventsPage(){
- const items=EVENTS.filter(item=>(item.type||'discount')==='payback'),maximum=items.reduce((t,i)=>t+i.discount,0)
  const discounts=eventsDiscounts()
- app.innerHTML='<section class="wistia-events ev2" aria-labelledby="wistiaEventsTitle"><header class="ev2-hero"><h1 data-svg-title="off" id="wistiaEventsTitle">위스티아 이벤트</h1><p class="ev2-lead">할인 혜택과 후기 페이백을 안내해 드려요</p></header><div class="ev2-wrap">'+discounts+paybackSection(items,maximum)+'</div></section>'+footer()
+ app.innerHTML='<section class="wistia-events ev2" aria-labelledby="wistiaEventsTitle"><header class="ev2-hero"><h1 data-svg-title="off" id="wistiaEventsTitle">위스티아 이벤트</h1><p class="ev2-lead">예약할 때 적용되는 할인 혜택을 안내해 드려요</p></header><div class="ev2-wrap">'+discounts+'</div></section>'+footer()
 }
 let contactQuote=null
 let inquiryUndecided=false,inquiryObserver=null
@@ -1172,7 +1155,7 @@ function arSalesDetail(p,key){
  soloReviewCarousel()+productComparisonSection(key)+
  '<section class="sales-offer"><header class="sales-section-heading"><p class="sales-point">YOUR RECORDING</p><h2>필요한 녹음 시간만<br><strong>선택하세요</strong></h2><p>1곡 기준 SOLO(1인) 1시간 / DUET(2인) 2시간 상품입니다</p></header>'+soloPersonTabs(key)+'<div class="sales-price"><span>선택한 '+hours+'시간 기본 가격</span><strong>'+shortWon(p.normal)+'</strong><small>추가 옵션과 이벤트 혜택은 계산기에서 확인하세요</small></div>'+productPackageOverview(key)+'<a class="sales-price-link" href="#/event/'+key+'">옵션·이벤트 적용 가격 보기 <span aria-hidden="true">→</span></a></section>'+
  verticalProcessSection(key)+bookingGuideSection()+
- '<section class="shell section worry-section"><header class="sales-section-heading"><p class="sales-point">BEFORE YOU VISIT</p><h2>예약 전,<br><strong>궁금한 점을 확인하세요</strong></h2></header>'+faq(p.faq)+'<a class="solo-inline-contact" href="#/event/'+key+'"><strong>후기 페이백 혜택 보기</strong><span aria-hidden="true">›</span></a></section>'+footer()+'</div>'+priceBar(key)
+ '<section class="shell section worry-section"><header class="sales-section-heading"><p class="sales-point">BEFORE YOU VISIT</p><h2>예약 전,<br><strong>궁금한 점을 확인하세요</strong></h2></header>'+faq(p.faq)+'<a class="solo-inline-contact" href="/event/'+key+'"><strong>문의양식 작성하기</strong><span aria-hidden="true">›</span></a></section>'+footer()+'</div>'+priceBar(key)
 }
 function renderBeforeAfterPage(){
  app.innerHTML='<div class="solo-detail-scope ar-detail-scope before-after-page"><section class="shell section info-page info-page-comparison" aria-labelledby="comparisonPageTitle">'+wistiaBeforeAfterSection().replace('<h2 id="wistiaBeforeAfterTitle"','<h1 id="comparisonPageTitle"').replace('</h2>','</h1>')+'</section>'+footer()+'</div>'
@@ -1353,7 +1336,7 @@ function mobileArNotices(story=false){
 }
 // Read-only disclosure shares the calculator's approved benefit names, amounts and conditions.
 function mobileBenefitList(type){
- const short={yearEnd:window.WistiaPackages.yearEndCopy.visit+' · '+window.WistiaPackages.yearEndCopy.products,first:'별도 신청 없이 자동 적용',advance1:'사전 예약 · 예약하는 날에서 1개월 이후 녹음',weekday:'주말·공휴일을 뺀 평일 녹음',decRecording:'12월·1월 안에 방문',advance2:'사전 예약 · 예약하는 날에서 2개월 이후 녹음',reaction:'가로 축가 완곡 풀영상 · 얼굴 공개·인스타 게시 동의 · 확인 후 환급'}
+ const short={yearEnd:window.WistiaPackages.yearEndCopy.visit+' · '+window.WistiaPackages.yearEndCopy.products,first:'별도 신청 없이 자동 적용',advance1:'사전 예약 · 예약하는 날에서 1개월 이후 녹음',weekday:'주말·공휴일을 뺀 평일 녹음',decRecording:'12월·1월 안에 방문',advance2:'사전 예약 · 예약하는 날에서 2개월 이후 녹음'}
  const items=type==='discount'?window.WistiaPackages.discountOffers:EVENTS.filter(event=>(event.type||'discount')===type)
  return '<ul class="ed-benefit-items" data-benefit-type="'+type+'">'+items.map(event=>'<li><span class="ebi-text"><strong>'+escapeHtml(event.label)+'</strong><small>'+String(short[event.key]||event.detail).split(' · ').map((part,k,all)=>'<span class="evd-seg">'+escapeHtml(part)+(k<all.length-1?' ·':'')+'</span>').join(' ')+'</small></span><b class="ebi-pill">'+(type==='payback'?'+':'−')+won(event.discount)+'</b></li>').join('')+'</ul>'
 }
@@ -1367,7 +1350,7 @@ function syncHomeEventRibbon(){
 function mobileDetailEvents(){
  const toggle=(type,title)=>'<button type="button" class="benefit-toggle" data-benefit-toggle="'+type+'" aria-expanded="false" aria-controls="homeBenefit-'+type+'"><span class="mas-event-money" aria-hidden="true">'+(type==='discount'?'💰':'🎁')+'</span><strong>'+title+'</strong><span class="mas-event-chevron" aria-hidden="true">'+studioIcon('chevron')+'</span></button>'
  const panel=type=>'<div class="mas-event-content" id="homeBenefit-'+type+'" data-benefit-panel="'+type+'" hidden>'+mobileBenefitList(type)+'</div>'
- return '<div class="ed-benefit-lists">'+toggle('discount','할인 목록')+toggle('payback','페이백 목록')+panel('discount')+panel('payback')+'</div>'
+ return '<div class="ed-benefit-lists">'+toggle('discount','할인 목록')+panel('discount')+(EVENTS.some(event=>event.type==='payback')?toggle('payback','페이백 목록')+panel('payback'):'')+'</div>'
 }
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-benefit-toggle]')
@@ -1843,6 +1826,7 @@ function bookingExtraSection(p,purpose,options,step){
  return '<div class="booking-extra"><h3 class="consultation-subtitle">추가 옵션</h3><p class="single-song-note"><span>모든 상품은 1곡 기준이에요</span></p>'+'<div class="calculator-option-list">'+content+'</div></div>'
 }
 function eventBenefitsSection(step){
+ if(!EVENTS.some(event=>event.type==='payback'))return ''
  const group=(type,title,timing,note)=>{const items=EVENTS.filter(e=>e.type===type),maximum=items.reduce((total,e)=>total+e.discount,0);return '<section class="event-benefit-group benefit-kind-card" data-benefit-type="'+type+'" aria-label="'+title+' 선택"><header class="benefit-kind-header"><h4>'+title+'</h4><strong class="benefit-kind-limit">최대 '+won(maximum)+'</strong>'+(timing?'<span class="benefit-kind-timing">'+timing+'</span>':'')+'</header><p class="event-group-note">'+note+'</p><div class="event-list">'+items.map(e=>'<div class="event-benefit-card"><label class="event-choice"><input type="checkbox" data-event="'+e.key+'" '+(selectedEvents.has(e.key)?'checked':'')+'><span><strong>'+e.label+'</strong></span><b>'+(type==='payback'?'페이백 ':'할인 −')+won(e.discount)+'</b></label><p class="event-terms">'+e.detail+'</p></div>').join('')+'</div></section>'}
  return '<section class="event-benefits consultation-gifts" aria-labelledby="giftTitle"><header class="consultation-gift-heading"><div><h3 id="giftTitle">후기 참여 이벤트</h3></div><span class="benefit-total" id="eventDiscountTotal" aria-live="polite">페이백 0원</span></header><div class="benefit-kind-grid">'+group('payback','후기 페이백','','참여 조건 충족 확인 후 돌려드리는 금액이며, 결제 금액에서 미리 차감하지 않아요 · 확인 후 카카오톡으로 환급 절차를 안내해 드려요')+'</div><p class="fine">참여 조건과 최종 혜택 적용 여부는 상담에서 확인해요</p></section>'
 }
