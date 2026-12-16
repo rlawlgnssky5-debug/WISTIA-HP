@@ -1211,10 +1211,10 @@ function ratioListeningList(labels){
   '<div class="ratio-list-shell"><div class="ratio-list-memo">'+WistiaEditorial.ratioHeader()+'</div>'+
   '<div class="ratio-list-player"><p class="ratio-list-hint">비율을 고르고 재생 버튼을 눌러 들어보세요</p>'+
   '<ul class="ratio-list-tracks" aria-label="비율별 음원">'+tracks+'</ul>'+
-  '<div class="ratio-list-time"><span>지금 이 비율로 들어보기</span><span><span data-solo-current>0:00</span> / <span data-solo-duration>0:00</span></span></div>'+
+  '<div class="ratio-list-time"><span data-solo-list-status role="status">지금 이 비율로 들어보기</span><span><span data-solo-current>0:00</span> / <span data-solo-duration>0:00</span></span></div>'+
   '<input class="ratio-list-seek" data-solo-seek type="range" min="0" max="0" step="0.1" value="0" aria-label="재생 위치">'+
   '<p class="solo-p4-error" role="status" hidden>음원을 불러오지 못했습니다</p>'+
-  '<audio data-solo-audio preload="none" data-duration-hint="32.75" src="'+ratioSource(50)+'"></audio></div></div></section>'
+  '<audio data-solo-audio data-listening-preview preload="none" data-duration-hint="32.75" src="'+ratioListeningSource(50)+'"></audio></div></div></section>'
 }
 function soloPoint04Section(){
  const labels={30:'라이브 중심',50:'반반 균형',70:'든든하게',100:'완벽하게'}
@@ -1662,12 +1662,13 @@ const ratioAudioPromises=new Map()
 let ratioAudioGeneration=0
 function arRatio(){const ratios=["30","50","70","100"];if(!ratios.includes(voiceRatio))voiceRatio="70";return '<section class="shell section ratio-section is-loading" aria-busy="true">'+heading("","실제 AR을 들어보고<br>내 목소리 비율을 골라보세요","같은 노래를 30%부터 100%까지 비교할 수 있습니다")+'<div class="ratio-explainer"><div class="ratio-display"><span>현재 선택한 목소리 비율</span><strong id="ratioValue">'+voiceRatio+'<small>%</small></strong></div><div><div class="ratio-buttons" role="group" aria-label="AR 목소리 비율 듣기">'+ratios.map(n=>'<button class="'+(n==="70"?'is-popular':n==="100"?'is-safe':'')+'" data-ratio="'+n+'" aria-pressed="'+(n===voiceRatio)+'" disabled>'+(n==="70"?'<small>가장 인기</small>':n==="100"?'<small>완전 안전</small>':'<small aria-hidden="true">&nbsp;</small>')+'<span>'+n+'%</span></button>').join("")+'</div><div class="ratio-audio-stack"><audio id="ratioAudio" class="ratio-audio is-active" data-ratio-audio="'+voiceRatio+'" controls preload="auto">오디오를 재생할 수 없는 브라우저입니다</audio></div><p id="ratioHelp">폐하께서 제공하신 비율별 원본 음원을 준비하고 있습니다</p><p class="ratio-guide"><span>스튜디오에서 리허설과 AR 연습 방법을 안내해 드리며, 실제 노래 방식에 맞춰 1:1 맞춤 비율을 결정합니다</span></p><p class="fine">샘플곡 · 그중에 그대를 만나</p></div></div></section>'}
 function ratioSource(ratio){return RATIO_SOURCES[ratio]+"?v=167"}
-async function ratioBlobSource(ratio){
- if(ratioAudioUrls.has(ratio))return ratioAudioUrls.get(ratio)
- if(ratioAudioPromises.has(ratio))return ratioAudioPromises.get(ratio)
+function ratioListeningSource(ratio){return '/assets/audio/ar-samples/voice-'+ratio+'-listen.mp3'}
+async function ratioBlobSource(ratio,source=ratioSource(ratio)){
+ if(ratioAudioUrls.has(source))return ratioAudioUrls.get(source)
+ if(ratioAudioPromises.has(source))return ratioAudioPromises.get(source)
  const generation=ratioAudioGeneration
- const pending=fetch(ratioSource(ratio)).then(response=>{if(!response.ok)throw new Error("audio load failed: "+response.status);return response.blob()}).then(blob=>{const url=URL.createObjectURL(blob);if(generation!==ratioAudioGeneration){URL.revokeObjectURL(url);throw new Error("ratio audio route changed")};ratioAudioUrls.set(ratio,url);ratioAudioPromises.delete(ratio);return url}).catch(error=>{ratioAudioPromises.delete(ratio);throw error})
- ratioAudioPromises.set(ratio,pending)
+ const pending=fetch(source).then(response=>{if(!response.ok)throw new Error("audio load failed: "+response.status);return response.blob()}).then(blob=>{const url=URL.createObjectURL(blob);if(generation!==ratioAudioGeneration){URL.revokeObjectURL(url);throw new Error("ratio audio route changed")};ratioAudioUrls.set(source,url);ratioAudioPromises.delete(source);return url}).catch(error=>{if(generation===ratioAudioGeneration)ratioAudioPromises.delete(source);throw error})
+ ratioAudioPromises.set(source,pending)
  return pending
 }
 function releaseRatioAudioSources(){
@@ -2199,7 +2200,11 @@ function initSoloPoint04(){
  const liveBar=root.querySelector('[data-solo-live]'),arBar=root.querySelector('[data-solo-ar]')
  const liveLabel=root.querySelector('[data-solo-live-label]'),arLabel=root.querySelector('[data-solo-ar-label]'),error=root.querySelector('.solo-p4-error')
  const adjust=root.querySelector('[data-ratio-adjust]'),ratioOutput=root.querySelector('[data-ratio-output]')
- let pendingTime=null,selection=0,selectedSource=ratioSource(50),loadingPlayback=false
+ const listStatus=root.querySelector('[data-solo-list-status]')
+ const preview=audio.dataset?.listeningPreview!==undefined
+ const sourceFor=preview?ratioListeningSource:ratioSource
+ let pendingTime=null,selection=0,selectedSource=sourceFor(50),loadingPlayback=false,bufferingPlayback=false
+ let preloadObserver
  let knownDuration=Number.isFinite(audio.duration)?audio.duration:Number(audio.dataset?.durationHint)||0
  const timeline=()=>pendingTime??(Number.isFinite(audio.currentTime)?audio.currentTime:0)
  // A new src resets the media clock before metadata arrives. Keep the requested
@@ -2215,27 +2220,45 @@ function initSoloPoint04(){
  const onTime=()=>{const time=timeline(),duration=Number.isFinite(audio.duration)?audio.duration:knownDuration;if(current&&current.textContent!==fmt(time))current.textContent=fmt(time);if(seek){seek.max=String(duration);seek.value=String(time);seek.style.setProperty('--progress',(time/(duration||1)*100)+'%')}}
  const onMeta=()=>{if(audio.readyState===0)return;knownDuration=Number.isFinite(audio.duration)?audio.duration:knownDuration;if(pendingTime!==null)setTimeline(pendingTime);if(durationEl)durationEl.textContent=fmt(knownDuration);onTime()}
  const state=root.querySelector('[data-solo-state]');const onState=()=>{if(state)state.textContent=audio.paused?'재생 대기':'재생 중';if(stop){stop.setAttribute('aria-label',audio.paused?'재생':'정지');stop.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">'+(audio.paused?'<path d="M2 1v10l9-5Z" fill="currentColor"/>':'<rect width="12" height="12" rx="2" fill="currentColor"/>')+'</svg><span>'+(audio.paused?'재생':'정지')+'</span>'}buttons.forEach(button=>{
-  const playing=(!audio.paused||loadingPlayback)&&button.classList.contains('is-on')
+  const active=button.classList.contains('is-on')
+  const loading=listeningList&&active&&(loadingPlayback||bufferingPlayback)
+  const playing=!audio.paused&&!loading&&active
   button.classList.toggle('is-playing',playing)
-  if(listeningList)button.setAttribute('aria-label',button.dataset.soloRatio+'% '+button.dataset.soloLabel+(playing?' 일시 정지':' 들어보기'))
+  button.classList.toggle('is-loading',loading)
+  if(listeningList)button.setAttribute('aria-label',button.dataset.soloRatio+'% '+button.dataset.soloLabel+(loading?' 불러오는 중, 재생 취소':playing?' 일시 정지':' 들어보기'))
+  if(active&&listStatus){const label=loading?'음원을 불러오는 중이에요':'지금 이 비율로 들어보기';if(listStatus.textContent!==label)listStatus.textContent=label}
  })};const onEnded=onState
- audio.addEventListener('play',onState);audio.addEventListener('pause',onState)
+ const onPlaying=()=>{bufferingPlayback=false;onState()}
+ const onWaiting=()=>{if(listeningList&&!audio.paused){bufferingPlayback=true;onState()}}
+ const onPause=()=>{bufferingPlayback=false;onState()}
+ audio.addEventListener('play',onState);audio.addEventListener('pause',onPause)
+ audio.addEventListener('playing',onPlaying);audio.addEventListener('waiting',onWaiting)
  audio.addEventListener('timeupdate',onTime);audio.addEventListener('loadedmetadata',onMeta);audio.addEventListener('ended',onEnded);paint(50);onState()
- // WAV is fetched on the first tap only; show the known 0:32 total meanwhile so the card looks the same as after metadata loads
+ // Only warm the default sample when the listener approaches the player.
+ if(preview&&typeof IntersectionObserver==='function'&&!navigator.connection?.saveData&&!['slow-2g','2g'].includes(navigator.connection?.effectiveType)){
+  preloadObserver=new IntersectionObserver(entries=>{
+   if(!entries.some(entry=>entry.isIntersecting))return
+   preloadObserver.disconnect()
+   if(selection===0&&audio.paused&&audio.readyState===0){audio.preload='auto';audio.load()}
+  },{rootMargin:'450px 0px'})
+  preloadObserver.observe(root)
+ }
  const durationHint=Number(audio.dataset?.durationHint);if(durationHint&&!(audio.duration>0)){if(durationEl)durationEl.textContent=fmt(durationHint);if(seek)seek.max=String(durationHint)}
  const playbackError=(request,reason)=>{
   if(request!==selection||reason?.name==='AbortError')return
   loadingPlayback=false
+  bufferingPlayback=false
   pendingTime=null
   onState()
   if(error)error.hidden=false
   if(state)state.textContent='재생 오류'
  }
  const startPlayback=request=>{
+  if(listeningList){bufferingPlayback=true;onState()}
   window.wistiaClaimPlayback?.(audio)
   audio.play()?.catch(reason=>playbackError(request,reason))
  }
- // The static WAV responses may arrive without byte ranges. A local URL keeps
+ // Static responses may arrive without byte ranges. A local URL keeps
  // the listening list seekable, and is needed only after a seek or track switch.
  const loadSeekable=(ratio,time,shouldPlay,request)=>{
   loadingPlayback=shouldPlay
@@ -2244,10 +2267,10 @@ function initSoloPoint04(){
   onState()
   onTime()
   if(state)state.textContent='불러오는 중'
-  ratioBlobSource(ratio).then(url=>{
+  ratioBlobSource(ratio,sourceFor(ratio)).then(url=>{
    if(request!==selection)return
    loadingPlayback=false
-   selectedSource=ratioSource(ratio)
+   selectedSource=sourceFor(ratio)
    audio.src=url
    if(shouldPlay)startPlayback(request)
    else audio.load()
@@ -2255,19 +2278,20 @@ function initSoloPoint04(){
  }
  buttons.forEach(button=>button.addEventListener('click',()=>{
   const ratio=button.dataset.soloRatio
-  const wasPlaying=!audio.paused||loadingPlayback
+  const wasPlaying=!audio.paused||loadingPlayback||bufferingPlayback
   if(listeningList&&wasPlaying&&button.classList.contains('is-on')){
    selection++
    loadingPlayback=false
+   bufferingPlayback=false
    if(audio.paused)pendingTime=null
    audio.pause()
    onState()
    return
   }
-  buttons.forEach(item=>{const on=item===button;item.classList.toggle('is-on',on);item.classList.toggle('is-playing',on);item.setAttribute('aria-pressed',String(on))})
+  buttons.forEach(item=>{const on=item===button;item.classList.toggle('is-on',on);item.classList.remove('is-playing');item.setAttribute('aria-pressed',String(on))})
   // Only the homepage listening rows act as play buttons. The dial elsewhere selects silently.
   paint(ratio);if(error)error.hidden=true
-  const request=++selection,source=ratioSource(ratio),time=audio.ended?0:timeline()
+  const request=++selection,source=sourceFor(ratio),time=audio.ended?0:timeline()
   if(listeningList&&audio.seekable&&time>0&&source!==selectedSource){
    loadSeekable(ratio,time,true,request)
    return
@@ -2289,14 +2313,20 @@ function initSoloPoint04(){
   const seekable=audio.seekable
   if(listeningList&&seekable&&time>0&&(!seekable.length||time>seekable.end(seekable.length-1))){
    const ratio=buttons.find(button=>button.classList.contains('is-on')).dataset.soloRatio
-   loadSeekable(ratio,time,!audio.paused||loadingPlayback,++selection)
+   loadSeekable(ratio,time,!audio.paused||loadingPlayback||bufferingPlayback,++selection)
    return
   }
   setTimeline(time)
   onTime()
  })
  stop?.addEventListener('click',()=>{const request=++selection;root.querySelector('.solo-p4-tip')?.remove();if(audio.paused){buttons.forEach(item=>item.classList.toggle('is-playing',item.classList.contains('is-on')));if(error)error.hidden=true;window.wistiaClaimPlayback?.(audio);const pending=audio.play();if(pending)pending.catch(reason=>{if(request!==selection||reason?.name==='AbortError')return;onState();if(error)error.hidden=false;if(state)state.textContent='재생 오류'})}else{audio.pause();setTimeline(0);onTime();buttons.forEach(button=>button.classList.remove('is-playing'))}})
- soloPoint04Cleanup=()=>{selection++;pendingTime=null;loadingPlayback=false;adjust?.removeEventListener('input',onAdjust);adjust?.removeEventListener('keydown',onAdjustKey);audio.pause();audio.removeAttribute('src');audio.load();audio.removeEventListener('timeupdate',onTime);audio.removeEventListener('loadedmetadata',onMeta);audio.removeEventListener('ended',onEnded);audio.removeEventListener('play',onState);audio.removeEventListener('pause',onState)}
+ soloPoint04Cleanup=()=>{
+  selection++;pendingTime=null;loadingPlayback=false;bufferingPlayback=false
+  preloadObserver?.disconnect()
+  adjust?.removeEventListener('input',onAdjust);adjust?.removeEventListener('keydown',onAdjustKey)
+  audio.pause();audio.removeAttribute('src');audio.load()
+  for(const [event,handler] of [['timeupdate',onTime],['loadedmetadata',onMeta],['ended',onEnded],['play',onState],['pause',onPause],['playing',onPlaying],['waiting',onWaiting]])audio.removeEventListener(event,handler)
+ }
 }
 function initSoloMapZoom(){
  const root=document.querySelector('[data-solo-map]');if(!root)return
