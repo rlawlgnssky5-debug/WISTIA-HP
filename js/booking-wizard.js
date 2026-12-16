@@ -48,7 +48,7 @@
  function range(time,minutes=60){if(!time)return '미정';const start=Number(time.slice(0,2))*60+Number(time.slice(3)),clock=m=>(m>=1440?'다음 날 ':'')+String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');return clock(start)+'~'+clock(start+minutes)}
  // 2026-12-02 지훈: 영수증·카톡 문의 내용 할인 줄은 만원 단위(−2만원)
  const man=n=>n%10000===0?(n/10000)+'만원':money(n)
- function rows(form){const q=quote(form),v=q.v;return [['타입',q.package.name+' | '+q.package.title],['인원',q.entrance?'1인 · 1곡 · 1절':q.film?'2인 · 1곡':q.proposal?'1곡':v.people==='1'?'2인(듀엣곡) · 1곡':'1인 · 1곡'],['소요 시간',hours(q.bookingMinutes)],['녹음 날짜',v.bookingDate||'미정'],[scheduleLabel(q),range(v.timeStart,q.bookingMinutes)],['추가 옵션',q.options.map(o=>o[0]+' '+'+'+money(o[1])).join('\n')||'없음'],['할인',(q.allDiscounts||q.discounts).map(d=>d.label+' −'+money(d.amount)).join('\n')||'없음'],['음원 전달',q.delivery],['총 금액',money(q.total)]]}
+ function rows(form){const q=quote(form),v=q.v;return [['타입',q.package.name+' | '+q.package.title],['인원',q.entrance?'1인 · 1곡 · 1절':q.film?'2인 · 1곡':q.proposal?'1인 · 1곡':v.people==='1'?'2인(듀엣곡) · 1곡':'1인 · 1곡'],['소요 시간',hours(q.bookingMinutes)],['녹음 날짜',v.bookingDate||'미정'],[scheduleLabel(q),range(v.timeStart,q.bookingMinutes)],['추가 옵션',q.options.map(o=>o[0]+' '+'+'+money(o[1])).join('\n')||'없음'],['할인',(q.allDiscounts||q.discounts).map(d=>d.label+' −'+money(d.amount)).join('\n')||'없음'],['음원 전달',q.delivery],['총 금액',money(q.total)]]}
  // Display only: the Kakao text still comes from rows() unchanged
  // 2026-11-19 지훈: 3단계 확인 영수증 시안 3 — 📅 녹음 예약 / 📦 구성 / 💰 금액 아이콘 소제목으로 구분, 합계는 맨 아래
  function reviewHtml(form,q){
@@ -73,7 +73,7 @@
   const date=v.bookingDate?(()=>{const d=new Date(v.bookingDate+'T12:00:00Z');return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 ('+['일','월','화','수','목','금','토'][d.getUTCDay()]+')'})():'미정'
   const clock=(minutes,withPeriod)=>{const h=Math.floor(minutes/60)%24,m=minutes%60;return (withPeriod?(h<12?'오전 ':'오후 '):'')+(h%12||12)+'시'+(m?' '+m+'분':'')}
   const time=(()=>{if(!/^\d{2}:\d{2}$/.test(v.timeStart||''))return '미정';const [h,m]=v.timeStart.split(':').map(Number),start=h*60+m,end=start+Number(q.bookingMinutes||120);return clock(start,true)+' ~ '+clock(end,(start<720)!==(end<720))})()
-  const product=q.entrance?'셀프 입장곡 녹음 (1인 · 1곡 · 1절)':q.film?'듀엣 축가·식전 영상 패키지 (2인 · 1곡)':q.proposal?'프로포즈 필름 패키지':(v.people==='1'?'듀엣 올인원 패키지 (2인 · 1곡)':'솔로 올인원 패키지 (1인 · 1곡)')
+  const product=q.entrance?'셀프 입장곡 녹음 (1인 · 1곡 · 1절)':q.film?'듀엣 축가·식전 영상 패키지 (2인 · 1곡)':q.proposal?'프로포즈 필름 패키지 (1인 · 1곡)':(v.people==='1'?'듀엣 올인원 패키지 (2인 · 1곡)':'솔로 올인원 패키지 (1인 · 1곡)')
   const short={first:'첫 이용',weekday:'평일',decRecording:'12·1월 방문',beforeAfter:'SNS 업로드',yearEnd:'연말 기념'}
   const discounts=q.allDiscounts||q.discounts,off=discounts.reduce((sum,d)=>sum+d.amount,0)
   const extras=q.proposal?q.options.map(o=>'추가 옵션 : '+o.label+' +'+won(o.price)):[]
@@ -110,7 +110,7 @@
   const q=quote(form)
   form.querySelector('[data-rc-summary]').innerHTML=recording.summary(q)
   const totalEl=form.querySelector('[data-rc-total]');if(totalEl)roll(state,'summary',totalEl,q.total)
-  form.querySelector('[data-wf-location-duration]').textContent=(q.entrance?'1절 · ':'1곡 · ')+hours(q.bookingMinutes)
+  form.querySelector('[data-wf-location-duration]').textContent=(q.entrance?'1절 · ':q.film?'2인 · 1곡 · ':q.proposal?'1인 · 1곡 · ':'1곡 · ')+hours(q.bookingMinutes)
   const advance=q.advance,note=form.querySelector('[data-wf-advance-note]')
   note.hidden=!advance;note.textContent=advance?money(advance.amount)+' 할인 적용돼요!':'';note.classList.toggle('is-applied',!!advance)
   const dateNow=q.v.bookingDate||'',timeNow=q.v.timeStart||''
@@ -186,8 +186,8 @@
   const list=form.querySelector('[data-calendar-times]'),time=form.querySelector('#contact-time'),date=form.querySelector('#contact-bookingDate');if(!list||!time||!date)return
   const focused=list.contains(global.document.activeElement)?global.document.activeElement.dataset.wfTime:null
   const known=!date.disabled&&!!date.value,loading=form.dataset.scheduleState==='loading';list.hidden=!known||loading;list.closest('[data-time-scroll-wrap]').hidden=!known||loading;time.closest('label').hidden=true;time.disabled=!known
-  const hint=form.querySelector('[data-time-date-hint]');hint.hidden=known&&!loading;hint.textContent=known?'가능한 시간을 불러오고 있어요':'녹음 날짜를 먼저 골라 주세요';form.querySelector('[data-time-help]').hidden=true;const q=quote(form);form.querySelector('[data-wf-duration]').textContent=hours(q.bookingMinutes)+' 진행'
-  list.setAttribute('aria-busy',String(loading));const days=global.WistiaBooking?.dayStarts?.(date.value,bookingKey(form))||SLOTS.map(x=>x[0]);list.innerHTML=[...time.options].filter(o=>days.includes(o.value)).map(o=>{const base=SLOTS.find(x=>x[0]===o.value)||[o.value,o.value,o.value,''],slot=[base[0],base[1],range(o.value,q.bookingMinutes).replace('~',' ~ '),base[3]],on=!o.disabled&&time.value===o.value,closed=!loading&&o.disabled;return '<button type="button" class="wf-slot'+(closed?' is-closed':'')+'" data-wf-time="'+o.value+'" aria-pressed="'+on+'"'+(loading||closed?' disabled':'')+' aria-label="'+slot[1]+' '+slot[2]+(closed?' 마감':'')+'"><i aria-hidden="true">'+slot[3]+'</i><span><strong>'+slot[1]+'</strong><small>'+slot[2]+'</small></span><em>'+(closed?'마감':on?'선택됨':'예약 가능')+'</em></button>'}).join('');update(form)
+  const hint=form.querySelector('[data-time-date-hint]');hint.hidden=known&&!loading;hint.textContent=known?'가능한 시간을 불러오고 있어요':'녹음 날짜를 먼저 골라 주세요';form.querySelector('[data-time-help]').hidden=true;const q=quote(form);form.querySelector('[data-wf-duration]').textContent=q.film?'하루 한 팀 · 4시간 예약':hours(q.bookingMinutes)+' 진행'
+  list.setAttribute('aria-busy',String(loading));const days=global.WistiaBooking?.dayStarts?.(date.value,bookingKey(form))||SLOTS.map(x=>x[0]);list.innerHTML=[...time.options].filter(o=>days.includes(o.value)).map(o=>{const base=SLOTS.find(x=>x[0]===o.value)||[o.value,o.value,o.value,''],slot=[base[0],q.film?'하루 한 팀':base[1],range(o.value,q.bookingMinutes).replace('~',' ~ '),base[3]],on=!o.disabled&&time.value===o.value,closed=!loading&&o.disabled;return '<button type="button" class="wf-slot'+(closed?' is-closed':'')+'" data-wf-time="'+o.value+'" aria-pressed="'+on+'"'+(loading||closed?' disabled':'')+' aria-label="'+slot[1]+' '+slot[2]+(closed?' 마감':'')+'"><i aria-hidden="true">'+slot[3]+'</i><span><strong>'+slot[1]+'</strong><small>'+slot[2]+'</small></span><em>'+(closed?'마감':on?'선택됨':'예약 가능')+'</em></button>'}).join('');update(form)
   if(focused)list.querySelector('[data-wf-time="'+focused+'"]:not(:disabled)')?.focus({preventScroll:true})
  }
 
@@ -230,7 +230,7 @@
   form.addEventListener('submit',async event=>{event.preventDefault();event.stopPropagation();if(state.step!==LAST||form.dataset.copyPending)return;const button=form.querySelector('[type="submit"]');form.dataset.copyPending='true';button.disabled=true;try{await global.WistiaBooking.refresh();if(!form.isConnected)return;for(const step of [1])if(!validate(form,step)){state.step=step;update(form);const err=form.querySelector('[data-wf-error="bookingDate"]:not([hidden]),[data-wf-error="timeStart"]:not([hidden])');if(err){const time=err.dataset.wfError==='timeStart';popup(err.textContent,()=>{(time?form.querySelector('[data-wf-selected-date]'):form.querySelector('[data-wf-step="1"] h2')).focus({preventScroll:true})})}else form.querySelector('[data-wf-step="'+step+'"] h2').focus();return}await onSubmit(text(form))}finally{delete form.dataset.copyPending;button.disabled=false}})
   Promise.resolve(global.WistiaBooking.mount(form,bookingKey(form))).then(()=>{if(!form.isConnected)return;if(state.step>1&&!validate(form,1)){state.step=1;update(form)}});update(form)
  }
- function bookingKey(form){return 'ar-'+quote(form).bookingMinutes}
+ function bookingKey(form){const q=quote(form);return q.film?'duetfilm':'ar-'+q.bookingMinutes}
  global.addEventListener('wistia:price-date-change',()=>{
   global.document.querySelectorAll('form[data-wizard]').forEach(form=>update(form,{save:false,track:false}))
  })

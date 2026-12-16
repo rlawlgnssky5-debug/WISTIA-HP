@@ -928,7 +928,7 @@ function renderProposalPage(){
  ensureHomeControlStyles();const p=proposalPrice(),won=n=>n.toLocaleString('ko-KR')+'원'
  // 2026-11-25 지훈: 녹음 메이킹 1·2를 하나로, 녹음 메이킹·편지 사진 교체(making-v2·letter-v2)
  const steps=[['인트로 글귀','마음을 여는 한 줄','step-01.webp'],['인서트','가사를 직접 쓰는 손','step-02.webp'],['우리 둘의 사진·영상','함께한 순간들','step-03.webp'],['녹음 메이킹','마이크 앞에서 진심을 담아','making-v2.webp'],['전하는 편지','카메라를 보고 건네는 말','letter-v2.webp']]
- const icons=[['🎙️','녹음 1시간'],['🎬','촬영 1시간'],['🎚️','튜닝·믹싱'],['🎞️','필름 편집']]
+ const icons=[['🎙️','1인 1곡<br>녹음 1시간'],['🎬','촬영 1시간'],['🎚️','튜닝·믹싱'],['🎞️','필름 편집']]
  // 2026-11-20 지훈: 맨 위는 축가 AR(1번)과 같은 형태 — 사진 넘김 → WISTIA 배지·제목·한 줄 → 한눈에 보는 안내 → 가격 카드 → 이벤트
  // 2026-12-06 지훈: 첫 화면을 셀프 축가처럼 정사각형 포스터로 — 첫 장은 녹음실 마이크 앞, 글씨 박힌 썸네일(slide-01)은 뺌
  const photos=[['making-v2.webp',960,540,'마이크 앞에서 진심을 담아 노래하는 모습'],['letter-v2.webp',960,543,'카메라를 보고 편지를 건네는 모습'],['step-02.webp',960,540,'가사를 직접 쓰는 손'],['step-03.webp',960,640,'우리 둘의 사진']]
@@ -949,7 +949,7 @@ function renderProposalPage(){
  app.innerHTML='<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo pp-scope" data-ar-product="solo">'+hero+soloReviewGrid()+WistiaEditorial.worries('프로포즈',items)+film+WistiaEditorial.takes('POINT 02')+tuning+letter+ar+faq+soloMapSection()+footer()+'<div class="home-dock" aria-label="예약 안내" data-dock-href="'+proposalInquiryHref()+'"><div class="home-offer" hidden><a data-home-offer-link><em aria-hidden="true">✦</em><span><b>할인가</b>로 예약 가능 날짜 보기</span><i aria-hidden="true">›</i></a></div><div class="home-dock-row"><a data-package-inquiry href="'+proposalInquiryHref()+'">문의양식 작성하기</a></div></div></div>'
 }
 // 2026-12-11 지훈: 듀엣 식전 영상 상세 다시 열기 — 프로포즈 상세와 같은 틀, 구성 5가지(녹음 메이킹은 뺌), 가격은 지훈이 정하면 넣기
-// 2026-12-12 지훈: 문의양식에 듀엣 식전 영상(?product=duetfilm, 12~15시·16~19시) 추가
+// 2026-12-12 지훈: 문의양식에 듀엣 식전 영상(?product=duetfilm, 하루 한 팀 14~18시) 추가
 function duetInquiryHref(){return '/event/solo?product=duetfilm'}
 
 const duetVideoIds=['AQ9Z1flOUPo','aSKrlQwmnHI','5ZuTmQWCRJk']
@@ -975,7 +975,7 @@ function renderDuetPage(){
  ensureHomeControlStyles()
  const W='assets/img/wedding/'
  const steps=[['하객 메시지','와 주신 분들께 건네는 첫인사','01-guest-message.webp'],['두 사람의 인터뷰','처음 만난 날부터 지금까지','02-interview.webp'],['립싱크 뮤직비디오','직접 부른 노래에 맞춰 둘이 함께','03-lipsync-mv.webp'],['우리 둘의 사진','함께한 순간들을 노래와 함께','05-couple-memories.webp'],['서로에게 전하는 편지','노래로 다 못한 진심','06-letter.webp']]
- const icons=[['🎙️','함께 녹음'],['🎬','인터뷰·뮤비'],['🎚️','튜닝·믹싱'],['✨','피부 보정']]
+ const icons=[['🎙️','2인 1곡<br>녹음 2시간'],['🎬','촬영 1시간<br>인터뷰·뮤비'],['🎚️','튜닝·믹싱'],['✨','피부 보정']]
  const photos=duetVideoIds.map((id,i)=>[id+'.jpg','듀엣 축가·식전 영상 샘플 0'+(i+1)])
  const R=window.WistiaRecording,dd=R.dealData(false,false,true)
  const gallery=weddingPoster('duet',photos,dd)

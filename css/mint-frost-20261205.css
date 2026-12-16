@@ -579,6 +579,9 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 #app .ws-scenes{position:absolute;inset:13% 0 0;display:grid;grid-template-columns:29fr 40fr 29fr;gap:.5cqw;background:#fff5ec}
 #app .ws-scenes figure{margin:0;padding:0;position:relative;min-width:0;min-height:0;overflow:hidden}
 #app .ws-scenes figure img,#app .ws-player button img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;border-radius:0!important}
+/* Align the bride, father, and groom at the top of the frame without stretching the originals. */
+#app .ws-entrance .ws-scenes figure:nth-child(2) img{transform:scale(1.08);transform-origin:50% 100%}
+#app .ws-entrance .ws-scenes figure:nth-child(3) img{transform:scale(1.15);transform-origin:50% 100%}
 #app .ws-scenes figure:after{content:"";position:absolute;inset:0;background:linear-gradient(#25180d99,transparent 35%,transparent 56%,#21140edb 93%)}
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-scenes figcaption{position:absolute;bottom:17%;width:100%;z-index:1;font:600 3.25cqw/1.6 Pretendard,sans-serif!important;letter-spacing:-.065em;white-space:nowrap;color:#fff!important}
 #app .ws-title{position:absolute;inset:0 0 auto;height:30%;padding-top:3%;z-index:2;background:linear-gradient(#382d26 44%,transparent);text-shadow:0 1px 8px #27180d80}
