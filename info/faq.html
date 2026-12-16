@@ -205,7 +205,7 @@ W.wistiaReportError=function(m,s){send('custom',m,s)};
      "closes": "18:00"
     }
    ],
-   "priceRange": "₩240,000~₩300,000",
+   "priceRange": "₩160,000~₩400,000",
    "currenciesAccepted": "KRW",
    "knowsAbout": [
     "축가 녹음",
@@ -263,6 +263,22 @@ W.wistiaReportError=function(m,s){send('custom',m,s)};
        "@id": "https://www.wistiastudio.com/#service-proposal"
       },
       "price": 300000,
+      "priceCurrency": "KRW"
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@id": "https://www.wistiastudio.com/#service-entrance"
+      },
+      "price": 160000,
+      "priceCurrency": "KRW"
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@id": "https://www.wistiastudio.com/#service-duet-film"
+      },
+      "price": 400000,
       "priceCurrency": "KRW"
      }
     ]
@@ -540,6 +556,96 @@ W.wistiaReportError=function(m,s){send('custom',m,s)};
     "price": 300000,
     "priceCurrency": "KRW",
     "url": "https://www.wistiastudio.com/proposal",
+    "availability": "https://schema.org/InStock",
+    "description": "정가 · 할인은 예약할 때 자동 적용"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://www.wistiastudio.com/#service-entrance",
+   "name": "셀프 입장곡 녹음 (1인 1곡 1절)",
+   "serviceType": "입장곡 녹음",
+   "description": "원하는 1곡을 내 목소리로 · 녹음 1시간 · 음정·박자 보정 · 전문 믹싱 · 마스터링 포함",
+   "url": "https://www.wistiastudio.com/entrance",
+   "provider": {
+    "@id": "https://www.wistiastudio.com/#studio"
+   },
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "부천시"
+    },
+    {
+     "@type": "City",
+     "name": "인천광역시"
+    },
+    {
+     "@type": "City",
+     "name": "시흥시"
+    },
+    {
+     "@type": "City",
+     "name": "김포시"
+    },
+    {
+     "@type": "City",
+     "name": "서울특별시"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "경기도"
+    }
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": 160000,
+    "priceCurrency": "KRW",
+    "url": "https://www.wistiastudio.com/entrance",
+    "availability": "https://schema.org/InStock",
+    "description": "정가 · 할인은 예약할 때 자동 적용"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://www.wistiastudio.com/#service-duet-film",
+   "name": "듀엣 축가·식전 영상 패키지",
+   "serviceType": "듀엣 축가 · 식전 영상",
+   "description": "예식 전에는 식전 영상으로, 본식에서는 듀엣 축가로 · 함께 녹음 · 인터뷰·뮤직비디오 · 튜닝·믹싱 · 피부 보정",
+   "url": "https://www.wistiastudio.com/duet",
+   "provider": {
+    "@id": "https://www.wistiastudio.com/#studio"
+   },
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "부천시"
+    },
+    {
+     "@type": "City",
+     "name": "인천광역시"
+    },
+    {
+     "@type": "City",
+     "name": "시흥시"
+    },
+    {
+     "@type": "City",
+     "name": "김포시"
+    },
+    {
+     "@type": "City",
+     "name": "서울특별시"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "경기도"
+    }
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": 400000,
+    "priceCurrency": "KRW",
+    "url": "https://www.wistiastudio.com/duet",
     "availability": "https://schema.org/InStock",
     "description": "정가 · 할인은 예약할 때 자동 적용"
    }

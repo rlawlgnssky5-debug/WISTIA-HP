@@ -105,7 +105,9 @@ function services(){
  return [
   svc('recording','셀프 축가 AR 사전 녹음 · 솔로 올인원 패키지 (1인 1곡)','축가 AR 사전 녹음','1인 1곡 · 녹음 2시간 · 음정·박자 보정 · 전문 믹싱 · 마스터링 포함 · 한 마디씩 1:1 디렉팅 · MR 편집·키 조절 무료 · AR 보컬 비율 30·50·70·100% 모두 제공 · 완성 음원 녹음일 기준 7일 이내 전달',SOLO,'/event/solo'),
   svc('duet','듀엣 축가 AR 사전 녹음 · 듀엣 올인원 패키지 (2인 1곡)','듀엣 축가 녹음','2인 1곡 · 녹음 2시간 · 음정·박자 보정 · 전문 믹싱 · 마스터링 포함 · 1인 구성에 40,000원 추가 · AR 보컬 비율 30·50·70·100% 모두 제공',SOLO+DUET_FEE,'/event/duo'),
-  svc('proposal','프로포즈 · 답프로포즈 노래 필름 패키지','프로포즈 노래 녹음 · 영상','녹음 1시간 + 촬영 1시간 · 튜닝·믹싱·마스터링 · 필름 편집 포함 · 나중에 결혼식 축가용 AR 버전까지',PROPOSAL,'/proposal')
+  svc('proposal','프로포즈 · 답프로포즈 노래 필름 패키지','프로포즈 노래 녹음 · 영상','녹음 1시간 + 촬영 1시간 · 튜닝·믹싱·마스터링 · 필름 편집 포함 · 나중에 결혼식 축가용 AR 버전까지',PROPOSAL,'/proposal'),
+  svc('entrance','셀프 입장곡 녹음 (1인 1곡 1절)','입장곡 녹음','원하는 1곡을 내 목소리로 · 녹음 1시간 · 음정·박자 보정 · 전문 믹싱 · 마스터링 포함',ENTRANCE,'/entrance'),
+  svc('duet-film','듀엣 축가·식전 영상 패키지','듀엣 축가 · 식전 영상','예식 전에는 식전 영상으로, 본식에서는 듀엣 축가로 · 함께 녹음 · 인터뷰·뮤직비디오 · 튜닝·믹싱 · 피부 보정',DUET_FILM,'/duet')
  ]
 }
 const isOldService=item=>item['@type']==='Service'
@@ -124,7 +126,7 @@ function updateGraph(body,path){
    item.address={'@type':'PostalAddress',streetAddress:'석천로170번길 19, 부광프라자 2층',addressLocality:'부천시 원미구',addressRegion:'경기도',addressCountry:'KR'}
    item.geo={'@type':'GeoCoordinates',latitude:37.50266428733948,longitude:126.76395112958605}
    item.areaServed=cities
-   item.priceRange='₩240,000~₩300,000'
+   item.priceRange='₩160,000~₩400,000'
    item.knowsAbout=KNOWS
    item.keywords=STUDIO_KEYWORDS
    item.sameAs=[...new Set([...(item.sameAs||[]),NAVER_BLOG])]
