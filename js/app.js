@@ -1921,10 +1921,9 @@ window.WistiaQuote={
 function consultationText(){
  const c=calculate(),picked=c.optionEntries.map(o=>o.label+(o.quantity>1?' '+o.quantity+(o.unit||'회'):'')+' '+(o.total<0?'−':'+')+won(Math.abs(o.total)))
  const formatName=FILM_FORMATS.live.title
- const benefitLines=type=>{const entries=c.chosen.filter(e=>e.type===type);return entries.length?entries.map(e=>e.label+' '+won(e.discount)):['선택 없음']}
  const optionTotal=c.optionEntries.reduce((total,entry)=>total+entry.total,0)
  const hours=Math.round((c.minutes||60)/60),peopleLabel=String(c.product.title).includes('듀엣')?'듀엣(2인)':'1인'
- return ['선택하신 구성으로 상담 부탁드립니다','━━━━━','','1) 예약 희망 구성','희망 상품 : '+c.product.title,FILM_FORMAT_PRODUCTS.has(currentEventProduct)?'영상 구성 : '+formatName:null,['solo','duo'].includes(currentEventProduct)?'녹음 시간 : '+hours+'시간 · '+peopleLabel+' · 1곡 기준':null,currentEventProduct==='solo-film'?'녹음 인원 : '+selectedFilmPeople+'인':null,'추가 옵션 :',...(picked.length?picked:['선택 없음']),'','2) 결제 안내','기본 가격 : '+won(c.product.normal),picked.length?'추가 옵션 합계 : '+(optionTotal<0?'−':'+')+won(Math.abs(optionTotal)):null,'결제 예상 금액 : '+won(c.finalPrice),'','3) 선택한 후기 페이백',...benefitLines('payback'),'후기 페이백 합계 : '+(c.payback?'환급 '+won(c.payback):won(0)),c.payback?'페이백은 결제 때 차감하지 않고 조건 확인 후 카카오톡으로 환급 안내':null].filter(x=>x!==null).join('\n')
+ return ['선택하신 구성으로 상담 부탁드립니다','━━━━━','','1) 예약 희망 구성','희망 상품 : '+c.product.title,FILM_FORMAT_PRODUCTS.has(currentEventProduct)?'영상 구성 : '+formatName:null,['solo','duo'].includes(currentEventProduct)?'녹음 시간 : '+hours+'시간 · '+peopleLabel+' · 1곡 기준':null,currentEventProduct==='solo-film'?'녹음 인원 : '+selectedFilmPeople+'인':null,'추가 옵션 :',...(picked.length?picked:['선택 없음']),'','2) 결제 안내','기본 가격 : '+won(c.product.normal),picked.length?'추가 옵션 합계 : '+(optionTotal<0?'−':'+')+won(Math.abs(optionTotal)):null,'결제 예상 금액 : '+won(c.finalPrice)].filter(x=>x!==null).join('\n')
 }
 function showDialog(html,type){
  lastDialogFocus=document.activeElement;dialog.innerHTML='<div class="dialog-content '+type+'"><button class="dialog-close" data-close aria-label="닫기">×</button>'+html+'</div>';

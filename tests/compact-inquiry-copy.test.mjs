@@ -15,7 +15,6 @@ AR 축가 SOLO (1인·1시간)
 
 💰 금액
 예상 금액 : 120,000원
-후기 페이백 : 없음
 ━━━━━━━━━━━━
 📅 일정
 예식일 : 미정
@@ -27,7 +26,10 @@ AR 축가 SOLO (1인·1시간)
 const full=api.text({...values,eventDateMode:'date',eventDate:'2027-01-09',timeStart:'15:00',source:'메타 광고'},{details:{...details,total:220000,options:[{label:'가사 영상 추가',amount:40000},{label:'추가 1절 녹음',amount:60000}],paybacks:[{label:'네이버 블로그 리뷰',amount:30000},{label:'본식 현장 영상',amount:30000}],paybackTotal:60000}})
 assert.match(full,/추가 옵션 :\n· 가사 영상 \(\+40,000원\)\n· 추가 1절 녹음 \(\+60,000원\)/)
 assert.match(full,/예상 금액 : 220,000원\n기본 120,000원 \+ 옵션 100,000원/)
-assert.match(full,/후기 페이백 :\n· 네이버 블로그 리뷰 \(−30,000원\)\n· 본식 현장 영상 \(−30,000원\)\n페이백 합계 : −60,000원/)
+assert.doesNotMatch(full,/페이백|본식 현장 영상|환급/)
+const oldQuote=api.text(values,{text:['상담 요청','━━━━━','희망 상품 : 축가 녹음','기본 가격 : 120,000원','결제 예상 금액 : 120,000원','','3) 선택한 후기 페이백','본식 현장 영상 30,000원','후기 페이백 합계 : 30,000원'].join('\n')})
+assert.match(oldQuote,/예상 금액 : 120,000원/)
+assert.doesNotMatch(oldQuote,/페이백|본식 현장 영상|환급/)
 assert.match(full,/예식일 : 2027년 1월 9일 \(토\)/);assert.match(full,/방문 희망 시간 : 오후 3시~오후 4시 \(1시간\)/)
 assert.doesNotMatch(full,/^\d+\) |결제 예상 금액|페이백 완료 후|최종 확정|WELCOME/gm)
 assert.equal((full.match(/[📦💰📅]/gu)||[]).length,3)
@@ -39,7 +41,7 @@ const integrated=api.render(null,{integrated:true})
 assert.ok(integrated.indexOf('id="contact-source"')<integrated.indexOf('id="bookingInquiry"'))
 assert.match(integrated,/booking-step">02<\/span><h2 id="sourceTitle">어디에서 보고 오셨나요\?/)
 assert.match(integrated,/booking-step">03<\/span><h2 id="scheduleTitle">일정 작성/)
-console.log('Exact compact Kakao template, real prices/options/paybacks, short dates/times and source-first form passed')
+console.log('Exact compact Kakao template, real prices and options, short dates/times and source-first form passed')
 
 for(const source of ['', '기타', '카카오톡 채널', '선택 안 함'])assert.doesNotMatch(api.text({...values,source},{details}),/유입 경로/);
 for(const source of ['인스타','스레드','메타 광고','카페','블로그','지인 추천'])assert.ok(api.text({...values,source},{details}).includes('유입 경로 : '+source))
