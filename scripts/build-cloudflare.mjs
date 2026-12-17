@@ -17,7 +17,6 @@ mkdirSync(assets, { recursive: true })
 // Public files: the pages and folders middleware.js allows on Vercel.
 const PUBLIC_FILES = ['index.html', 'solo.html', 'contact.html', 'events.html', 'proposal.html', 'duet.html', 'entrance.html', 'robots.txt', 'sitemap.xml', 'rss.xml', 'favicon.ico', 'wistia-config.json', '4b00b68f4bc3ad46fe8137c51fbcf8b3.txt']
 const PUBLIC_DIRS = ['event', 'info', 'css', 'js', 'assets', 'lib', 'carousel']
-PUBLIC_FILES.push('hp-report-8k2m7.html')
 const skip = name => name.startsWith('.') || /\.(?:md|zip|py)$/i.test(name)
 
 function copyTree(from, to) {
@@ -47,6 +46,9 @@ mkdirSync(join(src, 'js'), { recursive: true })
 mkdirSync(join(src, 'cloudflare'), { recursive: true })
 for (const file of readdirSync(join(root, 'api'))) cpSync(join(root, 'api', file), join(src, 'api', file))
 for (const file of ['worker.mjs', 'vercel-adapter.mjs', 'error-monitor.mjs']) cpSync(join(root, 'cloudflare', file), join(src, 'cloudflare', file))
+cpSync(join(root, 'cloudflare', 'report-auth.mjs'), join(src, 'cloudflare', 'report-auth.mjs'))
+const reportHtml = readFileSync(join(root, 'hp-report-8k2m7.html'), 'utf8')
+writeFileSync(join(src, 'cloudflare', 'hp-report-content.mjs'), 'export default ' + JSON.stringify(reportHtml) + '\n')
 cpSync(join(root, 'middleware.js'), join(src, 'middleware.js'))
 cpSync(join(root, 'vercel.json'), join(src, 'vercel.json'))
 cpSync(join(root, 'js', 'booking-availability.js'), join(src, 'js', 'booking-availability.js'))
