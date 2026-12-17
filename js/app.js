@@ -2452,7 +2452,8 @@ function goBack(){if((history.state?.wistiaDepth||0)>0)history.back();else locat
 history.replaceState({...history.state,wistiaDepth:history.state?.wistiaDepth||0},"");
 cleanHashRoute();
 document.addEventListener("click",e=>{
- if(document.body.classList.contains('menu-open')&&!e.target.closest('#mainMenu,#menuToggle')){document.body.classList.remove('menu-open');const toggle=document.querySelector('#menuToggle');toggle?.setAttribute('aria-expanded','false');toggle?.setAttribute('aria-label','메뉴 열기');e.preventDefault();return}
+ // The header logo must still follow its home link while the menu is open.
+ if(document.body.classList.contains('menu-open')&&!e.target.closest('#mainMenu,#menuToggle,#siteHeader a[href="/"]')){document.body.classList.remove('menu-open');const toggle=document.querySelector('#menuToggle');toggle?.setAttribute('aria-expanded','false');toggle?.setAttribute('aria-label','메뉴 열기');e.preventDefault();return}
 
  const el=e.target.closest("a,button,summary[data-process-step]");if(!el)return;
  if(el.id==='floatingKakaoChat'){e.preventDefault();showKakaoInquiryDialog(inquiryPathForPage());return}

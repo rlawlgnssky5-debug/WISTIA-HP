@@ -88,10 +88,20 @@
   /* 2026-12-05 지훈 포스터 시안 가: 사진 위 손글씨 제목 + 위아래 글씨, 슬라이드 점은 빼고 장 수는 오른쪽 위 */
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .hs-dots { display:none !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mas-gallery-count { top:12px !important; bottom:auto !important; right:12px !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mf-poster { position:absolute; inset:0; z-index:5; pointer-events:none; display:flex; flex-direction:column; align-items:center; padding-top:20px; text-align:center; text-shadow:0 2px 14px rgba(60,20,35,.4); }
+  #app .mf-poster { position:absolute; inset:0; z-index:5; pointer-events:none; text-shadow:0 2px 14px rgba(60,20,35,.4); }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mf-poster * { color:#fff !important; -webkit-text-fill-color:#fff !important; margin:0 !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mf-poster i { font:400 40px/1 'WistiaScript',cursive !important; font-style:normal !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mf-poster b { font:700 15px/1.4 MaruBuri,serif !important; letter-spacing:.35em !important; margin-top:6px !important; }
+  /* Match the first paint of Wedding Song across the gallery, entrance and duet posters. */
+  #app :is(.mf-poster, .ws-title, .ws-album-title) {
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    padding-top:20px; gap:6px;
+  }
+  #app :is(.mf-poster, .ws-title, .ws-album-title) > i {
+    margin:0 !important; font:400 20px/1 'WistiaScript',cursive !important; letter-spacing:normal !important;
+  }
+  #app :is(.mf-poster, .ws-title, .ws-album-title) > b {
+    margin:0 !important; font:700 15px/1.4 MaruBuri,serif !important; letter-spacing:.35em !important;
+    text-align:center !important; word-break:keep-all;
+  }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.mobile-story-film) .ed-hero-gallery .mf-poster em { position:absolute; left:0; right:0; bottom:18px; font:400 13px/1.4 MaruBuri,serif !important; font-style:normal !important; letter-spacing:.12em !important; }
 
   /* 2026-12-05 지훈: 첫 화면 사진 3장(신부·신랑·듀엣) — 정사각형으로 자름, 그라데이션 없음 */
@@ -584,7 +594,7 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 #app .ws-entrance .ws-scenes figure:nth-child(3) img{transform:scale(1.15);transform-origin:50% 100%}
 #app .ws-scenes figure:after{content:"";position:absolute;inset:0;background:linear-gradient(#25180d99,transparent 35%,transparent 56%,#21140edb 93%)}
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-scenes figcaption{position:absolute;bottom:17%;width:100%;z-index:1;font:600 3.25cqw/1.6 Pretendard,sans-serif!important;letter-spacing:-.065em;white-space:nowrap;color:#fff!important}
-#app .ws-title{position:absolute;inset:0 0 auto;height:30%;padding-top:3%;z-index:2;background:linear-gradient(#382d26 44%,transparent);text-shadow:0 1px 8px #27180d80}
+#app .ws-title{position:absolute;inset:0 0 auto;height:30%;z-index:2;background:linear-gradient(#382d26 44%,transparent);text-shadow:0 1px 8px #27180d80}
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-title i{display:block;font:400 13cqw/1.14 WistiaScript,cursive!important;color:#fffcf4!important}
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-title b{font:700 5cqw/1.5 Batang,'Noto Serif KR',serif!important;letter-spacing:.035em;color:#fffcf4!important}
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-offer{position:absolute;bottom:1%;left:6%;width:88%;border-top:1px solid #fff7;font:600 3.6cqw/12cqw Pretendard,sans-serif!important;letter-spacing:.03em;color:white!important}
@@ -603,14 +613,13 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 #app .ws-player button:before{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;transform:translateX(2px);z-index:3}
 
 /* Duet rose album, same order as the three players */
-#app .ws-duet{background:linear-gradient(140deg,#fffaf4,#f6e5df)}
-#app .ws-album{position:absolute;inset:16% 5% 12%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr;gap:1cqw;outline:1cqw solid #fff;box-shadow:0 1.3cqw 4cqw #713e3028;background:white}
+#app .ws-duet{display:flex;flex-direction:column;background:linear-gradient(140deg,#fffaf4,#f6e5df)}
+#app .ws-album{position:relative;flex:1;min-height:0;margin:max(14px,3.5cqw) 5% 12%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr;gap:1cqw;outline:1cqw solid #fff;box-shadow:0 1.3cqw 4cqw #713e3028;background:white}
 #app .ws-album figure{margin:0;padding:0;position:relative;min-width:0;min-height:0}
 #app .ws-album figure:first-child{grid-column:span 2}
 #app .ws-album figure img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;border-radius:0!important}
-#app .ws-album-title{display:flex;align-items:center;justify-content:center;gap:4cqw;height:16%}
 #app .ws-ribbon{position:absolute;bottom:0;left:0;width:100%;background:#a84b62}
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet :is(i,b,.ws-ribbon){-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
-html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet .ws-album-title i{padding-top:1cqw;font:400 8.7cqw/1 WistiaScript,cursive!important;color:#a14058!important}
-html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet .ws-album-title b{padding-left:4cqw;border-left:1px solid #dcb9b5;text-align:left!important;font:700 3.65cqw/1.35 Batang,'Noto Serif KR',serif!important;color:#542c34!important;letter-spacing:.035em}
+html body #app .ws-duet .ws-album-title i{color:#a14058!important}
+html body #app .ws-duet .ws-album-title b{color:#542c34!important}
 html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ws-duet .ws-ribbon{font:700 3.6cqw/9cqw Pretendard,sans-serif!important;color:#fff!important;letter-spacing:.025em}
