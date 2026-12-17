@@ -10,7 +10,7 @@ const home = read('/index.html')
 test('the static service index pairs each detail with its approved photo and two lines of copy', () => {
   const cards = [...home.matchAll(/<a class="service" href="(.*?)">([\s\S]*?)<\/a>/g)]
   assert.deepEqual(cards.map(([,path]) => path), ['/solo','/entrance','/proposal','/duet'])
-  const photos = ['song','entrance','proposal','duet']
+  const photos = ['song','entrance','proposal','duet-studio']
   cards.forEach(([,path,card], i) => {
     const src = '/assets/img/wedding-home/' + photos[i] + '.webp'
     assert.ok(existsSync(file(path + '.html')) && existsSync(file(src)))
