@@ -12,6 +12,8 @@ import vercelConfig from '../vercel.json'
 import { runVercelHandler } from './vercel-adapter.mjs'
 import { adminErrors, errorTestAllowed, handleClientError, logServerEvent } from './error-monitor.mjs'
 
+import { REPORT_PATH, protectedReport } from './report-auth.mjs'
+
 const API = {
   '/api/availability': availability,
   '/api/health': health,
@@ -87,6 +89,7 @@ export default {
     const url = new URL(request.url)
     const path = url.pathname
     try {
+      if (path === REPORT_PATH) return protectedReport(request, env)
       return withSiteHeaders(await route(request, env, ctx), path)
     } catch (error) {
       logServerEvent(env, ctx, {
