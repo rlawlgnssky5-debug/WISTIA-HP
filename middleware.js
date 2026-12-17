@@ -14,6 +14,7 @@ const LIVE_PATHS = new Set([
   '/entrance',
   '/info/faq',
   '/info/location',
+  '/hp-report-8k2m7',
 ])
 
 const LIVE_FILES = new Set([
@@ -28,6 +29,7 @@ const LIVE_FILES = new Set([
   '/entrance.html',
   '/info/faq.html',
   '/info/location.html',
+  '/hp-report-8k2m7.html',
 ])
 
 function normalizePath(input) {
