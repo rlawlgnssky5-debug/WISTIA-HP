@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-build="20261218-home-1">
+<html lang="ko" data-build="20261218-fit">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -34,7 +34,7 @@
   <meta name="twitter:image" content="https://www.wistiastudio.com/assets/img/og/wistia-og.png">
   <link rel="preload" href="/assets/fonts/home-ko-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/home-ko-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/wedding-home.css?v=20261218-home-1">
+  <link rel="stylesheet" href="/css/wedding-home.css?v=20261218-fit">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -113,7 +113,7 @@ W.wistiaReportError=function(m,s){send('custom',m,s)};
       <g id="i-chat"><use href="#i-bubble"/><path stroke-width="2.36" d="M7.5 11h.01M12 11h.01M16.5 11h.01"/></g>
     </defs>
   </svg>
-  <a class="skip" href="#services">서비스 바로가기</a>
+  <a class="skip" href="#service-list">서비스 바로가기</a>
   <div class="paper">
     <header class="masthead">
       <img class="stationery" width="1774" height="887" fetchpriority="high" alt=""
@@ -148,7 +148,16 @@ W.wistiaReportError=function(m,s){send('custom',m,s)};
       <p id="choose">원하는 서비스를 선택해 주세요</p>
     </header>
     <main id="services" aria-labelledby="choose">
-      <nav class="services" aria-label="웨딩 서비스">
+      <nav class="shortcuts" aria-label="이용 안내">
+        <a href="/events"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="#i-gift"/></svg>이벤트</a>
+        <a href="/info/faq"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="#i-question"/></svg>자주 묻는 질문</a>
+        <a href="/info/location"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="#i-pin"/></svg>오시는 길</a>
+      </nav>
+      <div class="actions">
+        <a href="https://pf.kakao.com/_GbExjX/chat" target="_blank" rel="noopener noreferrer" data-home-kakao><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="#i-chat"/></svg>카톡 상담</a>
+        <a href="/event/solo" data-inquiry-location="home">예약 문의<svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      </div>
+      <nav class="services" id="service-list" aria-label="웨딩 서비스">
         <a class="service" href="/solo">
           <img width="480" height="480" src="/assets/img/wedding-home/song.webp" alt="">
           <span class="service-copy">
@@ -182,15 +191,6 @@ W.wistiaReportError=function(m,s){send('custom',m,s)};
           <span class="forward"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="#i-next"/></svg></span>
         </a>
       </nav>
-      <nav class="shortcuts" aria-label="이용 안내">
-        <a href="/events"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="#i-gift"/></svg>이벤트</a>
-        <a href="/info/faq"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="#i-question"/></svg>자주 묻는 질문</a>
-        <a href="/info/location"><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="#i-pin"/></svg>오시는 길</a>
-      </nav>
-      <div class="actions">
-        <a href="https://pf.kakao.com/_GbExjX/chat" target="_blank" rel="noopener noreferrer" data-home-kakao><svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="#i-chat"/></svg>카톡 상담</a>
-        <a href="/event/solo" data-inquiry-location="home">예약 문의<svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
-      </div>
     </main>
     <dialog id="mainMenu" aria-labelledby="menu-heading">
       <div class="menu-content">

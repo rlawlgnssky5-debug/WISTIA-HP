@@ -7,6 +7,18 @@ const file = path => new URL('..' + path, import.meta.url)
 const read = path => readFileSync(file(path), 'utf8')
 const home = read('/index.html')
 
+test('guides and contact actions precede the service cards in reading and tab order', () => {
+  const main = home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]
+  const links = [...main.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(match => match[1])
+  assert.deepEqual(links, [
+    '/events', '/info/faq', '/info/location',
+    'https://pf.kakao.com/_GbExjX/chat', '/event/solo',
+    '/solo', '/entrance', '/proposal', '/duet'
+  ])
+  assert.match(home, /href="#service-list"/)
+  assert.match(main, /<nav class="services" id="service-list"/)
+})
+
 test('the static service index pairs each detail with its approved photo and two lines of copy', () => {
   const cards = [...home.matchAll(/<a class="service" href="(.*?)">([\s\S]*?)<\/a>/g)]
   assert.deepEqual(cards.map(([,path]) => path), ['/solo','/entrance','/proposal','/duet'])

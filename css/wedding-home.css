@@ -1,5 +1,4 @@
-/* The invitation scales with its own width. Height follows the content, even
-   on short phones with a visible browser bar. */
+/* Keep the index inside the viewport with browser controls visible. */
 @font-face {
   font-family: 'Studio Home';
   src: url('/assets/fonts/home-ko-regular.woff2') format('woff2');
@@ -22,11 +21,18 @@
 html {background: #f9edef; -webkit-text-size-adjust: 100%; text-size-adjust: 100%}
 body, h1, h2, p, form {margin: 0}
 body {
+  --viewport: 100vh;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --available: calc(var(--viewport) - var(--safe-top) - var(--safe-bottom));
   font-family: 'Studio Home', 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   color: #151015;
   background: radial-gradient(ellipse at 50% 32%, #fff9f8, #faeff1 77%);
   padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
-  min-height: 100vh;
+  min-height: var(--viewport);
+}
+@supports (height: 100svh) {
+  body {--viewport: 100svh}
 }
 a {color: inherit; text-decoration: none}
 button {color: inherit; font: inherit; cursor: pointer; border: 0; padding: 0; background: none}
@@ -40,12 +46,14 @@ svg, img {display: block}
 .icon, button svg {fill: none; stroke: currentColor; stroke-width: 1.82; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0}
 .paper {
   --u: min(1vw, 5.2px);
+  /* Horizontal dimensions follow the canvas. Vertical spacing and the
+     photographs also account for the two rows of 44px minimum tap targets. */
+  --y: max(1.8px, min(var(--u), (var(--available) - 106px) / 171, (var(--available) - 18px) / 195));
   container-type: inline-size;
   margin-inline: auto;
   width: min(100%, 520px);
-  min-height: 100vh; min-height: 100svh;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  min-height: var(--viewport);
+  padding-block: var(--safe-top) var(--safe-bottom);
   background: linear-gradient(180deg, #ffe7e6, #fff3f6 26%, #fff4f6 70%, #fff6f8);
 }
 @supports (width: 1cqw) {
@@ -60,68 +68,79 @@ svg, img {display: block}
 .masthead {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 853 / 567;
+  height: calc(61.54 * var(--y));
+  overflow: hidden;
   color: #791923;
 }
 .stationery {
+  --art: min(var(--u), 1.28 * var(--y));
+  --fade: calc(100 * (var(--u) - var(--art)));
+  --header-mask: linear-gradient(transparent, #000 min(var(--safe-top), 18px), #000 76%, transparent),
+    linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
   position: absolute; z-index: -1;
-  inset: 0 0 auto;
-  width: 100%; height: auto;
-  -webkit-mask-image: linear-gradient(#000 76%, transparent);
-  mask-image: linear-gradient(#000 76%, transparent);
+  top: calc(31 * (var(--y) - var(--art)));
+  left: 50%; transform: translateX(-50%);
+  width: calc(100 * var(--art)); height: auto;
+  -webkit-mask-image: var(--header-mask);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--header-mask);
+  mask-composite: intersect;
 }
 .open-menu {
   position: absolute; z-index: 1;
-  top: 13.5%; right: 7.6%;
+  top: max(23px, 14.5%); right: max(23px, 7.6%);
   transform: translate(50%, -50%);
   width: max(44px, 11%); aspect-ratio: 1;
   display: grid; place-items: center;
 }
 .open-menu svg {width: calc(6.1 * var(--u)); stroke-width: 2.95}
-.wordmark {position: absolute; width: 62.13%; top: 46.35%; left: 18.935%; fill: currentColor}
-.pulse {position: absolute; width: 22.5%; left: 38.75%; top: 73.25%}
+.wordmark, .pulse {position: absolute; left: 50%; transform: translateX(-50%)}
+.wordmark {width: calc(62.13 * var(--y)); top: 50%; fill: currentColor}
+.pulse {width: calc(22.5 * var(--y)); top: 79%}
 #choose {
   position: absolute;
-  left: 0; right: 0; top: 87.1%;
+  left: 0; right: 0; top: 94.2%;
   transform: translateY(-50%);
   display: flex; align-items: center; justify-content: center; gap: 4.8%;
-  font-weight: 700; font-size: calc(4.31 * var(--u));
+  font-weight: 700; font-size: max(13px, calc(4.31 * var(--y)));
   color: #aa394e; white-space: nowrap; line-height: 1.2;
 }
 #choose::before, #choose::after {content: ''; width: 8.8%; height: 1px; background: #bd5369}
-#services {padding: 0 3.57% calc(6.26 * var(--u))}
-.services {display: grid; gap: calc(1.86 * var(--u))}
+#services {width: 85%; margin-inline: auto}
+.services {
+  display: grid; gap: calc(1.8 * var(--y));
+  margin-top: clamp(8px, calc(11.5 * var(--y) - 6.15 * var(--u)), calc(5.35 * var(--y)));
+}
 .service {
   display: grid;
-  grid-template-columns: 22.35% 1fr 9.3%;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  min-height: calc(26.97 * var(--u));
-  padding: calc(3.04 * var(--u)) 4.16% calc(3.04 * var(--u)) 3.41%;
-  background: #fff; border-radius: calc(4.62 * var(--u));
+  min-height: calc(24.55 * var(--y));
+  padding: 2px 4.16% 2px 3.41%;
+  background: #fff; border-radius: calc(4.1 * var(--y));
   box-shadow: 0 3px 8px #ba496512, inset 0 0 0 .6px #f7dbe2;
 }
 .service img {
-  width: calc(20.76 * var(--u)); height: auto;
+  width: calc(18.9 * var(--y)); height: auto;
   aspect-ratio: 1; border-radius: 14%; object-fit: cover;
 }
 .service-copy {
-  position: relative; top: calc(.55 * var(--u));
-  display: flex; flex-direction: column; gap: calc(2.1 * var(--u));
-  padding-left: calc(8.95 * var(--u)); white-space: nowrap;
+  display: flex; flex-direction: column; gap: calc(1.7 * var(--y));
+  padding-left: min(calc(6.9 * var(--u)), 36px); white-space: nowrap;
 }
-.service strong {font-weight: 700; font-size: max(15px, calc(4.57 * var(--u))); line-height: 1.16}
-.service-copy > span {color: #575459; font-size: max(12px, calc(3.56 * var(--u))); line-height: 1.38}
+.service strong {font-weight: 700; font-size: max(14px, min(4.15 * var(--u), 5.1 * var(--y))); line-height: 1.16}
+.service-copy > span {color: #575459; font-size: max(12px, min(3.27 * var(--u), 4.1 * var(--y))); line-height: 1.35}
 .forward {
   display: grid; place-items: center; justify-self: end;
   color: white;
-  width: calc(8.62 * var(--u)); aspect-ratio: 1; border-radius: 50%;
+  width: max(24px, min(7.92 * var(--u), 9 * var(--y))); aspect-ratio: 1; border-radius: 50%;
   background: linear-gradient(105deg, #d95373, #e56380);
 }
 .forward .icon {width: 52%; height: auto; stroke-width: 3.25; margin-left: 5%}
 .shortcuts {
   display: grid; grid-template-columns: 28.5% 42% 29.5%;
-  align-items: center; min-height: max(56px, calc(17.75 * var(--u)));
-  font-size: max(12px, calc(3.75 * var(--u))); font-weight: 500;
+  align-items: center; min-height: max(44px, calc(12.9 * var(--y)));
+  font-size: max(12px, calc(3.38 * var(--u))); font-weight: 500;
   color: #272025;
 }
 .shortcuts a, .actions a {
@@ -129,15 +148,15 @@ svg, img {display: block}
 }
 .shortcuts a {position: relative; gap: calc(1.18 * var(--u))}
 .shortcuts a + a::before {
-  content: ''; position: absolute; left: 0; width: 1px; height: calc(3.75 * var(--u)); background: #bdb5bc;
+  content: ''; position: absolute; left: 0; width: 1px; height: calc(3.4 * var(--u)); background: #bdb5bc;
 }
-.shortcuts .icon {color: #e96987; width: calc(4.93 * var(--u)); height: auto; stroke-width: 1.78}
+.shortcuts .icon {color: #e96987; width: calc(4.55 * var(--u)); height: auto; stroke-width: 1.78}
 .actions {
   display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: calc(2.23 * var(--u));
-  font-weight: 700; font-size: max(16px, calc(4.57 * var(--u)));
+  font-weight: 700; font-size: max(15px, calc(4.15 * var(--u)));
 }
 .actions a {
-  height: calc(12.19 * var(--u)); border-radius: calc(3.15 * var(--u));
+  height: calc(11 * var(--y)); border-radius: calc(2.9 * var(--u));
   gap: calc(1.87 * var(--u));
   color: #1b101b; background: #fff; border: 1px solid #e76986;
 }
@@ -163,8 +182,17 @@ dialog .icon {color: #c25472; width: 17px}
 .channels {display: flex; gap: 24px}
 .channels a {font-size: 14px; color: #a73854}
 dialog small {font-size: 12px; color: #736b70}
-@media (max-width: 345px) {
-  .service-copy {padding-left: calc(7.4 * var(--u))}
+@media (max-width: 360px) {
+  #services {width: 89%}
+  .service-copy {padding-left: calc(5.2 * var(--u))}
+}
+@media (max-height: 540px) {
+  .service-copy {gap: 2px}
+  .service-copy > span {line-height: 1.23}
+}
+@media (max-height: 480px) {
+  .service strong {font-size: 13px}
+  .service-copy > span {font-size: 11px}
 }
 @media (max-width: 305px) {
   .service-copy, .shortcuts a, .actions a {white-space: normal; word-break: keep-all}
