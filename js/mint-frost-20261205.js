@@ -92,7 +92,7 @@
       head.insertBefore(pill, head.firstChild)
     }
     var scope = worry.closest('.mobile-ar-solo') || document
-    var tuning = location.pathname === '/' ? scope.querySelector('#arcDetails > #arcTuning') : null
+    var tuning = /^\/solo\/?$/.test(location.pathname) ? scope.querySelector('#arcDetails > #arcTuning') : null
     // 2026-12-06 지훈: 붙어 있는 칸 배경이 비슷해 경계가 안 보임 → 고민 칸부터 흰색/분홍을 번갈아(칸 사이 배경 겹침 없게)
     var secs = Array.prototype.slice.call(scope.querySelectorAll('section[id]')).filter(function (el) { return el.parentElement === worry.parentElement || el.closest('.mobile-ar-solo') === scope })
     // Keep the original section colors when the tuning demo moves ahead of the worries.

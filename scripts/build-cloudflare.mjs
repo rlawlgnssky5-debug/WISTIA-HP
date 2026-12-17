@@ -15,7 +15,7 @@ rmSync(out, { recursive: true, force: true })
 mkdirSync(assets, { recursive: true })
 
 // Public files: the pages and folders middleware.js allows on Vercel.
-const PUBLIC_FILES = ['index.html', 'contact.html', 'events.html', 'proposal.html', 'duet.html', 'entrance.html', 'robots.txt', 'sitemap.xml', 'rss.xml', 'favicon.ico', 'wistia-config.json', '4b00b68f4bc3ad46fe8137c51fbcf8b3.txt']
+const PUBLIC_FILES = ['index.html', 'solo.html', 'contact.html', 'events.html', 'proposal.html', 'duet.html', 'entrance.html', 'robots.txt', 'sitemap.xml', 'rss.xml', 'favicon.ico', 'wistia-config.json', '4b00b68f4bc3ad46fe8137c51fbcf8b3.txt']
 const PUBLIC_DIRS = ['event', 'info', 'css', 'js', 'assets', 'lib', 'carousel']
 const skip = name => name.startsWith('.') || /\.(?:md|zip|py)$/i.test(name)
 
@@ -49,7 +49,7 @@ for (const file of ['worker.mjs', 'vercel-adapter.mjs', 'error-monitor.mjs']) cp
 cpSync(join(root, 'middleware.js'), join(src, 'middleware.js'))
 cpSync(join(root, 'vercel.json'), join(src, 'vercel.json'))
 cpSync(join(root, 'js', 'booking-availability.js'), join(src, 'js', 'booking-availability.js'))
-const lib = readFileSync(join(root, 'lib', 'notion-availability.mjs'), 'utf8')
+const lib = readFileSync(join(root, 'lib', 'notion-availability.mjs'), 'utf8').replace(/\r\n/g, '\n')
 const patched = lib
   .replace("import {createRequire} from 'node:module'\n", "import bookingRules from '../js/booking-availability.js'\n")
   .replace('const require=createRequire(import.meta.url)\n', '')

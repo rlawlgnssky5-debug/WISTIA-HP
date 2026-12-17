@@ -112,13 +112,15 @@
     if (control.matches("a[href]")) {
       const url = new URL(control.href, location.href);
       if (url.hostname === "pf.kakao.com" && url.pathname.endsWith("/chat")) {
-        if ((control.matches(".consult-copy-action")||control.matches(".contact-ok-action"))) trackKakaoClick();
+        if (control.matches(".consult-copy-action") || control.matches(".contact-ok-action")) trackKakaoClick();
         else if (control.id === "floatingKakaoChat") trackFloatingKakaoClick();
+        else if (control.matches("[data-home-kakao]")) trackSiteClick("navigation", "kakao_chat");
         return;
       }
       const path = internalPathFromUrl(url);
       if (!path) return;
-      const action = control.closest("#mainMenu") ? "menu" : control.matches("#floatingPrice,.solo-desktop-cta-price") || path.startsWith("/event/") ? "price_link" : path.startsWith("/detail/") ? "service_link" : "navigation";
+      const service = path.startsWith("/detail/") || ["/solo","/entrance","/proposal","/duet"].includes(path);
+      const action = control.closest("#mainMenu") ? "menu" : control.matches("#floatingPrice,.solo-desktop-cta-price") || path.startsWith("/event/") ? "price_link" : service ? "service_link" : "navigation";
       trackSiteClick(action, path);
     } else if (control.matches("#menuToggle")) {
       trackSiteClick("menu", control.getAttribute("aria-expanded") === "true" ? "close" : "open");

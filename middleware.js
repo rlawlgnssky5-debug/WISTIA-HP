@@ -4,20 +4,28 @@
 
 const LIVE_PATHS = new Set([
   '/',
+  '/solo',
   '/event/solo',
   '/event/duo',
   '/contact',
   '/events',
+  '/proposal',
+  '/duet',
+  '/entrance',
   '/info/faq',
   '/info/location',
 ])
 
 const LIVE_FILES = new Set([
   '/index.html',
+  '/solo.html',
   '/event/solo.html',
   '/event/duo.html',
   '/contact.html',
   '/events.html',
+  '/proposal.html',
+  '/duet.html',
+  '/entrance.html',
   '/info/faq.html',
   '/info/location.html',
 ])
@@ -60,7 +68,9 @@ function isUnpublishedFile(path) {
 
 function soloDetailRedirect(input) {
   const path = normalizePath(input)
-  if (['/detail/solo', '/detail/solo.html', '/detail/duo', '/detail/duo.html', '/find/service', '/find/service.html'].includes(path)) return '/'
+  if (['/detail/solo', '/detail/solo.html', '/detail/duo', '/detail/duo.html'].includes(path)) return '/solo'
+  if (['/detail/proposal', '/detail/proposal.html'].includes(path)) return '/proposal'
+  if (['/find/service', '/find/service.html'].includes(path)) return '/'
   return ''
 }
 

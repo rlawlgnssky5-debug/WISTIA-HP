@@ -1,18 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
  <channel>
-  <title>위스티아 스튜디오 · 부천 축가 녹음</title>
+  <title>위스티아 | 부천 웨딩 녹음·영상 스튜디오</title>
   <link>https://www.wistiastudio.com/</link>
   <atom:link href="https://www.wistiastudio.com/rss.xml" rel="self" type="application/rss+xml"/>
-  <description>부천·인천 축가 녹음 스튜디오 위스티아 · 결혼식 셀프 축가 AR 사전녹음, 한 마디씩 1:1 디렉팅과 음정·박자 보정, 30·50·70·100% 비율 모두 제공 · 부천시청역 1번 출구 도보 약 300m</description>
+  <description>위스티아에서 셀프 축가 AR, 셀프 입장곡, 프로포즈·답프로포즈 영상, 듀엣 축가·식전 영상을 만나보세요. 부천시청역 1번 출구에서 도보 약 300m 거리에 있어요.</description>
   <language>ko</language>
-  <lastBuildDate>Sun, 06 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0900</lastBuildDate>
   <item>
-   <title>부천·인천 축가 녹음 · 셀프 축가 AR 사전녹음 | 위스티아</title>
+   <title>위스티아 | 부천 웨딩 녹음·영상 스튜디오</title>
    <link>https://www.wistiastudio.com/</link>
    <guid isPermaLink="true">https://www.wistiastudio.com/</guid>
-   <description>부천·인천 축가 녹음 스튜디오 위스티아 · 결혼식 셀프 축가 AR 사전녹음, 한 마디씩 1:1 디렉팅과 음정·박자 보정, 30·50·70·100% 비율 모두 제공 · 부천시청역 1번 출구 도보 약 300m</description>
-   <pubDate>Sun, 06 Dec 2026 09:00:00 +0900</pubDate>
+   <description>위스티아에서 셀프 축가 AR, 셀프 입장곡, 프로포즈·답프로포즈 영상, 듀엣 축가·식전 영상을 만나보세요. 부천시청역 1번 출구에서 도보 약 300m 거리에 있어요.</description>
+   <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+   <title>부천·인천·경기도 축가 녹음 · 셀프 축가 AR 사전녹음 | 위스티아</title>
+   <link>https://www.wistiastudio.com/solo</link>
+   <guid isPermaLink="true">https://www.wistiastudio.com/solo</guid>
+   <description>부천·인천·경기도 축가 녹음 스튜디오 위스티아 · 결혼식 셀프 축가 AR 사전녹음, 한 마디씩 1:1 디렉팅과 음정·박자 보정, 30·50·70·100% 비율 모두 제공 · 부천시청역 1번 출구 도보 약 300m</description>
+   <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+   <title>셀프 입장곡 녹음 · 신부 입장곡 · 부모님 감사 입장곡 · 신랑 입장곡 | 부천 위스티아</title>
+   <link>https://www.wistiastudio.com/entrance</link>
+   <guid isPermaLink="true">https://www.wistiastudio.com/entrance</guid>
+   <description>신부 입장곡, 부모님 감사 입장곡, 신랑 입장곡 중 원하는 1곡을 내 목소리로 · 1인 1절 녹음 1시간 + 음정·박자 보정·믹싱·마스터링 포함 정가 160,000원, 할인은 예약할 때 자동 적용</description>
+   <pubDate>Sun, 13 Dec 2026 00:00:00 +0900</pubDate>
+  </item>
+  <item>
+   <title>듀엣 축가·식전 영상 · 신랑 신부 듀엣 노래 영상 | 부천 위스티아</title>
+   <link>https://www.wistiastudio.com/duet</link>
+   <guid isPermaLink="true">https://www.wistiastudio.com/duet</guid>
+   <description>둘이 함께 부른 노래와 우리 이야기로 완성하는 듀엣 축가·식전 영상 · 듀엣 녹음 2시간 + 인터뷰·립싱크 뮤직비디오 촬영, 튜닝·믹싱·마스터링·필름 편집·피부 보정 포함 정가 400,000원, 할인은 예약할 때 자동 적용</description>
+   <pubDate>Sat, 12 Dec 2026 00:00:00 +0900</pubDate>
   </item>
   <item>
    <title>축가 녹음 가격·예약 · 셀프 축가 AR 문의 | 부천 위스티아</title>

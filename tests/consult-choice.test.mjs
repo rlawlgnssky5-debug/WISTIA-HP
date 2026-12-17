@@ -5,6 +5,11 @@ const app=readFileSync(new URL('../js/app.js',import.meta.url),'utf8')
 let shown,aria
 const scope={escapeHtml:String,kakao:()=> 'https://pf.kakao.com/_GbExjX/chat',studioIcon:()=>'<svg></svg>',footerIcon:()=>'<svg></svg>',showDialog:(html,type)=>shown={html,type},dialog:{setAttribute:(key,value)=>aria=value}}
 runInNewContext(app.slice(app.indexOf('function inquiryPathForPage('),app.indexOf('function openVideo(')),scope)
+for(const name of ['proposalInquiryHref','duetInquiryHref','entranceInquiryHref']) {
+  const start=app.indexOf('function '+name+'(')
+  runInNewContext(app.slice(start,app.indexOf('\n',start)),scope)
+}
+for(const [path,expected] of [['/solo','/event/solo'],['/entrance','/event/solo?product=entrance'],['/proposal','/event/solo?product=proposal'],['/duet','/event/solo?product=duetfilm']])assert.equal(scope.inquiryPathForPage(path),expected)
 for(const [path,expected] of [['/','/event/solo'],['/detail/solo','/event/solo'],['/detail/duo','/event/duo'],['/info/faq','/contact'],['/events','/contact']])assert.equal(scope.inquiryPathForPage(path),expected)
 scope.showKakaoInquiryDialog('/event/duo')
 assert.equal(shown.type,'consult-choice-dialog')

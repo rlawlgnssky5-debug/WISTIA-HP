@@ -13,9 +13,9 @@
     try { window.localStorage.setItem("wistia_vid", memoryId); } catch {}
     return memoryId;
   });
-  // Stable DOM mappings for the current SOLO-based home and both AR details.
+  // Section timing belongs to the recording detail, not the standalone menu.
   window.wistiaTrackSections = (pagePath, send) => {
-    if (!["/", "/detail/solo", "/detail/duo"].includes(pagePath) || typeof IntersectionObserver !== "function") return () => {};
+    if (!["/solo", "/detail/solo", "/detail/duo"].includes(pagePath) || typeof IntersectionObserver !== "function") return () => {};
     const selectors = {
       top: ".mas-intro", video: ".mas-gallery", product_info: ".mas-information",
       price: '.detail-price-reason,img[src*="/point-price.webp"]', reviews: "#reviews",

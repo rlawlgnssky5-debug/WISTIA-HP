@@ -2,7 +2,7 @@
    홈(셀프 축가 AR)·/proposal(프로포즈 필름)에서만, 한 방문에 한 번, 화면을 한 번이라도 만진 사람만, 자동화 브라우저 제외. 금액은 지어내지 않는다 */
 (() => {
   const SHOWN = 'wistia_exit_popup_shown'
-  const PAGES = ['/', '/proposal']
+  const PAGES = ['/solo', '/proposal']
   const path = () => location.pathname.replace(/\/+$/, '') || '/'
   const shown = () => { try { return sessionStorage.getItem(SHOWN) === '1' } catch { return true } }
   const markShown = () => { try { sessionStorage.setItem(SHOWN, '1') } catch {} }

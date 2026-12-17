@@ -1,5 +1,5 @@
 // 2026-12-06 지훈 승인: 검색 최적화 1·2단계 (구글·네이버)
-// 8개 HTML의 head 메타(제목·설명·키워드·OG), JSON-LD, 숨김 SEO 블록(data-seo-fallback)을 페이지마다 맞춘다.
+// 페이지별 head 메타와 상세 화면의 JSON-LD, 숨김 SEO 블록(data-seo-fallback)을 맞춘다.
 // 숨김 블록에는 JS가 그린 화면(또는 펼친 FAQ)에 실제로 있는 문장만 넣는다 — 화면에 없는 키워드 나열 금지.
 // 가격은 js/recording-config.js 정가(솔로 240,000 · 듀엣 +40,000 · 프로포즈 300,000)만 쓴다. 할인은 달마다 바뀌어 고정 숫자로 넣지 않는다.
 // 전화번호(telephone)·별점(aggregateRating)은 넣지 않는다. 실행: node scripts/seo-pages.mjs
@@ -17,7 +17,7 @@ const won=n=>n.toLocaleString('en-US')+'원'
 const SOLO=240000,DUET_FEE=40000,PROPOSAL=300000,DUET_FILM=400000,ENTRANCE=160000
 
 export const PAGES={
- 'index.html':'/','event/solo.html':'/event/solo','event/duo.html':'/event/duo','events.html':'/events',
+ 'index.html':'/','solo.html':'/solo','event/solo.html':'/event/solo','event/duo.html':'/event/duo','events.html':'/events',
  'info/faq.html':'/info/faq','info/location.html':'/info/location','proposal.html':'/proposal','duet.html':'/duet','entrance.html':'/entrance','contact.html':'/contact'
 }
 
@@ -46,7 +46,7 @@ function faqItems(html){
 function fallback(file,html){
  const faq=faqItems(html)
  switch(file){
-  case 'index.html': return [ // 첫 화면 h1(셀프 축가 AR 사전 녹음)이 이미 있어 여기에는 h1을 두지 않는다
+  case 'solo.html': return [ // 첫 화면 h1(셀프 축가 AR 사전 녹음)이 이미 있어 여기에는 h1을 두지 않는다
    '<p>웨딩 축가 전문 스튜디오</p><p>내 목소리로 미리 준비하는 축가</p>',
    '<h2>Price</h2><p>솔로 1인 · 1곡</p><p>듀엣 2인 · 1곡</p><p>솔로 올인원 패키지 '+won(SOLO)+'</p>'+ul(INCLUDED),
    '<h2>음치여도 괜찮을까요?</h2><p>네! 음정·박자 다 맡겨 주세요</p><p>발음 하나하나 수작업으로 보정해 드려요</p><p>보정 전과 후는 같은 녹음본입니다</p>',
@@ -116,7 +116,11 @@ function updateGraph(body,path){
  const meta=SEO.routes[path]
  for(const item of graph){
   const t=item['@type']
-  if((t==='WebPage'||t==='ContactPage')&&meta){item.name=meta.title;item.description=meta.description}
+  if((t==='WebPage'||t==='ContactPage')&&meta){
+   item.name=meta.title;item.description=meta.description
+   item.url=origin+path;item['@id']=item.url+'#webpage'
+  }
+  if(t==='FAQPage')item['@id']=origin+path+'#faq'
   if(t==='Organization'){
    item.sameAs=[...new Set([...(item.sameAs||[]),NAVER_BLOG])]
   }
@@ -152,8 +156,12 @@ export function applySeo(html,file){
  html=setMeta(html,'name','keywords',m.keywords)
  html=setMeta(html,'property','og:title',m.title)
  html=setMeta(html,'property','og:description',m.description)
+ html=setMeta(html,'property','og:url',origin+path)
+ html=html.replace(/(<link rel="canonical" href=")[^"]*(")/,(_,a,b)=>a+origin+path+b)
  if(/<meta name="twitter:title"/.test(html))html=setMeta(html,'name','twitter:title',m.title)
  if(/<meta name="twitter:description"/.test(html))html=setMeta(html,'name','twitter:description',m.description)
+ // 홈은 네 서비스 링크와 자체 구조화 데이터가 이미 있는 정적 페이지다.
+ if(file==='index.html')return html
  html=html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,(_,a,body,b)=>a+'\n'+updateGraph(body,path)+'\n'+b)
  const fb=fallback(file,html)
  html=html.replace(/(<div class="seo-fallback" data-seo-fallback[^>]*>)[\s\S]*?(<\/div><\/main>)/,(_,a,b)=>a+fb+b)

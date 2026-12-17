@@ -2,6 +2,7 @@
 // Classic scripts cannot import this module, so js/app.js keeps the same allowlist.
 export const LIVE_PATHS = new Set([
   '/',
+  '/solo',
   '/event/solo',
   '/event/duo',
   '/contact',
@@ -15,6 +16,7 @@ export const LIVE_PATHS = new Set([
 
 export const LIVE_FILES = new Set([
   '/index.html',
+  '/solo.html',
   '/event/solo.html',
   '/event/duo.html',
   '/contact.html',
@@ -59,10 +61,12 @@ function isUnpublishedFile(path) {
   return false
 }
 
-// Old ads and bookmarks for removed detail and finder pages land on home.
+// Keep ads and bookmarks on the matching product. Only the finder goes to the index.
 export function soloDetailRedirect(input) {
   const path = normalizePath(input)
-  if (['/detail/solo', '/detail/solo.html', '/detail/duo', '/detail/duo.html', '/find/service', '/find/service.html'].includes(path)) return '/'
+  if (['/detail/solo', '/detail/solo.html', '/detail/duo', '/detail/duo.html'].includes(path)) return '/solo'
+  if (['/detail/proposal', '/detail/proposal.html'].includes(path)) return '/proposal'
+  if (['/find/service', '/find/service.html'].includes(path)) return '/'
   return ''
 }
 

@@ -40,17 +40,21 @@ function environment(path, width = 390) {
     observe(target) { this.target = target; } disconnect() { this.disconnected = true; }
   }
   const location = { protocol: "https:", hostname: "example.com", origin: "https://example.com", pathname: path, href: "https://example.com" + path + "?PRIVATE" };
-  const context = { window, document, location, IntersectionObserver: Observer, Date: class extends Date { static now() { return now; } } };
+  const context = { window, document, location, URL, IntersectionObserver: Observer, Date: class extends Date { static now() { return now; } } };
   runInNewContext(read("tracking-common.js"), context);
   runInNewContext(read("analytics.js"), context);
   const fire = (name, event = {}) => { for (const fn of [...(listeners[name] || [])]) fn(event); };
   return { window, document, ga, meta, observers, rect, location, fire,
+    click(href, homeKakao = false) {
+      const control = { href, closest: () => null, matches: s => s === "a[href]" || (homeKakao && s === "[data-home-kakao]") };
+      for (const listener of docListeners.click) listener({target: {closest: () => control}});
+    },
     advance: ms => now += ms,
     hidden: hidden => { document.visibilityState = hidden ? "hidden" : "visible"; for (const fn of docListeners.visibilitychange || []) fn(); },
     scroll: y => { window.scrollY = y; fire("scroll"); }
   };
 }
-for (const width of [390, 1280]) for (const path of ["/", "/detail/solo", "/detail/duo", "/event/solo", "/event/duo", "/event/wedding"]) {
+for (const width of [390, 1280]) for (const path of ["/", "/solo", "/detail/solo", "/detail/duo", "/event/solo", "/event/duo", "/event/wedding"]) {
   const env = environment(path, width);
   env.window.wistiaAnalytics.startPageTracking(path);
   env.scroll(3200);
@@ -72,8 +76,21 @@ for (const width of [390, 1280]) for (const path of ["/", "/detail/solo", "/deta
     if (call[1] !== "page_view") assert.doesNotMatch(JSON.stringify(call), /PRIVATE/);
   }
 }
-const sections = environment("/");
-sections.window.wistiaAnalytics.startPageTracking("/");
+const home = environment("/");
+home.window.wistiaAnalytics.startPageTracking("/");
+assert.equal(home.observers.length, 0, "The homepage menu must not collect solo detail section views");
+home.advance(1000);
+home.click("https://pf.kakao.com/_GbExjX/chat", true);
+assert.equal(home.ga.some(call => ["kakao_chat_click", "floating_kakao_click"].includes(call[1])), false);
+assert.equal(home.ga.findLast(call => call[1] === "site_click")[2].target_path, "kakao_chat");
+for (const href of ["/solo", "/entrance", "/proposal", "/duet"]) {
+  home.click(href);
+  const event = home.ga.findLast(call => call[1] === "site_click")[2];
+  assert.equal(event.action, "service_link");
+  assert.equal(event.target_path, href);
+}
+const sections = environment("/solo");
+sections.window.wistiaAnalytics.startPageTracking("/solo");
 const observer = sections.observers[0];
 observer.fn([{ target: observer.target, isIntersecting: true }]); // Tall section covers viewport.
 sections.advance(1500); sections.hidden(true);
@@ -96,7 +113,7 @@ const capObserver = capped.observers[0];
 capObserver.fn([{ target: capObserver.target, isIntersecting: true }]);
 capped.advance(1900000); capped.fire("pagehide");
 assert.equal(capped.ga.find(call => call[1] === "section_view")[2].seconds, 1800);
-const short = environment("/"); short.window.wistiaAnalytics.startPageTracking("/");
+const short = environment("/solo"); short.window.wistiaAnalytics.startPageTracking("/solo");
 const shortObserver = short.observers[0];
 short.rect.height = 400; short.rect.bottom = 400;
 shortObserver.fn([{ target: shortObserver.target, isIntersecting: true }]);

@@ -12,6 +12,7 @@ createServer(async(req,res)=>{
   const home=soloDetailRedirect(requestUrl.pathname)
   if(home){res.writeHead(301,{Location:home+requestUrl.search,'Cache-Control':'no-store'}).end();return}
   let path=decodeURIComponent(requestUrl.pathname)
+  if(path==='/solo/'||path==='/solo.html'){res.writeHead(308,{Location:'/solo'+requestUrl.search,'Cache-Control':'no-store'}).end();return}
   if(path==='/api/limited-coupon'){
    res.status=code=>{res.statusCode=code;return res}
    res.json=value=>{res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(value));return res}

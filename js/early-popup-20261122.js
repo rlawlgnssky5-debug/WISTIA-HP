@@ -2,7 +2,7 @@
    홈(셀프 축가 AR)·프로포즈 상세에서만, 이동 버튼 없음(지훈: 바로 넘어가면 이상함) — 닫기·X·바깥·Esc는 이번 방문 동안 그 페이지에서만, ‘오늘 하루 보지 않기’는 24시간 숨김. 자동화 브라우저(navigator.webdriver)에서는 띄우지 않는다 */
 (() => {
   const KEY = 'wistia_early_popup_until'
-  const PAGES = ['/', '/proposal']
+  const PAGES = ['/solo', '/proposal']
   const path = () => location.pathname.replace(/\/+$/, '') || '/'
   const hidden = () => { try { return Number(localStorage.getItem(KEY) || 0) > Date.now() || sessionStorage.getItem(KEY + ':' + path()) === '1' } catch { return false } }
   const sessionSnooze = () => { try { sessionStorage.setItem(KEY + ':' + path(), '1') } catch {} }

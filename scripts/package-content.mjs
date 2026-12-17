@@ -80,6 +80,7 @@ function updateJsonLd(body){
 }
 
 export function updatePackageHtml(html,file){
+ if(file==='index.html')return applySeo(html,file)
  if(!/\bid=["']app["']/.test(html))return html
  html=html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,(_,start,body,end)=>start+'\n'+updateJsonLd(body)+'\n'+end)
  html=html.replace(/(<div class="seo-fallback" data-seo-fallback[^>]*>)[\s\S]*?(<\/div><\/main>)/,(_,start,end)=>start+seoFallback()+end)

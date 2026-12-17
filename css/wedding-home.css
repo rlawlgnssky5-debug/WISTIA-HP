@@ -1,0 +1,183 @@
+/* The invitation scales with its own width. Height follows the content, even
+   on short phones with a visible browser bar. */
+@font-face {
+  font-family: 'Studio Home';
+  src: url('/assets/fonts/home-ko-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Studio Home';
+  src: url('/assets/fonts/home-ko-medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Studio Home';
+  src: url('/assets/fonts/home-ko-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+*, *::before, *::after {box-sizing: border-box}
+html {background: #f9edef; -webkit-text-size-adjust: 100%; text-size-adjust: 100%}
+body, h1, h2, p, form {margin: 0}
+body {
+  font-family: 'Studio Home', 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  color: #151015;
+  background: radial-gradient(ellipse at 50% 32%, #fff9f8, #faeff1 77%);
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  min-height: 100vh;
+}
+a {color: inherit; text-decoration: none}
+button {color: inherit; font: inherit; cursor: pointer; border: 0; padding: 0; background: none}
+button, a {touch-action: manipulation; -webkit-tap-highlight-color: transparent}
+:is(a, button):focus-visible {outline: 3px solid #8a2f51; outline-offset: 2px}
+[hidden], dialog:not([open]) {display: none !important}
+.sr-only, .skip:not(:focus) {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+.skip:focus {position: fixed; top: 10px; left: 10px; background: white; padding: 12px; z-index: 3}
+svg, img {display: block}
+.symbols {position: absolute}
+.icon, button svg {fill: none; stroke: currentColor; stroke-width: 1.82; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0}
+.paper {
+  --u: min(1vw, 5.2px);
+  container-type: inline-size;
+  margin-inline: auto;
+  width: min(100%, 520px);
+  min-height: 100vh; min-height: 100svh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: linear-gradient(180deg, #ffe7e6, #fff3f6 26%, #fff4f6 70%, #fff6f8);
+}
+@supports (width: 1cqw) {
+  .paper {--u: 1cqw}
+}
+@media (min-width: 540px) {
+  .paper {
+    width: clamp(390px, 46.26svh, 520px);
+    box-shadow: 0 0 65px #6523330c;
+  }
+}
+.masthead {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 853 / 567;
+  color: #791923;
+}
+.stationery {
+  position: absolute; z-index: -1;
+  inset: 0 0 auto;
+  width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(#000 76%, transparent);
+  mask-image: linear-gradient(#000 76%, transparent);
+}
+.open-menu {
+  position: absolute; z-index: 1;
+  top: 13.5%; right: 7.6%;
+  transform: translate(50%, -50%);
+  width: max(44px, 11%); aspect-ratio: 1;
+  display: grid; place-items: center;
+}
+.open-menu svg {width: calc(6.1 * var(--u)); stroke-width: 2.95}
+.wordmark {position: absolute; width: 62.13%; top: 46.35%; left: 18.935%; fill: currentColor}
+.pulse {position: absolute; width: 22.5%; left: 38.75%; top: 73.25%}
+#choose {
+  position: absolute;
+  left: 0; right: 0; top: 87.1%;
+  transform: translateY(-50%);
+  display: flex; align-items: center; justify-content: center; gap: 4.8%;
+  font-weight: 700; font-size: calc(4.31 * var(--u));
+  color: #aa394e; white-space: nowrap; line-height: 1.2;
+}
+#choose::before, #choose::after {content: ''; width: 8.8%; height: 1px; background: #bd5369}
+#services {padding: 0 3.57% calc(6.26 * var(--u))}
+.services {display: grid; gap: calc(1.86 * var(--u))}
+.service {
+  display: grid;
+  grid-template-columns: 22.35% 1fr 9.3%;
+  align-items: center;
+  min-height: calc(26.97 * var(--u));
+  padding: calc(3.04 * var(--u)) 4.16% calc(3.04 * var(--u)) 3.41%;
+  background: #fff; border-radius: calc(4.62 * var(--u));
+  box-shadow: 0 3px 8px #ba496512, inset 0 0 0 .6px #f7dbe2;
+}
+.service img {
+  width: calc(20.76 * var(--u)); height: auto;
+  aspect-ratio: 1; border-radius: 14%; object-fit: cover;
+}
+.service-copy {
+  position: relative; top: calc(.55 * var(--u));
+  display: flex; flex-direction: column; gap: calc(2.1 * var(--u));
+  padding-left: calc(8.95 * var(--u)); white-space: nowrap;
+}
+.service strong {font-weight: 700; font-size: max(15px, calc(4.57 * var(--u))); line-height: 1.16}
+.service-copy > span {color: #575459; font-size: max(12px, calc(3.56 * var(--u))); line-height: 1.38}
+.forward {
+  display: grid; place-items: center; justify-self: end;
+  color: white;
+  width: calc(8.62 * var(--u)); aspect-ratio: 1; border-radius: 50%;
+  background: linear-gradient(105deg, #d95373, #e56380);
+}
+.forward .icon {width: 52%; height: auto; stroke-width: 3.25; margin-left: 5%}
+.shortcuts {
+  display: grid; grid-template-columns: 28.5% 42% 29.5%;
+  align-items: center; min-height: max(56px, calc(17.75 * var(--u)));
+  font-size: max(12px, calc(3.75 * var(--u))); font-weight: 500;
+  color: #272025;
+}
+.shortcuts a, .actions a {
+  white-space: nowrap; display: flex; align-items: center; justify-content: center; min-height: 44px;
+}
+.shortcuts a {position: relative; gap: calc(1.18 * var(--u))}
+.shortcuts a + a::before {
+  content: ''; position: absolute; left: 0; width: 1px; height: calc(3.75 * var(--u)); background: #bdb5bc;
+}
+.shortcuts .icon {color: #e96987; width: calc(4.93 * var(--u)); height: auto; stroke-width: 1.78}
+.actions {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: calc(2.23 * var(--u));
+  font-weight: 700; font-size: max(16px, calc(4.57 * var(--u)));
+}
+.actions a {
+  height: calc(12.19 * var(--u)); border-radius: calc(3.15 * var(--u));
+  gap: calc(1.87 * var(--u));
+  color: #1b101b; background: #fff; border: 1px solid #e76986;
+}
+.actions a:last-child {background: linear-gradient(115deg, #d75470, #ce526c 60%, #d7607b); color: #fff; border: 0}
+.actions .icon {height: auto; width: calc(5.98 * var(--u))}
+.actions a:last-child .icon {stroke-width: 2.25; width: calc(5.62 * var(--u))}
+body:has(dialog[open]) {overflow: hidden}
+dialog {
+  width: min(90%, 410px); border: 0; border-radius: 24px; color: #231720;
+  max-height: 86vh; max-height: 86dvh; overflow: auto;
+  padding: 0; box-shadow: 0 20px 64px #48102824; overscroll-behavior: contain;
+}
+dialog::backdrop {background: #36182861}
+.menu-content {padding: 16px 22px 22px; background: linear-gradient(#fff4f6, #fff 125px)}
+.menu-bar, .menu-bar button, dialog a {display: flex; align-items: center; justify-content: space-between}
+.menu-bar {padding-bottom: 10px; color: #8a263e}
+.menu-bar h2 {font-size: 21px}
+.menu-bar button {width: 44px; height: 44px; justify-content: center; margin-right: -8px}
+.menu-bar button svg {width: 23px}
+dialog nav {padding: 5px 0; border-top: 1px solid #f4e2e8}
+dialog nav a {min-height: 46px; font-size: 16px; font-weight: 500}
+dialog .icon {color: #c25472; width: 17px}
+.channels {display: flex; gap: 24px}
+.channels a {font-size: 14px; color: #a73854}
+dialog small {font-size: 12px; color: #736b70}
+@media (max-width: 345px) {
+  .service-copy {padding-left: calc(7.4 * var(--u))}
+}
+@media (max-width: 305px) {
+  .service-copy, .shortcuts a, .actions a {white-space: normal; word-break: keep-all}
+  .service-copy {padding-left: calc(5.5 * var(--u))}
+  .shortcuts a {flex-direction: column}
+}
+@media (hover: hover) {
+  .service:hover {box-shadow: 0 5px 12px #ba49651c, inset 0 0 0 1px #f0b1c3}
+  .service:hover .forward {background: #bd3f60}
+  .shortcuts a:hover, dialog a:hover {color: #b53559}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service, .actions a, .forward {transition: transform 130ms ease, box-shadow 130ms ease}
+  .service:active, .actions a:active {transform: scale(.985)}
+  .service:hover .forward {transform: translateX(1px)}
+}

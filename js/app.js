@@ -353,7 +353,7 @@ const dialog = document.querySelector("#mediaDialog")
 const MENU = []
 const NAVIGATION_GROUPS = [
  {label:"직접 부른다면",items:[
-  {title:"셀프 축가 AR 사전 녹음",href:"#/"}
+  {title:"셀프 축가 AR 사전 녹음",href:"#/solo"}
  ]},
  {label:"위스티아",kind:"utility",items:[
   {title:"오시는 길",href:"#/info/location"},
@@ -600,7 +600,7 @@ function packageItem(item){return ({
 function footerIcon(type){const icons={instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.6" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg>',youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 7.1a2.8 2.8 0 0 0-2-2C16.6 4.6 12 4.6 12 4.6s-4.6 0-6.3.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 3.2 12a29 29 0 0 0 .5 4.9 2.8 2.8 0 0 0 2 2c1.7.5 6.3.5 6.3.5s4.6 0 6.3-.5a2.8 2.8 0 0 0 2-2 29 29 0 0 0 .5-4.9 29 29 0 0 0-.5-4.9Z"></path><path d="m10 15.3 5.2-3.3L10 8.7v6.6Z" fill="currentColor" stroke="none"></path></svg>',kakao:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C6.9 4 2.8 7.2 2.8 11.2c0 2.6 1.7 4.8 4.4 6.1L6.3 21l4.2-2.6 1.5.1c5.1 0 9.2-3.2 9.2-7.3S17.1 4 12 4Z"></path></svg>'};return icons[type]||''}
 function footer(){return '<div class="solo-footer-clean">'+footerMarkup()+'</div>'}
  function footerMarkup(){const channels=[['instagram','Instagram',config.accounts?.instagram||'https://www.instagram.com/wistia.studio/'],['youtube','YouTube',config.accounts?.youtube||'https://www.youtube.com/@wistia_film'],['kakao','Kakao 상담',kakao()]];return '<footer class="footer shell"><div class="footer-main"><a class="footer-brand" href="#/">'+img('assets/img/wistia-logo-transparent-q88.webp','위스티아')+'<span><b>WISTIA</b><small>웨딩 축가 전문 스튜디오</small></span></a><div class="footer-message"><strong class="mas-footer-slogan">완성도는 높이고, 부담은 줄인 가격을 약속드립니다</strong></div></div><div class="footer-divider" aria-hidden="true"></div><nav class="footer-social" aria-label="WISTIA 채널">'+channels.map(channel=>'<a href="'+escapeHtml(channel[2])+'" target="_blank" rel="noopener noreferrer" aria-label="'+channel[1]+' 열기"><i>'+footerIcon(channel[0])+'</i><span>'+channel[1]+'</span></a>').join('')+'</nav><div class="footer-bottom"><small>© WISTIA. All rights reserved.</small><p class="footer-biz">사업자등록번호 748-53-00845</p></div></footer>'}
-function serviceRows(keys){return keys.filter(key=>["solo","duo"].includes(key)).map((key,i)=>{let p=PRODUCTS[key],m=SERVICE_META[key];return '<a class="service-row" href="'+(key==='solo'?'#/':'#/detail/'+key)+'"><span class="index">'+String(i+1).padStart(2,"0")+'</span><div><h3>'+p.title+'</h3><p>'+m.short+'</p></div><span class="row-use">'+m.use+'</span>'+arrow()+'</a>'}).join("")}
+function serviceRows(keys){return keys.filter(key=>["solo","duo"].includes(key)).map((key,i)=>{let p=PRODUCTS[key],m=SERVICE_META[key];return '<a class="service-row" href="'+(key==='solo'?'#/solo':'#/detail/'+key)+'"><span class="index">'+String(i+1).padStart(2,"0")+'</span><div><h3>'+p.title+'</h3><p>'+m.short+'</p></div><span class="row-use">'+m.use+'</span>'+arrow()+'</a>'}).join("")}
 function reviewCard(src,i,clone=false){return '<figure class="review-capture review-crop-'+String(i+1).padStart(2,"0")+'"'+(clone?' aria-hidden="true"':'')+'><span class="review-capture-image"><img src="'+escapeHtml(src)+'" alt="실제 고객 카카오톡 후기 '+(i+1)+'" loading="eager" decoding="async"></span></figure>'}
 function homeReviews(){
  const featured=[
@@ -851,7 +851,7 @@ function renderApprovedHomeThumbnails(){
  return '<div class="we-hero-collage" aria-label="위스티아가 제작한 서로 다른 세 축가 영상">'+thumbnails.map(([id,alt],i)=>'<figure class="we-hero-thumbnail"><img src="/assets/img/home-approved/'+id+'.jpg" alt="'+alt+'" width="1280" height="720" loading="eager" decoding="async"'+(i===0?' fetchpriority="high"':'')+'></figure>').join('')+'</div>'
 }
 function renderWeddingHome(){
- const service=(key,title,hook,photo,number)=>'<a class="we-service" href="'+(key==='solo'?'/':'/detail/'+key)+'" data-cursor="자세히 보기"><figure>'+img(photo,title)+'</figure><div class="we-service-copy"><span class="we-product-number">상품 '+number+'</span><h3>'+title+'</h3><p><strong>'+hook+'</strong></p><span class="we-service-link">상품과 가격 보기 ↗</span></div></a>'
+ const service=(key,title,hook,photo,number)=>'<a class="we-service" href="'+(key==='solo'?'/solo':'/detail/'+key)+'" data-cursor="자세히 보기"><figure>'+img(photo,title)+'</figure><div class="we-service-copy"><span class="we-product-number">상품 '+number+'</span><h3>'+title+'</h3><p><strong>'+hook+'</strong></p><span class="we-service-link">상품과 가격 보기 ↗</span></div></a>'
  const cases=[['스토리 필름','우리 목소리로 완성한 축가 영상','aSKrlQwmnHI'],['녹음 장면','녹음하는 순간까지 담은 축가','pTBfPEWlyZU'],['스토리 필름','두 사람의 이야기를 담은 영상','5ZuTmQWCRJk'],['스토리 필름','직접 부른 노래로 완성한 웨딩 영상','AQ9Z1flOUPo']]
  const affordability='<section class="we-shell we-section we-affordability" id="homePriceReason"><div class="we-location"><span class="we-kicker we-section-tag">POINT 02 · 가격 안내</span><h2>왜 저렴한가요?</h2><p><u class="wistia-emphasis-underline">서울이 아닌 부천</u>에서 운영해 가격 부담을 낮췄습니다</p><p>보컬 디렉팅·수작업 보정·믹싱·마스터링은 기본 구성에 포함합니다</p></div>'+'</section>'
  app.innerHTML='<div class="we-home"><section class="we-hero we-shell we-hero-thumbnails"><div class="we-meta"><span>WISTIA</span></div><div class="we-hero-grid we-hero-text">'+renderApprovedHomeThumbnails()+'<div class="we-hero-copy"><p class="we-kicker">목소리로 전하는 결혼식</p><h1><span class="type-line">웨딩 축가</span><span class="type-line">전문 스튜디오</span></h1></div></div></section>'+
@@ -910,7 +910,7 @@ function renderInfoPage(key){
  const locationContent='<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo location-map-scope" data-ar-product="solo">'+soloMapSection({heading:false})+'</div>'
  const faqGroups=INFO_FAQ_GROUPS.map((group,index)=>index===0&&window.WistiaRecording?.monthly()?{...group,items:[["이번 달 이벤트 할인은 어떻게 적용되나요?",WistiaRecording.eventUntil()+" 예약하시면 최저가 보상 이벤트로 40,000원을 할인해 드려요<br>별도로 쿠폰을 받으실 필요는 없어요",true],...group.items]}:group)
  const faqContent='<div class="info-faq">'+faqGroups.map((group,index)=>'<section class="info-faq-group" aria-labelledby="infoFaqGroup'+index+'"><header class="faq-group-heading"><div><h2 id="infoFaqGroup'+index+'"><span class="faq-group-q" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" focusable="false"><circle cx="10" cy="10" r="10" fill="#d9708b"/><circle cx="9.6" cy="9.4" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><path d="M11.3 11.4l3 3" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg></span>'+group.title+'</h2><p>'+group.description+'</p></div></header>'+faq(group.items)+'</section>').join("")+'</div>'
- const processContent='<div class="info-process"><ol class="we-process">'+[['상담·예약','원하는 곡과 상품, 본식 일정을 확인합니다'],['방문·녹음','부천 스튜디오에서 디렉팅을 받으며 녹음합니다'],['음원 작업','음정·박자 보정·전문 믹싱·마스터링까지 모두 진행해요'],['완성본 전달','최종 파일을 받고 예식장 재생 환경을 확인합니다']].map(([title,copy],i)=>'<li><span>0'+(i+1)+'</span><h2>'+title+'</h2><p>'+copy+'</p></li>').join('')+'</ol>'+bookingGuideSection()+'<div class="info-process-actions"><a href="/">AR 축가 알아보기 →</a></div></div>'
+ const processContent='<div class="info-process"><ol class="we-process">'+[['상담·예약','원하는 곡과 상품, 본식 일정을 확인합니다'],['방문·녹음','부천 스튜디오에서 디렉팅을 받으며 녹음합니다'],['음원 작업','음정·박자 보정·전문 믹싱·마스터링까지 모두 진행해요'],['완성본 전달','최종 파일을 받고 예식장 재생 환경을 확인합니다']].map(([title,copy],i)=>'<li><span>0'+(i+1)+'</span><h2>'+title+'</h2><p>'+copy+'</p></li>').join('')+'</ol>'+bookingGuideSection()+'<div class="info-process-actions"><a href="/solo">AR 축가 알아보기 →</a></div></div>'
  const content=key==="faq"?faqContent:key==="process"?processContent:key==="location"?locationContent:aboutContent.replace('WEDDING VOCAL · FILM STUDIO','목소리와 이야기를 담는 스튜디오')
  const introduction=key==='about'?'<p class="about-fixed-lines">위스티아는 경기도 부천에 위치한<br>웨딩 축가 전문 스튜디오입니다</p><p class="about-fixed-lines about-intro-services"><strong>셀프 축가 AR 사전 녹음</strong>으로<br>본식에서 전할 노래를 함께 준비합니다</p>':'<p>'+sentenceBreaks(page.description)+'</p>'
  app.innerHTML='<section class="shell section info-page info-page-'+key+'" aria-labelledby="infoPageTitle"><header class="info-page-intro">'+(page.eyebrow?label(page.eyebrow):'')+'<h1 id="infoPageTitle">'+page.title.replace("\n","<br>")+'</h1>'+introduction+'</header>'+content+'</section>'+footer()
@@ -1026,7 +1026,7 @@ function handleFinderChoice(el){
  if(el.name==="finderRole"){
   finderChoice={role:el.value,moment:"",people:"",lyrics:""}
   sessionStorage.setItem("wistia:finder-selection",JSON.stringify(finderChoice))
-  const next=el.value==="singer"?"#/":"#/event/duo"
+  const next=el.value==="singer"?"#/solo":"#/event/duo"
   history.pushState({wistiaDepth:(history.state?.wistiaDepth||0)+1},"",next.slice(1)+location.search);route();return
  }
  if(el.name==="finderMoment"){
@@ -1038,7 +1038,7 @@ function handleFinderChoice(el){
   finderChoice.people=el.value
   sessionStorage.setItem("wistia:finder-selection",JSON.stringify(finderChoice))
   const product=finderProduct()
-  history.pushState({wistiaDepth:(history.state?.wistiaDepth||0)+1},"",(product&&product!=='solo'?"/detail/"+product:"/")+location.search);route()
+  history.pushState({wistiaDepth:(history.state?.wistiaDepth||0)+1},"",(product&&product!=='solo'?"/detail/"+product:"/solo")+location.search);route()
  }
 }
 function updateHomeFinder(){
@@ -1056,7 +1056,7 @@ function updateHomeFinder(){
 }
 function renderPicker(kind){
  const song=kind==="song";const keys=["solo","duo"];
- app.innerHTML='<section class="shell section picker">'+label(song?"VOICE RECORDING":"WEDDING SONG FILM")+'<h1>'+(song?"현장에서는 편안하게<br>목소리는 미리 준비하세요":"축가 시간에 상영하는<br>우리의 뮤직비디오")+'</h1><p class="lead">'+(song?"미리 녹음한 목소리가 함께 흐르는 AR로 본식의 긴장을 덜어보세요":"하객 앞에서 직접 부르지 않아도, 직접 부른 노래로 마음을 전합니다")+'</p><div class="picker-grid">'+keys.map((k,i)=>{const p=PRODUCTS[k],m=SERVICE_META[k],href=k==='solo'?'#/':'#/detail/'+k;return '<article>'+label(m.type)+(m.image?'<a class="picker-photo" href="'+href+'" aria-label="'+p.title+' 상품 알아보기">'+img(m.image,p.title+' 안내 이미지')+'</a>':'<div class="type-art" aria-hidden="true">'+(k==="duet-film"?"DUET":"SOLO")+'</div>')+'<h2>'+p.title+'</h2><p>'+m.short+'</p><dl><div><dt>노래하는 사람</dt><dd>'+m.who+'</dd></div><div><dt>받는 결과물</dt><dd>'+m.result+'</dd></div></dl>'+cta("상품 알아보기",href)+'</article>'}).join("")+'</div></section>'+footer()
+ app.innerHTML='<section class="shell section picker">'+label(song?"VOICE RECORDING":"WEDDING SONG FILM")+'<h1>'+(song?"현장에서는 편안하게<br>목소리는 미리 준비하세요":"축가 시간에 상영하는<br>우리의 뮤직비디오")+'</h1><p class="lead">'+(song?"미리 녹음한 목소리가 함께 흐르는 AR로 본식의 긴장을 덜어보세요":"하객 앞에서 직접 부르지 않아도, 직접 부른 노래로 마음을 전합니다")+'</p><div class="picker-grid">'+keys.map((k,i)=>{const p=PRODUCTS[k],m=SERVICE_META[k],href=k==='solo'?'#/solo':'#/detail/'+k;return '<article>'+label(m.type)+(m.image?'<a class="picker-photo" href="'+href+'" aria-label="'+p.title+' 상품 알아보기">'+img(m.image,p.title+' 안내 이미지')+'</a>':'<div class="type-art" aria-hidden="true">'+(k==="duet-film"?"DUET":"SOLO")+'</div>')+'<h2>'+p.title+'</h2><p>'+m.short+'</p><dl><div><dt>노래하는 사람</dt><dd>'+m.who+'</dd></div><div><dt>받는 결과물</dt><dd>'+m.result+'</dd></div></dl>'+cta("상품 알아보기",href)+'</article>'}).join("")+'</div></section>'+footer()
 }
 function compositionMedia(scene,index){const media=scene[2];if(!media)return "";if(Array.isArray(media))return '<div class="scene-image scene-pair">'+media.map((src,i)=>img(src,scene[0]+" 실제 영상 장면 "+(i+1))).join("")+'</div>';if(media.includes("-scenes.png"))return '<div class="scene-image scene-sprite" role="img" aria-label="'+escapeHtml(scene[0]+' 연출 이미지')+'" style="--scene-image:url(\'/'+media+'\');--scene-position:'+index*25+'%"></div>';return '<div class="scene-image">'+img(media.replace(".png",".webp"),scene[0]+" 실제 영상 장면")+'</div>'}
 function composition(p){if(!p.composition)return "";const hasImages=p.composition.some(s=>s[2]);return '<section class="shell section composition-section">'+heading("",p.compositionTitle||"구성은 이렇습니다",p.compositionDescription||"원하는 장면은 더하고, 필요 없는 구성은 덜어낼 수 있습니다")+'<ol class="scene-grid '+(hasImages?"with-images":"text-scenes")+'">'+p.composition.map((s,i)=>'<li>'+compositionMedia(s,i)+'<div class="scene-copy"><span class="index">'+String(i+1).padStart(2,"0")+'</span><div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div></div></li>').join("")+'</ol><aside class="custom-note">'+label("1:1 맞춤 제작")+'<h3>정해진 틀보다, 두 분의 이야기</h3><p>구성을 빼거나 순서를 바꾸는 것도 가능합니다<br>원하는 컷이나 스토리가 있다면 1대1 상담으로 맞춤 반영합니다</p></aside></section>'}
@@ -1110,12 +1110,12 @@ function detailPersonTabs(key){
  const items=DETAIL_PERSON_GROUPS[key]||[]
  if(!items.length)return ""
  const showPrice=!['solo','duo'].includes(key)
- return '<section class="shell detail-person-picker" aria-label="'+(showPrice?'참여 인원과 가격':'참여 인원')+'"><span>인원 선택</span><div class="detail-person-tabs'+(showPrice?'':' is-label-only')+'">'+items.map(item=>{const active=item.key===key,href=item.key==='solo'?'#/':'#/detail/'+item.key+(item.format?"/"+item.format:"");return '<a class="'+(active?'is-active':'')+'" href="'+href+'"'+(active?' aria-current="page"':'')+'><small>'+item.label+'</small>'+(showPrice?'<strong>'+shortWon(detailPersonPrice(item))+'</strong>':'')+'</a>'}).join("")+'</div></section>'
+ return '<section class="shell detail-person-picker" aria-label="'+(showPrice?'참여 인원과 가격':'참여 인원')+'"><span>인원 선택</span><div class="detail-person-tabs'+(showPrice?'':' is-label-only')+'">'+items.map(item=>{const active=item.key===key,href=item.key==='solo'?'#/solo':'#/detail/'+item.key+(item.format?"/"+item.format:"");return '<a class="'+(active?'is-active':'')+'" href="'+href+'"'+(active?' aria-current="page"':'')+'><small>'+item.label+'</small>'+(showPrice?'<strong>'+shortWon(detailPersonPrice(item))+'</strong>':'')+'</a>'}).join("")+'</div></section>'
 }
 function soloTopCta(key="solo"){const song=["solo","duo"].includes(key),copy=song?"1시간·2시간 AR 축가, 이벤트 가격 확인하기":"식전·축가 영상, 이벤트 가격 확인하기";return '<div class="solo-top-cta"><a href="#/event/'+key+'" aria-label="'+copy+'로 이동">'+copy+' <b aria-hidden="true">→</b></a></div>'}
 function initSoloTopCta(){const bar=document.querySelector(".solo-top-cta");if(!bar)return;bar.classList.remove("is-stuck");bar.previousElementSibling?.classList.contains("solo-top-cta-sentinel")&&bar.previousElementSibling.remove()}
 const SOLO_PERSON_ITEMS=[{key:"solo",title:"1인",desc:"1곡 기준 · 녹음 2시간 · 튜닝·믹싱·마스터링 포함"},{key:"duo",title:"듀엣",desc:"1곡 기준 · 듀엣 변경 30,000원"}]
-function soloPersonTabs(key){const activeIndex=SOLO_PERSON_ITEMS.findIndex(item=>item.key===key);return '<section class="shell solo-person-picker" aria-label="녹음 시간 선택"><div class="solo-person-tabs" role="tablist" aria-label="AR 축가 1시간·2시간 선택" data-active="'+Math.max(activeIndex,0)+'">'+SOLO_PERSON_ITEMS.map((item,i)=>{const active=item.key===key;return '<a class="solo-person-tab'+(active?' is-active':'')+'" role="tab" aria-selected="'+active+'" tabindex="'+(active?"0":"-1")+'" href="'+(item.key==='solo'?'#/':'#/detail/'+item.key)+'" data-solo-person-tab="'+i+'"><strong>'+item.title+'</strong><span>'+item.desc+'</span></a>'}).join("")+'<span class="solo-person-indicator" aria-hidden="true"></span></div></section>'}
+function soloPersonTabs(key){const activeIndex=SOLO_PERSON_ITEMS.findIndex(item=>item.key===key);return '<section class="shell solo-person-picker" aria-label="녹음 시간 선택"><div class="solo-person-tabs" role="tablist" aria-label="AR 축가 1시간·2시간 선택" data-active="'+Math.max(activeIndex,0)+'">'+SOLO_PERSON_ITEMS.map((item,i)=>{const active=item.key===key;return '<a class="solo-person-tab'+(active?' is-active':'')+'" role="tab" aria-selected="'+active+'" tabindex="'+(active?"0":"-1")+'" href="'+(item.key==='solo'?'#/solo':'#/detail/'+item.key)+'" data-solo-person-tab="'+i+'"><strong>'+item.title+'</strong><span>'+item.desc+'</span></a>'}).join("")+'<span class="solo-person-indicator" aria-hidden="true"></span></div></section>'}
 function initSoloPersonTabs(){const tabs=document.querySelector(".solo-person-tabs");if(!tabs)return;const links=[...tabs.querySelectorAll("[data-solo-person-tab]")];links.forEach((link,i)=>{link.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();const next=links[(i+(e.key==="ArrowRight"?1:-1)+links.length)%links.length];links.forEach(l=>l.tabIndex=-1);next.tabIndex=0;next.focus()})})}
 const DETAIL_PRODUCT_FAMILIES={
  wedding:[{key:"wedding",title:"식전 영상",desc:"예식의 첫 장면"},{key:"duet-film",title:"듀엣 축가 영상",desc:"축가 순서 상영"}],
@@ -1197,7 +1197,7 @@ return '<div class="solo-detail-scope ar-detail-scope ar-commerce-detail film-co
 }
 // Conversion helpers are reused unchanged, consultation first goes to the calculator
 function arRecordingPoster(){
- return WistiaEditorial.recording({home:routePath()==='/'})
+ return WistiaEditorial.recording({home:routePath()==='/solo'})
 }
 function detailPosterImage(src,alt,width,height){
  return '<img class="detail-poster-image" src="'+src+'" alt="'+escapeHtml(alt)+'" width="'+width+'" height="'+height+'" loading="lazy" decoding="async">'
@@ -1218,7 +1218,7 @@ function ratioListeningList(labels){
 }
 function soloPoint04Section(){
  const labels={30:'라이브 중심',50:'반반 균형',70:'든든하게',100:'완벽하게'}
- if(routePath()==='/')return ratioListeningList(labels)
+ if(routePath()==='/solo')return ratioListeningList(labels)
  const buttons=[30,50,70,100].map(value=>'<button type="button" class="solo-p4-ratio'+(value===50?' is-on':'')+'" data-solo-ratio="'+value+'" aria-pressed="'+(value===50)+'"><span class="solo-p4-eq" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor" focusable="false"><rect x="1" y="7" width="3" height="8" rx="1.5"/><rect x="6" y="2" width="3" height="13" rx="1.5"/><rect x="11" y="5" width="3" height="10" rx="1.5"/></svg></span><b>'+value+'<small>%</small></b><span>'+labels[value]+'</span></button>').join('')
  return '<section class="arc-point arc-point-ratio solo-p4 solo-shot solo-shot-narrow" id="soloPoint04" aria-label="본식 AR 비율 체험" data-svg-title="off">'+
   WistiaEditorial.ratioHeader()+
@@ -1612,7 +1612,7 @@ function initArCommerceDetail(){
  homeDockCleanup?.()
  const gift=document.querySelector('.welcome-gift')
  if(gift&&'IntersectionObserver' in window){welcomeGiftObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){window.WistiaPackages.celebrate(gift);welcomeGiftObserver.disconnect()}},{threshold:.4});welcomeGiftObserver.observe(gift)}
- document.querySelectorAll('[data-detail-person]').forEach(button=>button.addEventListener('click',()=>{const y=window.scrollY,next=button.dataset.detailPerson==='solo'?'/':'/detail/'+button.dataset.detailPerson;history.replaceState(history.state,'',next+location.search);route({preserveScroll:true});window.scrollTo({top:y,behavior:'instant'})}))
+ document.querySelectorAll('[data-detail-person]').forEach(button=>button.addEventListener('click',()=>{const y=window.scrollY,next=button.dataset.detailPerson==='solo'?'/solo':'/detail/'+button.dataset.detailPerson;history.replaceState(history.state,'',next+location.search);route({preserveScroll:true});window.scrollTo({top:y,behavior:'instant'})}))
  const root=document.querySelector('.ar-commerce-detail');if(!root)return
  initHomeDock(root)
  root.querySelectorAll('[data-ar-time]').forEach(button=>button.addEventListener('click',()=>{
@@ -1971,7 +1971,12 @@ function showContactValidationDialog(issues){
  lastDialogFocus=issues[0].control
 }
 function inquiryPathForPage(path=routePath()){
- return path==='/'||path==='/detail/solo'?'/event/solo':'/contact'
+ if(path==='/')return '/event/solo'
+ if(path==='/detail/duo')return '/event/duo'
+ if(path==='/proposal')return proposalInquiryHref()
+ if(path==='/duet')return duetInquiryHref()
+ if(path==='/entrance')return entranceInquiryHref()
+ return path==='/solo'||path==='/detail/solo'?'/event/solo':'/contact'
 }
 function showKakaoInquiryDialog(formPath){
  const choice=(kind,href,title,description,external=false)=>'<a class="consult-choice-card consult-choice-'+kind+'" href="'+escapeHtml(href)+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+' data-close><span class="consult-choice-icon" aria-hidden="true">'+(external?footerIcon('kakao'):studioIcon('file'))+'</span><span class="consult-choice-copy"><strong>'+title+'</strong><small>'+description+'</small></span><span class="consult-choice-arrow" aria-hidden="true">'+studioIcon('arrow')+'</span></a>'
@@ -1982,7 +1987,7 @@ function openVideo(id){
  const w=WORKS.find(x=>x.id===id);if(!w)return;
  window.wistiaClaimPlayback?.("video-frame")
  const url=new URL(w.video);url.searchParams.set("autoplay","1");url.searchParams.set("enablejsapi","1");
- showDialog('<div class="video-frame"><iframe src="'+escapeHtml(url.href)+'" title="'+w.title+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="dialog-caption"><div>'+label(w.category)+'<h2>'+w.title+'</h2></div><a class="text-link" href="'+(w.product==='solo'?'#/':'#/detail/'+w.product)+'" data-close>상품 알아보기 '+arrow()+'</a></div><p class="fine">영상이 재생되지 않으면 '+external("YouTube에서 보기",w.video.replace("/embed/","/watch?v=").replace("?rel=0",""))+'</p>',"video-dialog")
+ showDialog('<div class="video-frame"><iframe src="'+escapeHtml(url.href)+'" title="'+w.title+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="dialog-caption"><div>'+label(w.category)+'<h2>'+w.title+'</h2></div><a class="text-link" href="'+(w.product==='solo'?'#/solo':'#/detail/'+w.product)+'" data-close>상품 알아보기 '+arrow()+'</a></div><p class="fine">영상이 재생되지 않으면 '+external("YouTube에서 보기",w.video.replace("/embed/","/watch?v=").replace("?rel=0",""))+'</p>',"video-dialog")
 }
 function playInlineVideo(button){
  window.wistiaClaimPlayback?.("video-frame")
@@ -2031,12 +2036,12 @@ async function copyConsultationAndShowChoice(text){
  showDialog(copied?'<span class="contact-ok-mark" aria-hidden="true">✓</span><h2>문의 내용이 복사되었어요</h2><p>카톡 채팅창에 붙여넣어 보내면 문의 끝</p>'+chat+ok:'<h2>문의 내용을 자동으로 복사하지 못했어요</h2><p>아래 내용을 길게 눌러 전체 복사한 뒤 카톡 채팅창에 붙여넣어 보내 주세요</p><textarea class="consult-copy-fallback" readonly aria-label="직접 복사할 문의 내용">'+escapeHtml(text)+'</textarea>'+chat+ok,'contact-ok-dialog')
  dialog.setAttribute('aria-label','문의 내용 복사 완료')
 }
-function navigationMenu(){const groups=[{label:'서비스',items:[['셀프 축가 AR 사전 녹음','/'],['셀프 입장곡 녹음','/entrance'],['프로포즈 · 답프로포즈','/proposal'],['듀엣 축가·식전 영상','/duet']]},{label:'위스티아',items:[['이벤트','/events'],['자주 묻는 질문','/info/faq'],['오시는 길','/info/location']]}];return '<nav id="mainMenu" aria-label="전체 메뉴"><p class="menu-title">메뉴</p>'+groups.map(group=>'<section class="menu-group"><p class="menu-group-label">'+group.label+'</p><div class="menu-group-items">'+group.items.map(([title,href])=>'<a class="menu-item" href="'+href+'"><strong>'+title+'</strong></a>').join('')+'</div></section>').join('')+'</nav>'}
+function navigationMenu(){const groups=[{label:'서비스',items:[['셀프 축가 AR 사전 녹음','/solo'],['셀프 입장곡 녹음','/entrance'],['프로포즈 · 답프로포즈','/proposal'],['듀엣 축가·식전 영상','/duet']]},{label:'위스티아',items:[['홈','/'],['이벤트','/events'],['자주 묻는 질문','/info/faq'],['오시는 길','/info/location']]}];return '<nav id="mainMenu" aria-label="전체 메뉴"><p class="menu-title">메뉴</p>'+groups.map(group=>'<section class="menu-group"><p class="menu-group-label">'+group.label+'</p><div class="menu-group-items">'+group.items.map(([title,href])=>'<a class="menu-item" href="'+href+'"><strong>'+title+'</strong></a>').join('')+'</div></section>').join('')+'</nav>'}
 function header(){
  document.querySelector("#floatingKakaoChat").href=kakao()
  document.querySelector("#mainMenu")?.remove()
  const siteHeader=document.querySelector("#siteHeader")
- siteHeader.innerHTML='<div class="header-inner shell"><div class="brand-group"><span class="wordmark">'+img("assets/img/wistia-logo-transparent-q88.webp","위스티아")+'<span>WISTIA</span></span></div><button id="menuToggle" aria-expanded="false" aria-controls="mainMenu" aria-label="메뉴 열기"><span></span><span></span><span></span></button></div>';
+ siteHeader.innerHTML='<div class="header-inner shell"><div class="brand-group"><a class="wordmark" href="/" aria-label="위스티아 홈">'+img("assets/img/wistia-logo-transparent-q88.webp","위스티아")+'<span>WISTIA</span></a></div><button id="menuToggle" aria-expanded="false" aria-controls="mainMenu" aria-label="메뉴 열기"><span></span><span></span><span></span></button></div>';
  siteHeader.insertAdjacentHTML("afterend",navigationMenu())
 }
 let arCdRatioInstance=null,beforeAfterInstance=null,homeHighlightInstance=null,soloPoint04Cleanup=null
@@ -2118,9 +2123,9 @@ function initMetaEngagementTracking(pagePath,pricePage){
  return ()=>{window.removeEventListener("scroll",onScroll);timers.forEach(timer=>window.clearTimeout(timer))}
 }
 const SEO_HOME=window.WISTIA_SEO.home,SEO_DETAIL=window.WISTIA_SEO.detail,SEO_EVENT=window.WISTIA_SEO.event;
-const HOME_PAGE_META=SEO_HOME
+const SOLO_PAGE_META=SEO_DETAIL.solo
 const EVENT_SOLO_TITLE=SEO_EVENT.title
-const LIVE_ROUTES=new Set(["/","/event/solo","/event/duo","/contact","/events","/proposal","/duet","/entrance","/info/faq","/info/location"])
+const LIVE_ROUTES=new Set(["/","/solo","/event/solo","/event/duo","/contact","/events","/proposal","/duet","/entrance","/info/faq","/info/location"])
 function isLiveRoute(path){const clean=String(path||"/").split("?")[0].split("#")[0].replace(/\/$/,"")||"/";return LIVE_ROUTES.has(clean)}
 const ROUTE_META=Object.fromEntries(Object.entries(window.WISTIA_SEO.routes||{}).map(([path,m])=>[path,[m.title,m.description]]))
 function setPageMeta({title,description,image,robots=""}){
@@ -2138,11 +2143,18 @@ function setPageMeta({title,description,image,robots=""}){
  }else if(robotsTag)robotsTag.setAttribute("content","index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
 }
 function routePath(){return location.pathname.replace(/\/$/,"")||"/"}
-function legacyHomePath(path){const clean=String(path||"/").split("?")[0].replace(/\/$/,"")||"/";return ["/detail/solo","/detail/solo.html","/detail/duo","/detail/duo.html","/find/service","/find/service.html"].includes(clean)?"/":""}
+function legacyHomePath(path){
+ const clean=String(path||"/").split("?")[0].replace(/\/$/,"").replace(/\.html$/,"")
+ if(clean==="/detail/solo"||clean==="/detail/duo")return "/solo"
+ if(clean==="/detail/proposal")return "/proposal"
+ return clean==="/find/service"?"/":""
+}
 function cleanHashRoute(){
  if(!location.hash.startsWith("#/"))return false;
- const path=location.hash.slice(1);
- history.replaceState(history.state,"",(legacyHomePath(path.split("?")[0])||path)+location.search);
+ const [raw,search=""]=location.hash.slice(1).split("?",2)
+ const path=legacyHomePath(raw)||raw.replace(/\/$/,"")||"/"
+ if(!LIVE_ROUTES.has(path))return false
+ history.replaceState(history.state,"",navigationTarget(path+(search?"?"+search:"")))
  return true;
 }
 // 2026-11-20: product=proposal(프로포즈 문의 표시)는 다른 페이지로 따라가지 않는다 — 안 그러면 축가 AR 문의양식이 프로포즈 필름으로 열림
@@ -2289,7 +2301,7 @@ function initSoloPoint04(){
    return
   }
   buttons.forEach(item=>{const on=item===button;item.classList.toggle('is-on',on);item.classList.remove('is-playing');item.setAttribute('aria-pressed',String(on))})
-  // Only the homepage listening rows act as play buttons. The dial elsewhere selects silently.
+  // Only the solo detail listening rows act as play buttons. The dial elsewhere selects silently.
   paint(ratio);if(error)error.hidden=true
   const request=++selection,source=sourceFor(ratio),time=audio.ended?0:timeline()
   if(listeningList&&audio.seekable&&time>0&&source!==selectedSource){
@@ -2350,23 +2362,24 @@ function route({preserveScroll=false,reuseEventForm=false,scrollAnchor=""}={}){
   void loadInquiryScripts().then(()=>{if(location.href===destination)route({preserveScroll,reuseEventForm,scrollAnchor})},()=>{if(location.href===destination)location.reload()})
   return
  }
- if(legacyHomePath(routePath()))history.replaceState(history.state,'','/'+location.search)
+ const legacy=legacyHomePath(entry)
+ if(legacy)history.replaceState(history.state,"",legacy+location.search)
  if(!isLiveRoute(routePath())){location.reload();return}
- // 2026-11-20: 홈 전용 스타일(home-detail-glass·첫 화면 인라인)은 index.html에만 있다 — 다른 페이지에서 홈으로 올 때는 새로 불러온다(안 그러면 Point 제목이 44px로 깨짐)
- if(routePath()==="/"&&!document.querySelector('link[href*="home-detail-glass"]')){location.reload();return}
+ // The standalone homepage and the /solo pre-render each require their own document.
+ if(routePath()==="/"||(routePath()==="/solo"&&!document.querySelector('link[href*="home-detail-glass"]'))){location.reload();return}
  window.WistiaMotion?.destroy()
  inquiryObserver?.disconnect();inquiryObserver=null;document.body.classList.remove("inquiry-visible")
  const previousScrollY=preserveScroll?window.scrollY:0
  const previousAnchorTop=scrollAnchor?document.querySelector(scrollAnchor)?.getBoundingClientRect().top:null
 
  closeDialog();metaEngagementCleanup?.();metaEngagementCleanup=null;scrollMediaCleanup?.();scrollMediaCleanup=null;soloPoint04Cleanup?.();soloPoint04Cleanup=null;arCdRatioInstance?.destroy();arCdRatioInstance=null;beforeAfterInstance?.destroy();beforeAfterInstance=null;homeHighlightInstance?.destroy();homeHighlightInstance=null;const parts=routePath().split("/").filter(Boolean);const [type,key]=parts;
- const home=!type||type==="section"||type==="find";const rootSolo=!type;const detail=type==="detail"&&PRODUCTS[key];const choice=type==="choose"&&FILM_FORMAT_PRODUCTS.has(key);const ar=type==="ar"&&AR_PURPOSES[key];const event=type==="event"&&PRODUCTS[key];const eventsPage=type==="events";const info=type==="info"&&INFO_PAGES[key];const purpose=parts[2]||"";const validDetail=detail||choice;
+ const rootSolo=type==="solo";const detail=type==="detail"&&PRODUCTS[key];const choice=type==="choose"&&FILM_FORMAT_PRODUCTS.has(key);const ar=type==="ar"&&AR_PURPOSES[key];const event=type==="event"&&PRODUCTS[key];const eventsPage=type==="events";const info=type==="info"&&INFO_PAGES[key];const purpose=parts[2]||"";const validDetail=detail||choice;
  const reuseArPriceForm=reuseEventForm&&event&&["solo","duo"].includes(key)&&["solo","duo"].includes(currentEventProduct)&&Boolean(app.querySelector("#consultForm"));
  const nextHasRatio=Boolean(rootSolo||type==="entrance"||ar||(detail&&(key==="solo"||PRODUCTS[key]?.category==="song")));if(document.querySelector("#ratioAudio, .solo-p4-listening [data-solo-audio]")&&!nextHasRatio)releaseRatioAudioSources()
- const unifiedDetail=Boolean(validDetail&&AR_DETAIL_CONTENT[key]),arDetail=Boolean(detail&&["solo","duo"].includes(key));const proposalPage=type==="proposal"||type==="duet"||type==="entrance";document.body.dataset.page=rootSolo||proposalPage?"detail":home?"home":type==="contact"?"event":event?"event":eventsPage?"events":validDetail?"detail":info?"info":"inner";document.body.classList.toggle("is-solo-detail",unifiedDetail||rootSolo||proposalPage);document.body.classList.toggle("is-ar-detail",arDetail||rootSolo||proposalPage);document.body.classList.toggle("is-event-inquiry",Boolean(event));
+ const unifiedDetail=Boolean(validDetail&&AR_DETAIL_CONTENT[key]),arDetail=Boolean(detail&&["solo","duo"].includes(key));const proposalPage=type==="proposal"||type==="duet"||type==="entrance";document.body.dataset.page=rootSolo||proposalPage?"detail":type==="contact"?"event":event?"event":eventsPage?"events":validDetail?"detail":info?"info":"inner";document.body.classList.toggle("is-solo-detail",unifiedDetail||rootSolo||proposalPage);document.body.classList.toggle("is-ar-detail",arDetail||rootSolo||proposalPage);document.body.classList.toggle("is-event-inquiry",Boolean(event));
  document.body.classList.remove("menu-open");document.querySelector("#menuToggle")?.setAttribute("aria-expanded","false");document.querySelector("#menuToggle")?.setAttribute("aria-label","메뉴 열기");
- const headerBack=document.querySelector("#headerBack");if(headerBack)headerBack.hidden=home&&type!=="find";
- if(home)renderDetail("solo");else if(type==="contact")renderContactPage();else if(eventsPage)renderEventsPage();else if(choice)renderDetail(key);else if(detail)renderDetail(key,purpose);else if(event){if(reuseArPriceForm){currentEventProduct=key;currentEventPurpose=purpose;updatePrice()}else renderEvent(key,purpose)}else if(type==="proposal")renderProposalPage();else if(type==="duet")renderDuetPage();else if(type==="entrance")renderEntrancePage();else if(info)renderInfoPage(key);else app.innerHTML='<section class="shell section"><h1>찾으시는 페이지가 없습니다</h1><p>상품 목록에서 준비 중인 순간을 다시 찾아보세요</p>'+cta("상품 찾아보기","#/")+'</section>'+footer();
+ const headerBack=document.querySelector("#headerBack");if(headerBack)headerBack.hidden=false;
+ if(rootSolo)renderDetail("solo");else if(type==="contact")renderContactPage();else if(eventsPage)renderEventsPage();else if(choice)renderDetail(key);else if(detail)renderDetail(key,purpose);else if(event){if(reuseArPriceForm){currentEventProduct=key;currentEventPurpose=purpose;updatePrice()}else renderEvent(key,purpose)}else if(type==="proposal")renderProposalPage();else if(type==="duet")renderDuetPage();else if(type==="entrance")renderEntrancePage();else if(info)renderInfoPage(key);else app.innerHTML='<section class="shell section"><h1>찾으시는 페이지가 없습니다</h1><p>상품 목록에서 준비 중인 순간을 다시 찾아보세요</p>'+cta("상품 찾아보기","#/")+'</section>'+footer();
  syncHomeEventRibbon()
  window.WistiaGuide?.destroy?.()
  document.querySelector('#guideLayer')?.remove()
@@ -2399,9 +2412,9 @@ function route({preserveScroll=false,reuseEventForm=false,scrollAnchor=""}={}){
  const fallbackTitle=eventsPage?"이벤트 | WISTIA":info?INFO_PAGES[key].title.replace("\n"," ")+" | WISTIA":type==="before-after"?"보컬 보정 전후 비교 | WISTIA":(PRODUCTS[key]?.title||"축가 녹음 및 영상")+" | WISTIA";
  const path=routePath();
  const orphan=window.WISTIA_SEO.noindex?.[path];
- const recognized=home||validDetail||Boolean(event)||eventsPage||Boolean(info)||type==="contact"||type==="proposal";
+ const recognized=rootSolo||proposalPage||validDetail||Boolean(event)||eventsPage||Boolean(info)||type==="contact";
  const noindex=Boolean(orphan)||!recognized;
- const pageMeta=orphan||(path==="/"?HOME_PAGE_META:detail&&SEO_DETAIL[key]?SEO_DETAIL[key]:path==="/event/solo"?{...SEO_EVENT,title:EVENT_SOLO_TITLE}:event?SEO_EVENT:info&&key==="location"?window.WISTIA_SEO?.location||{title:fallbackTitle,description:INFO_PAGES.location.description}:{title:fallbackTitle,description:SEO_HOME.description});
+ const pageMeta=orphan||(rootSolo?SOLO_PAGE_META:detail&&SEO_DETAIL[key]?SEO_DETAIL[key]:path==="/event/solo"?{...SEO_EVENT,title:EVENT_SOLO_TITLE}:event?SEO_EVENT:info&&key==="location"?window.WISTIA_SEO?.location||{title:fallbackTitle,description:INFO_PAGES.location.description}:{title:fallbackTitle,description:SEO_HOME.description});
  setPageMeta({...pageMeta,robots:noindex?"noindex, follow":""});
  window.wistiaMeta?.trackPageView();
  if(detail){
@@ -2426,7 +2439,7 @@ function route({preserveScroll=false,reuseEventForm=false,scrollAnchor=""}={}){
  normalizeInquiryLinks();window.WistiaSvgUI?.mountChrome(document,studioIcon);mountInquiryObserver()
  window.WistiaPCBackground?.mount(app)
  window.WistiaMotion?.mount()
- if(routePath()!=='/'){document.querySelector('.wf-first-popup')?.remove();if(!document.querySelector('.wf-popup'))document.documentElement.classList.remove('wf-popup-open')}
+ if(!rootSolo){document.querySelector('.wf-first-popup')?.remove();if(!document.querySelector('.wf-popup'))document.documentElement.classList.remove('wf-popup-open')}
  else window.WistiaWizard?.offerFirstVisit?.()
  document.querySelectorAll("#mainMenu a").forEach(a=>{if(a.pathname===routePath())a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")})
 }
@@ -2435,7 +2448,7 @@ function normalizeInquiryLinks(){
  document.querySelectorAll('.arc-actions a[href^="/event/"],.detail-benefit-teaser a[href^="/event/"],.detail-next a[href^="/event/"]').forEach(link=>{link.innerHTML='문의 양식 작성으로 '+studioIcon('next');link.classList.add('is-primary');link.removeAttribute("data-ar-consult")})
  document.querySelectorAll('.arc-online-note').forEach(note=>note.textContent='구성 선택 → 문의 양식 작성 → 복사 후 카카오톡 상담')
 }
-function goBack(){if((history.state?.wistiaDepth||0)>0)history.back();else{history.replaceState(history.state,"","/"+location.search);route()}}
+function goBack(){if((history.state?.wistiaDepth||0)>0)history.back();else location.replace(navigationTarget("/"))}
 history.replaceState({...history.state,wistiaDepth:history.state?.wistiaDepth||0},"");
 cleanHashRoute();
 document.addEventListener("click",e=>{
@@ -2463,6 +2476,16 @@ document.addEventListener("click",e=>{
  if(el.dataset.processFormat){const section=el.closest(".film-process-section"),format=el.dataset.processFormat,expand=el.getAttribute("aria-expanded")!=="true";section?.querySelectorAll("[data-process-format]").forEach(button=>button.setAttribute("aria-expanded",String(expand&&button===el)));section?.querySelectorAll("[data-process-panel]").forEach(panel=>panel.hidden=!expand||panel.dataset.processPanel!==format)}
  if(el.matches("summary[data-process-step]")){const current=el.closest("details");current?.parentElement.querySelectorAll(":scope > details[open]").forEach(item=>{if(item!==current)item.open=false})}
  if(el.hasAttribute("data-reservation")){document.querySelector("#reservation")?.scrollIntoView({behavior:"smooth"});document.querySelector("#eventDate")?.focus({preventScroll:true})}
+ // Home is a standalone document. Switch to /solo with a full load when this page lacks the solo stylesheet.
+ if(el.tagName==="A"&&el.getAttribute("href")?.startsWith("/")&&el.origin===location.origin&&(el.pathname==="/"||(el.pathname==="/solo"&&!document.querySelector('link[href*="home-detail-glass"]')))){
+  if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||el.target==="_blank")return
+  e.preventDefault()
+  document.body.classList.remove("menu-open")
+  const toggle=document.querySelector("#menuToggle")
+  toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","메뉴 열기")
+  location.assign(navigationTarget(el.href))
+  return
+ }
  if(el.tagName==="A"&&(el.getAttribute("href")?.startsWith("/")||el.getAttribute("href")?.startsWith("#/"))){const internalPath=el.getAttribute("href").replace(/^#/,"").split("?")[0].split("#")[0].replace(/\/$/,"")||"/";if(!isLiveRoute(internalPath))return;e.preventDefault();if(el.hasAttribute('data-contact-quote')){const c=calculate();contactQuote={service:["solo","duo"].includes(currentEventProduct)?'셀프 축가 AR 사전 녹음':'AR 축가 듀엣',summary:c.product.title+' · '+shortWon(c.finalPrice),text:consultationText(),details:inquiryQuoteDetails(c)}}else if(el.getAttribute('href')==='/contact')contactQuote=null;const consult=el.hasAttribute("data-ar-consult");const scrollAnchor=el.matches(".mobile-ar-solo .mas-selection .mas-variant")?".mobile-ar-solo .mas-selection":el.matches(".ar-sales-detail [data-solo-person-tab]")?".sales-offer":"";const path=el.getAttribute("href").replace(/^#/,"");if(path!==routePath()){history.pushState({wistiaDepth:(history.state?.wistiaDepth||0)+1},"",navigationTarget(path))}route({scrollAnchor});if(consult)jumpToInquiry()}
 })
 document.addEventListener("change",e=>{
