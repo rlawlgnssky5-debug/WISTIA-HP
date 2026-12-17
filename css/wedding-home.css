@@ -109,7 +109,7 @@ svg, img {display: block}
 #services {width: 85%; margin-inline: auto}
 .services {
   display: grid; gap: calc(1.8 * var(--y));
-  margin-top: clamp(8px, calc(11.5 * var(--y) - 6.15 * var(--u)), calc(5.35 * var(--y)));
+  margin-top: clamp(8px, calc(11.5 * var(--y) - 6.15 * var(--u)), calc(5 * var(--y)));
 }
 .service {
   display: grid;
@@ -152,17 +152,24 @@ svg, img {display: block}
 }
 .shortcuts .icon {color: #e96987; width: calc(4.55 * var(--u)); height: auto; stroke-width: 1.78}
 .actions {
-  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: calc(2.23 * var(--u));
-  font-weight: 700; font-size: max(15px, calc(4.15 * var(--u)));
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: calc(2 * var(--u));
+  width: calc(76 * var(--u)); margin-inline: auto;
+  font-weight: 700; font-size: max(14px, calc(3.72 * var(--u)));
 }
 .actions a {
-  height: calc(11 * var(--y)); border-radius: calc(2.9 * var(--u));
-  gap: calc(1.87 * var(--u));
-  color: #1b101b; background: #fff; border: 1px solid #e76986;
+  position: relative; isolation: isolate;
+  height: calc(10 * var(--y)); gap: calc(1.65 * var(--u)); color: #1b101b;
 }
-.actions a:last-child {background: linear-gradient(115deg, #d75470, #ce526c 60%, #d7607b); color: #fff; border: 0}
-.actions .icon {height: auto; width: calc(5.98 * var(--u))}
-.actions a:last-child .icon {stroke-width: 2.25; width: calc(5.62 * var(--u))}
+/* Scale the visible buttons while keeping the full 44px tap area on phones. */
+.actions a::before {
+  content: ''; position: absolute; z-index: -1; inset: 0; margin-block: auto;
+  height: clamp(34px, calc(10 * var(--u)), 100%); border-radius: calc(2.6 * var(--u));
+  background: #fff; border: 1px solid #e76986;
+}
+.actions a:last-child {color: #fff}
+.actions a:last-child::before {background: linear-gradient(115deg, #d75470, #ce526c 60%, #d7607b); border: 0}
+.actions .icon {height: auto; width: calc(5.36 * var(--u))}
+.actions a:last-child .icon {stroke-width: 2.25; width: calc(5.04 * var(--u))}
 body:has(dialog[open]) {overflow: hidden}
 dialog {
   width: min(90%, 410px); border: 0; border-radius: 24px; color: #231720;
