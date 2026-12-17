@@ -1,6 +1,8 @@
 import reportHtml from './hp-report-content.mjs'
 
 
+
+
 export const REPORT_PATH = '/hp-report-8k2m7'
 const AGE = 365 * 24 * 60 * 60
 const COOKIE = '__Secure-wistia-report'
@@ -12,16 +14,22 @@ const fixed = {
 }
 
 
+
+
 function screen(status, message = '', head = false, extra = {}) {
   const html = `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>위스티아 내부 페이지 로그인</title><body style="font:16px system-ui;background:#fdf7f6;color:#33262a;margin:0"><main style="max-width:360px;margin:12vh auto;padding:24px"><h1>위스티아 내부 페이지</h1><p>${message}</p><form method="post" action="${REPORT_PATH}"><label>비밀번호 <input name="password" type="password" autocomplete="current-password" maxlength="256" required autofocus></label><p><button type="submit">로그인</button></p></form></main></body></html>`
   return new Response(head ? null : html, {status, headers:{...fixed, 'Content-Type':'text/html; charset=utf-8', ...extra}})
 }
 
 
+
+
 async function sign(key, value) {
   const k = await crypto.subtle.importKey('raw', enc.encode(key), {name:'HMAC',hash:'SHA-256'}, false, ['sign'])
   return Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',k,enc.encode(value))), b=>b.toString(16).padStart(2,'0')).join('')
 }
+
+
 
 
 function equal(a,b) {
@@ -32,17 +40,23 @@ function equal(a,b) {
 }
 
 
+
+
 export async function protectedReport(request, env) {
   const method = request.method
   if (!['GET','HEAD','POST'].includes(method))
     return new Response(null,{status:405,headers:{...fixed, Allow:'GET, HEAD, POST'}})
 
 
+
+
   const password = env.WISTIA_REPORT_PASSWORD
   const key = env.WISTIA_REPORT_SESSION_KEY
-  if (typeof password !== 'string' || password.length < 16 ||
+  if (typeof password !== 'string' || password.length < 8 ||
       typeof key !== 'string' || !/^[0-9a-f]{64}$/.test(key))
     return new Response(method === 'HEAD' ? null : 'Report login is not configured.', {status:503,headers:fixed})
+
+
 
 
   // Changing either secret invalidates earlier remembered browsers.
@@ -81,6 +95,8 @@ export async function protectedReport(request, env) {
     return new Response(null,{status:303,headers:{...fixed,Location:REPORT_PATH,
       'Set-Cookie':`${COOKIE}=${value}.${sig}; Path=${REPORT_PATH}; Max-Age=${AGE}; Secure; HttpOnly; SameSite=Strict`}})
   }
+
+
 
 
   const cookie = (request.headers.get('cookie') || '').split(';').map(v=>v.trim()).find(v=>v.startsWith(COOKIE+'='))?.slice(COOKIE.length+1)
