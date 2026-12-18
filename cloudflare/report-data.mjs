@@ -120,11 +120,11 @@ export async function reportData(request, env) {
       dimensionFilter: eventFilter(EVENTS),
     }).then(r => Object.fromEntries(rows(r).map(x =>
       [x.dims[0], { count: x.metrics[0], sessions: x.metrics[1] }]))),
-    dailyViews: runReport(token, {
+    dailyUsers: runReport(token, {
       ...base, dimensions: [{ name: 'date' }],
-      metrics: [{ name: 'screenPageViews' }],
+      metrics: [{ name: 'totalUsers' }],
       orderBys: [{ dimension: { dimensionName: 'date' } }], limit: 1000,
-    }).then(r => rows(r).map(x => ({ date: x.dims[0], pageviews: x.metrics[0] }))),
+    }).then(r => rows(r).map(x => ({ date: x.dims[0], users: x.metrics[0] }))),
     dailyClicks: runReport(token, {
       ...base, dimensions: [{ name: 'date' }],
       metrics: [{ name: 'eventCount' }],
@@ -149,7 +149,7 @@ export async function reportData(request, env) {
         { name: 'screenPageViews' }, { name: 'sessions' },
         { name: 'userEngagementDuration' }, { name: 'totalUsers' },
       ],
-      orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: 100,
+      orderBys: [{ metric: { metricName: 'totalUsers' }, desc: true }], limit: 100,
     }).then(r => rows(r).map(x => ({
       name: x.dims[0], pageviews: x.metrics[0], sessions: x.metrics[1],
       engagementSeconds: x.metrics[2], users: x.metrics[3],
@@ -179,18 +179,18 @@ export async function reportData(request, env) {
   Object.keys(jobs).forEach((name, i) => {
     out[name] = settled[i].status === 'fulfilled' ? settled[i].value : null
   })
-  // Merge daily views + clicks by date.
-  if (out.dailyViews || out.dailyClicks) {
+  // Merge daily users + clicks by date.
+  if (out.dailyUsers || out.dailyClicks) {
     const byDate = new Map()
-    for (const d of out.dailyViews || []) byDate.set(d.date, { date: d.date, pageviews: d.pageviews, clicks: 0 })
+    for (const d of out.dailyUsers || []) byDate.set(d.date, { date: d.date, users: d.users, clicks: 0 })
     for (const d of out.dailyClicks || []) {
-      const row = byDate.get(d.date) || { date: d.date, pageviews: 0, clicks: 0 }
+      const row = byDate.get(d.date) || { date: d.date, users: 0, clicks: 0 }
       row.clicks = d.clicks
       byDate.set(d.date, row)
     }
     out.daily = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date))
   } else out.daily = null
-  delete out.dailyViews
+  delete out.dailyUsers
   delete out.dailyClicks
   return new Response(JSON.stringify(out), { status: 200, headers })
 }
