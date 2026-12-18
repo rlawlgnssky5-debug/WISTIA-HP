@@ -9,31 +9,85 @@
 <div class="grid"><section class="box"><div class="hd"><h2>서비스별 클릭 순위</h2><span class="badge">홈 버튼</span></div><ol class="rank" id="rank"></ol></section>
 <section class="box"><h2>유입 채널</h2><div id="sources"></div></section></div>
 <div class="grid"><section class="box"><h2>유입 국가</h2><div id="countries"></div></section><section class="box"><h2>유입 도시</h2><div id="cities"></div></section></div>
-<div class="grid"><section class="box"><h2>유입 기기</h2><div id="devices"></div></section><section class="box"><h2>문의로 이어진 행동</h2><div class="funnel" id="funnel"></div><p class="muted">카카오톡을 열었다고 실제 메시지가 전송되거나 예약된 것은 아니에요.</p><p class="muted">실제 데이터 연결 후 같은 기간의 방문 기준으로 각 단계 도달을 비교할 수 있습니다.</p></section></div>
+<div class="grid"><section class="box"><h2>유입 기기</h2><div id="devices"></div></section><section class="box"><h2>문의로 이어진 행동</h2><div class="funnel" id="funnel"></div><p class="muted">카카오톡을 열었다고 실제 메시지가 전송되거나 예약된 것은 아니에요.</p><p class="muted" id="floating"></p></section></div>
 <section class="wide"><h2>페이지별 방문과 체류</h2><div id="pages"></div></section>
 <p class="foot">위스티아 내부 통계 · 수집되지 않았거나 집계에 제한이 있는 값은 0으로 처리하지 않습니다.</p>
 </main><noscript><p>대시보드를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
 <script>
 const el=id=>document.getElementById(id);
 const blank='—';
-const kpis=[['페이지뷰','페이지가 열린 횟수'],['버튼 클릭','정해진 주요 버튼 클릭'],['클릭한 방문 비율','클릭한 방문 ÷ 전체 방문'],['문의양식 열기','양식을 열어본 방문']];
-el('kpis').innerHTML=kpis.map(([title,sub])=>'<div class="kpi"><span>'+title+'</span><b aria-label="미연결">'+blank+'</b><small>'+sub+'</small></div>').join('');
-const names=['셀프 축가 AR','프로포즈·답프로포즈','듀엣 축가·식전 영상','셀프 입장곡','카카오톡 상담'];
-el('rank').innerHTML=names.map(name=>'<li><span class="badge">버튼</span>'+name+'<b aria-label="미연결">'+blank+'</b></li>').join('');
-const panel=(title)=>'<div class="scroll"><table><thead><tr><th>'+title+'</th><th>방문</th><th>클릭</th><th>재방문</th><th>체류</th></tr></thead><tbody><tr><td class="muted">미연결</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>';
-[['sources','채널'],['countries','국가'],['cities','도시'],['devices','기기'],['pages','페이지']].forEach(([id,label])=>{
- const art=id==='devices'?'<div class="donut" data-label="미연결" style="background:#eeebf3" aria-hidden="true"></div>':['sources','cities'].includes(id)?'<div class="bar placeholder-bar" aria-hidden="true"></div>':'';
- el(id).innerHTML=art+panel(label);
-});
-el('funnel').innerHTML=['문의양식 열기','복사 팝업','카카오톡 클릭'].map(label=>'<div class="step">'+label+'<b aria-label="미연결">'+blank+'</b></div>').join('');
-el('trend').innerHTML=[28,66,104,142].map(y=>'<line x1="28" x2="680" y1="'+y+'" y2="'+y+'" stroke="#eae6ee"/>').join('')+'<text x="350" y="91" text-anchor="middle" fill="#625d72" font-size="15">GA4 데이터 미연결</text>';
-const dayFormat=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'short',day:'numeric'});
-function range(){
- const v=el('range').value;
- const end=new Date();
- const start=v==='all'?'전체 기간':dayFormat.format(new Date(end.getTime()-(Number(v)-1)*86400000));
- el('axis').replaceChildren();
- for(const label of [start,dayFormat.format(end)]){const node=document.createElement('span');node.textContent=label;el('axis').append(node);}
+const fmt=n=>n==null?blank:Number(n).toLocaleString('ko-KR');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kpiDefs=[['페이지뷰','페이지가 열린 횟수'],['버튼 클릭','정해진 주요 버튼 클릭'],['클릭한 방문 비율','클릭한 방문 ÷ 전체 방문'],['문의양식 열기','양식을 열어본 방문']];
+function renderKpis(values){
+ el('kpis').innerHTML=kpiDefs.map(([title,sub],i)=>'<div class="kpi"><span>'+title+'</span><b>'+values[i]+'</b><small>'+sub+'</small></div>').join('');
 }
-el('range').addEventListener('change',range);range();
+function tablePanel(title,rows,cols){
+ if(!rows) return '<div class="scroll"><table><thead><tr><th>'+title+'</th>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody><tr><td class="muted">미집계</td>'+cols.map(()=>'<td>'+blank+'</td>').join('')+'</tr></tbody></table></div>';
+ if(!rows.length) return '<p class="muted">이 기간에는 데이터가 없어요</p>';
+ return '<div class="scroll"><table><thead><tr><th>'+title+'</th>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+
+  rows.map(r=>'<tr><td>'+esc(r.name||blank)+'</td>'+cols.map(c=>'<td>'+c[1](r)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+const dimCols=[['방문',r=>fmt(r.sessions)],['페이지뷰',r=>fmt(r.pageviews)]];
+function renderEmpty(statusText){
+ el('status').innerHTML=statusText;
+ renderKpis([blank,blank,blank,blank]);
+ el('rank').innerHTML='<li><span class="badge">버튼</span>미집계<b>'+blank+'</b></li>';
+ [['sources','채널'],['countries','국가'],['cities','도시'],['devices','기기']].forEach(([id,label])=>{el(id).innerHTML=tablePanel(label,null,dimCols);});
+ el('pages').innerHTML=tablePanel('페이지',null,[['페이지뷰',r=>fmt(r.pageviews)],['방문',r=>fmt(r.sessions)],['체류',r=>blank]]);
+ el('funnel').innerHTML=['문의양식 열기','복사 팝업','카카오톡 클릭'].map(label=>'<div class="step">'+label+'<b>'+blank+'</b></div>').join('');
+ el('floating').textContent='';
+ el('trend').innerHTML=[28,66,104,142].map(y=>'<line x1="28" x2="680" y1="'+y+'" y2="'+y+'" stroke="#eae6ee"/>').join('')+'<text x="350" y="91" text-anchor="middle" fill="#625d72" font-size="15">데이터를 불러오는 중</text>';
+ el('axis').replaceChildren();
+}
+function renderTrend(daily){
+ const svg=el('trend');
+ if(!daily||!daily.length){
+  svg.innerHTML=[28,66,104,142].map(y=>'<line x1="28" x2="680" y1="'+y+'" y2="'+y+'" stroke="#eae6ee"/>').join('')+'<text x="350" y="91" text-anchor="middle" fill="#625d72" font-size="15">'+(daily?'이 기간에는 데이터가 없어요':'미집계')+'</text>';
+  el('axis').replaceChildren();return;
+ }
+ const W=700,H=170,P=28,max=Math.max(1,...daily.map(d=>Math.max(d.pageviews,d.clicks)));
+ const x=i=>daily.length===1?W/2:P+i*(W-2*P)/(daily.length-1);
+ const y=v=>H-24-(v/max)*(H-48);
+ const line=key=>daily.map((d,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(d[key]).toFixed(1)).join(' ');
+ svg.innerHTML=[28,66,104,142].map(gy=>'<line x1="28" x2="680" y1="'+gy+'" y2="'+gy+'" stroke="#eae6ee"/>').join('')+
+  '<path d="'+line('pageviews')+'" fill="none" stroke="#7158c9" stroke-width="2.5"/>'+
+  '<path d="'+line('clicks')+'" fill="none" stroke="#ea7194" stroke-width="2.5"/>'+
+  daily.map((d,i)=>'<circle cx="'+x(i)+'" cy="'+y(d.pageviews)+'" r="3" fill="#7158c9"><title>'+esc(d.date)+' 페이지뷰 '+fmt(d.pageviews)+'</title></circle>').join('');
+ const f=d=>d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6,8);
+ el('axis').innerHTML='<span>'+f(daily[0].date)+'</span><span>'+f(daily[daily.length-1].date)+'</span>';
+}
+const serviceNames={'/solo':'셀프 축가 AR','/proposal':'프로포즈·답프로포즈','/duet':'듀엣 축가·식전 영상','/entrance':'셀프 입장곡','kakao_chat':'카카오톡 상담'};
+function render(d){
+ const ev=d.events||{};
+ const clickSessions=ev.site_click?.sessions,totalSessions=d.totals?.sessions;
+ const ratio=(clickSessions!=null&&totalSessions)?(clickSessions/totalSessions*100).toFixed(1)+'%':blank;
+ renderKpis([fmt(d.totals?.pageviews),fmt(ev.site_click?.count),ratio,fmt(ev.inquiry_open?.count)]);
+ renderTrend(d.daily);
+ el('rank').innerHTML=d.ranking&&d.ranking.length
+  ? d.ranking.map(r=>'<li><span class="badge">버튼</span>'+esc(serviceNames[r.name]||r.name)+'<b>'+fmt(r.clicks)+'</b></li>').join('')
+  : '<li><span class="badge">버튼</span>'+(d.ranking?'이 기간에는 클릭이 없어요':'미집계')+'<b>'+blank+'</b></li>';
+ el('sources').innerHTML=tablePanel('채널',d.channels,dimCols);
+ el('countries').innerHTML=tablePanel('국가',d.countries,dimCols);
+ el('cities').innerHTML=tablePanel('도시',d.cities,dimCols);
+ el('devices').innerHTML=tablePanel('기기',d.devices,dimCols);
+ el('pages').innerHTML=tablePanel('페이지',d.pages,[['페이지뷰',r=>fmt(r.pageviews)],['방문',r=>fmt(r.sessions)],['체류',r=>r.sessions?Math.round(r.engagementSeconds/r.sessions)+'초':blank]]);
+ el('funnel').innerHTML=[['문의양식 열기',ev.inquiry_open],['복사 팝업',ev.inquiry_submit_popup],['카카오톡 클릭',ev.kakao_chat_click]]
+  .map(([label,v])=>'<div class="step">'+label+'<b>'+fmt(d.events?v?.count??0:null)+'</b></div>').join('');
+ el('floating').textContent=d.events?'하단 고정 카카오 버튼 클릭은 별도로 '+fmt(ev.floating_kakao_click?.count??0)+'회예요':'';
+ const when=new Date(d.queriedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
+ el('status').innerHTML='<strong>GA4 실제 데이터</strong> · '+esc(d.startDate)+' ~ '+esc(d.endDate)+' (한국 시간) · 조회 '+esc(when);
+}
+async function load(){
+ renderEmpty('<strong>불러오는 중</strong> · GA4 숫자를 가져오고 있어요');
+ try{
+  const res=await fetch(location.pathname+'?data='+encodeURIComponent(el('range').value),{credentials:'same-origin'});
+  const d=await res.json();
+  if(!d.connected){renderEmpty('<strong>GA4 데이터 미연결</strong> · 연결 설정을 확인해 주세요');return;}
+  render(d);
+ }catch(e){
+  renderEmpty('<strong>불러오기 실패</strong> · 잠시 후 기간을 다시 선택해 주세요');
+ }
+}
+el('range').addEventListener('change',load);load();
 </script></body></html>

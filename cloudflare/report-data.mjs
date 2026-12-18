@@ -1,0 +1,168 @@
+// GA4 Data API reader for the internal report page.
+// Credentials come only from the REPORT_GA4_SERVICE_ACCOUNT Worker secret
+// (service-account JSON). The value is never logged or returned.
+const PROPERTY = 'properties/544277717'
+const SCOPE = 'https://www.googleapis.com/auth/analytics.readonly'
+const EVENTS = ['site_click', 'inquiry_open', 'inquiry_submit_popup', 'kakao_chat_click', 'floating_kakao_click']
+
+let tokenCache = { token: null, exp: 0 }
+
+function b64url(bytes) {
+  let s = ''
+  for (const b of new Uint8Array(bytes)) s += String.fromCharCode(b)
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+const b64urlText = text => b64url(new TextEncoder().encode(text))
+
+async function accessToken(env) {
+  const now = Math.floor(Date.now() / 1000)
+  if (tokenCache.token && tokenCache.exp > now + 60) return tokenCache.token
+  const raw = env.REPORT_GA4_SERVICE_ACCOUNT
+  if (typeof raw !== 'string' || !raw) throw new Error('not_configured')
+  let sa
+  try { sa = JSON.parse(raw) } catch { throw new Error('not_configured') }
+  if (!sa.client_email || !sa.private_key) throw new Error('not_configured')
+  const header = b64urlText(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))
+  const claims = b64urlText(JSON.stringify({
+    iss: sa.client_email, scope: SCOPE,
+    aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600,
+  }))
+  const pem = sa.private_key.replace(/-----[^-]+-----/g, '').replace(/\s/g, '')
+  const der = Uint8Array.from(atob(pem), c => c.charCodeAt(0))
+  const key = await crypto.subtle.importKey('pkcs8', der,
+    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign'])
+  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key,
+    new TextEncoder().encode(header + '.' + claims))
+  const jwt = header + '.' + claims + '.' + b64url(sig)
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: jwt,
+    }),
+  })
+  if (!res.ok) throw new Error('auth_failed')
+  const data = await res.json()
+  tokenCache = { token: data.access_token, exp: now + (data.expires_in || 3600) }
+  return tokenCache.token
+}
+
+async function runReport(token, body) {
+  const res = await fetch(`https://analyticsdata.googleapis.com/v1beta/${PROPERTY}:runReport`, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) throw new Error('ga4_' + res.status)
+  return res.json()
+}
+
+const rows = report => (report.rows || []).map(r => ({
+  dims: (r.dimensionValues || []).map(v => v.value),
+  metrics: (r.metricValues || []).map(v => Number(v.value) || 0),
+}))
+const eventFilter = names => ({
+  filter: { fieldName: 'eventName', inListFilter: { values: names } },
+})
+
+function kstDate(offsetDays) {
+  const now = new Date(Date.now() + 9 * 3600 * 1000 + offsetDays * 86400 * 1000)
+  return now.toISOString().slice(0, 10)
+}
+
+export async function reportData(request, env) {
+  const headers = {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'private, no-store, max-age=0',
+    'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet',
+  }
+  const range = new URL(request.url).searchParams.get('data')
+  const endDate = kstDate(0)
+  const startDate = range === 'all' ? '2024-01-01'
+    : kstDate(-((range === '30' ? 30 : 7) - 1))
+  const base = { dateRanges: [{ startDate, endDate }] }
+  const out = {
+    connected: false, range: range === 'all' ? 'all' : range === '30' ? '30' : '7',
+    startDate, endDate, queriedAt: new Date().toISOString(),
+  }
+  let token
+  try {
+    token = await accessToken(env)
+  } catch (e) {
+    out.error = e.message === 'not_configured' ? 'not_configured' : 'auth_failed'
+    return new Response(JSON.stringify(out), { status: 200, headers })
+  }
+  out.connected = true
+
+  const dimReport = (dimension, limit = 10) => runReport(token, {
+    ...base,
+    dimensions: [{ name: dimension }],
+    metrics: [{ name: 'sessions' }, { name: 'screenPageViews' }],
+    orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
+    limit,
+  }).then(r => rows(r).map(x => ({ name: x.dims[0], sessions: x.metrics[0], pageviews: x.metrics[1] })))
+
+  const jobs = {
+    totals: runReport(token, {
+      ...base, metrics: [{ name: 'screenPageViews' }, { name: 'sessions' }],
+    }).then(r => {
+      const m = rows(r)[0]?.metrics || [0, 0]
+      return { pageviews: m[0], sessions: m[1] }
+    }),
+    events: runReport(token, {
+      ...base, dimensions: [{ name: 'eventName' }],
+      metrics: [{ name: 'eventCount' }, { name: 'sessions' }],
+      dimensionFilter: eventFilter(EVENTS),
+    }).then(r => Object.fromEntries(rows(r).map(x =>
+      [x.dims[0], { count: x.metrics[0], sessions: x.metrics[1] }]))),
+    dailyViews: runReport(token, {
+      ...base, dimensions: [{ name: 'date' }],
+      metrics: [{ name: 'screenPageViews' }],
+      orderBys: [{ dimension: { dimensionName: 'date' } }], limit: 1000,
+    }).then(r => rows(r).map(x => ({ date: x.dims[0], pageviews: x.metrics[0] }))),
+    dailyClicks: runReport(token, {
+      ...base, dimensions: [{ name: 'date' }],
+      metrics: [{ name: 'eventCount' }],
+      dimensionFilter: eventFilter(['site_click']),
+      orderBys: [{ dimension: { dimensionName: 'date' } }], limit: 1000,
+    }).then(r => rows(r).map(x => ({ date: x.dims[0], clicks: x.metrics[0] }))),
+    ranking: runReport(token, {
+      ...base, dimensions: [{ name: 'customEvent:target_path' }],
+      metrics: [{ name: 'eventCount' }],
+      dimensionFilter: eventFilter(['site_click']),
+      orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 10,
+    }).then(r => rows(r)
+      .filter(x => x.dims[0] && x.dims[0] !== '(not set)')
+      .map(x => ({ name: x.dims[0], clicks: x.metrics[0] }))),
+    channels: dimReport('sessionDefaultChannelGroup'),
+    countries: dimReport('country'),
+    cities: dimReport('city'),
+    devices: dimReport('deviceCategory'),
+    pages: runReport(token, {
+      ...base, dimensions: [{ name: 'pagePath' }],
+      metrics: [{ name: 'screenPageViews' }, { name: 'sessions' }, { name: 'userEngagementDuration' }],
+      orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: 15,
+    }).then(r => rows(r).map(x => ({
+      name: x.dims[0], pageviews: x.metrics[0], sessions: x.metrics[1],
+      engagementSeconds: x.metrics[2],
+    }))),
+  }
+  const settled = await Promise.allSettled(Object.values(jobs))
+  Object.keys(jobs).forEach((name, i) => {
+    out[name] = settled[i].status === 'fulfilled' ? settled[i].value : null
+  })
+  // Merge daily views + clicks by date.
+  if (out.dailyViews || out.dailyClicks) {
+    const byDate = new Map()
+    for (const d of out.dailyViews || []) byDate.set(d.date, { date: d.date, pageviews: d.pageviews, clicks: 0 })
+    for (const d of out.dailyClicks || []) {
+      const row = byDate.get(d.date) || { date: d.date, pageviews: 0, clicks: 0 }
+      row.clicks = d.clicks
+      byDate.set(d.date, row)
+    }
+    out.daily = [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date))
+  } else out.daily = null
+  delete out.dailyViews
+  delete out.dailyClicks
+  return new Response(JSON.stringify(out), { status: 200, headers })
+}
