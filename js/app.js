@@ -2041,7 +2041,7 @@ function header(){
  document.querySelector("#floatingKakaoChat").href=kakao()
  document.querySelector("#mainMenu")?.remove()
  const siteHeader=document.querySelector("#siteHeader")
- siteHeader.innerHTML='<div class="header-inner shell"><div class="brand-group"><a class="wordmark" href="/" aria-label="위스티아 홈">'+img("assets/img/wistia-logo-transparent-q88.webp","위스티아")+'<span>WISTIA</span></a></div><button id="menuToggle" aria-expanded="false" aria-controls="mainMenu" aria-label="메뉴 열기"><span></span><span></span><span></span></button></div>';
+ siteHeader.innerHTML='<div class="header-inner shell"><div class="brand-group"><a class="wordmark" href="/" aria-label="위스티아 홈"><img src="/assets/img/wistia-logo-small.webp" width="32" height="32" alt="" decoding="async"></a></div><button type="button" class="satin-menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainMenu" aria-label="메뉴 열기"><span class="satin-menu-label" aria-hidden="true">MENU</span><svg class="satin-menu-icon satin-menu-open" width="24" height="11" viewBox="0 0 24 11" aria-hidden="true" focusable="false"><path d="M1 1H23M8 10H23"/></svg><svg class="satin-menu-icon satin-menu-close" width="24" height="11" viewBox="0 0 24 11" aria-hidden="true" focusable="false"><path d="M6.5 1L17.5 10M17.5 1L6.5 10"/></svg></button></div>';
  siteHeader.insertAdjacentHTML("afterend",navigationMenu())
 }
 let arCdRatioInstance=null,beforeAfterInstance=null,homeHighlightInstance=null,soloPoint04Cleanup=null

@@ -1,6 +1,49 @@
 <!doctype html>
 <html data-build="20261013-detail-polish-16f" lang="ko" data-wistia-theme="monochrome" data-wistia-typography="pretendard-noir" data-wistia-palette="noir-minimal">
 <head>
+  <style data-wistia-satin-header>
+    @layer wistia-menu-satin {
+      #siteHeader {
+        background:linear-gradient(105deg,#fff 0%,#faf7f4 58%,#f4edf0 100%)!important;
+        border-bottom:0!important; box-shadow:inset 0 -1px #d9c9c4!important;
+      }
+      #siteHeader :is(.header-inner,.home-first-header) {
+        display:flex!important; align-items:center!important; justify-content:space-between!important;
+        box-sizing:border-box!important; width:100%!important; height:40px!important; min-height:40px!important;
+        padding:0 21px 0 6px!important; margin:0!important; background:transparent!important;
+      }
+      #siteHeader :is(.wordmark,.home-first-brand) {
+        display:flex!important; align-items:center!important; justify-content:flex-start!important;
+        width:44px!important; min-height:40px!important; margin:0!important; padding:0!important;
+      }
+      #siteHeader :is(.wordmark,.home-first-brand) img {
+        display:block!important; width:32px!important; height:32px!important;
+        object-fit:contain!important; mix-blend-mode:multiply!important; filter:none!important; opacity:1!important;
+      }
+      #siteHeader :is(#menuToggle,.home-first-menu) {
+        display:flex!important; flex-direction:row!important; justify-content:center!important; align-items:center!important;
+        gap:9px!important; width:auto!important; min-width:44px!important; min-height:40px!important; height:40px!important;
+        margin:0!important; padding:0!important; background:transparent!important; border:0!important;
+        border-radius:0!important; box-shadow:none!important; color:#68534d!important; transform:none!important;
+      }
+      #siteHeader :is(#menuToggle,.home-first-menu) .satin-menu-label {
+        display:block!important; width:auto!important; height:auto!important; margin:0!important; padding:0!important;
+        background:none!important; color:#68534d!important; opacity:1!important; transform:none!important;
+        font:500 12px/1 Georgia,serif!important; letter-spacing:.14em!important;
+      }
+      #siteHeader :is(#menuToggle,.home-first-menu) .satin-menu-icon {
+        width:24px!important; height:11px!important; flex:0 0 24px!important; color:#9a746b!important;
+        fill:none!important; stroke:currentColor!important; stroke-width:1.6!important;
+      }
+      #siteHeader #menuToggle[aria-expanded="false"] .satin-menu-close,
+      #siteHeader #menuToggle[aria-expanded="true"] .satin-menu-open {display:none!important}
+      #siteHeader #menuToggle.satin-menu-toggle::before,
+      #siteHeader #menuToggle.satin-menu-toggle::after {display:none!important; content:none!important}
+      @media(max-width:360px) {
+        #siteHeader :is(.header-inner,.home-first-header) {padding-right:11px!important}
+      }
+    }
+  </style>
   <meta charset="utf-8">
   <meta name="business-profile-verification" content="NdCl1WfGqZ37ESSo9o4giu7PsQN9fkNNBAafPuc6sNQ">
   <script data-wistia-error-logger>(function(){try{
@@ -737,7 +780,7 @@ W.wistiaReportError=function(m,s){send('custom',m,s)};
   <script src="js/review-sources.js?v=20261207-rose-35" defer></script>
   <link rel="stylesheet" href="/css/home-photo-recommendations.css?v=20261209-ar-order">
   <script src="js/detail-editorial.js?v=20261209-ar-order" defer></script>
-  <script src="js/app.js?v=20261218-song-titles" defer></script>
+  <script src="js/app.js?v=20261218-satin-menu" defer></script>
   <meta property="og:image" content="https://www.wistiastudio.com/assets/img/og/wistia-og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -759,14 +802,8 @@ W.wistiaReportError=function(m,s){send('custom',m,s)};
   <header id="siteHeader">
   <!-- home-first-paint:start -->
     <div class="home-first-header">
-      <a class="home-first-brand" href="/" aria-label="WISTIA 홈">
-        <img src="/assets/img/wistia-logo-small.webp" width="28" height="28" alt="위스티아">WISTIA
-      </a>
-      <span class="home-first-menu" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M3 6h18M3 12h18M3 18h18"/>
-        </svg>
-      </span>
+      <a class="home-first-brand" href="/" aria-label="위스티아 홈"><img src="/assets/img/wistia-logo-small.webp" width="32" height="32" alt="" decoding="async"></a>
+      <span class="home-first-menu" aria-hidden="true"><span class="satin-menu-label" aria-hidden="true">MENU</span><svg class="satin-menu-icon satin-menu-open" width="24" height="11" viewBox="0 0 24 11" aria-hidden="true" focusable="false"><path d="M1 1H23M8 10H23"/></svg></span>
     </div>
   <!-- home-first-paint:end -->
   </header>
