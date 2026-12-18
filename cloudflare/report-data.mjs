@@ -79,10 +79,12 @@ export async function reportData(request, env) {
   const range = new URL(request.url).searchParams.get('data')
   const endDate = kstDate(0)
   const startDate = range === 'all' ? '2024-01-01'
+    : range === 'today' ? endDate
     : kstDate(-((range === '30' ? 30 : 7) - 1))
   const base = { dateRanges: [{ startDate, endDate }] }
   const out = {
-    connected: false, range: range === 'all' ? 'all' : range === '30' ? '30' : '7',
+    connected: false,
+    range: ['today', '30', 'all'].includes(range) ? range : '7',
     startDate, endDate, queriedAt: new Date().toISOString(),
   }
   let token
@@ -97,17 +99,20 @@ export async function reportData(request, env) {
   const dimReport = (dimension, limit = 10) => runReport(token, {
     ...base,
     dimensions: [{ name: dimension }],
-    metrics: [{ name: 'sessions' }, { name: 'screenPageViews' }],
+    metrics: [{ name: 'sessions' }, { name: 'screenPageViews' }, { name: 'totalUsers' }],
     orderBys: [{ metric: { metricName: 'sessions' }, desc: true }],
     limit,
-  }).then(r => rows(r).map(x => ({ name: x.dims[0], sessions: x.metrics[0], pageviews: x.metrics[1] })))
+  }).then(r => rows(r).map(x => ({
+    name: x.dims[0], sessions: x.metrics[0], pageviews: x.metrics[1], users: x.metrics[2],
+  })))
 
   const jobs = {
     totals: runReport(token, {
-      ...base, metrics: [{ name: 'screenPageViews' }, { name: 'sessions' }],
+      ...base,
+      metrics: [{ name: 'screenPageViews' }, { name: 'sessions' }, { name: 'totalUsers' }],
     }).then(r => {
-      const m = rows(r)[0]?.metrics || [0, 0]
-      return { pageviews: m[0], sessions: m[1] }
+      const m = rows(r)[0]?.metrics || [0, 0, 0]
+      return { pageviews: m[0], sessions: m[1], users: m[2] }
     }),
     events: runReport(token, {
       ...base, dimensions: [{ name: 'eventName' }],
@@ -140,12 +145,35 @@ export async function reportData(request, env) {
     devices: dimReport('deviceCategory'),
     pages: runReport(token, {
       ...base, dimensions: [{ name: 'pagePath' }],
-      metrics: [{ name: 'screenPageViews' }, { name: 'sessions' }, { name: 'userEngagementDuration' }],
+      metrics: [
+        { name: 'screenPageViews' }, { name: 'sessions' },
+        { name: 'userEngagementDuration' }, { name: 'totalUsers' },
+      ],
       orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: 15,
     }).then(r => rows(r).map(x => ({
       name: x.dims[0], pageviews: x.metrics[0], sessions: x.metrics[1],
-      engagementSeconds: x.metrics[2],
+      engagementSeconds: x.metrics[2], users: x.metrics[3],
     }))),
+    scroll: runReport(token, {
+      ...base, dimensions: [{ name: 'customEvent:percent' }],
+      metrics: [{ name: 'eventCount' }],
+      dimensionFilter: eventFilter(['scroll_depth']),
+      orderBys: [{ dimension: { dimensionName: 'customEvent:percent' } }], limit: 20,
+    }).then(r => rows(r)
+      .filter(x => x.dims[0] && x.dims[0] !== '(not set)')
+      .map(x => ({ percent: Number(x.dims[0]), count: x.metrics[0] }))
+      .filter(x => Number.isFinite(x.percent))
+      .sort((a, b) => a.percent - b.percent)),
+    scrollByPage: runReport(token, {
+      ...base,
+      dimensions: [{ name: 'pagePath' }, { name: 'customEvent:percent' }],
+      metrics: [{ name: 'eventCount' }],
+      dimensionFilter: eventFilter(['scroll_depth']),
+      orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 100,
+    }).then(r => rows(r)
+      .filter(x => x.dims[1] && x.dims[1] !== '(not set)')
+      .map(x => ({ name: x.dims[0], percent: Number(x.dims[1]), count: x.metrics[0] }))
+      .filter(x => Number.isFinite(x.percent))),
   }
   const settled = await Promise.allSettled(Object.values(jobs))
   Object.keys(jobs).forEach((name, i) => {
