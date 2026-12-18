@@ -76,15 +76,35 @@ export async function reportData(request, env) {
     'Cache-Control': 'private, no-store, max-age=0',
     'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet',
   }
-  const range = new URL(request.url).searchParams.get('data')
-  const endDate = kstDate(0)
-  const startDate = range === 'all' ? '2024-01-01'
-    : range === 'today' ? endDate
-    : kstDate(-((range === '30' ? 30 : 7) - 1))
+  const params = new URL(request.url).searchParams
+  const range = params.get('data')
+  const today = kstDate(0)
+  const validDate = v => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return false
+    const d = new Date(v + 'T00:00:00Z')
+    return !Number.isNaN(d) && d.toISOString().slice(0, 10) === v
+  }
+  let startDate, endDate
+  if (range === 'custom') {
+    startDate = params.get('start'); endDate = params.get('end')
+    if (!validDate(startDate) || !validDate(endDate) || startDate > endDate || endDate > today) {
+      return new Response(JSON.stringify({
+        connected: false, error: 'invalid_range', range: 'custom',
+        startDate: validDate(startDate) ? startDate : null,
+        endDate: validDate(endDate) ? endDate : null,
+        queriedAt: new Date().toISOString(),
+      }), { status: 400, headers })
+    }
+  } else {
+    endDate = today
+    startDate = range === 'all' ? '2024-01-01'
+      : range === 'today' ? endDate
+      : kstDate(-((range === '30' ? 30 : 7) - 1))
+  }
   const base = { dateRanges: [{ startDate, endDate }] }
   const out = {
     connected: false,
-    range: ['today', '30', 'all'].includes(range) ? range : '7',
+    range: ['today', '30', 'all', 'custom'].includes(range) ? range : '7',
     startDate, endDate, queriedAt: new Date().toISOString(),
   }
   let token
