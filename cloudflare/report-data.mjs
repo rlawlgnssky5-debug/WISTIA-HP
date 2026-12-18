@@ -144,12 +144,12 @@ export async function reportData(request, env) {
     cities: dimReport('city'),
     devices: dimReport('deviceCategory'),
     pages: runReport(token, {
-      ...base, dimensions: [{ name: 'pagePath' }],
+      ...base, dimensions: [{ name: 'pagePathPlusQueryString' }],
       metrics: [
         { name: 'screenPageViews' }, { name: 'sessions' },
         { name: 'userEngagementDuration' }, { name: 'totalUsers' },
       ],
-      orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: 15,
+      orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: 100,
     }).then(r => rows(r).map(x => ({
       name: x.dims[0], pageviews: x.metrics[0], sessions: x.metrics[1],
       engagementSeconds: x.metrics[2], users: x.metrics[3],
@@ -166,10 +166,10 @@ export async function reportData(request, env) {
       .sort((a, b) => a.percent - b.percent)),
     scrollByPage: runReport(token, {
       ...base,
-      dimensions: [{ name: 'pagePath' }, { name: 'customEvent:percent' }],
+      dimensions: [{ name: 'pagePathPlusQueryString' }, { name: 'customEvent:percent' }],
       metrics: [{ name: 'eventCount' }],
       dimensionFilter: eventFilter(['scroll_depth']),
-      orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 100,
+      orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }], limit: 200,
     }).then(r => rows(r)
       .filter(x => x.dims[1] && x.dims[1] !== '(not set)')
       .map(x => ({ name: x.dims[0], percent: Number(x.dims[1]), count: x.metrics[0] }))
