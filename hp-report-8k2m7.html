@@ -21,9 +21,13 @@ const countryNames={'South Korea':'대한민국','United States':'미국','Singa
 const cityNames={'Seoul':'서울','Incheon':'인천','Bucheon-si':'부천','Goyang-si':'고양','Singapore':'싱가포르','Busan':'부산','Siheung-si':'시흥','Gimpo-si':'김포','Anyang-si':'안양','Suwon-si':'수원','Seongnam-si':'성남','Yongin-si':'용인','Gwangmyeong-si':'광명','Gunpo-si':'군포','Uiwang-si':'의왕','Hanam-si':'하남','Paju-si':'파주','Uijeongbu-si':'의정부','Namyangju-si':'남양주','Hwaseong-si':'화성','Pyeongtaek-si':'평택','Ansan-si':'안산','Osan-si':'오산','Icheon-si':'이천','Yangju-si':'양주','Guri-si':'구리','Pocheon-si':'포천','Daejeon':'대전','Daegu':'대구','Gwangju':'광주','Ulsan':'울산','Sejong':'세종','Jeju City':'제주','Jeonju-si':'전주','Cheongju-si':'청주','Cheonan-si':'천안','Pohang-si':'포항','Changwon-si':'창원','Gimhae-si':'김해','Jinju-si':'진주','Gangneung-si':'강릉','Chuncheon-si':'춘천','Wonju-si':'원주','Asan-si':'아산','Gyeongsan-si':'경산','Yangsan-si':'양산','Gumi-si':'구미','Suncheon-si':'순천','Yeosu-si':'여수','Mokpo-si':'목포','Gunsan-si':'군산','Iksan-si':'익산','Tokyo':'도쿄','Osaka':'오사카','Beijing':'베이징','Shanghai':'상하이','Taipei':'타이베이','Hong Kong':'홍콩','Bangkok':'방콕','Hanoi':'하노이','Ho Chi Minh City':'호찌민','Manila':'마닐라','Jakarta':'자카르타','Kuala Lumpur':'쿠알라룸푸르','Sydney':'시드니','Melbourne':'멜버른','New York':'뉴욕','Los Angeles':'로스앤젤레스','San Francisco':'샌프란시스코','Seattle':'시애틀','Chicago':'시카고','Toronto':'토론토','Vancouver':'밴쿠버','London':'런던','Paris':'파리','Berlin':'베를린','Amsterdam':'암스테르담','Stockholm':'스톡홀름','Dublin':'더블린','Warsaw':'바르샤바','Moscow':'모스크바','Dubai':'두바이','Doha':'도하','Istanbul':'이스탄불','Ulaanbaatar':'울란바토르'};
 const deviceNames={'mobile':'모바일','desktop':'데스크톱','tablet':'태블릿','smart tv':'스마트 TV'};
 const channelNames={'Organic Search':'자연 검색','Direct':'직접 방문','Organic Social':'소셜','Referral':'외부 링크','Paid Search':'검색 광고','Cross-network':'광고 네트워크','Paid Social':'소셜 광고','Display':'디스플레이 광고','Email':'이메일','Affiliates':'제휴','Organic Video':'동영상','Paid Video':'동영상 광고','Paid Other':'기타 광고','Audio':'오디오','SMS':'문자','Mobile Push Notifications':'앱 푸시','Unassigned':'미분류'};
-const pageNames={'/':'홈','/index':'홈','/index.html':'홈','/solo':'셀프 축가','/entrance':'셀프 입장곡','/duet':'듀엣 축가·식전 영상','/proposal':'프로포즈','/events':'이벤트','/info/faq':'자주 묻는 질문','/info/location':'오시는 길','/info/about':'소개','/contact':'문의','/event/solo':'셀프 축가 문의양식','/event/entrance':'입장곡 문의양식','/event/proposal':'프로포즈 문의양식','/event/duet':'듀엣 문의양식','/event/duo':'듀엣 문의양식'};
+const pageNames={'/':'홈','/solo':'셀프 축가','/entrance':'셀프 입장곡','/duet':'듀엣 축가·식전 영상','/proposal':'프로포즈','/events':'이벤트','/info/faq':'자주 묻는 질문','/info/location':'오시는 길','/contact':'문의양식','/event/solo':'셀프 축가 문의양식','/event/duo':'듀엣 문의양식'};
+// 지금 실제로 운영 중인 페이지만 보여줘요 (js/app.js LIVE_ROUTES와 같은 목록)
+const livePages=new Set(Object.keys(pageNames));
+const normPath=name=>{let b=String(name||'').split(/[?#]/)[0].trim().toLowerCase();if(!b.startsWith('/'))b='/'+b;b=b.replace(/\/+$/,'')||'/';b=b.replace(/\.html$/,'')||'/';if(b==='/index')b='/';return b;};
+const mergeRows=(rows,fields)=>{const m=new Map();for(const r of rows||[]){const k=normPath(r.name);if(!livePages.has(k))continue;const cur=m.get(k)||{name:k};for(const f of fields)cur[f]=(cur[f]||0)+(Number(r[f])||0);m.set(k,cur);}return [...m.values()];};
 const ko=(map,name)=>name==='(not set)'||name===''||name==null?'미확인':(map[name]||name);
-const koPage=name=>{const base=String(name||'').split('?')[0].replace(/\.html$/,'')||'/';if(pageNames[base])return pageNames[base];const seg=base.split('/').filter(Boolean);const wordMap={info:'안내',event:'문의양식',faq:'자주 묻는 질문',location:'오시는 길',about:'소개',contact:'문의',solo:'셀프 축가',entrance:'입장곡',duet:'듀엣',proposal:'프로포즈',events:'이벤트'};const words=seg.map(w=>wordMap[w]).filter(Boolean);return words.length?words.join(' '):'기타 페이지';};
+const koPage=name=>pageNames[normPath(name)]||'기타 페이지';
 function tablePanel(title,rows,cols,nameFn){
  if(!rows) return '<div class="scroll"><table><thead><tr><th>'+title+'</th>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody><tr><td class="muted">미집계</td>'+cols.map(()=>'<td>'+blank+'</td>').join('')+'</tr></tbody></table></div>';
  if(!rows.length) return '<p class="muted">이 기간에는 데이터가 없어요</p>';
@@ -33,14 +37,15 @@ function tablePanel(title,rows,cols,nameFn){
 const dimCols=[['방문자 수',r=>fmt(r.users)],['방문 횟수',r=>fmt(r.sessions)],['페이지뷰',r=>fmt(r.pageviews)]];
 function renderPages(rows,scrollByPage){
  if(!rows) return '<div class="page-card"><div class="pc-top"><div class="pc-name">미집계</div><div class="pc-views"><b>'+blank+'</b><span>페이지뷰</span></div></div><div class="pc-bar"></div><div class="pc-stats"><span class="chip">방문자 수<b>'+blank+'</b></span><span class="chip">방문 횟수<b>'+blank+'</b></span><span class="chip">평균 체류<b>'+blank+'</b></span></div><div class="pc-scroll"><span class="lbl">스크롤</span><span class="schip">미집계<b>'+blank+'</b></span></div></div>';
- if(!rows.length) return '<p class="muted">이 기간에는 데이터가 없어요</p>';
- const sorted=[...rows].sort((a,b)=>(b.pageviews||0)-(a.pageviews||0));
+ const merged=mergeRows(rows,['users','sessions','pageviews','engagementSeconds']);
+ if(!merged.length) return '<p class="muted">이 기간에는 데이터가 없어요</p>';
+ const sorted=merged.sort((a,b)=>(b.pageviews||0)-(a.pageviews||0));
  const total=sorted.reduce((s,r)=>s+(r.pageviews||0),0);
  const max=Math.max(1,...sorted.map(r=>r.pageviews||0));
  const scrollMap={};
- if(scrollByPage) for(const r of scrollByPage){const b=String(r.name||'').split('?')[0];(scrollMap[b]=scrollMap[b]||{})[r.percent]=r.count;}
+ if(scrollByPage) for(const r of scrollByPage){const b=normPath(r.name);if(!livePages.has(b))continue;const m=scrollMap[b]=scrollMap[b]||{};m[r.percent]=(m[r.percent]||0)+(Number(r.count)||0);}
  return sorted.map(r=>{
-  const base=String(r.name||'').split('?')[0];
+  const base=r.name;
   const label=koPage(r.name);
   const share=total&&r.pageviews!=null?(r.pageviews/total*100).toFixed(1)+'%':blank;
   const dwell=r.sessions&&r.engagementSeconds!=null?Math.round(r.engagementSeconds/r.sessions)+'초':blank;
@@ -81,8 +86,9 @@ function renderTrend(daily){
 const serviceNames={'kakao_chat':'카카오톡 상담'};
 function render(d){
  renderTrend(d.daily);
- el('rank').innerHTML=d.ranking&&d.ranking.length
-  ? d.ranking.map(r=>'<li><span class="badge">버튼</span>'+esc(serviceNames[r.name]||koPage(r.name))+'<b>'+fmt(r.clicks)+'</b></li>').join('')
+ const rankRows=d.ranking?(()=>{const m=new Map();for(const r of d.ranking){const k=r.name==='kakao_chat'?'kakao_chat':normPath(r.name);if(k!=='kakao_chat'&&!livePages.has(k))continue;m.set(k,(m.get(k)||0)+(Number(r.clicks)||0));}return [...m].map(([name,clicks])=>({name,clicks})).sort((a,b)=>b.clicks-a.clicks);})():null;
+ el('rank').innerHTML=rankRows&&rankRows.length
+  ? rankRows.map(r=>'<li><span class="badge">버튼</span>'+esc(serviceNames[r.name]||koPage(r.name))+'<b>'+fmt(r.clicks)+'</b></li>').join('')
   : '<li><span class="badge">버튼</span>'+(d.ranking?'이 기간에는 클릭이 없어요':'미집계')+'<b>'+blank+'</b></li>';
  el('sources').innerHTML=tablePanel('채널',d.channels,dimCols,n=>ko(channelNames,n));
  el('cities').innerHTML=tablePanel('도시',d.cities,dimCols,n=>ko(cityNames,n));
