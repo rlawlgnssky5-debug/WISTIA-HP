@@ -1,15 +1,17 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>위스티아 홈페이지 통계 · 내부용</title>
 <style>
 :root{--ink:#282334;--muted:#625d72;--line:#ece8f0;--rose:#c43e6a;--pink:#ea7194;--lilac:#7158c9;--gold:#eeb35c;--teal:#43a9a0}*{box-sizing:border-box}body{margin:0;background:#f4f2f7;color:var(--ink);font:14px/1.5 system-ui,"Noto Sans KR",sans-serif}main{width:min(1050px,100%);margin:auto;padding:38px 24px}.eyebrow{color:var(--rose);font-size:12px;letter-spacing:2px;font-weight:800}.top{display:block}.top h1{font-size:32px;line-height:1.25;margin:7px 0}.muted,small{color:var(--muted)}select{border:1px solid #ded8e7;background:white;color:var(--ink);border-radius:9px;padding:9px;font:inherit}.range-box{margin-top:16px;background:white;border:1px solid var(--line);border-radius:16px;padding:14px 16px}.range-box small{display:block;font-weight:700;color:var(--muted);margin-bottom:8px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.quick button,.apply{border:1px solid #ded8e7;background:white;color:var(--ink);border-radius:9px;padding:8px 4px;cursor:pointer;white-space:nowrap;font-size:13px}.quick button.on{background:var(--rose);border-color:var(--rose);color:white;font-weight:700}.dates{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;align-items:center;margin-top:8px}.dates span{color:var(--muted)}.dates input{border:1px solid #ded8e7;background:white;color:var(--ink);border-radius:9px;padding:8px 6px;font:inherit;font-size:13px;width:100%;min-width:0}.apply{background:var(--lilac);border-color:var(--lilac);color:white;font-weight:700;padding:8px 16px}.notice{margin:18px 0;background:#f9e9ef;border:1px solid #edcad8;border-radius:10px;padding:10px 14px;color:#893753}.grid{display:grid;gap:14px}.grid{grid-template-columns:1fr 1fr}section{border:1px solid var(--line);background:white;border-radius:16px;padding:19px}.trend,.wide{margin-top:14px}.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}h2{font-size:17px;margin:0 0 10px}.legend{font-size:12px;color:var(--muted)}.legend span{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 10px}.chart{width:100%;height:175px;display:block}.bar{height:16px;border-radius:5px;display:flex;overflow:hidden;margin:12px 0}.bar i{display:block;min-width:1px}.box{margin-top:14px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:12px}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{color:var(--muted);font-weight:600}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.rank{list-style:none;padding:0;margin:0}.rank li{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line)}.rank b{margin-left:auto;color:var(--rose)}.badge{padding:2px 6px;border-radius:6px;background:#efe9ff;color:#5944a8;font-size:11px;font-weight:700}.funnel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.step{padding:12px;background:#f6f3fa;border-radius:10px}.step b{display:block;font-size:23px}.donut{width:116px;height:116px;border-radius:50%;margin:12px auto;display:grid;place-items:center}.donut:after{content:attr(data-label);display:grid;place-items:center;background:white;border-radius:50%;width:73%;height:73%;font-weight:750}.empty-chart{padding:32px 0}.empty-caption{font-size:12px;text-align:center;margin-top:7px;color:var(--muted)}.placeholder-bar{background:#eeebf3}.foot{font-size:12px;color:var(--muted);margin:18px 0}button{font:inherit}.clear{width:100%;height:90px;display:grid;place-items:center;color:var(--muted);background:#faf9fc;border-radius:9px;font-size:12px}.page-card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;background:#fff}.page-card:first-child{margin-top:4px}.pc-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.pc-name{font-size:16px;font-weight:800}.pc-path{color:var(--muted);font-size:12px;font-weight:400;margin-left:6px}.pc-views{text-align:right;white-space:nowrap}.pc-views b{font-size:22px;color:var(--rose);font-variant-numeric:tabular-nums}.pc-views span{display:block;font-size:11px;color:var(--muted)}.pc-bar{height:10px;border-radius:5px;background:#f0ecf5;margin:10px 0;overflow:hidden}.pc-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--lilac),var(--pink))}.pc-stats{display:flex;gap:8px;flex-wrap:wrap}.pc-scroll{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.pc-scroll .lbl{font-size:12px;color:var(--muted);font-weight:700}.schip{background:#fdf2f6;border-radius:8px;padding:5px 10px;font-size:12px;color:var(--muted)}.schip b{color:var(--rose);font-variant-numeric:tabular-nums;margin-left:4px}.chip{background:#f6f3fa;border-radius:8px;padding:5px 10px;font-size:12px;color:var(--muted)}.chip b{color:var(--ink);font-variant-numeric:tabular-nums;margin-left:4px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px;background:#eae5f2;border-radius:12px;padding:5px}.tabs button{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:10px 4px;cursor:pointer;font-weight:700;font-size:15px}.tabs button.on{background:white;color:var(--rose);box-shadow:0 1px 4px rgba(40,35,52,.12)}.ad-stats{display:flex;flex-direction:column;gap:6px;margin-top:10px}.ad-row{display:flex;justify-content:space-between;gap:12px;background:#f6f3fa;border-radius:8px;padding:7px 11px;font-size:13px;color:var(--muted)}.ad-row b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}.ad-row b small{color:var(--muted);font-weight:400;margin-left:6px}.total-spend{display:flex;justify-content:space-between;align-items:baseline;background:#282334;color:white;border-radius:14px;padding:16px;margin-top:4px}.total-spend b{font-size:24px;font-variant-numeric:tabular-nums}
 @media(max-width:670px){main{padding:23px 13px}.top h1{font-size:23px}.grid{grid-template-columns:1fr}.chart{height:140px}section{padding:14px}.funnel{gap:5px}.step{padding:8px}.top{align-items:start}.pc-name{font-size:15px}.pc-views b{font-size:19px}.page-card{padding:12px 13px}}
 </style></head><body><main>
-<div class="top"><div><div class="eyebrow">WISTIA · INSIGHTS</div><h1>홈페이지 방문 통계</h1><div class="muted">어디서 들어와서, 무엇을 누르고, 어디까지 갔는지</div></div><div class="range-box"><small>조회 기간</small><div class="quick" id="quick"><button type="button" data-range="today">오늘</button><button type="button" data-range="7" class="on">최근 7일</button><button type="button" data-range="30">최근 30일</button><button type="button" data-range="all">전체 기간</button></div><div class="dates"><input type="date" id="start" aria-label="시작일"><span>~</span><input type="date" id="end" aria-label="종료일"><button type="button" class="apply" id="apply">적용</button></div></div></div>
+<div class="top"><div><div class="eyebrow">WISTIA · INSIGHTS</div><h1>위스티아 통계</h1><div class="muted">홈페이지 방문과 메타 광고를 한곳에서 봐요</div></div><div class="tabs" role="tablist"><button type="button" id="tab-home" class="on">홈페이지 통계</button><button type="button" id="tab-meta">메타 광고</button></div><div class="range-box"><small>조회 기간</small><div class="quick" id="quick"><button type="button" data-range="today">오늘</button><button type="button" data-range="7" class="on">최근 7일</button><button type="button" data-range="30">최근 30일</button><button type="button" data-range="all">전체 기간</button></div><div class="dates"><input type="date" id="start" aria-label="시작일"><span>~</span><input type="date" id="end" aria-label="종료일"><button type="button" class="apply" id="apply">적용</button></div></div></div>
 <p class="notice" role="status" id="status"><strong>GA4 데이터 미연결</strong> · 실적이 확인되기 전까지는 0이나 예시 숫자 대신 ‘—’로 표시합니다.</p>
-<section class="wide"><h2>페이지별 방문과 체류</h2><p class="muted">페이지마다 카드로 나눠 봤어요. 스크롤은 그 페이지를 어디까지 내려봤는지예요.</p><div id="pages"></div></section>
+<div id="panel-home"><section class="wide"><h2>페이지별 방문과 체류</h2><p class="muted">페이지마다 카드로 나눠 봤어요. 스크롤은 그 페이지를 어디까지 내려봤는지예요.</p><div id="pages"></div></section>
 <section class="trend"><div class="hd"><h2>일별 방문자·클릭</h2><div class="legend"><span style="background:#7158c9"></span>방문자 수 <span style="background:#ea7194"></span>클릭</div></div><svg id="trend" class="chart" viewBox="0 0 700 170" preserveAspectRatio="none" role="img" aria-label="일별 방문자 수와 클릭 추이, 데이터 미연결"></svg><div class="hd muted" id="axis"></div></section>
 <div class="grid"><section class="box"><div class="hd"><h2>서비스별 클릭 순위</h2><span class="badge">홈 버튼</span></div><ol class="rank" id="rank"></ol></section>
 <section class="box"><h2>유입 채널</h2><div id="sources"></div></section></div>
-<section class="wide"><h2>유입 도시</h2><div id="cities"></div></section>
+<section class="wide"><h2>유입 도시</h2><div id="cities"></div></section></div>
+<div id="panel-meta" hidden><section class="wide"><h2>광고별 성과</h2><p class="muted">광고마다 쓴 돈과 반응이에요. ‘—’는 메타가 표시하지 않은 값이라 0회와 달라요.</p><div id="meta-ads"></div></section></div>
 <p class="foot">위스티아 내부 통계 · 수집되지 않았거나 집계에 제한이 있는 값은 0으로 처리하지 않습니다.</p>
 </main><noscript><p>대시보드를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
 <script>
@@ -98,7 +100,31 @@ function render(d){
  const when=new Date(d.queriedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
  el('status').innerHTML='<strong>GA4 실제 데이터</strong> · '+esc(d.startDate)+' ~ '+esc(d.endDate)+' (한국 시간) · 조회 '+esc(when);
 }
+const won=n=>n==null?blank:fmt(Math.round(n))+'원';
+const countPer=(count,per)=>count==null?blank:fmt(count)+'회'+(per!=null?'<small>약 '+fmt(per)+'원/회</small>':'');
+function renderMetaEmpty(statusText){
+ el('status').innerHTML=statusText;
+ el('meta-ads').innerHTML='<div class="page-card"><div class="pc-top"><div class="pc-name">미집계</div><div class="pc-views"><b>'+blank+'</b><span>총지출</span></div></div></div>';
+}
+function renderMeta(d){
+ const when=new Date(d.queriedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
+ el('status').innerHTML='<strong>메타 광고 실제 데이터</strong> · '+esc(d.startDate)+' ~ '+esc(d.endDate)+' (한국 시간) · 조회 '+esc(when);
+ if(!d.ads||!d.ads.length){el('meta-ads').innerHTML='<p class="muted">이 기간에는 광고 지출이 없어요</p>';return;}
+ el('meta-ads').innerHTML='<div class="total-spend"><span>전체 지출</span><b>'+won(d.totalSpend)+'</b></div>'+
+  d.ads.map(a=>'<div class="page-card"><div class="pc-top"><div class="pc-name">'+esc(a.name)+'</div>'+
+   '<div class="pc-views"><b>'+won(a.spend)+'</b><span>총지출</span></div></div>'+
+   '<div class="ad-stats">'+
+   '<div class="ad-row"><span>노출</span><b>'+countPer(a.impressions,a.perImpression)+'</b></div>'+
+   '<div class="ad-row"><span>링크 클릭</span><b>'+countPer(a.linkClicks,a.perLinkClick)+'</b></div>'+
+   '<div class="ad-row"><span>랜딩 조회</span><b>'+countPer(a.landingViews,a.perLandingView)+'</b></div>'+
+   '<div class="ad-row"><span>문의양식 열기</span><b>'+countPer(a.inquiryOpen,a.perInquiryOpen)+'</b></div>'+
+   '<div class="ad-row"><span>복사 팝업</span><b>'+(a.copyPopup==null?blank:fmt(a.copyPopup)+'회')+'</b></div>'+
+   '<div class="ad-row"><span>카카오톡 클릭</span><b>'+(a.kakaoClick==null?blank:fmt(a.kakaoClick)+'회')+'</b></div>'+
+   '</div></div>').join('');
+}
 const kstDay=offset=>new Date(Date.now()+9*3600*1000+offset*86400*1000).toISOString().slice(0,10);
+let activeTab='home';
+let gaQuery='data=7';
 function setQuick(range){
  document.querySelectorAll('#quick button').forEach(b=>b.classList.toggle('on',b.dataset.range===range));
  const end=kstDay(0);
@@ -117,18 +143,53 @@ async function load(query){
   renderEmpty('<strong>불러오기 실패</strong> · 잠시 후 기간을 다시 선택해 주세요');
  }
 }
+async function loadMeta(){
+ renderMetaEmpty('<strong>불러오는 중</strong> · 메타 광고 숫자를 가져오고 있어요');
+ try{
+  const q='data=meta&start='+encodeURIComponent(el('start').value)+'&end='+encodeURIComponent(el('end').value);
+  const res=await fetch(location.pathname+'?'+q,{credentials:'same-origin'});
+  const d=await res.json();
+  if(!d.connected){
+   renderMetaEmpty(d.error==='not_configured'
+    ?'<strong>메타 광고 미연결</strong> · 메타 열쇠(토큰)를 발급받아 비밀 저장소에 넣으면 광고 숫자가 떠요'
+    :d.error==='invalid_range'
+    ?'<strong>기간을 확인해 주세요</strong> · 시작일이 종료일보다 빠르거나 같아야 하고, 종료일은 오늘까지만 고를 수 있어요'
+    :'<strong>메타 광고 불러오기 실패</strong> · 토큰이 만료됐거나 권한이 없을 수 있어요');
+   return;
+  }
+  renderMeta(d);
+ }catch(e){
+  renderMetaEmpty('<strong>불러오기 실패</strong> · 잠시 후 기간을 다시 선택해 주세요');
+ }
+}
+function loadActive(){activeTab==='meta'?loadMeta():load(gaQuery);}
+function switchTab(tab){
+ activeTab=tab;
+ el('tab-home').classList.toggle('on',tab==='home');
+ el('tab-meta').classList.toggle('on',tab==='meta');
+ el('panel-home').hidden=tab!=='home';
+ el('panel-meta').hidden=tab!=='meta';
+ loadActive();
+}
+el('tab-home').addEventListener('click',()=>switchTab('home'));
+el('tab-meta').addEventListener('click',()=>switchTab('meta'));
 document.querySelectorAll('#quick button').forEach(b=>b.addEventListener('click',()=>{
  setQuick(b.dataset.range);
- load('data='+encodeURIComponent(b.dataset.range));
+ gaQuery='data='+encodeURIComponent(b.dataset.range);
+ loadActive();
 }));
 el('apply').addEventListener('click',()=>{
  let start=el('start').value,end=el('end').value;
  const today=kstDay(0);
- if(!start||!end){renderEmpty('<strong>기간을 확인해 주세요</strong> · 시작일과 종료일을 모두 골라 주세요');return;}
+ if(!start||!end){
+  const msg='<strong>기간을 확인해 주세요</strong> · 시작일과 종료일을 모두 골라 주세요';
+  activeTab==='meta'?renderMetaEmpty(msg):renderEmpty(msg);return;
+ }
  if(end>today){end=today;el('end').value=end;}
  if(start>end){start=end;el('start').value=start;}
  document.querySelectorAll('#quick button').forEach(b=>b.classList.remove('on'));
- load('data=custom&start='+encodeURIComponent(start)+'&end='+encodeURIComponent(end));
+ gaQuery='data=custom&start='+encodeURIComponent(start)+'&end='+encodeURIComponent(end);
+ loadActive();
 });
 setQuick('7');load('data=7');
 </script></body></html>

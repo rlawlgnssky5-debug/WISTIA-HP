@@ -48,6 +48,7 @@ for (const file of readdirSync(join(root, 'api'))) cpSync(join(root, 'api', file
 for (const file of ['worker.mjs', 'vercel-adapter.mjs', 'error-monitor.mjs']) cpSync(join(root, 'cloudflare', file), join(src, 'cloudflare', file))
 cpSync(join(root, 'cloudflare', 'report-auth.mjs'), join(src, 'cloudflare', 'report-auth.mjs'))
 cpSync(join(root, 'cloudflare', 'report-data.mjs'), join(src, 'cloudflare', 'report-data.mjs'))
+cpSync(join(root, 'cloudflare', 'report-meta.mjs'), join(src, 'cloudflare', 'report-meta.mjs'))
 const reportHtml = readFileSync(join(root, 'hp-report-8k2m7.html'), 'utf8')
 writeFileSync(join(src, 'cloudflare', 'hp-report-content.mjs'), 'export default ' + JSON.stringify(reportHtml) + '\n')
 cpSync(join(root, 'middleware.js'), join(src, 'middleware.js'))

@@ -1,5 +1,6 @@
 import reportHtml from './hp-report-content.mjs'
 import { reportData } from './report-data.mjs'
+import { reportMeta } from './report-meta.mjs'
 
 
 
@@ -141,7 +142,9 @@ export async function protectedReport(request, env) {
     // GA4 data is served only after the same cookie check, on this path
     // because the cookie is scoped to Path=/hp-report-8k2m7.
     if (method === 'GET' && new URL(request.url).searchParams.has('data'))
-      return reportData(request, env)
+      return new URL(request.url).searchParams.get('data') === 'meta'
+        ? reportMeta(request, env)
+        : reportData(request, env)
     return new Response(method === 'HEAD' ? null : reportHtml,{status:200,headers:{...fixed,'Content-Type':'text/html; charset=utf-8'}})
   }
   return screen(200,'비밀번호를 입력해 주세요.',method === 'HEAD')
