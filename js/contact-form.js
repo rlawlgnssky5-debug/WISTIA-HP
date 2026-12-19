@@ -101,8 +101,13 @@
   const picked=input.form?.querySelector('input[name="package"]:checked')
   const minutes=input.form?.elements.recordingMinutes?.value
   const discounts=minutes?minutes!=='50':!picked||global.WistiaPackages?.packageFor?.(picked.value)?.key!=='A'
-  const perk=calendar.querySelector('[data-calendar-perk]'),decOffer=global.WistiaPackages?.discountOffers?.find(offer=>offer.key==='decRecording')
-  if(perk){const dec=discounts&&!!decOffer&&((state.year===2026&&state.month===11)||(state.year===2027&&state.month===0));perk.hidden=!dec;perk.classList.toggle('is-december',dec);perk.innerHTML=dec?'<span class="perk-ribbon"><span class="perk-bow" aria-hidden="true">🎀</span><span class="perk-main">12·1월에 방문하면 <b>−'+decOffer.discount/10000+'만원 할인</b></span></span>':''}
+  const perk=calendar.querySelector('[data-calendar-perk]'),prices=global.WistiaPackages
+  if(perk&&prices){
+   const january=prices.visitPerk()&&state.year===2027&&state.month===0
+   perk.hidden=!discounts
+   perk.classList.toggle('is-december',discounts)
+   perk.innerHTML=discounts?'<span class="perk-ribbon"><span class="perk-main">'+(january?'1월 방문 시':prices.advanceDetail())+' <b>−2만원 할인</b></span></span>':''
+  }
   grid.innerHTML=calendarCells(state.year,state.month,key,selected,today,key==='bookingDate'?booking?.calendarBlocks(from,to)??null:null,booking?.calendarKey()||'solo',booking?.calendarRangeFailed?.(from,to)||false)
   const rangeStatus=calendar.querySelector('[data-calendar-range-status]')
   if(rangeStatus){const failed=booking?.calendarRangeFailed?.(from,to),unknown=booking?.calendarBlocks(from,to)==null;rangeStatus.hidden=!failed&&!unknown;rangeStatus.textContent=failed?'일정 자동 확인이 어려워요 · 희망 날짜를 선택해 문의해 주세요':'예약 가능한 날짜를 불러오고 있어요'}
@@ -114,6 +119,7 @@
   if(active){active.tabIndex=0;if(focusValue&&!calendar.hidden)active.focus({preventScroll:true})}
   if(!calendar.hidden)positionCalendar(state)
  }
+ global.addEventListener?.('wistia:price-date-change',()=>global.document.querySelectorAll('form[data-wizard]').forEach(form=>repaintCalendars(form)))
  function repaintCalendars(form){form?.querySelectorAll('[data-calendar]').forEach(calendar=>{const state=calendarStates.get(calendar);if(state)paintCalendar(state)})}
  function refreshCalendarRange(from,to){
   global.document?.querySelectorAll('[data-calendar="bookingDate"]').forEach(calendar=>{

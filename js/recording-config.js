@@ -36,10 +36,9 @@
  function proposalQuote(v,date,film=false,entrance=false){
   const discounts=[{key:'first',label:'첫 이용 할인',amount:prices.firstAmount(date)}]
   if(monthly(date))discounts.push({key:'monthly',label:eventLabel(date),amount:eventAmount})
-  const advance=prices.advanceDiscount(v.bookingDate,date)
-  if(advance)discounts.push(advance)
-  // 2026-12-01 지훈: 12월 안에 방문하면 −20,000 — 셀프 축가·프로포즈 모두 (2026-12-05: 1월 녹음까지 늘림)
-  if(prices.december(date)&&prices.visitDate(v.bookingDate))discounts.push({key:'decRecording',label:'12·1월 방문 할인',amount:20000})
+  const benefit=prices.dateDiscount(v.bookingDate,date)
+  const advance=benefit?.key==='advance1'?benefit:null
+  if(benefit)discounts.push(benefit)
   // 2026-12-01 지훈: 비포 애프터 SNS 업로드 동의(얼굴 모자이크 처리)하면 −20,000 — 문의양식 확인 단계 체크, 셀프 축가·프로포즈 모두
   if(v.beforeAfter==='1')discounts.push({key:'beforeAfter',label:'비포애프터 업로드 할인',amount:20000})
   const discount=discounts.reduce((sum,d)=>sum+d.amount,0)
@@ -62,10 +61,9 @@
   // 2026-11-16 지훈: 첫 이용 할인은 문의 맨 위 스위치가 켜졌을 때만 (기본 켜짐)
   if(v.firstUse!=='0')discounts.push({key:'first',label:'첫 이용 할인',amount:prices.firstAmount(date)})
   if(monthly(date))discounts.push({key:'monthly',label:eventLabel(date),amount:eventAmount})
-  const advance=prices.advanceDiscount(v.bookingDate,date)
-  if(advance)discounts.push(advance)
-  // 2026-12-01 지훈: 12월 안에 방문하면 −20,000 — 셀프 축가·프로포즈 모두 (2026-12-05: 1월 녹음까지 늘림)
-  if(prices.december(date)&&prices.visitDate(v.bookingDate))discounts.push({key:'decRecording',label:'12·1월 방문 할인',amount:20000})
+  const benefit=prices.dateDiscount(v.bookingDate,date)
+  const advance=benefit?.key==='advance1'?benefit:null
+  if(benefit)discounts.push(benefit)
   // 2026-12-01 지훈: 비포 애프터 SNS 업로드 동의(얼굴 모자이크 처리)하면 −20,000 — 문의양식 확인 단계 체크, 셀프 축가·프로포즈 모두
   if(v.beforeAfter==='1')discounts.push({key:'beforeAfter',label:'비포애프터 업로드 할인',amount:20000})
   const optionTotal=selected.reduce((sum,o)=>sum+o.price,0),discount=discounts.reduce((sum,d)=>sum+d.amount,0)
@@ -92,28 +90,26 @@
 // 2026-12-01 지훈: 상세 가격 칸 시안 3 — 왼쪽 가격, 오른쪽 할인 목록(PC), 폰은 위아래. 아래 구성 4칸
 const priceCard=(duo,on)=>{const d=dealData(false,duo)
   return '<div class="rc-price-card rc-price-e rc-price-3" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><div class="rc-e-main"><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(d.full)+'</del><strong class="rc-e-price">'+d.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div>'+priceInclusions(duo)+deals(duo)+'</div>'} // 모바일에서 포함 항목은 할인 목록 위에 표시
-// 2026-12-02 지훈: 목록 앞에 1·2·3·4 번호(테두리 동그라미 + 아이콘 유지, 번호 시안 2)
-// 2026-12-01 지훈: 가격 카드 안 할인 목록(시안 3) — 예약할 때 자동으로 빠지는 할인(한 달 일찍은 12월부터 없음, 목록에서 자동으로 빠짐). 12월 방문과 한 달 일찍은 같이 못 받아서 최대 할인은 큰 쪽만 더한다
-const DEAL={first:['🎁','첫 이용 할인','처음 오시면',''],decRecording:['🎄','12·1월 방문 할인','12월·1월에 녹음하러 오시면','12·1월 녹음'],beforeAfter:['🎬','비포애프터 업로드 할인','얼굴 모자이크 처리 O','모자이크 O'],advance1:['📅','한 달 일찍 할인','1월 이후 녹음이면','1월 이후']}
+const dealIcons={first:'🎁',advance1:'📅',decRecording:'🗓️',beforeAfter:'🎬'}
 // 2026-12-12 지훈: 듀엣 식전 영상 정가 400,000 = 녹음 2시간 12만 + 튠·믹싱·마스터 12만 + 촬영 1시간 6만 + 필름 편집 1시간 6만 + 인원 추가 4만 — 할인은 셀프 축가와 같음
 const duetFilmList=400000
 // 2026-12-13 지훈: 셀프 입장곡 녹음(신부·부모님 감사·신랑 입장곡, 1인 1절) 정가 160,000 = 녹음 1시간 6만 + 보컬 튜닝(1절) 2만 + 전문 믹싱 4만 + 마스터링 4만, 할인은 셀프 축가와 같음
 const entranceList=160000
 function dealData(proposal=false,duo=false,film=false,entrance=false){
   const full=entrance?entranceList:film?duetFilmList:proposal?proposalList:list+(duo?duetFee:0)
-  const offers=Object.keys(DEAL).map(key=>prices.discountOffers.find(o=>o.key===key)).filter(Boolean)
+  const offers=prices.discountOffers
   const amount=key=>offers.find(o=>o.key===key)?.discount||0
   const best=amount('first')+amount('beforeAfter')+Math.max(amount('decRecording'),amount('advance1'))
-  return {full,offers:offers.map(o=>{const [icon,label,note,short]=DEAL[o.key];return {key:o.key,discount:o.discount,icon,label,note,short}}),best,price:full-best}
+  return {full,offers:offers.map(o=>({...o,icon:dealIcons[o.key],short:o.key==='advance1'?o.detail:''})),best,price:full-best}
 }
 function giftOffers(offers,summary=''){
   const count=['','한','두','세','네','다섯','여섯'][offers.length]||String(offers.length)
-  const notes={first:'첫 이용 시 적용',decRecording:'12월·1월 녹음 방문 시 적용',beforeAfter:'SNS 업로드 동의 시 적용'}
+  const notes={advance1:'예약일 기준 한 달 이후 방문 시 적용'}
   const title='위스티아의 '+count+' 가지 선물'
   const number=i=>String(i+1).padStart(2,'0')
-  const cards=offers.map((o,i)=>'<article class="gift-offer"><span class="gift-index">'+number(i)+'</span><h3 data-svg-title="off">'+o.label+'</h3><strong>−'+o.discount.toLocaleString('ko-KR')+'<span>원</span></strong>'+(o.key==='beforeAfter'?'<p class="privacy-note">얼굴 모자이크 처리 꼼꼼하게 해드려요!</p>':'')+'</article>').join('')
+  const cards=offers.map((o,i)=>'<article class="gift-offer"><span class="gift-index">'+number(i)+'</span><h3 data-svg-title="off">'+o.label+'</h3><strong>−'+o.discount.toLocaleString('ko-KR')+'<span>원</span></strong>'+(o.key==='advance1'?'<p class="privacy-note">'+o.detail+'</p>':o.key==='beforeAfter'?'<p class="privacy-note">얼굴 모자이크 처리 꼼꼼하게 해드려요!</p>':'')+'</article>').join('')
   const conditions=offers.map((o,i)=>'<p>'+number(i)+' · '+(notes[o.key]||o.note||o.detail)+'</p>').join('')
-  return '<section class="gift-pricing" aria-label="'+title+'"><header class="gift-title"><h2 data-svg-title="off">'+title+'</h2></header><div class="gift-ribbon" aria-hidden="true"><i></i></div><div class="gift-list">'+cards+'</div><div class="gift-notes" aria-label="할인 적용 안내">'+conditions+'<p>조건 충족 시 예약할 때 할인 적용</p></div>'+summary+'</section>'
+  return '<section class="gift-pricing" aria-label="'+title+'"><header class="gift-title"><h2 data-svg-title="off">'+title+'</h2></header><div class="gift-ribbon" aria-hidden="true"><i></i></div><div class="gift-list">'+cards+'</div><div class="gift-notes" aria-label="할인 적용 안내">'+conditions+(offers.some(o=>o.key==='decRecording')?'<p>방문 할인과 사전예약 할인은 중복 적용 불가</p>':'')+'<p>조건 충족 시 예약할 때 할인 적용</p></div>'+summary+'</section>'
 }
 function deals(duo,proposal=false,film=false,entrance=false){
   const d=dealData(proposal,duo,film,entrance)

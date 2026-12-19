@@ -14,7 +14,7 @@
     var rec = window.WistiaRecording, pk = window.WistiaPackages
     var actions = document.querySelector('.ed-hero-overview > .ed-hero-actions')
     if (actions) {
-      var badge = pk && pk.discountOffers.length ? ((pk.december() && pk.visitPerk() ? '12·1월 할인' : '할인') + ' · 예약할 때 자동 적용') : ''
+      var badge = pk && pk.discountOffers.length ? ('할인' + ' · 예약할 때 자동 적용') : ''
       var head = actions.querySelector(':scope > .mf-price-head')
       if (!head) {
         head = document.createElement('div')
@@ -34,7 +34,7 @@
       // 2026-12-11 지훈: 듀엣 식전 영상은 'Duet Song · 둘이 함께 부르는 식전 영상' (2026-12-12 정가 40만 원 확정, 할인 줄도 표시)
       var isDuet = location.pathname.indexOf('/duet') === 0
       var deal = rec && rec.dealData ? (location.pathname.indexOf('/entrance') === 0 ? rec.dealData(false, false, false, true).best : isDuet ? rec.dealData(false, false, true).best : rec.dealData(isProposal, false).best) : 0
-      var dealText = deal > 0 ? ((pk && pk.visitPerk && pk.visitPerk() ? '12·1월 ' : '') + '최대 ' + Math.round(deal / 10000) + '만원 할인') : ''
+      var dealText = deal > 0 ? ('최대 ' + Math.round(deal / 10000) + '만원 할인') : ''
       var poster = document.createElement('div')
       poster.className = 'mf-poster'
       poster.setAttribute('aria-hidden', 'true')
@@ -46,7 +46,7 @@
     if (gallery && !posterBox && rec && rec.dealData && !gallery.querySelector('.mf-seal')) {
       var best = rec.dealData(isProposal, false).best
       if (best > 0) {
-        var period = pk && pk.visitPerk && pk.visitPerk() ? '12·1월' : '할인'
+        var period = '예약'
         var seal = document.createElement('div')
         seal.className = 'mf-seal'
         seal.setAttribute('aria-hidden', 'true')

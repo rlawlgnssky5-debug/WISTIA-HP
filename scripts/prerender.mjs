@@ -47,6 +47,6 @@ for (const product of products) {
 }
 page('/info/location', seo.location)
 page('/info/faq', {title:'자주 묻는 질문 | 위스티아',description:'곡 선택과 녹음 준비부터 AR 본식 사용, 완성 음원 전달과 수정, 스튜디오 방문까지 편하게 확인해 보세요'})
-page('/events', {title:"축가 녹음 할인 이벤트 | 부천 위스티아",description:"위스티아 축가 녹음 할인 이벤트 · 첫 이용 20,000원, 12·1월 방문 20,000원, 비포애프터 업로드 20,000원 할인은 예약할 때 자동 적용"})
+page('/events', {title:"축가 녹음 할인 이벤트 | 부천 위스티아",description:"위스티아 축가 녹음 할인 이벤트 · 첫 이용 20,000원, 한 달 전 사전예약 20,000원, 비포애프터 업로드 20,000원 할인은 예약할 때 자동 적용"})
 for (const [path, data] of Object.entries(seo.noindex)) page(path, data, {robots:'noindex, follow'})
 buildCssBundles()
