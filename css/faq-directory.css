@@ -14,7 +14,7 @@
     --ink:var(--studio-ink);
     --line:var(--studio-line);
     background:var(--studio-pink)!important;
-    padding:34px clamp(18px,5.6vw,30px) 36px!important;
+    padding:19px clamp(18px,5.6vw,30px) 36px!important;
     width:100%!important;
     max-width:640px!important;
     margin:0 auto!important;
@@ -27,9 +27,8 @@
     letter-spacing:-.035em!important;text-align:left!important;
     word-break:keep-all!important;overflow-wrap:anywhere!important;
   }
-  .faq-directory header {--indent:clamp(32px,10vw,42px)}
-  .faq-directory header h1 {display:flex!important;align-items:center!important;gap:calc(var(--indent) - 24px)!important;font-size:19px!important;line-height:1.35!important;font-weight:750!important;letter-spacing:-.04em!important}
-  .faq-directory header p {margin:16px 0 24px var(--indent)!important;color:var(--studio-muted)!important;font-size:clamp(13px,3.6vw,15px)!important;line-height:1.75!important;font-weight:400!important}
+  .faq-directory header h1 {display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;font-size:clamp(24px,7vw,36px)!important;line-height:1.22!important;font-weight:850!important;letter-spacing:-.04em!important;text-align:center!important}
+  .faq-directory header p {margin:3px 0 24px!important;text-align:center!important;font-size:clamp(12px,3.65vw,17px)!important;line-height:1.5!important;font-weight:400!important}
   .faq-directory .fd-topics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;padding:1px;background:var(--line);border-radius:14px;overflow:hidden}
   .faq-directory button {cursor:pointer!important;background:white!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-width:0!important;text-align:center!important}
   .faq-directory .fd-topics button {min-height:48px!important;padding:6px 2px!important;font-size:clamp(12px,3.3vw,14px)!important;line-height:1.35!important}
