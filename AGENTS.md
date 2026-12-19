@@ -2443,3 +2443,6 @@
 ## 2026-12-20 · 사전예약과 1월 방문 혜택
 - /events 리본 쿠폰과 4개 서비스, 문의 양식은 package-pricing의 KST 날짜와 dateDiscount를 공유한다. 한 달 뒤 당일 포함, 없는 날짜는 말일. 2027년 1월 방문과 사전예약은 중복 불가. 1월 종료 후 방문 카드는 숨긴다.
 - tests/advance-visit.test.cjs 5건, Chrome 320/375/390/430/768, 자정 변경 및 2월 전환, 문의 및 서비스 화면, Cloudflare 빌드 검증.
+
+## 2026-12-20 · FAQ 상단 안내
+- 홈의 분홍색 질문 아이콘과 굵은 제목을 사용하고 INFO_PAGES.faq.description 두 줄을 제목에 맞춰 정렬. Chrome 320~768px, 주제 9개와 문답 23개 확인.

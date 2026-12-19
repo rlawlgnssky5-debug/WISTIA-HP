@@ -913,7 +913,7 @@ function renderFaqDirectory(groups){
   ).join('')+'</section>'
  ).join('')
  app.innerHTML='<section class="faq-directory" aria-labelledby="infoPageTitle">'+
-  '<header><p>자주 묻는 질문</p><h1 id="infoPageTitle">궁금한 점이<br>있으신가요?</h1></header>'+
+  '<header><h1 id="infoPageTitle" data-svg-title="off"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef527a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17.4C2.7 15.8 1.5 13.4 1.5 11c0-5 4.7-8.8 10.5-8.8S22.5 6 22.5 11s-4.7 8.5-10.5 8.5q-1.5 0-2.9-.3L4.3 22Z"/><path d="M9.35 8.65c.37-3.21 5.43-2.92 5.3-.01-.13 2-2.63 1.64-2.65 4M12 15.5v.18"/></svg>'+INFO_PAGES.faq.title+'</h1><p>'+INFO_PAGES.faq.description+'</p></header>'+
   '<div class="fd-topics" role="group" aria-label="질문 주제">'+buttons+'</div>'+
   '<div class="fd-results"><button type="button" data-topic="all" aria-controls="faqAnswers" aria-pressed="true">전체 보기</button>'+
   '<div id="faqAnswers">'+rows+'</div></div></section>'+footer()
