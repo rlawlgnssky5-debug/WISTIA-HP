@@ -1,0 +1,33 @@
+@layer wistia-inquiry-three {
+  #app .wistia-wizard {padding-top:18px!important}
+  .wistia-wizard .wf-top {display:flex;align-items:center;gap:16px;margin-bottom:12px}
+  .wf-top h1 {margin:0!important;white-space:nowrap;font-size:19px!important}
+  .wf-picker {position:relative;display:block;flex:1;min-width:0}
+  .wf-picker select {
+    display:block!important;width:100%!important;box-sizing:border-box!important;
+    appearance:none!important;-webkit-appearance:none!important;
+    height:44px!important;padding:0 36px 0 16px!important;
+    font:650 16px/1.4 Pretendard,"Apple SD Gothic Neo",sans-serif!important;
+    letter-spacing:-.035em!important;color:#86344e!important;
+    -webkit-text-fill-color:#86344e!important;
+    border:1px solid #e4cfd6!important;border-radius:14px!important;
+    background:white!important;cursor:pointer
+  }
+  .wf-picker::after {content:"";position:absolute;right:17px;top:16px;width:8px;height:8px;border:solid #913e58;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+  .wf-picker select:focus-visible {outline:2px solid #a24964;outline-offset:2px}
+  .wistia-wizard .wf-location-bar {margin:0 0 16px!important}
+  .wistia-wizard .wf-progress {margin:0 0 16px!important;padding:0!important}
+  .wistia-wizard .wf-progress button {flex-direction:row!important;align-items:center!important;gap:6px!important}
+  .wistia-wizard .wf-progress button small {font-size:13px!important}
+  .wistia-wizard .wf-progress li:not(:last-child) {width:96px!important;flex:0 0 96px!important}
+  .wistia-wizard .wf-progress li:not(:last-child)::after {left:58px!important;right:9px!important}
+  .wistia-wizard .wf-step [data-wf-recording-range][hidden] {display:none!important}
+  .wistia-wizard .wf-step[hidden] {display:none!important}
+  .wistia-wizard .wf-step h2 {margin:0 0 14px!important}
+  .wistia-wizard [data-wf-date-view],.wistia-wizard [data-wf-time-view] {margin:0!important;min-height:0!important}
+  .wistia-wizard [data-wf-change-date] {display:inline-flex!important}
+  .wistia-wizard .contact-calendar.calendar-inline,
+  .wistia-wizard .calendar-navigation {padding-top:0!important;margin-top:0!important}
+  .wistia-wizard .calendar-day {height:44px!important;min-height:44px!important}
+  .wistia-wizard [data-wf-time-view] .contact-time-scroll-wrap {margin-top:8px!important}
+}

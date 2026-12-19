@@ -1,8 +1,8 @@
 (function(global){
  'use strict'
  const recording=global.WistiaRecording
- const titles=['','녹음 날짜와 시작 시간','마지막 확인 후 카톡 문의']
- const steps=['구성','날짜·시간','확인']
+ const titles=['','녹음 날짜 선택','시작 시간 선택','마지막 확인 후 카톡 문의']
+ const steps=['구성','날짜','시간','확인']
  const LAST=steps.length-1,states=new WeakMap(),esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
  const money=value=>Number(value).toLocaleString('ko-KR')+'원'
  const hours=global.WistiaPackages.hoursText
@@ -17,9 +17,12 @@
  const isProposal=form=>['proposal','duetfilm','entrance'].includes(form?.dataset.product)
  const FILM_PRODUCTS=['proposal','duetfilm','entrance']
  const urlProduct=()=>{const p=new URLSearchParams(global.location.search).get('product');return FILM_PRODUCTS.includes(p)?p:'solo'}
- // 2026-11-23 지훈: 문의양식 맨 위에서 셀프 축가 녹음 ↔ 프로포즈 필름 바로 고르기(시안 1 알약 탭) — 고른 날짜·시간은 그대로 가져간다
+ // 상품을 변경할 때 선택한 일정을 전달한다.
  const SWITCH_KEY='wistia_product_switch'
- function productSwitch(current){return '<p class="wf-product-sub">어떤 상품으로 문의하시나요?</p><div class="wf-product-seg" role="group" aria-label="문의 상품">'+[['solo','셀프 축가 녹음'],['entrance','셀프 입장곡 녹음'],['proposal','프로포즈 필름'],['duetfilm','듀엣 축가·식전 영상']].map(([key,label])=>{const on=key===current;return '<button type="button" data-wf-product="'+key+'" aria-pressed="'+on+'"'+(on?' class="is-on"':'')+'>'+label+'</button>'}).join('')+'</div>'}
+ function productSwitch(current){
+  const products=[['solo','셀프 축가 녹음'],['entrance','셀프 입장곡 녹음'],['proposal','프로포즈 필름'],['duetfilm','듀엣 축가·식전 영상']]
+  return '<label class="wf-picker"><select aria-label="문의 상품">'+products.map(([key,label])=>'<option value="'+key+'"'+(key===current?' selected':'')+'>'+label+'</option>').join('')+'</select></label>'
+ }
  function switchProduct(form,key){
   const date=form.querySelector('#contact-bookingDate')?.value||'',time=form.querySelector('#contact-time')?.value||''
   try{if(date)global.sessionStorage.setItem(SWITCH_KEY,JSON.stringify({date,time}))}catch{}
@@ -38,10 +41,11 @@
   const selected=recording.selection(new URLSearchParams(global.location.search),key==='duo')
   const sections=[
    proposal?recording.proposalEditor(selected,film,entrance):recording.editor(selected),
-   (proposal?'':recording.peoplePicker(selected))+'<div class="wf-schedule" data-wf-date-view>'+discountDates()+bookingDateField()+'<p class="wf-discount-banner" data-wf-advance-note aria-live="polite" hidden></p>'+error('bookingDate')+'<div class="wf-schedule wf-time-view" data-wf-time-view><div class="wf-schedule-heading"><p data-wf-selected-date tabindex="-1"></p><button type="button" data-wf-change-date>'+icon('calendar')+'날짜 다시 고르기</button></div>'+global.WistiaContact.timeField().replace('role="radiogroup"','role="group"').replace('<legend>방문 희망 시간</legend>','<legend>시작 시간 <small data-wf-duration>2시간 진행</small></legend><p class="wf-recording-range" data-wf-recording-range aria-live="polite"></p>')+error('timeStart')+'</div></div>',
+   (proposal?'':recording.peoplePicker(selected))+'<div class="wf-schedule" data-wf-date-view>'+discountDates()+bookingDateField()+'<p class="wf-discount-banner" data-wf-advance-note aria-live="polite" hidden></p>'+error('bookingDate')+'</div>',
+   '<div class="wf-schedule wf-time-view" data-wf-time-view><div class="wf-schedule-heading"><p data-wf-selected-date tabindex="-1"></p><button type="button" data-wf-change-date>'+icon('calendar')+'날짜 다시 고르기</button></div>'+global.WistiaContact.timeField().replace('role="radiogroup"','role="group"').replace('<legend>방문 희망 시간</legend>','<legend>시작 시간 <small data-wf-duration>2시간 진행</small></legend><p class="wf-recording-range" data-wf-recording-range aria-live="polite"></p>')+error('timeStart')+'</div>',
    '<label class="wf-consent"><input type="checkbox" name="beforeAfter" value="1"><span><b>비포애프터 업로드 동의하고 2만원 할인</b><small>얼굴 모자이크 처리 꼼꼼하게 해드려요!</small></span></label><label class="wf-field wf-notes-field">특이사항 (선택)<textarea name="specialNotes" rows="3" maxlength="2000" placeholder="궁금한 사항이나 고민되는 부분을&#10;편하게 적어 주세요"></textarea></label><div class="wf-review" data-wf-review></div><p class="wf-payment">결제는 카카오톡에서 맞춤 상담 진행 후 진행돼요</p>'
   ]
-  return '<section class="wistia-wizard"><h1>문의하기</h1>'+productSwitch(product)+'<form id="contactInquiryForm" data-wizard="true"'+(proposal?' data-product="'+product+'"':'')+' data-step-total="'+steps.length+'" data-booking-calendar-opened="true" novalidate><p class="wf-step-label sr-only" data-wf-step-label aria-live="polite"></p><ol class="wf-progress wf-progress-three" aria-label="문의 단계" data-wf-progress-list>'+steps.map((title,i)=>i===0?'':'<li data-wf-progress="'+i+'"><button type="button" data-wf-goto="'+i+'" aria-label="'+i+'단계 '+title+'"><span>'+i+'</span><small>'+title+'</small></button></li>').join('')+'</ol>'+sections.map((body,i)=>'<section class="wf-step" data-wf-step="'+i+'"'+(i?' hidden':'')+'>'+('<h2 tabindex="-1"'+(i===0?' class="rc-step-title"':'')+'>'+(proposal&&i===0?(entrance?'셀프 입장곡 녹음 구성':film?'듀엣 축가·식전 영상 구성':'프로포즈 필름 구성'):titles[i])+'</h2>')+body+'</section>').join('')+'<div class="wf-nav"><p data-wf-next-hint aria-live="polite" hidden>다음단계 눌러주세요!</p><button type="button" data-wf-prev>이전</button><button type="button" data-wf-next>다음 단계</button><button type="submit" class="wf-submit" hidden>작성한 내용으로 문의하기</button></div><p data-wf-submit-status role="status" hidden></p></form></section>'
+  return '<section class="wistia-wizard"><div class="wf-top"><h1>문의하기</h1>'+productSwitch(product)+'</div><form id="contactInquiryForm" data-wizard="true"'+(proposal?' data-product="'+product+'"':'')+' data-step-total="'+LAST+'" data-booking-calendar-opened="true" novalidate><p class="wf-step-label sr-only" data-wf-step-label aria-live="polite"></p><ol class="wf-progress wf-progress-three" aria-label="문의 단계" data-wf-progress-list>'+steps.map((title,i)=>i===0?'':'<li data-wf-progress="'+i+'"><button type="button" data-wf-goto="'+i+'" aria-label="'+i+'단계 '+title+'"><span>'+i+'</span><small>'+title+'</small></button></li>').join('')+'</ol>'+sections.map((body,i)=>'<section class="wf-step" data-wf-step="'+i+'"'+(i===1?'':' hidden')+'>'+('<h2 tabindex="-1"'+(i===0?' class="rc-step-title"':'')+'>'+(proposal&&i===0?(entrance?'셀프 입장곡 녹음 구성':film?'듀엣 축가·식전 영상 구성':'프로포즈 필름 구성'):titles[i])+'</h2>')+body+'</section>').join('')+'<div class="wf-nav"><p data-wf-next-hint aria-live="polite" hidden>다음단계 눌러주세요!</p><button type="button" data-wf-prev>이전</button><button type="button" data-wf-next>다음 단계</button><button type="submit" class="wf-submit" hidden>작성한 내용으로 문의하기</button></div><p data-wf-submit-status role="status" hidden></p></form></section>'
  }
  function values(form){const v=Object.fromEntries(new FormData(form));v.firstVisit=recording.firstVisit();delete v.eventDate;delete v.eventDateMode;delete v.paybackBlog;delete v.paybackReaction;return v}
  function quote(form){const v=values(form),q=recording.quote(v);return {...q,v,options:q.options.map(o=>[o.label,o.price])}}
@@ -123,17 +127,18 @@
   const discountList=form.querySelector('[data-wf-discounts]');if(discountList)discountList.innerHTML=(q.allDiscounts||q.discounts).map(d=>'<div><dt>'+esc(d.label)+'</dt><dd>−'+man(d.amount)+'</dd></div>').join('')
   form.dataset.bookingMinutes=String(q.bookingMinutes);updateAmount(form.querySelector('[data-wf-next]'),q.total,state,q.discount);if(track)trackPriceView(q)
   form.querySelector('[data-wf-review]').innerHTML=reviewHtml(form,q)
-  form.dataset.wfCurrentStep=String(state.step);if(!form.dataset.wfTimeMode)timeMode(form,false);form.querySelectorAll('[data-wf-step]').forEach(s=>s.hidden=Number(s.dataset.wfStep)!==state.step)
+  form.dataset.wfCurrentStep=String(state.step);form.querySelectorAll('[data-wf-step]').forEach(s=>s.hidden=Number(s.dataset.wfStep)!==state.step)
   form.querySelector('[data-wf-step-label]').textContent=state.step+' / '+(steps.length-1)+'단계';form.querySelectorAll('[data-wf-progress]').forEach(li=>{const i=Number(li.dataset.wfProgress),active=i===state.step,done=i<state.step;li.classList.toggle('is-current',active);li.classList.toggle('is-complete',done);const button=li.querySelector('button');button.querySelector('span').innerHTML=done?icon('check'):String(i);state.maxStep=Math.max(state.maxStep||0,state.step);li.classList.toggle('is-reachable',i>state.step&&i<=state.maxStep);button.disabled=i>state.maxStep;if(active)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current')});form.querySelector('[data-wf-next]').hidden=state.step===LAST;form.querySelector('[type="submit"]').hidden=state.step!==LAST
-  form.querySelector('[data-wf-recording-range]').textContent=q.v.timeStart?scheduleLabel(q)+' · '+range(q.v.timeStart,q.bookingMinutes):'시작 시간을 골라 주세요'
+  const rangeNote=form.querySelector('[data-wf-recording-range]')
+  rangeNote.hidden=!q.v.timeStart;rangeNote.textContent=q.v.timeStart?'선택한 시간 '+range(q.v.timeStart,q.bookingMinutes):''
   syncSchedule(form);global.WistiaContact?.repaintCalendars?.(form);
   const time=form.querySelector('#contact-time');
-  const ready=state.step===0?Boolean(form.querySelector('[name="recordingMinutes"]:checked')&&(form.querySelector('[name="people"]:checked')||isProposal(form))):state.step===1?Boolean(form.querySelector('#contact-bookingDate').value&&!form.querySelector('#contact-bookingDate').validationMessage&&time.value&&!time.selectedOptions[0]?.disabled&&form.dataset.scheduleState!=='loading'):false;
+  const ready=state.step===1?!!dateNow:state.step===2&&!!time.value&&!time.selectedOptions[0]?.disabled&&form.dataset.scheduleState!=='loading'
   const nextHint=form.querySelector('[data-wf-next-hint]');nextHint.hidden=!ready;/* 2026-11-16 지훈: 말풍선에 지금 받는 할인 합계(시안 2 코랄), 할인 없으면 원래 문구 */const hintAmount=(q.allDiscounts||q.discounts).reduce((sum,d)=>sum+d.amount,0),hintDiscount=hintAmount>0;nextHint.classList.toggle('is-discount',hintDiscount);nextHint.innerHTML=hintDiscount?'<b>'+money(hintAmount)+'</b> 할인 중':'다음단계 눌러주세요!';
   if(save)persistDraft(form)
   if(track)try{global.WistiaInquiryFunnel?.view(form)}catch{}
  }
- function persistDraft(form){const state=states.get(form);if(!state?.draftReady||!global.WistiaBookingDraft)return;global.WistiaBookingDraft.save(state.draftKey,{flow:'recording-v2',fields:{...values(form),...recording.preferences(form)},step:[0,1,4][state.step]+(state.step===1&&form.querySelector('#contact-time')?.value?1:0),view:state.step===1&&form.querySelector('#contact-time')?.value?'time':'date'})}
+ function persistDraft(form){const state=states.get(form);if(!state?.draftReady||!global.WistiaBookingDraft)return;global.WistiaBookingDraft.save(state.draftKey,{flow:'recording-v2',fields:{...values(form),...recording.preferences(form)},step:[0,1,2,4][state.step],view:state.step===2?'time':'date'})}
  function restoreDraft(form,state,onPeople){
   const draft=global.WistiaBookingDraft?.read(state.draftKey);if(!draft)return
   const legacy=draft.fields.recordingMinutes?{}:recording.preset(draft.fields.package,draft.fields.people==='1')
@@ -152,24 +157,28 @@
    else input.value=fields[name]||''
   })
   const date=form.querySelector('#contact-bookingDate'),time=form.querySelector('#contact-time');date.value=global.WistiaContact.calendar.selectableDate(draft.fields.bookingDate,'bookingDate')?draft.fields.bookingDate:'';time.value=date.value?draft.fields.timeStart:''
-  state.step=configurationChanged?0:([0,1,1,1,2][draft.step]??0);if(state.step>1&&(!date.value||!time.value))state.step=1
+  state.step=configurationChanged||!date.value?1:draft.step===4&&time.value?3:draft.step>=2?2:1
   onPeople(form.elements.people.value==='1'?'duo':'solo')
  }
  function mark(form,key,message,number){const el=form.querySelector('[data-wf-error="'+key+'"]');el.textContent=message;el.hidden=!message;form.elements[key]?.setAttribute?.('aria-invalid',String(!!message));if(message)try{global.WistiaInquiryFunnel?.validation(form,key,number)}catch{}}
  function validate(form,step){
-  const v=values(form);if(step===1){const date=form.querySelector('#contact-bookingDate'),valid=v.bookingDateMode==='date'&&global.WistiaContact.calendar.selectableDate(v.bookingDate,'bookingDate'),message=valid?(date.validationMessage||''):'녹음 날짜를 골라주세요';mark(form,'bookingDate',message,2);if(message)return false
-  const time=form.querySelector('#contact-time'),timeMessage=!v.timeStart||time.selectedOptions[0]?.disabled||form.dataset.scheduleState==='loading'?'시작 시간을 골라주세요':'';mark(form,'timeStart',timeMessage,2);return !timeMessage}return true
+  const v=values(form);if(step===1){const date=form.querySelector('#contact-bookingDate'),valid=v.bookingDateMode==='date'&&global.WistiaContact.calendar.selectableDate(v.bookingDate,'bookingDate'),message=valid?(date.validationMessage||''):'녹음 날짜를 골라주세요';mark(form,'bookingDate',message,1);return !message}
+  if(step===2){const time=form.querySelector('#contact-time'),timeMessage=!v.timeStart||time.selectedOptions[0]?.disabled||form.dataset.scheduleState==='loading'?'시작 시간을 골라주세요':'';mark(form,'timeStart',timeMessage,2);return !timeMessage}return true
  }
  // Short pop on the next-button price plus a '할인 적용!' tag when the 1개월 이후 discount starts
  function flashDiscount(form,amount){const button=form.querySelector('[data-wf-next]');if(!button)return;button.classList.remove('wf-price-pop');void button.offsetWidth;button.classList.add('wf-price-pop');button.querySelector('.wf-discount-flash')?.remove();const tag=global.document.createElement('span');tag.className='wf-discount-flash';tag.setAttribute('aria-hidden','true');tag.textContent=money(amount)+' 할인 적용!';button.appendChild(tag);clearTimeout(button._wfFlash);button._wfFlash=setTimeout(()=>{button.classList.remove('wf-price-pop');tag.remove()},1700)}
- // After a date is tapped the time card takes the calendar's place; leaving it shows the calendar again with the date still selected
- // Keep the panel height during that swap so the browser cannot clamp the current scroll position
- function timeMode(form,on){const view=form.querySelector('[data-wf-date-view]'),times=form.querySelector('[data-wf-time-view]');if(!view||!times)return;const heldHeight=view.offsetHeight;if(heldHeight>0)view.style.setProperty('min-height',Math.max(heldHeight,parseFloat(view.style.minHeight)||0)+'px','important');if(on)form.dataset.wfTimeMode='1';else delete form.dataset.wfTimeMode;const note=form.querySelector('[data-wf-weekday-note]');for(const child of view.children)if(child===note){if(on)child.style.removeProperty('display');else child.style.setProperty('display','none','important')}else if(child!==times){if(on)child.style.setProperty('display','none','important');else child.style.removeProperty('display')}if(on)times.style.removeProperty('display');else times.style.setProperty('display','none','important');const back=times.querySelector('[data-wf-change-date]');if(back){if(on)back.style.setProperty('display','inline-flex','important');else back.style.removeProperty('display')}const heading=times.querySelector('[data-wf-selected-date]');if(heading){if(on){heading.setAttribute('role','button');heading.setAttribute('aria-label',heading.textContent+' 날짜 다시 선택');heading.style.cursor='pointer'}else{heading.removeAttribute('role');heading.removeAttribute('aria-label');heading.style.removeProperty('cursor')}}}
+
+
+
  // Popup A: every wizard validation error shows as a centred card; 확인 closes it and restores focus without scrolling
  function popup(message,done){const doc=global.document;doc.querySelector('.wf-popup')?.remove();const wrap=doc.createElement('div');wrap.className='wf-popup';wrap.innerHTML='<div class="wf-popup-card" role="alertdialog" aria-modal="true" aria-labelledby="wf-popup-msg" aria-describedby="wf-popup-sub"><p class="wf-popup-msg" id="wf-popup-msg"></p><p class="wf-popup-sub" id="wf-popup-sub">확인한 뒤 선택을 이어가세요</p><button type="button" class="wf-popup-ok">확인</button></div>';wrap.querySelector('.wf-popup-msg').textContent=message
   const ok=wrap.querySelector('.wf-popup-ok'),close=()=>{wrap.remove();doc.documentElement.classList.remove('wf-popup-open');doc.removeEventListener('keydown',key,true);done?.()},key=e=>{if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();close()}else if(e.key==='Tab'){e.preventDefault();ok.focus()}}
   ok.addEventListener('click',close);wrap.addEventListener('click',e=>{if(e.target===wrap)ok.focus()});doc.addEventListener('keydown',key,true);doc.documentElement.classList.add('wf-popup-open');doc.body.appendChild(wrap);ok.focus({preventScroll:true})}
  function scrollToStep(form){
+  if(states.get(form)?.step===2&&global.innerHeight>=740){
+   global.scrollTo({top:0,behavior:'instant'})
+   return true
+  }
   const label=form?.querySelector('[data-wf-progress-list]')||form?.querySelector('[data-wf-step-label]');if(!label)return false
   const header=global.document.querySelector('#siteHeader')
   const inset=Math.max(0,header?.getBoundingClientRect().bottom||0)+12
@@ -177,8 +186,22 @@
   global.scrollTo({top:global.scrollY+label.getBoundingClientRect().top-inset,behavior:'instant'})
   return true
  }
- function navigate(form,target){const state=states.get(form);if(target>state.step)for(let i=0;i<target;i++)if(!validate(form,i)){state.step=i;update(form);const err=i===1&&form.querySelector('[data-wf-error="bookingDate"]:not([hidden]),[data-wf-error="timeStart"]:not([hidden])');if(err){const time=err.dataset.wfError==='timeStart'&&!!form.querySelector('#contact-bookingDate')?.value;timeMode(form,time);popup(err.textContent,()=>{(time?form.querySelector('[data-wf-selected-date]'):form.querySelector('[data-wf-step="1"] h2')).focus({preventScroll:true})})}else form.querySelector('[data-wf-step="'+i+'"] h2').focus();return}state.step=Math.max(0,Math.min(LAST,target));update(form);form.querySelector('[data-wf-step="'+state.step+'"] h2').focus({preventScroll:true});scrollToStep(form)}
- function syncSchedule(form){const date=form.querySelector('#contact-bookingDate');form.dataset.wfScheduleView='date';const timeView=form.querySelector('[data-wf-time-view]');if(timeView)timeView.hidden=!date.value;form.querySelector('[data-wf-selected-date]').textContent=date.value?global.WistiaContact.calendar.displayDate(date.value):'녹음 날짜를 먼저 선택해 주세요'}
+ function navigate(form,target){
+  const state=states.get(form)
+  if(target>state.step){
+   for(let i=1;i<target;i++)if(!validate(form,i)){
+    state.step=i;update(form)
+    const err=form.querySelector('[data-wf-step="'+i+'"] [data-wf-error]:not([hidden])')
+    if(err)popup(err.textContent,()=>form.querySelector('[data-wf-step="'+i+'"] h2').focus({preventScroll:true}))
+    return
+   }
+  }
+  state.step=Math.max(1,Math.min(LAST,target))
+  update(form)
+  form.querySelector('[data-wf-step="'+state.step+'"] h2').focus({preventScroll:true})
+  scrollToStep(form)
+ }
+ function syncSchedule(form){const date=form.querySelector('#contact-bookingDate');form.dataset.wfScheduleView=states.get(form)?.step===2?'time':'date';const timeView=form.querySelector('[data-wf-time-view]');if(timeView)timeView.hidden=!date.value;form.querySelector('[data-wf-selected-date]').textContent=date.value?global.WistiaContact.calendar.displayDate(date.value):'녹음 날짜를 먼저 선택해 주세요'}
  // 2026-11-26 지훈: 시간 선택 시안 3 — 낮·오후 타임 카드(아이콘 + 이름 + 시간 + 상태), 상품별 소요 시간으로 종료 시각 계산
  const SUN='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',SUNSET='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 17a7 7 0 0 1 14 0M2.5 17h19M12 4v3M5.2 8.2l1.6 1.6M18.8 8.2l-1.6 1.6M7 21h10"/></svg>'
  const SLOTS=[['12:00','낮 타임',SUN],['13:00','낮 타임',SUN],['14:00','낮 타임',SUN],['16:00','오후 타임',SUNSET]]
@@ -196,8 +219,8 @@
   const check=Symbol();state.durationCheck=check
   await global.WistiaBooking.mount(form,key)
   if(!increased||!picked||!form.isConnected||state.durationCheck!==check||date.value!==pickedDate||time.value)return
-  if(state.step>1){state.step=1;update(form)}
-  timeMode(form,true)
+  navigate(form,2)
+
   const message=picked+' 시작은 늘어난 예약 시간으로 이용하기 어려워요 다른 시간을 골라 주세요'
   mark(form,'timeStart',message)
   popup(message,()=>form.querySelector('[data-wf-selected-date]')?.focus({preventScroll:true}))
@@ -206,33 +229,40 @@
  function mount(root,{benefits,onPeople,onSubmit}){
   const form=root.querySelector('[data-wizard]'),state={step:0,benefits:benefits||[],draftKey:isProposal(form)?form.dataset.product:values(form).people==='1'?'duo':'solo',draftReady:false,onPeople};states.set(form,state)
   form.querySelector('[data-wf-step-label]').insertAdjacentHTML('beforebegin','<aside class="wf-location-bar" aria-label="녹음실 위치와 예약 소요 시간"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><strong>부천시청역 1번 출구 · 도보 약 300m</strong><small>경기도 부천시 석천로170번길 19, 부광프라자 2층</small></div><span data-wf-location-duration>1곡 · 2시간</span></aside>')
-  root.querySelector('.wf-product-seg')?.addEventListener('click',event=>{const button=event.target.closest('[data-wf-product]');if(button&&button.getAttribute('aria-pressed')!=='true')switchProduct(form,button.dataset.wfProduct)})
+  root.querySelector('.wf-picker select').addEventListener('change',event=>switchProduct(form,event.target.value))
+  // Restore only times supported by this product, including the 13:00 and 14:00 starts.
+  const times=form.querySelector('#contact-time')
+  for(const {value} of global.WistiaBooking.timeWindows(bookingKey(form))){
+   if(![...times.options].some(o=>o.value===value))times.add(new Option(value,value))
+  }
   restoreDraft(form,state,onPeople);if(carrySchedule(form))state.step=1;if(state.step<1)state.step=1;onPeople(form.elements.people.value==='1'?'duo':'solo');state.draftReady=true
   // 2026-12-03 지훈: 시간(낮·오후 타임)을 누르면 바로 다음 단계(확인)로 — 고른 표시가 잠깐 보이게 250ms 뒤
-  form.querySelector('[data-calendar-times]')?.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.disabled)return;setTimeout(()=>{if(state.step===1&&form.elements.timeStart?.value)navigate(form,state.step+1)},250)})
+  form.querySelector('[data-calendar-times]')?.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.disabled)return;setTimeout(()=>{if(form.isConnected&&state.step===2&&form.elements.timeStart?.value)navigate(form,state.step+1)},250)})
   form.addEventListener('change',event=>{
    event.stopPropagation();const el=event.target
    if(el.name==='people')onPeople(el.value==='1'?'duo':'solo')
    if(['bookingDateMode','bookingDate','timeStart'].includes(el.name))global.WistiaContact.update(el)
-   if(el.name==='bookingDate'){mark(form,'bookingDate','');mark(form,'timeStart','');timeMode(form,!!el.value&&!event.wistiaCouponSync)}
+   if(el.name==='bookingDate'){mark(form,'bookingDate','');mark(form,'timeStart','');if(el.value&&!event.wistiaCouponSync)state.step=2;else if(!el.value)state.step=1}
    if(el.name==='timeStart')mark(form,'timeStart','')
    const previousMinutes=Number(form.dataset.bookingMinutes)
    update(form,{save:!event.wistiaCouponSync})
+   if(el.name==='bookingDate'&&state.step===2){
+    form.querySelector('[data-wf-step="2"] h2').focus({preventScroll:true})
+    scrollToStep(form)
+   }
    if(el.name==='recordingMinutes'){
     const minutes=Number(form.dataset.bookingMinutes)
     if(minutes!==previousMinutes)recheckDuration(form,state,minutes>previousMinutes)
    }
   })
   form.addEventListener('input',event=>{if(!recording.keys.includes(event.target.name))update(form,{save:!event.wistiaCouponSync})})
-  // Tapping the picked date heading in the time view goes back to the calendar
-  form.addEventListener('click',event=>{if(form.dataset.wfTimeMode&&event.target.closest('[data-wf-selected-date]')){timeMode(form,false);return}const day=event.target.closest('[data-calendar="bookingDate"] [data-date],[data-calendar="bookingDate"] [data-calendar-day]');if(day&&!day.disabled)global.setTimeout(()=>{const picked=day.dataset.date||day.dataset.calendarDay;if(!form.dataset.wfTimeMode&&picked&&form.querySelector('#contact-bookingDate')?.value===picked)timeMode(form,true)},0)})
-  form.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.disabled)return;if(button.hasAttribute('data-wf-change-date')){timeMode(form,false);return}if(button.dataset.wfTime){const time=form.querySelector('#contact-time');time.value=button.dataset.wfTime;time.dispatchEvent(new Event('change',{bubbles:true}));syncTimes(form)}if(button.hasAttribute('data-wf-goto')){const to=Number(button.dataset.wfGoto);if(to<1)return;if(to!==state.step&&to<=(state.maxStep||0)){if(state.step===1&&form.dataset.wfTimeMode&&to<1)timeMode(form,false);navigate(form,to)}}if(button.hasAttribute('data-wf-next'))navigate(form,state.step+1);if(button.hasAttribute('data-wf-prev')){if(state.step===1&&form.dataset.wfTimeMode){timeMode(form,false);return}if(isProposal(form)&&state.step<=1){global.history.pushState({...global.history.state,wistiaDepth:(global.history.state?.wistiaDepth||0)+1},'','/proposal');global.dispatchEvent(new global.PopStateEvent('popstate'));return}if(state.step<=1){const url=new URL('/',global.location.href);url.search=global.location.search;url.searchParams.delete('package');for(const [key,value] of new URLSearchParams(recording.query(recording.preferences(form))))url.searchParams.set(key,value);global.history.pushState({...global.history.state,wistiaDepth:(global.history.state?.wistiaDepth||0)+1},'',url.pathname+url.search);global.dispatchEvent(new global.PopStateEvent('popstate'))}else navigate(form,state.step-1)}})
-  form.addEventListener('submit',async event=>{event.preventDefault();event.stopPropagation();if(state.step!==LAST||form.dataset.copyPending)return;const button=form.querySelector('[type="submit"]');form.dataset.copyPending='true';button.disabled=true;try{await global.WistiaBooking.refresh();if(!form.isConnected)return;for(const step of [1])if(!validate(form,step)){state.step=step;update(form);const err=form.querySelector('[data-wf-error="bookingDate"]:not([hidden]),[data-wf-error="timeStart"]:not([hidden])');if(err){const time=err.dataset.wfError==='timeStart';popup(err.textContent,()=>{(time?form.querySelector('[data-wf-selected-date]'):form.querySelector('[data-wf-step="1"] h2')).focus({preventScroll:true})})}else form.querySelector('[data-wf-step="'+step+'"] h2').focus();return}await onSubmit(text(form))}finally{delete form.dataset.copyPending;button.disabled=false}})
-  Promise.resolve(global.WistiaBooking.mount(form,bookingKey(form))).then(()=>{if(!form.isConnected)return;if(state.step>1&&!validate(form,1)){state.step=1;update(form)}});update(form)
+  form.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.disabled)return;if(button.hasAttribute('data-wf-change-date')){navigate(form,1);return}if(button.dataset.wfTime){const time=form.querySelector('#contact-time');time.value=button.dataset.wfTime;time.dispatchEvent(new Event('change',{bubbles:true}));syncTimes(form)}if(button.hasAttribute('data-wf-goto')){const to=Number(button.dataset.wfGoto);if(to<1)return;if(to!==state.step&&to<=(state.maxStep||0)){navigate(form,to)}}if(button.hasAttribute('data-wf-next'))navigate(form,state.step+1);if(button.hasAttribute('data-wf-prev')){if(isProposal(form)&&state.step<=1){global.history.pushState({...global.history.state,wistiaDepth:(global.history.state?.wistiaDepth||0)+1},'',({entrance:'/entrance',duetfilm:'/duet',proposal:'/proposal'})[form.dataset.product]);global.dispatchEvent(new global.PopStateEvent('popstate'));return}if(state.step<=1){const url=new URL('/',global.location.href);url.search=global.location.search;url.searchParams.delete('package');for(const [key,value] of new URLSearchParams(recording.query(recording.preferences(form))))url.searchParams.set(key,value);global.history.pushState({...global.history.state,wistiaDepth:(global.history.state?.wistiaDepth||0)+1},'',url.pathname+url.search);global.dispatchEvent(new global.PopStateEvent('popstate'))}else navigate(form,state.step-1)}})
+  form.addEventListener('submit',async event=>{event.preventDefault();event.stopPropagation();if(state.step!==LAST||form.dataset.copyPending)return;const button=form.querySelector('[type="submit"]');form.dataset.copyPending='true';button.disabled=true;try{await global.WistiaBooking.refresh();if(!form.isConnected)return;for(const step of [1,2])if(!validate(form,step)){state.step=step;update(form);const err=form.querySelector('[data-wf-error="bookingDate"]:not([hidden]),[data-wf-error="timeStart"]:not([hidden])');if(err){const time=err.dataset.wfError==='timeStart';popup(err.textContent,()=>{(time?form.querySelector('[data-wf-selected-date]'):form.querySelector('[data-wf-step="1"] h2')).focus({preventScroll:true})})}else form.querySelector('[data-wf-step="'+step+'"] h2').focus();return}await onSubmit(text(form))}finally{delete form.dataset.copyPending;button.disabled=false}})
+  Promise.resolve(global.WistiaBooking.mount(form,bookingKey(form))).then(()=>{if(!form.isConnected)return;if(state.step>1&&!validate(form,1)){state.step=1;update(form)}else if(state.step===3&&!validate(form,2)){state.step=2;update(form)}});update(form)
  }
  function bookingKey(form){const q=quote(form);return q.film?'duetfilm':'ar-'+q.bookingMinutes}
  global.addEventListener('wistia:price-date-change',()=>{
   global.document.querySelectorAll('form[data-wizard]').forEach(form=>update(form,{save:false,track:false}))
  })
- global.WistiaWizard={scrollToStep,currentStep:form=>(states.get(form)?.step??0)+1,render,mount,syncTimes,syncSchedule,text,quote,rows,range,bookingKey,offerFirstVisit}
+ global.WistiaWizard={scrollToStep,currentStep:form=>states.get(form)?.step||1,render,mount,syncTimes,syncSchedule,text,quote,rows,range,bookingKey,offerFirstVisit}
 })(window)
