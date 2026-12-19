@@ -26,8 +26,8 @@ body {
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --available: calc(var(--viewport) - var(--safe-top) - var(--safe-bottom));
   font-family: 'Studio Home', 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  color: #151015;
-  background: radial-gradient(ellipse at 50% 32%, #fff9f8, #faeff1 77%);
+  color: #302127;
+  background: radial-gradient(ellipse at 50% 32%, #fff9fa, #f8edef 77%);
   padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   min-height: var(--viewport);
 }
@@ -54,7 +54,7 @@ svg, img {display: block}
   width: min(100%, 520px);
   min-height: var(--viewport);
   padding-block: var(--safe-top) var(--safe-bottom);
-  background: linear-gradient(180deg, #ffe7e6, #fff3f6 26%, #fff4f6 70%, #fff6f8);
+  background: linear-gradient(180deg, #fdecf1, #fef4f7 570px);
 }
 @supports (width: 1cqw) {
   .paper {--u: 1cqw}
@@ -70,9 +70,11 @@ svg, img {display: block}
   isolation: isolate;
   height: calc(61.54 * var(--y));
   overflow: hidden;
-  color: #791923;
+  color: #773b4e;
 }
 .stationery {
+  filter: saturate(.6) hue-rotate(-10deg);
+  opacity: .88;
   --art: min(var(--u), 1.28 * var(--y));
   --fade: calc(100 * (var(--u) - var(--art)));
   --header-mask: linear-gradient(transparent, #000 min(var(--safe-top), 18px), #000 76%, transparent),
@@ -103,9 +105,9 @@ svg, img {display: block}
   transform: translateY(-50%);
   display: flex; align-items: center; justify-content: center; gap: 4.8%;
   font-weight: 700; font-size: max(13px, calc(4.31 * var(--y)));
-  color: #aa394e; white-space: nowrap; line-height: 1.2;
+  color: #9d465f; white-space: nowrap; line-height: 1.2;
 }
-#choose::before, #choose::after {content: ''; width: 8.8%; height: 1px; background: #bd5369}
+#choose::before, #choose::after {content: ''; width: 8.8%; height: 1px; background: #c38496}
 #services {width: 85%; margin-inline: auto}
 .services {
   display: grid; gap: calc(1.8 * var(--y));
@@ -118,7 +120,7 @@ svg, img {display: block}
   min-height: calc(24.55 * var(--y));
   padding: 2px 4.16% 2px 3.41%;
   background: #fff; border-radius: calc(4.1 * var(--y));
-  box-shadow: 0 3px 8px #ba496512, inset 0 0 0 .6px #f7dbe2;
+  box-shadow: 0 3px 8px #73334a0d, inset 0 0 0 .6px #f0dfe5;
 }
 .service img {
   width: calc(18.9 * var(--y)); height: auto;
@@ -129,28 +131,28 @@ svg, img {display: block}
   padding-left: min(calc(6.9 * var(--u)), 36px); white-space: nowrap;
 }
 .service strong {font-weight: 700; font-size: max(14px, min(4.15 * var(--u), 5.1 * var(--y))); line-height: 1.16}
-.service-copy > span {color: #575459; font-size: max(12px, min(3.27 * var(--u), 4.1 * var(--y))); line-height: 1.35}
+.service-copy > span {color: #66565e; font-size: max(12px, min(3.27 * var(--u), 4.1 * var(--y))); line-height: 1.35}
 .forward {
   display: grid; place-items: center; justify-self: end;
   color: white;
   width: max(24px, min(7.92 * var(--u), 9 * var(--y))); aspect-ratio: 1; border-radius: 50%;
-  background: linear-gradient(105deg, #d95373, #e56380);
+  background: linear-gradient(105deg, #b14a66, #bd607b);
 }
 .forward .icon {width: 52%; height: auto; stroke-width: 3.25; margin-left: 5%}
 .shortcuts {
   display: grid; grid-template-columns: 28.5% 42% 29.5%;
   align-items: center; min-height: max(44px, calc(12.9 * var(--y)));
   font-size: max(12px, calc(3.38 * var(--u))); font-weight: 500;
-  color: #272025;
+  color: #302127;
 }
 .shortcuts a, .actions a {
   white-space: nowrap; display: flex; align-items: center; justify-content: center; min-height: 44px;
 }
 .shortcuts a {position: relative; gap: calc(1.18 * var(--u))}
 .shortcuts a + a::before {
-  content: ''; position: absolute; left: 0; width: 1px; height: calc(3.4 * var(--u)); background: #bdb5bc;
+  content: ''; position: absolute; left: 0; width: 1px; height: calc(3.4 * var(--u)); background: #d7c2ca;
 }
-.shortcuts .icon {color: #e96987; width: calc(4.55 * var(--u)); height: auto; stroke-width: 1.78}
+.shortcuts .icon {color: #b14a66; width: calc(4.55 * var(--u)); height: auto; stroke-width: 1.78}
 .actions {
   display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: calc(2 * var(--u));
   width: calc(76 * var(--u)); margin-inline: auto;
@@ -158,36 +160,36 @@ svg, img {display: block}
 }
 .actions a {
   position: relative; isolation: isolate;
-  height: calc(10 * var(--y)); gap: calc(1.65 * var(--u)); color: #1b101b;
+  height: calc(10 * var(--y)); gap: calc(1.65 * var(--u)); color: #302127;
 }
 /* Scale the visible buttons while keeping the full 44px tap area on phones. */
 .actions a::before {
   content: ''; position: absolute; z-index: -1; inset: 0; margin-block: auto;
   height: clamp(34px, calc(10 * var(--u)), 100%); border-radius: calc(2.6 * var(--u));
-  background: #fff; border: 1px solid #e76986;
+  background: #fff; border: 1px solid #c08294;
 }
 .actions a:last-child {color: #fff}
-.actions a:last-child::before {background: linear-gradient(115deg, #d75470, #ce526c 60%, #d7607b); border: 0}
+.actions a:last-child::before {background: linear-gradient(115deg, #b14a66, #a64762 60%, #ad516b); border: 0}
 .actions .icon {height: auto; width: calc(5.36 * var(--u))}
 .actions a:last-child .icon {stroke-width: 2.25; width: calc(5.04 * var(--u))}
 body:has(dialog[open]) {overflow: hidden}
 dialog {
-  width: min(90%, 410px); border: 0; border-radius: 24px; color: #231720;
+  width: min(90%, 410px); border: 0; border-radius: 24px; color: #302127;
   max-height: 86vh; max-height: 86dvh; overflow: auto;
   padding: 0; box-shadow: 0 20px 64px #48102824; overscroll-behavior: contain;
 }
 dialog::backdrop {background: #36182861}
-.menu-content {padding: 16px 22px 22px; background: linear-gradient(#fff4f6, #fff 125px)}
+.menu-content {padding: 16px 22px 22px; background: linear-gradient(#fdecf1, #fff 125px)}
 .menu-bar, .menu-bar button, dialog a {display: flex; align-items: center; justify-content: space-between}
-.menu-bar {padding-bottom: 10px; color: #8a263e}
+.menu-bar {padding-bottom: 10px; color: #854055}
 .menu-bar h2 {font-size: 21px}
 .menu-bar button {width: 44px; height: 44px; justify-content: center; margin-right: -8px}
 .menu-bar button svg {width: 23px}
 dialog nav {padding: 5px 0; border-top: 1px solid #f4e2e8}
 dialog nav a {min-height: 46px; font-size: 16px; font-weight: 500}
-dialog .icon {color: #c25472; width: 17px}
+dialog .icon {color: #b14a66; width: 17px}
 .channels {display: flex; gap: 24px}
-.channels a {font-size: 14px; color: #a73854}
+.channels a {font-size: 14px; color: #9d465f}
 dialog small {font-size: 12px; color: #736b70}
 @media (max-width: 360px) {
   #services {width: 89%}
@@ -207,9 +209,9 @@ dialog small {font-size: 12px; color: #736b70}
   .shortcuts a {flex-direction: column}
 }
 @media (hover: hover) {
-  .service:hover {box-shadow: 0 5px 12px #ba49651c, inset 0 0 0 1px #f0b1c3}
-  .service:hover .forward {background: #bd3f60}
-  .shortcuts a:hover, dialog a:hover {color: #b53559}
+  .service:hover {box-shadow: 0 5px 12px #ba49651c, inset 0 0 0 1px #d9b1bd}
+  .service:hover .forward {background: #983f59}
+  .shortcuts a:hover, dialog a:hover {color: #923d57}
 }
 @media (prefers-reduced-motion: no-preference) {
   .service, .actions a, .forward {transition: transform 130ms ease, box-shadow 130ms ease}
