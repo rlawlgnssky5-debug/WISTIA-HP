@@ -2200,7 +2200,7 @@ function cleanHashRoute(){
  return true;
 }
 // 2026-11-20: product=proposal(프로포즈 문의 표시)는 다른 페이지로 따라가지 않는다 — 안 그러면 축가 AR 문의양식이 프로포즈 필름으로 열림
-function navigationTarget(path){const target=new URL(path,location.href);for(const [key,value] of new URLSearchParams(location.search))if(key!=="product"&&!target.searchParams.has(key))target.searchParams.append(key,value);return target.pathname+target.search+target.hash}
+function navigationTarget(path){const target=new URL(path,location.href);for(const [key,value] of new URLSearchParams(location.search))if(!["product","people","recordingMinutes","firstUse","package","beforeAfter","bookingDate","timeStart"].includes(key)&&!target.searchParams.has(key))target.searchParams.append(key,value);return target.pathname+target.search+target.hash}
 function normalizeInternalLinks(){
  document.querySelectorAll('a[href^="#/"]').forEach(link=>link.setAttribute("href",link.getAttribute("href").slice(1)));
 }
@@ -2388,27 +2388,14 @@ function initSoloMapZoom(){
  root.querySelector('[data-map-zoom]')?.addEventListener('click',()=>initSoloDialog(dialog),{once:true})
  root.querySelector('[data-map-zoom]')?.addEventListener('click',()=>dialog.showModal())
 }
-let inquiryLoading
-function loadInquiryScripts(){
- if(window.WistiaWizard)return Promise.resolve()
- inquiryLoading??=Promise.all([...document.querySelectorAll("[data-inquiry-script]")].map(entry=>new Promise((resolve,reject)=>{
-  const script=document.createElement("script");script.async=false;script.src=entry.dataset.inquiryScript
-  script.onload=resolve;script.onerror=reject;document.head.append(script)
- })))
- return inquiryLoading
-}
 function route({preserveScroll=false,reuseEventForm=false,scrollAnchor=""}={}){
  const entry=routePath()
- if(!window.WistiaWizard&&document.querySelector("[data-inquiry-script]")&&["/contact","/event/solo","/event/duo"].includes(entry)){
-  const destination=location.href
-  void loadInquiryScripts().then(()=>{if(location.href===destination)route({preserveScroll,reuseEventForm,scrollAnchor})},()=>{if(location.href===destination)location.reload()})
-  return
- }
  const legacy=legacyHomePath(entry)
  if(legacy)history.replaceState(history.state,"",legacy+location.search)
  if(!isLiveRoute(routePath())){location.reload();return}
- // The standalone homepage and the /solo pre-render each require their own document.
- if(routePath()==="/"||(routePath()==="/solo"&&!document.querySelector('link[href*="home-detail-glass"]'))){location.reload();return}
+ if(routePath()==='/'){location.reload();return}
+ // Keep solo-only styles off other routes, including back/forward navigation.
+ for(const sheet of document.querySelectorAll('link[data-solo-style]'))sheet.disabled=routePath()!=='/solo'
  window.WistiaMotion?.destroy()
  inquiryObserver?.disconnect();inquiryObserver=null;document.body.classList.remove("inquiry-visible")
  const previousScrollY=preserveScroll?window.scrollY:0
@@ -2475,10 +2462,12 @@ function route({preserveScroll=false,reuseEventForm=false,scrollAnchor=""}={}){
   return payload
  }:null)
  const target=type==="section"?document.getElementById(key):null;
+ if(!reuseArPriceForm&&!preserveScroll&&!scrollAnchor&&!target)window.scrollTo({top:0,behavior:"instant"})
  if(reuseArPriceForm)firstRender=false;else requestAnimationFrame(()=>{const anchor=scrollAnchor?document.querySelector(scrollAnchor):null;if(anchor&&previousAnchorTop!=null)window.scrollTo({top:window.scrollY+anchor.getBoundingClientRect().top-previousAnchorTop,behavior:"instant"});else if(preserveScroll)window.scrollTo({top:previousScrollY,behavior:"instant"});else if(target?.id==='homeCases'){const title=target.querySelector('h2')||target;window.scrollTo({top:window.scrollY+title.getBoundingClientRect().top-innerHeight*.35,behavior:firstRender||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}else if(target)target.scrollIntoView({behavior:firstRender||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});else window.scrollTo({top:0,behavior:"instant"});firstRender=false});
  if(!reuseArPriceForm)app.focus({preventScroll:true});
  normalizeInternalLinks();
  normalizeInquiryLinks();window.WistiaSvgUI?.mountChrome(document,studioIcon);mountInquiryObserver()
+ window.WistiaPresentation?.refresh()
  window.WistiaPCBackground?.mount(app)
  window.WistiaMotion?.mount()
  if(!rootSolo){document.querySelector('.wf-first-popup')?.remove();if(!document.querySelector('.wf-popup'))document.documentElement.classList.remove('wf-popup-open')}
@@ -2519,8 +2508,8 @@ document.addEventListener("click",e=>{
  if(el.dataset.processFormat){const section=el.closest(".film-process-section"),format=el.dataset.processFormat,expand=el.getAttribute("aria-expanded")!=="true";section?.querySelectorAll("[data-process-format]").forEach(button=>button.setAttribute("aria-expanded",String(expand&&button===el)));section?.querySelectorAll("[data-process-panel]").forEach(panel=>panel.hidden=!expand||panel.dataset.processPanel!==format)}
  if(el.matches("summary[data-process-step]")){const current=el.closest("details");current?.parentElement.querySelectorAll(":scope > details[open]").forEach(item=>{if(item!==current)item.open=false})}
  if(el.hasAttribute("data-reservation")){document.querySelector("#reservation")?.scrollIntoView({behavior:"smooth"});document.querySelector("#eventDate")?.focus({preventScroll:true})}
- // Home is a standalone document. Switch to /solo with a full load when this page lacks the solo stylesheet.
- if(el.tagName==="A"&&el.getAttribute("href")?.startsWith("/")&&el.origin===location.origin&&(el.pathname==="/"||(el.pathname==="/solo"&&!document.querySelector('link[href*="home-detail-glass"]')))){
+ // Only the standalone home needs a full document navigation.
+ if(el.tagName==='A'&&el.origin===location.origin&&el.pathname==='/'&&el.getAttribute('href')?.startsWith('/')){
   if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||el.target==="_blank")return
   e.preventDefault()
   document.body.classList.remove("menu-open")
@@ -2529,7 +2518,7 @@ document.addEventListener("click",e=>{
   location.assign(navigationTarget(el.href))
   return
  }
- if(el.tagName==="A"&&(el.getAttribute("href")?.startsWith("/")||el.getAttribute("href")?.startsWith("#/"))){const internalPath=el.getAttribute("href").replace(/^#/,"").split("?")[0].split("#")[0].replace(/\/$/,"")||"/";if(!isLiveRoute(internalPath))return;e.preventDefault();if(el.hasAttribute('data-contact-quote')){const c=calculate();contactQuote={service:["solo","duo"].includes(currentEventProduct)?'셀프 축가 AR 사전 녹음':'AR 축가 듀엣',summary:c.product.title+' · '+shortWon(c.finalPrice),text:consultationText(),details:inquiryQuoteDetails(c)}}else if(el.getAttribute('href')==='/contact')contactQuote=null;const consult=el.hasAttribute("data-ar-consult");const scrollAnchor=el.matches(".mobile-ar-solo .mas-selection .mas-variant")?".mobile-ar-solo .mas-selection":el.matches(".ar-sales-detail [data-solo-person-tab]")?".sales-offer":"";const path=el.getAttribute("href").replace(/^#/,"");if(path!==routePath()){history.pushState({wistiaDepth:(history.state?.wistiaDepth||0)+1},"",navigationTarget(path))}route({scrollAnchor});if(consult)jumpToInquiry()}
+ if(el.tagName==="A"&&(el.getAttribute("href")?.startsWith("/")||el.getAttribute("href")?.startsWith("#/"))){const internalPath=el.getAttribute("href").replace(/^#/,"").split("?")[0].split("#")[0].replace(/\/$/,"")||"/";if(!isLiveRoute(internalPath))return;if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||el.target==="_blank")return;e.preventDefault();if(el.hasAttribute('data-contact-quote')){const c=calculate();contactQuote={service:["solo","duo"].includes(currentEventProduct)?'셀프 축가 AR 사전 녹음':'AR 축가 듀엣',summary:c.product.title+' · '+shortWon(c.finalPrice),text:consultationText(),details:inquiryQuoteDetails(c)}}else if(el.getAttribute('href')==='/contact')contactQuote=null;const consult=el.hasAttribute("data-ar-consult");const scrollAnchor=el.matches(".mobile-ar-solo .mas-selection .mas-variant")?".mobile-ar-solo .mas-selection":el.matches(".ar-sales-detail [data-solo-person-tab]")?".sales-offer":"";const path=el.getAttribute("href").replace(/^#/,"");if(path!==routePath()){history.pushState({wistiaDepth:(history.state?.wistiaDepth||0)+1},"",navigationTarget(path))}route({scrollAnchor});if(consult)jumpToInquiry()}
 })
 document.addEventListener("change",e=>{
  const el=e.target;
@@ -2579,10 +2568,6 @@ window.addEventListener('pageshow',event=>{if(event.persisted)void checkPageBuil
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void checkPageBuild()})
 async function init(){
  if(!document.querySelector("#siteHeader")||!document.querySelector("#app"))return
- // Keep the HTML hero visible until its replacement can use the full styles.
- await Promise.all([...document.querySelectorAll("link[data-home-style]")].map(link=>link.rel==="stylesheet"||link.dataset.homeStyleFailed?Promise.resolve():new Promise(resolve=>{
-  link.addEventListener("load",resolve,{once:true});link.addEventListener("error",resolve,{once:true})
- })))
  header();route()
  try{const r=await fetch("wistia-config.json",{cache:"no-store",signal:AbortSignal.timeout(2500)});if(r.ok)config={...config,...await r.json()}}catch{}
 }

@@ -122,6 +122,7 @@
   }
   var queued = false
   function schedule() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; apply(); renumber() }) }
+  window.WistiaPresentation = {refresh: function () { apply(); renumber() }}
   function start() {
     apply(); renumber()
     var app = document.getElementById('app') || document.body

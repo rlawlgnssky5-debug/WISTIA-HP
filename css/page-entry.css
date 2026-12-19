@@ -1,0 +1,22 @@
+/* Show a neutral surface only while the initial document is waiting for its scripts.
+   Removing the SEO placeholder during render removes this state instantly. */
+@media (scripting: enabled) {
+  body:has(#app > [data-seo-fallback])::after {
+    content: "W I S T I A";
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646;
+    display: grid;
+    place-items: center;
+    color: #89495b;
+    font: 500 18px Georgia, serif;
+    background: linear-gradient(#fdecf1, #fef4f7);
+    pointer-events: none;
+    animation: wistia-entry 12s step-end forwards;
+  }
+  @keyframes wistia-entry {
+    0% { color: transparent }
+    3% { color: #89495b }
+    100% { visibility: hidden }
+  }
+}
