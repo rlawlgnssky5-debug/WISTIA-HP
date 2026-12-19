@@ -230,7 +230,7 @@ html body #app#app .info-page-location .location-map-scope .solo-map { padding:0
 html body #app#app section#arcRecording#arcRecording { padding-bottom:52px !important; }
 /* 2026-11-19 지훈: 오시는 길 페이지 — 흰 판을 다른 페이지 카드처럼(둥근 모서리·안쪽 여백·그림자), 가운데 정렬, 아래 빈칸 줄임 */
 html body #app#app .info-page-location .location-map-scope { max-width:560px; margin:0 auto !important; padding:22px 22px 24px !important; background:#fff !important; border-radius:24px !important; box-shadow:0 10px 25px #6b354314 !important; box-sizing:border-box; }
-html body #app#app section.info-page-location { padding-bottom:56px !important; }
+html body #app#app section.info-page-location { padding-bottom:8px !important; }
 @media (max-width:480px) { html body #app#app .info-page-location .location-map-scope { padding:16px 14px 18px !important; border-radius:20px !important; } }
 }
 
@@ -317,7 +317,7 @@ html body #app#app section.info-page-location { padding-bottom:56px !important; 
 @layer wistia-home-polish {
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo { --dy-rose:#b14a66; --dy-ink:#1e1a1b; --dy-grey:#8c8287; --dy-a:#fdf5f7; --dy-b:#f8e3e8; --dy-shadow:0 14px 30px -16px rgba(143,53,80,.45); --dy-tape:rgba(240,196,207,.55); --dy-line:repeating-linear-gradient(transparent 0 27px,#f7e7eb 27px 28px); }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(.arc-reviews,#arcDetails) { background:transparent !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#reviews,#arcWorries,#arcRecording,#arcKey,#arcTuning,#soloPoint04,#arcRevision,#arcFaq,#ppFilm,#ppLetter,#ppAr,#ppFaq,.solo-map) { padding-top:58px !important; padding-bottom:58px !important; border:0 !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo:not(.location-map-scope) :is(#reviews,#arcWorries,#arcRecording,#arcKey,#arcTuning,#soloPoint04,#arcRevision,#arcFaq,#ppFilm,#ppLetter,#ppAr,#ppFaq,.solo-map) { padding-top:58px !important; padding-bottom:58px !important; border:0 !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#reviews,#arcWorries,#arcRecording,#arcKey,#arcTuning,#soloPoint04,#arcRevision,#arcFaq,#ppFilm,#ppLetter,#ppAr,#ppFaq,.solo-map)::before,
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#reviews,#arcWorries,#arcRecording,#arcKey,#arcTuning,#soloPoint04,#arcRevision,#arcFaq,#ppFilm,#ppLetter,#ppAr,#ppFaq,.solo-map)::after { display:none !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .mobile-ar-solo :is(#arcKey,#arcFaq,#ppFilm,#ppFaq) { background:linear-gradient(180deg,var(--dy-a),var(--dy-b)) !important; }
