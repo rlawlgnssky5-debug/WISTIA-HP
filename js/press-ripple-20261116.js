@@ -37,7 +37,7 @@
   document.addEventListener('pointerdown', function (e) {
     if (e.button && e.button !== 0) return;
     var el = e.target.closest && e.target.closest(SEL);
-    if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+    if (!el || el.id === 'menuToggle' || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
     if (el.tagName === 'INPUT') { el.classList.add('wpr-target', 'wpr-down'); current = el; return; }
     el.classList.add('wpr-target');
     if (!reduce) el.classList.add('wpr-down');

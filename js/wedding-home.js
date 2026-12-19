@@ -12,23 +12,6 @@
       link.href = target.pathname + target.search + target.hash;
     }
   }
-  const open = document.getElementById('menuToggle');
-  const menu = document.getElementById('mainMenu');
-  if (typeof menu.showModal === 'function') {
-    open.hidden = false;
-    open.addEventListener('click', () => {
-      menu.showModal();
-      open.setAttribute('aria-expanded', 'true');
-    });
-    menu.addEventListener('click', event => {
-      if (event.target === menu || event.target.closest('a')) menu.close();
-    });
-    menu.addEventListener('close', () => {
-      open.setAttribute('aria-expanded', 'false');
-      open.focus({ preventScroll: true });
-    });
-    window.addEventListener('pageshow', () => { if (menu.open) menu.close(); });
-  }
   window.wistiaMeta?.trackPageView();
   window.wistiaAnalytics?.startPageTracking('/');
 })();
