@@ -1,21 +1,21 @@
 @layer wistia-tickets {
- #app:has(.wt-events){background:#fff6f8!important}
- #app .wt-events{max-width:500px!important;width:100%!important;margin:auto!important;padding:19px 0 85px!important;container-type:inline-size;text-align:center!important;color:#373335!important;background:radial-gradient(ellipse at top,#fffafb,transparent 45%),#fff6f8!important}
- #app .wt-events svg{display:block;margin:auto;color:#df426b!important;stroke:#df426b!important}
- #app .wt-events h1{font-size:clamp(24px,7cqw,36px)!important;line-height:1.22!important;letter-spacing:-.04em!important;font-weight:850!important;margin:7px 0 3px!important;color:#353435!important}
+
+ #app .wt-events{max-width:500px!important;width:100%!important;margin:auto!important;padding:19px 0 85px!important;container-type:inline-size;text-align:center!important;color:var(--studio-ink)!important;background:var(--studio-pink)!important}
+ #app .wt-events svg{display:block;margin:auto;color:var(--studio-rose)!important;stroke:var(--studio-rose)!important}
+ #app .wt-events h1{font-size:clamp(24px,7cqw,36px)!important;line-height:1.22!important;letter-spacing:-.04em!important;font-weight:850!important;margin:7px 0 3px!important;color:var(--studio-ink)!important}
  #app .wt-events p{margin:0!important;font-size:clamp(12px,3.65cqw,17px)!important;line-height:1.5!important;letter-spacing:-.035em!important}
- .wt-gift{width:83%;margin:13.5cqw auto 0;position:relative;padding:7cqw 4.4cqw 3.2cqw;border:1px solid #ffbccb;border-radius:10px;background:linear-gradient(100deg,#fde8ec,#fff9fa 50%,#fde4e9);box-shadow:0 5px 16px #b3445b22,inset 0 0 0 5px #ffffff99,inset 0 0 20px #ed658433}
- .wt-gift::before{content:"";position:absolute;width:101%;left:-.5%;top:-8.4cqw;height:15.5cqw;background:url(/assets/editorial/event-art.png) center 20.83% /120% auto no-repeat;clip-path:polygon(0 56%,2% 52%,30% 52%,28% 40%,30% 12%,34% 1%,39% 7%,46% 29%,53% 29%,62% 1%,66% 1%,70% 14%,72% 40%,70% 52%,98% 52%,100% 56%,100% 81%,69% 81%,71% 100%,61% 80%,39% 80%,30% 100%,33% 81%,0 81%);z-index:1}
- .wt-ticket{position:relative;background:#fff;border-radius:2.7cqw;padding:1.65cqw 0 2.55cqw;box-shadow:0 1px 2px #ee658555,0 3px 12px #ea66861a;overflow:hidden}
+ .wt-gift{width:83%;margin:13.5cqw auto 0;position:relative;padding:7cqw 4.4cqw 3.2cqw;border:1px solid #eacbd3;border-radius:10px;background:linear-gradient(100deg,#f8e9e8,#fff7f8 50%,#f8e9e8);box-shadow:0 5px 16px #83304a18,inset 0 0 0 5px #ffffff99,inset 0 0 20px #ad536322}
+ .wt-gift::before{content:"";position:absolute;width:101%;left:-.5%;top:-8.4cqw;height:15.5cqw;background:url(/assets/editorial/event-art.png) center 20.83% /120% auto no-repeat;filter:saturate(.61);clip-path:polygon(0 56%,2% 52%,30% 52%,28% 40%,30% 12%,34% 1%,39% 7%,46% 29%,53% 29%,62% 1%,66% 1%,70% 14%,72% 40%,70% 52%,98% 52%,100% 56%,100% 81%,69% 81%,71% 100%,61% 80%,39% 80%,30% 100%,33% 81%,0 81%);z-index:1}
+ .wt-ticket{position:relative;background:#fff;border-radius:2.7cqw;padding:1.65cqw 0 2.55cqw;box-shadow:0 1px 2px #b14a6630,0 3px 12px #8b365315;overflow:hidden}
  .wt-ticket+.wt-ticket{margin-top:2.5cqw}
- .wt-ticket::before,.wt-ticket::after{position:absolute;content:"";width:5.2cqw;height:5.2cqw;top:50%;transform:translateY(-50%);border-radius:50%;background:#fee8ec;box-shadow:inset 0 0 4px #e3678555}
+ .wt-ticket::before,.wt-ticket::after{position:absolute;content:"";width:5.2cqw;height:5.2cqw;top:50%;transform:translateY(-50%);border-radius:50%;background:#f8e9e8;box-shadow:inset 0 0 4px #b14a6633}
  .wt-ticket::before{left:-3cqw}.wt-ticket::after{right:-3cqw}
- #app .wt-no{display:grid;place-items:center;width:10cqw;height:4.3cqw;margin:auto;border-radius:99px;color:white!important;-webkit-text-fill-color:white!important;background:linear-gradient(#ed547a,#c6224e);font:700 3.2cqw/1 Arial,sans-serif}
- #app .wt-ticket h2{display:block!important;font-size:4.65cqw!important;letter-spacing:-.045em!important;font-weight:350!important;color:#514e50!important;line-height:1.24!important;margin:.85cqw 0 0!important}
+ #app .wt-no{display:grid;place-items:center;width:10cqw;height:4.3cqw;margin:auto;border-radius:99px;color:white!important;-webkit-text-fill-color:white!important;background:linear-gradient(#d36a85,#b54e69);font:700 3.2cqw/1 Arial,sans-serif}
+ #app .wt-ticket h2{display:block!important;font-size:4.65cqw!important;letter-spacing:-.045em!important;font-weight:350!important;color:var(--studio-ink)!important;line-height:1.24!important;margin:.85cqw 0 0!important}
  #app .wt-ticket h2 b{font-weight:800!important}
- #app .wt-ticket strong{display:block;color:#cd234f!important;-webkit-text-fill-color:#cd234f!important;font-weight:850!important;font-size:7.8cqw!important;line-height:1.08;letter-spacing:-.035em}
+ #app .wt-ticket strong{display:block;color:#a53f5b!important;-webkit-text-fill-color:#a53f5b!important;font-weight:850!important;font-size:7.8cqw!important;line-height:1.08;letter-spacing:-.035em}
  #app .wt-ticket strong small{font-size:.6em!important;font-weight:800!important;color:inherit!important;-webkit-text-fill-color:inherit!important}
- #app .wt-ticket p{color:#c32148!important;font-size:max(12px,3.3cqw)!important}
- #app .wt-terms{margin:2.8cqw 0 0 .8cqw;text-align:left;color:#605559}
+ #app .wt-ticket p{color:#9d465f!important;font-size:max(12px,3.3cqw)!important}
+ #app .wt-terms{margin:2.8cqw 0 0 .8cqw;text-align:left;color:var(--studio-muted)}
  #app .wt-terms p{font-size:max(11px,3.05cqw)!important;word-break:keep-all}
 }
