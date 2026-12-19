@@ -59,7 +59,15 @@
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #reviews#reviews#reviews,
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app :is(#arcWorries#arcWorries#arcWorries,#arcRecording#arcRecording#arcRecording,#arcTuning#arcTuning#arcTuning) { background:linear-gradient(180deg,#fdecf1,#fff5f8) !important; }
   html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app :is(#arcKey#arcKey#arcKey,#soloPoint04#soloPoint04#soloPoint04,#arcRevision#arcRevision#arcRevision) { background:#fff !important; }
-  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-point-pill { background:linear-gradient(180deg,#d9708b,#b14a66) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; border:0 !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.4) !important; }
+  html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app .ed-point-pill {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    height:26px !important;
+    padding:0 14px !important;
+    line-height:1 !important;
+    font-variant-numeric:lining-nums tabular-nums !important;
+    background:linear-gradient(180deg,#d9708b,#b14a66) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; border:0 !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.4) !important; }
 
 
   /* 하단 고정 '문의양식 작성하기'도 민트 광택 버튼 */
@@ -194,7 +202,7 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
 }
 @layer wistia-home-polish {
 /* 2026-12-06 지훈: 고민 칸 01 알약 */
-html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcWorries#arcWorries#arcWorries.mf-worry .mf-worry-pill { display:inline-block !important; margin:0 0 12px !important; }
+html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app #arcWorries#arcWorries#arcWorries.mf-worry .mf-worry-pill { display:inline-flex !important; margin:0 0 12px !important; }
 }
 @layer wistia-home-polish {
 /* 2026-12-06 지훈: 녹음 시간 칸 시안 A + 색 '다'(연한 블러시 + 로즈 숫자) */
@@ -383,7 +391,8 @@ html body #app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#app#a
     margin: 0 !important;
     padding: 3px 7px !important;
     border-radius: 999px !important;
-    font: 500 12px/1 Georgia, serif !important;
+    font: 500 12px/1 'Cormorant Garamond', 'Times New Roman', serif !important;
+    font-variant-numeric: lining-nums tabular-nums !important;
   }
   .ratio-list-memo .ed-heading h2 {
     display: block !important;
