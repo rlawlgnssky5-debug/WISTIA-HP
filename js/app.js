@@ -907,7 +907,7 @@ function renderLegacyHome(requested="role"){
 function renderFaqDirectory(groups){
  const buttons=groups.map(({title},i)=>'<button type="button" data-topic="'+i+'" aria-controls="faqAnswers" aria-pressed="false">'+title+'</button>').join('')
  const rows=groups.map(({title,items},i)=>
-  '<section data-category="'+i+'" aria-labelledby="fd-heading-'+i+'"><h2 id="fd-heading-'+i+'"><span class="fd-title">'+title+'</span></h2>'+
+  '<section data-category="'+i+'" aria-labelledby="fd-heading-'+i+'"><h2 data-svg-title="off" id="fd-heading-'+i+'"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="#ed6286" d="M12 21C10 19 1 13.4 1 7.9 1 2.1 8.4.3 12 5.4 15.6.3 23 2.1 23 7.9 23 13.4 14 19 12 21Z"/></svg><span class="fd-title">'+title+'</span></h2>'+
   items.map(([question,answer,monthly])=>
    '<details'+(monthly?' data-monthly-faq':'')+'><summary><span>'+question+'</span></summary><div class="fd-answer">'+sentenceBreaks(answer)+'</div></details>'
   ).join('')+'</section>'
