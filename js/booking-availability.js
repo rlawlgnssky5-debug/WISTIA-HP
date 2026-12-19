@@ -1,15 +1,13 @@
 (function(global){
  'use strict'
  const operatingDays=[0,1,2,3,4,5,6] // 2026-12-01 지훈: 월~일 매일
- // 2026-12-01 지훈: 매일 낮 13~15 · 오후 16~18 두 타임 고정 (저녁 타임 없음)
- const slotStarts=['13:00','16:00']
+ const slotStarts=['12:00','16:00']
  // Long recording slots remain available to the other products.
  const longStarts=['12:00','16:00']
  const duetFilmKey='duetfilm',duetFilmStarts=['14:00'],duetFilmMinutes=240
- // 2026-12-13 지훈: 입장곡 패키지(녹음 1시간, 키 ar-60)는 14~15시 · 16~17시
- const entranceStarts=['14:00','16:00']
- function startsFor(minutes){const m=Number(minutes);return m>=180?longStarts:m===60?['13:00','14:00','16:00']:slotStarts}
- function keyStarts(key){if(key===duetFilmKey)return duetFilmStarts;if(key==='ar-60')return entranceStarts;const m=duration(key);return m>=180?longStarts:slotStarts}
+ const entranceStarts=['13:00','16:00']
+ function startsFor(minutes){const m=Number(minutes);return m>=180?longStarts:m===60?entranceStarts:slotStarts}
+ function keyStarts(key){if(key===duetFilmKey)return duetFilmStarts;return startsFor(duration(key))}
  function dayStarts(date,key){return key===undefined?slotStarts:keyStarts(key)}
  function validDate(value){
   if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false
@@ -18,7 +16,7 @@
  }
  function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
  function isOperatingDay(date){return validDate(date)&&operatingDays.includes(new Date(date+'T12:00:00Z').getUTCDay())}
- function duration(key){if(key===duetFilmKey)return duetFilmMinutes;const selected=/^ar-(\d+)$/.exec(String(key));if(selected&&Number(selected[1])>=30&&Number(selected[1])<=600)return Number(selected[1]);return key==='duo'?120:['duet-film','wedding','proposal','solo-film'].includes(key)?180:60}
+ function duration(key){if(key===duetFilmKey)return duetFilmMinutes;const selected=/^ar-(\d+)$/.exec(String(key));if(selected&&Number(selected[1])>=30&&Number(selected[1])<=600)return Number(selected[1]);return ['solo','duo','proposal'].includes(key)?120:['duet-film','wedding','solo-film'].includes(key)?180:60}
  function timeWindows(key){const minutes=duration(key);return keyStarts(key).map(value=>({value,label:value,minutes}))}
  // Server blocks are each booking's occupied window: start to stored end (which already
  // holds its 30-minute extra time) plus 30 minutes of preparation for the next customer.
@@ -156,10 +154,10 @@ function teamsRemaining(date,key,blocks,now=Date.now()){
   if(selectedDates.has(activeForm)&&selectedDates.get(activeForm)!==date)ui.time.value=''
   selectedDates.set(activeForm,date)
   openList('');dateError('');resetTimes()
-  if(!date){ui.time.value='';message(activeKey===duetFilmKey?'하루 한 팀 · 14:00 ~ 18:00':'매일 13·16시 (2시간씩) · 날짜가 미정이면 상담에서 함께 정합니다','unknown');return}
+  if(!date){ui.time.value='';message(activeKey===duetFilmKey?'하루 한 팀 · 14:00 ~ 18:00':'매일 '+keyStarts(activeKey).join(' · ')+' 시작 · 날짜가 미정이면 상담에서 함께 정합니다','unknown');return}
   if(!force&&activeForm.dataset.bookingCalendarOpened!=='true'){message('달력을 열어 예약 가능 시간을 확인해 주세요','unknown');return}
   if(!validDate(date)||date<today()){ui.time.value='';dateError('오늘 이후의 날짜를 선택해 주세요');resetTimes(true);message('희망 예약일을 다시 선택해 주세요','closed');return}
-  if(!isOperatingDay(date)){ui.time.value='';dateError('예약할 수 없는 날이에요, 다른 날짜를 선택해 주세요');resetTimes(true);message('매일 13·16시','closed');return}
+  if(!isOperatingDay(date)){ui.time.value='';dateError('예약할 수 없는 날이에요, 다른 날짜를 선택해 주세요');resetTimes(true);message('매일 '+keyStarts(activeKey).join(' · ')+' 시작','closed');return}
   const hit=!force&&cache.get(date)
   if(hit&&!dateFailures.has(date)&&Date.now()-hit.at<cacheMs){apply(hit.blocks);return}
   // While checking, no time can be chosen as confirmed-available and the form cannot be copied.
