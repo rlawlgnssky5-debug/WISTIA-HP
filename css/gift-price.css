@@ -1,0 +1,95 @@
+@layer wistia-gift-price {
+#app .rc-price-3:has(.gift-pricing) {
+  --rose:#903855;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+  border:1px solid #ebd3db!important;
+  background:linear-gradient(168deg,#fffefe,#fff9f9)!important;
+  border-radius:20px!important;
+  overflow:hidden!important;
+  box-shadow:0 0 5px 1px #fcebf05e,0 4px 15px #7b345849!important;
+}
+#app .rc-price-3[hidden]{display:none!important}
+#app .rc-price-3:has(.gift-pricing) .rc-e-main {
+  order:0!important;
+  width:100%!important;
+  border:0!important;
+}
+#app .rc-price-3:has(.gift-pricing) .rc-e-incl {
+  order:1!important;
+  width:100%!important;
+  border-bottom:0!important;
+}
+#app .rc-price-3:has(.gift-pricing) .rc-e-incl:has(li:nth-child(5)) {grid-template-columns:repeat(5,minmax(0,1fr))!important}
+#app .rc-price-3:has(.gift-pricing) .rc-e-incl li {min-width:0!important;white-space:normal!important;word-break:keep-all!important}
+#app .gift-pricing {
+  --rose:#903855;
+  order:2!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  text-align:center!important;
+}
+#app .gift-pricing * {box-sizing:border-box!important}
+#app .events-discounts .gift-pricing {border-radius:20px!important;overflow:hidden!important}
+
+#app .rc-price-3:has(.gift-pricing) .rc-e-main{display:grid!important;place-items:center!important;gap:9px!important;padding:27px 11px 24px!important;text-align:center!important}
+#app .rc-price-3:has(.gift-pricing) .rc-e-main b{font-size:15px!important;line-height:1.35!important;color:#968087!important;letter-spacing:-.035em!important;font-weight:700!important}
+#app .rc-price-3:has(.gift-pricing) .rc-e-main del{font-size:16px!important;line-height:1.25!important;color:#827378!important}
+#app .rc-price-3:has(.gift-pricing) .rc-e-main strong{color:var(--rose)!important;font-size:42px!important;line-height:1!important;letter-spacing:-.055em!important;font-weight:850!important;font-variant-numeric:lining-nums!important}
+#app .rc-price-3:has(.gift-pricing) .rc-e-main strong span{font-size:.49em!important;margin-left:2px!important}
+#app .rc-price-3:has(.gift-pricing) .rc-e-main small{font-size:12px!important;color:#a48d94!important;margin-top:2px!important}
+#app .rc-price-3:has(.gift-pricing) .rc-e-incl{margin:0!important;padding:15px 5px 17px!important;list-style:none!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:start!important;background:#fbf7f8!important;border-block:1px solid #efdce1!important}
+#app .rc-price-3:has(.gift-pricing) .rc-e-incl li{text-align:center!important;display:grid!important;gap:7px!important;justify-items:center!important;font-size:11.5px!important;line-height:1.45!important;font-weight:650!important;letter-spacing:-.05em!important;white-space:normal!important}
+#app .rc-price-3:has(.gift-pricing) .rc-e-incl i{font-size:23px!important;font-style:normal!important;line-height:1.15!important}
+#app .gift-pricing{position:relative!important;isolation:isolate!important;padding:20px 12px 16px!important;background:radial-gradient(ellipse at 50% 0%,#cd8198 0%,transparent 72%),linear-gradient(155deg,#b65b78,#a74865 57%,#ba6580)!important;color:#fff9f5!important}
+#app .gift-pricing::before{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;opacity:.32!important;background-image:radial-gradient(circle,#fff8 0 1px,transparent 1.5px),radial-gradient(circle,#ffe8de88 0 1px,transparent 2px)!important;background-position:12px 19px,33px 34px!important;background-size:71px 83px,113px 97px!important}
+#app .gift-title{text-align:center!important;margin-bottom:9px!important}
+#app .gift-title h2{font-size:18px!important;font-weight:750!important;line-height:1.15!important;margin:0!important;letter-spacing:-.05em!important}
+#app .gift-title p{font-size:11px!important;line-height:1.4!important;margin:4px 0 0!important;color:#fff0ef!important}
+#app .gift-ribbon{width:92px!important;height:25px!important;position:relative!important;margin:0 auto -2px!important;z-index:2!important;--silk:linear-gradient(135deg,#fff8f2,#e4b6c2 40%,#fff7f2 70%,#e1b1bd)}
+#app .gift-ribbon::before,#app .gift-ribbon::after{content:""!important;position:absolute!important;top:1px!important;width:47px!important;height:21px!important;background:var(--silk)!important;box-shadow:inset 0 1px 1px #fff9!important}
+#app .gift-ribbon::before{left:1px!important;border-radius:70% 22% 58% 19%!important;transform:rotate(19deg)!important;transform-origin:right bottom!important}
+#app .gift-ribbon::after{right:1px!important;border-radius:22% 70% 19% 58%!important;transform:rotate(-19deg)!important;transform-origin:left bottom!important}
+#app .gift-ribbon i{position:absolute!important;top:8px!important;left:39px!important;width:13px!important;height:17px!important;border-radius:4px!important;background:var(--silk)!important;z-index:2!important}
+#app .gift-list{display:grid!important;gap:9px!important;position:relative!important;z-index:1!important}
+#app .gift-offer{position:relative!important;display:grid!important;justify-items:center!important;gap:4px!important;min-height:116px!important;align-content:center!important;padding:12px 7px 13px!important;text-align:center!important;background:linear-gradient(127deg,#f3e6e8 0%,#fffdfb 24%,#fff 53%,#f9edef 98%)!important;color:#4c363e!important;box-shadow:inset 0 0 16px #e2c7d44a,0 4px 9px #71344938!important}
+#app .gift-offer:first-child{border-top:15px solid #d7a1b3!important;border-image:linear-gradient(180deg,#f5d9e0,#bd7189) 1!important}
+#app .gift-offer:first-child::before{content:""!important;position:absolute!important;top:-15px!important;left:calc(50% - 6px)!important;width:12px!important;height:15px!important;background:linear-gradient(90deg,#fff4ee,#daafb9,#fff4ee)!important}
+#app .gift-index{color:#aa7185!important;font-size:12px!important;font-weight:700!important;line-height:1!important;font-variant-numeric:lining-nums!important}
+#app .gift-offer h3{font-size:14px!important;font-weight:650!important;line-height:1.3!important;margin:0!important;letter-spacing:-.035em!important}
+#app .gift-offer strong{color:var(--rose)!important;font-size:33px!important;font-weight:850!important;letter-spacing:-.055em!important;line-height:1.08!important;white-space:nowrap!important;font-variant-numeric:lining-nums!important}
+#app .gift-offer strong span{font-size:.52em!important;margin-left:2px!important}
+#app .gift-offer strong small{font-size:.36em!important;font-weight:700!important;letter-spacing:-.04em!important}
+#app .gift-offer p{font-size:11px!important;line-height:1.35!important;color:#a18991!important;letter-spacing:-.025em!important;margin:0!important}
+#app .price-summary{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;margin-top:14px!important;padding:12px 4px 1px!important;border-top:1px solid #fff9!important}
+#app .price-summary span{font-size:13px!important;color:#fff3f2!important;letter-spacing:-.04em!important}
+#app .price-summary strong{font-size:27px!important;font-weight:850!important;line-height:1!important;letter-spacing:-.05em!important;color:#fffdf9!important}
+@media(max-width:350px){
+  #app .rc-price-3:has(.gift-pricing) .rc-e-incl li{font-size:10px!important}
+  #app .rc-price-3:has(.gift-pricing) .rc-e-main strong{font-size:38px!important}
+  #app .gift-offer h3{font-size:13px!important}
+}
+#app .rc-price-3:has(.gift-pricing) .rc-e-incl{border-bottom:0!important}
+#app .gift-pricing{padding-top:21px!important;background:radial-gradient(ellipse at 50% 16%,#e1a2b5aa,transparent 55%),linear-gradient(180deg,#fbf7f8 0%,#f4e1e6 4%,#ce8298 15%,#ad506f 55%,#b96680)!important}
+#app .gift-title{margin-bottom:12px!important}
+#app .gift-title h2{color:#853c57!important;-webkit-text-fill-color:#853c57!important;font-size:19px!important;font-weight:750!important;letter-spacing:-.05em!important}
+#app .gift-list{gap:9px!important}
+#app .gift-offer{min-height:112px!important;padding:11px 7px 14px!important;gap:5px!important;border-radius:9px!important;overflow:hidden!important;background:linear-gradient(137deg,#f2e4e8 0%,#fffdfc 28%,#fff 58%,#f7ebed 100%)!important;box-shadow:0 3px 12px #76384c2f,inset 0 0 15px #b88d9b20!important}
+#app .gift-offer:first-child{padding-top:25px!important;border:0!important;border-image:none!important}
+#app .gift-offer:first-child::before{left:0!important;right:0!important;top:0!important;width:auto!important;height:14px!important;background:linear-gradient(180deg,#f3cdd8,#ca879e)!important}
+#app .gift-offer:first-child::after{content:""!important;position:absolute!important;top:0!important;left:calc(50% - 6px)!important;width:12px!important;height:14px!important;background:linear-gradient(90deg,#fff4ee,#daafb9,#fff4ee)!important}
+#app .gift-index{color:#a6506b!important;font-size:15px!important;font-weight:800!important}
+#app .gift-offer h3{color:#4c363e!important;-webkit-text-fill-color:#4c363e!important;font-size:16px!important;line-height:1.3!important;font-weight:750!important;letter-spacing:-.055em!important}
+#app .gift-offer strong{color:var(--rose)!important;-webkit-text-fill-color:var(--rose)!important;font-size:39px!important;line-height:1.02!important;font-weight:900!important;letter-spacing:-.065em!important}
+#app .gift-offer strong span{font-size:.54em!important}
+#app .gift-offer strong small{font-size:.37em!important;font-weight:800!important}
+#app .gift-notes{margin:15px 4px 0!important;color:#fff1f0!important;font-size:11px!important;line-height:1.65!important;font-weight:500!important;letter-spacing:-.035em!important;text-align:left!important;display:grid!important;gap:3px!important}
+#app .gift-notes p{margin:0!important;text-align:left!important;color:#fff1f0!important;-webkit-text-fill-color:#fff1f0!important;font-size:11px!important;line-height:1.65!important;font-weight:500!important}
+#app .gift-notes p:last-child{margin-top:2px!important}
+@media(max-width:350px){#app .gift-offer h3{font-size:14px!important}#app .gift-offer strong{font-size:36px!important}}
+#app .gift-offer .privacy-note{color:#a2556c!important;font-size:11.5px!important;line-height:1.4!important;font-weight:700!important;letter-spacing:-.035em!important;margin:3px 0 0!important}
+#app .gift-pricing{background:radial-gradient(ellipse at 50% 16%,#d68da577,transparent 55%),linear-gradient(180deg,#fbf7f8 0%,#ead5dc 4%,#ca7d94 15%,#ad506f 55%,#b96680)!important}
+}
+

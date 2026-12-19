@@ -916,10 +916,10 @@ function renderInfoPage(key){
  app.innerHTML='<section class="shell section info-page info-page-'+key+'" aria-labelledby="infoPageTitle"><header class="info-page-intro">'+(page.eyebrow?label(page.eyebrow):'')+'<h1 id="infoPageTitle">'+page.title.replace("\n","<br>")+'</h1>'+introduction+'</header>'+content+'</section>'+footer()
 }
 function eventsDiscounts(){
- const iconFor={first:'gift',monthly:'gift',decRecording:'gift',beforeAfter:'gift',weekday:'calendar',advance1:'calendar',advance2:'calendar'}
  const offers=window.WistiaPackages.discountOffers.filter(item=>item.key!=='monthly')
  if(window.WistiaRecording?.monthly())offers.splice(1,0,{key:'monthly',label:WistiaRecording.eventLabel(),discount:WistiaRecording.eventAmount,detail:WistiaRecording.eventUntil()+' 예약 시 · 별도 신청 없이 자동 적용'})
- return '<section class="events-discounts" aria-labelledby="discountsTitle"><h2 id="discountsTitle">할인 이벤트</h2>'+'<div class="events-discount-list">'+offers.map(item=>[item.label,item.display||window.WistiaPackages.money(item.discount)+' 할인',item.detail,iconFor[item.key]||'calendar']).map(([title,amount,note,icon],i)=>'<article class="evd-card"><span class="evd-icon" aria-hidden="true">'+(title===window.WistiaPackages.yearEndCopy.label?'<img src="'+window.WistiaPackages.yearEndImage+'" alt="" width="40" height="40" loading="lazy">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+{gift:'<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.2C7 7 9.5 7 12 7zm0 0c1.5-3 5-3.5 5-1.2C17 7 14.5 7 12 7z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>'}[icon]+'</svg>')+'</span><p class="evd-no">'+['첫 번째','두 번째','세 번째','네 번째','다섯 번째','여섯 번째'][i]+'</p><h3 data-svg-title="off">'+title+'</h3><strong>'+amount+'</strong><p class="evd-note">'+String(note).split(' · ').map((part,k,all)=>'<span class="evd-seg">'+part+(k<all.length-1?' ·':'')+'</span>').join(' ')+'</p></article>').join('')+'</div></section>'
+ const labels={first:'첫 이용 할인',decRecording:'12·1월 방문 할인'}
+ return '<section class="events-discounts" aria-labelledby="discountsTitle"><h2 id="discountsTitle">할인 이벤트</h2>'+WistiaRecording.giftOffers(offers.map(item=>({...item,label:labels[item.key]||item.label})))+'</section>'
 }
 // 2026-11-20 지훈: 프로포즈·답프로포즈 상세 — 녹음 1시간 + 촬영 1시간 + 영상 편집, 정가 300,000(10분당 1만원 기준) → 할인 후 220,000 (금액은 recording-config proposalQuote 한 곳)
 const PROPOSAL_MAKING=80000
@@ -1353,7 +1353,7 @@ function mobileArNotices(story=false){
 }
 // Read-only disclosure shares the calculator's approved benefit names, amounts and conditions.
 function mobileBenefitList(type){
- const short={yearEnd:window.WistiaPackages.yearEndCopy.visit+' · '+window.WistiaPackages.yearEndCopy.products,first:'별도 신청 없이 자동 적용',advance1:'사전 예약 · 예약하는 날에서 1개월 이후 녹음',weekday:'주말·공휴일을 뺀 평일 녹음',decRecording:'12월·1월 안에 방문',advance2:'사전 예약 · 예약하는 날에서 2개월 이후 녹음'}
+ const short={yearEnd:window.WistiaPackages.yearEndCopy.visit+' · '+window.WistiaPackages.yearEndCopy.products,first:'별도 신청 없이 자동 적용',advance1:'사전 예약 · 예약하는 날에서 1개월 이후 녹음',decRecording:'12월·1월 안에 방문',advance2:'사전 예약 · 예약하는 날에서 2개월 이후 녹음'}
  const items=type==='discount'?window.WistiaPackages.discountOffers:EVENTS.filter(event=>(event.type||'discount')===type)
  return '<ul class="ed-benefit-items" data-benefit-type="'+type+'">'+items.map(event=>'<li><span class="ebi-text"><strong>'+escapeHtml(event.label)+'</strong><small>'+String(short[event.key]||event.detail).split(' · ').map((part,k,all)=>'<span class="evd-seg">'+escapeHtml(part)+(k<all.length-1?' ·':'')+'</span>').join(' ')+'</small></span><b class="ebi-pill">'+(type==='payback'?'+':'−')+won(event.discount)+'</b></li>').join('')+'</ul>'
 }

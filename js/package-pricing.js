@@ -70,8 +70,7 @@
   if(event)offers.push({key:'monthly',label:event.name,discount:event.amount,detail:event.detail})
   // 2026-12-05 지훈: 12월 방문 할인을 1월까지 늘림 → '12·1월 방문' (녹음일 2026-12 ~ 2027-01, 2027-01-31이 지나면 목록에서 빠짐)
   if(december()&&visitPerk())offers.push({key:'decRecording',label:'12·1월 방문',discount:20000,detail:'12월·1월에 녹음하러 오시면 적용돼요'})
-  offers.push({key:'beforeAfter',label:'비포 애프터 SNS 업로드',discount:20000,detail:'문의양식에서 동의하면 적용돼요 (얼굴 모자이크 처리 O)'})
-  if(december())offers.push({key:'weekday',label:'평일 할인',discount:10000,detail:'주말·공휴일을 뺀 평일에 녹음하면 적용돼요'})
+  offers.push({key:'beforeAfter',label:'비포애프터 업로드 할인',discount:20000,detail:'문의양식에서 동의하면 적용돼요 (얼굴 모자이크 처리 O)'})
   // 2026-12-01 지훈: 12월부터 1개월 일찍 예약 할인도 없앤다 (12월 방문 2만원만)
   if(!december())offers.push({key:'advance1',label:'1개월 일찍 예약',discount:10000,detail:'예약하는 날에서 1개월 이후의 녹음 일정에 적용돼요'})
   if(!december())offers.push({key:'advance2',label:'2개월 일찍 예약',discount:20000,detail:'예약하는 날에서 2개월 이후의 녹음 일정에 적용돼요 (1개월 할인 대신)'})
@@ -91,12 +90,8 @@
   if(!december(reference)&&date>=addMonths(reference,1))return {key:'advance1',label:'사전 예약 할인 (1개월 이후)',amount:10000}
   return null
  }
- // 2026-11-30 지훈: 12월부터 평일 할인 −10,000 — 녹음일이 주말·공휴일이 아닌 평일(월~금)이면
- function weekdayDiscount(date,reference=today()){
-  if(!december(reference)||!validDate(date))return null
-  const day=new Date(date+'T12:00:00Z').getUTCDay()
-  return day>=1&&day<=5&&!isPublicHoliday(date)?{key:'weekday',label:'평일 할인',amount:10000}:null
- }
+ // 평일 녹음 할인 종료 (기존 호출과의 호환성 유지)
+ function weekdayDiscount(){return null}
  function normalize(input={}){
   const selected=Array.isArray(input.options)?input.options:options.filter(o=>input[o.key]==='1'||input[o.key]===true).map(o=>o.key)
   return {...input,package:packageFor(input.package).key,people:packageFor(input.package).duet||input.people==='1'||input.people===2?'1':'0',options:[...new Set(selected.filter(key=>options.some(o=>o.key===key)))],firstVisit:input.firstVisit==='1'||input.firstVisit===true,yearEndCoupon:input.yearEndCoupon==='1'||input.yearEndCoupon===true}

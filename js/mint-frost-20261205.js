@@ -14,8 +14,7 @@
     var rec = window.WistiaRecording, pk = window.WistiaPackages
     var actions = document.querySelector('.ed-hero-overview > .ed-hero-actions')
     if (actions) {
-      var t = document.querySelector('.ed-hero-types .rc-deals-title')
-      var badge = t ? t.textContent.trim() : ''
+      var badge = pk && pk.discountOffers.length ? ((pk.december() && pk.visitPerk() ? '12·1월 할인' : '할인') + ' · 예약할 때 자동 적용') : ''
       var head = actions.querySelector(':scope > .mf-price-head')
       if (!head) {
         head = document.createElement('div')
