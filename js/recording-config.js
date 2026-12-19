@@ -29,16 +29,13 @@
  }
  // 2026-11-20 지훈: 프로포즈 필름 — 녹음 1시간 + 촬영 1시간(+영상 편집), 옵션 없음, 정가 280,000(축가 240,000 − 1시간 40,000 + 필름 80,000)
  const proposalIncluded=[['recording','1인 1곡 녹음 1시간'],['filming','촬영 1시간'],['tuning','보컬 튜닝 · 전문 믹싱 · 마스터링'],['film','필름 편집']]
- // 2026-11-20 지훈: 가격 기준은 10분당 1만원(그래서 녹음 1시간 추가 = 60,000) — 프로포즈 필름 정가 300,000 → 첫 이용 −20,000 · 최저가 보상 −40,000 = 240,000, 연말 기념 −20,000 더해 220,000
  const proposalList=300000
- const yearEndUntil='2026-12-31'
- // 듀엣 영상의 녹음·촬영은 3시간이며 예약 시간은 14:00~18:00이다
+ // 듀엣 영상의 녹음·촬영은 3시간이며 예약 시간은 14:00~17:00이다
  const duetFilmIncluded=[['recording','2인 1곡 녹음 2시간'],['filming','촬영 1시간'],['tuning','보컬 튜닝 · 전문 믹싱 · 마스터링'],['film','필름 편집 · 피부 보정']]
  const entranceIncluded=[['recording','녹음 1시간 (1인 · 1곡 · 1절)'],['tuning','보컬 튜닝 · 전문 믹싱 · 마스터링']]
  function proposalQuote(v,date,film=false,entrance=false){
   const discounts=[{key:'first',label:'첫 이용 할인',amount:prices.firstAmount(date)}]
   if(monthly(date))discounts.push({key:'monthly',label:eventLabel(date),amount:eventAmount})
-  if(!film&&!entrance&&date<=yearEndUntil)discounts.push({key:'yearEnd',label:'연말 기념 프로포즈 할인',amount:20000})
   const advance=prices.advanceDiscount(v.bookingDate,date)
   if(advance)discounts.push(advance)
   // 2026-12-01 지훈: 12월 안에 방문하면 −20,000 — 셀프 축가·프로포즈 모두 (2026-12-05: 1월 녹음까지 늘림)
@@ -51,7 +48,7 @@
   if(entrance){const total=entranceList-discount;return {v,minutes:60,recordingMinutes:60,filmingMinutes:0,making:false,bookingMinutes:60,offer:true,advance,list:entranceList,base:entranceList,options,optionTotal:0,discounts,discount,total,delivery:'녹음일 기준 7일 이내',proposal:true,entrance:true,included:entranceIncluded,package:{key:'entrance',name:'셀프 입장곡 녹음',title:'1인 · 1곡 · 1절 · 녹음 1시간 + 튜닝·믹싱·마스터링'}}}
   const optionTotal=options.reduce((sum,o)=>sum+o.price,0)
   const listPrice=film?duetFilmList:proposalList
-  return {v,minutes,recordingMinutes:minutes,filmingMinutes:60,making:false,bookingMinutes:film?240:120,offer:true,advance,list:listPrice,base:listPrice,options,optionTotal,discounts,discount,total:listPrice+optionTotal-discount,delivery:'녹음일 기준 7일 이내',proposal:true,film,included:film?duetFilmIncluded:proposalIncluded,package:film?{key:'duetfilm',name:'듀엣 축가·식전 영상',title:'녹음 2시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}:{key:'proposal',name:'프로포즈 필름',title:'녹음 1시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}}
+  return {v,minutes,recordingMinutes:minutes,filmingMinutes:60,making:false,bookingMinutes:minutes+60,offer:true,advance,list:listPrice,base:listPrice,options,optionTotal,discounts,discount,total:listPrice+optionTotal-discount,delivery:'녹음일 기준 7일 이내',proposal:true,film,included:film?duetFilmIncluded:proposalIncluded,package:film?{key:'duetfilm',name:'듀엣 축가·식전 영상',title:'녹음 2시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}:{key:'proposal',name:'프로포즈 필름',title:'녹음 1시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}}
  }
  function quote(v,date=prices.today()){
   if(v.product==='proposal')return proposalQuote(v,date)
@@ -97,16 +94,16 @@ const priceCard=(duo,on)=>{const d=dealData(false,duo)
   return '<div class="rc-price-card rc-price-e rc-price-3" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><div class="rc-e-main"><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(d.full)+'</del><strong class="rc-e-price">'+d.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div>'+priceInclusions(duo)+deals(duo)+'</div>'} // 모바일에서 포함 항목은 할인 목록 위에 표시
 // 2026-12-02 지훈: 목록 앞에 1·2·3·4 번호(테두리 동그라미 + 아이콘 유지, 번호 시안 2)
 // 2026-12-01 지훈: 가격 카드 안 할인 목록(시안 3) — 예약할 때 자동으로 빠지는 할인(한 달 일찍은 12월부터 없음, 목록에서 자동으로 빠짐). 12월 방문과 한 달 일찍은 같이 못 받아서 최대 할인은 큰 쪽만 더한다
-const DEAL={first:['🎁','첫 이용 할인','처음 오시면',''],yearEnd:['🎀','연말 기념 할인','12월 31일까지 프로포즈','프로포즈'],decRecording:['🎄','12·1월 방문 할인','12월·1월에 녹음하러 오시면','12·1월 녹음'],beforeAfter:['🎬','비포애프터 업로드 할인','얼굴 모자이크 처리 O','모자이크 O'],advance1:['📅','한 달 일찍 할인','1월 이후 녹음이면','1월 이후']}
-// 2026-12-12 지훈: 듀엣 식전 영상 정가 400,000 = 녹음 2시간 12만 + 튠·믹싱·마스터 12만 + 촬영 1시간 6만 + 필름 편집 1시간 6만 + 인원 추가 4만 — 할인은 셀프 축가와 같음(연말 기념은 프로포즈만)
+const DEAL={first:['🎁','첫 이용 할인','처음 오시면',''],decRecording:['🎄','12·1월 방문 할인','12월·1월에 녹음하러 오시면','12·1월 녹음'],beforeAfter:['🎬','비포애프터 업로드 할인','얼굴 모자이크 처리 O','모자이크 O'],advance1:['📅','한 달 일찍 할인','1월 이후 녹음이면','1월 이후']}
+// 2026-12-12 지훈: 듀엣 식전 영상 정가 400,000 = 녹음 2시간 12만 + 튠·믹싱·마스터 12만 + 촬영 1시간 6만 + 필름 편집 1시간 6만 + 인원 추가 4만 — 할인은 셀프 축가와 같음
 const duetFilmList=400000
 // 2026-12-13 지훈: 셀프 입장곡 녹음(신부·부모님 감사·신랑 입장곡, 1인 1절) 정가 160,000 = 녹음 1시간 6만 + 보컬 튜닝(1절) 2만 + 전문 믹싱 4만 + 마스터링 4만, 할인은 셀프 축가와 같음
 const entranceList=160000
 function dealData(proposal=false,duo=false,film=false,entrance=false){
   const full=entrance?entranceList:film?duetFilmList:proposal?proposalList:list+(duo?duetFee:0)
-  const offers=Object.keys(DEAL).map(key=>key==='yearEnd'?(proposal&&prices.today()<=yearEndUntil?{key,discount:20000}:null):prices.discountOffers.find(o=>o.key===key)).filter(Boolean)
+  const offers=Object.keys(DEAL).map(key=>prices.discountOffers.find(o=>o.key===key)).filter(Boolean)
   const amount=key=>offers.find(o=>o.key===key)?.discount||0
-  const best=amount('first')+amount('yearEnd')+amount('beforeAfter')+Math.max(amount('decRecording'),amount('advance1'))
+  const best=amount('first')+amount('beforeAfter')+Math.max(amount('decRecording'),amount('advance1'))
   return {full,offers:offers.map(o=>{const [icon,label,note,short]=DEAL[o.key];return {key:o.key,discount:o.discount,icon,label,note,short}}),best,price:full-best}
 }
 function giftOffers(offers,summary=''){

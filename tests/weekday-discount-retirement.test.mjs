@@ -22,15 +22,16 @@ test('weekday and weekend quotes match the approved maximum price in every produ
     [{people:'1'},220000,r.dealData(false,true)],
     [{product:'entrance'},100000,r.dealData(false,false,false,true)],
     [{product:'duetfilm'},340000,r.dealData(false,false,true)],
-    [{product:'proposal'},220000,r.dealData(true)]
+    [{product:'proposal'},240000,r.dealData(true)]
   ]){
     assert.equal(deal.price,price)
-    assert.equal(deal.best,v.product==='proposal'?80000:60000)
-    assert.ok(!deal.offers.some(o=>o.key==='weekday'))
+    assert.equal(deal.best,60000)
+    assert.ok(!deal.offers.some(o=>['weekday','yearEnd'].includes(o.key)))
     for(const bookingDate of ['2026-12-23','2026-12-26','2027-01-06','2027-01-09']){
       const quote=r.quote({...v,firstUse:'1',beforeAfter:'1',bookingDate},'2026-12-20')
       assert.equal(quote.total,price)
-      assert.ok(!quote.discounts.some(o=>o.key==='weekday'))
+      if(v.product==='duetfilm')assert.equal(quote.bookingMinutes,180)
+      assert.ok(!quote.discounts.some(o=>['weekday','yearEnd'].includes(o.key)))
       assert.equal(p.weekdayDiscount(bookingDate),null)
     }
   }
@@ -42,7 +43,7 @@ test('calendar keeps its selectable dates and contains no retired discount decor
   assert.match(markup,/data-calendar-day="2027-01-06" tabindex="-1" aria-label=/)
   assert.match(markup,/data-calendar-day="2027-01-09" tabindex="-1" aria-label=/)
   assert.match(markup,/data-calendar-day="2027-01-04" tabindex="-1" disabled/)
-  assert.ok(!p.discountOffers.some(o=>o.key==='weekday'))
+  assert.ok(!p.discountOffers.some(o=>['weekday','yearEnd'].includes(o.key)))
   const gifts=r.deals(false)
   assert.match(gifts,/위스티아의 세 가지 선물/)
   assert.equal((gifts.match(/gift-offer/g)||[]).length,3)

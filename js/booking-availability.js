@@ -4,7 +4,7 @@
  const slotStarts=['12:00','16:00']
  // Long recording slots remain available to the other products.
  const longStarts=['12:00','16:00']
- const duetFilmKey='duetfilm',duetFilmStarts=['14:00'],duetFilmMinutes=240
+ const duetFilmKey='duetfilm',duetFilmStarts=['14:00'],duetFilmMinutes=180
  const entranceStarts=['13:00','16:00']
  function startsFor(minutes){const m=Number(minutes);return m>=180?longStarts:m===60?entranceStarts:slotStarts}
  function keyStarts(key){if(key===duetFilmKey)return duetFilmStarts;return startsFor(duration(key))}
@@ -27,7 +27,7 @@
   if(!validDate(date)||!/^\d{2}:\d{2}$/.test(time)||!Number.isFinite(minutes)||minutes<=0)return true
 
   if(offSlot(date,time,minutes,key))return true
-  // The fixed duet session already includes the extra and preparation time.
+  // The duet film uses a single fixed three-hour slot.
   const occupiedMinutes=key===duetFilmKey?duetFilmMinutes:minutes+60
   const start=Date.parse(date+'T'+time+':00+09:00'),end=start+occupiedMinutes*60000
   if(!Number.isFinite(start))return true
@@ -154,7 +154,7 @@ function teamsRemaining(date,key,blocks,now=Date.now()){
   if(selectedDates.has(activeForm)&&selectedDates.get(activeForm)!==date)ui.time.value=''
   selectedDates.set(activeForm,date)
   openList('');dateError('');resetTimes()
-  if(!date){ui.time.value='';message(activeKey===duetFilmKey?'하루 한 팀 · 14:00 ~ 18:00':'매일 '+keyStarts(activeKey).join(' · ')+' 시작 · 날짜가 미정이면 상담에서 함께 정합니다','unknown');return}
+  if(!date){ui.time.value='';message(activeKey===duetFilmKey?'하루 한 팀 · 14:00 ~ 17:00':'매일 '+keyStarts(activeKey).join(' · ')+' 시작 · 날짜가 미정이면 상담에서 함께 정합니다','unknown');return}
   if(!force&&activeForm.dataset.bookingCalendarOpened!=='true'){message('달력을 열어 예약 가능 시간을 확인해 주세요','unknown');return}
   if(!validDate(date)||date<today()){ui.time.value='';dateError('오늘 이후의 날짜를 선택해 주세요');resetTimes(true);message('희망 예약일을 다시 선택해 주세요','closed');return}
   if(!isOperatingDay(date)){ui.time.value='';dateError('예약할 수 없는 날이에요, 다른 날짜를 선택해 주세요');resetTimes(true);message('매일 '+keyStarts(activeKey).join(' · ')+' 시작','closed');return}

@@ -8,7 +8,7 @@ for(const [key,minutes,starts] of [
   ['ar-60',60,['13:00','16:00']],
   ['proposal',120,['12:00','16:00']],
   ['solo',120,['12:00','16:00']],
-  ['duetfilm',240,['14:00']]
+  ['duetfilm',180,['14:00']]
 ]){
   test(key+' offers only its scheduled times and respects occupied slots',()=>{
     assert.deepEqual(rules.timeWindows(key).map(t=>[t.value,t.minutes]),starts.map(start=>[start,minutes]))

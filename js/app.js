@@ -394,7 +394,7 @@ const INFO_FAQ_GROUPS=[
  ]},
  {title:"예약·운영",description:"예약 방법과 운영시간을 안내해 드려요",items:[
   ["예약은 어떻게 하면 되나요?","편하신 방법으로 문의해 주시면 돼요<br><br>홈페이지 문의양식에서 원하시는 상품과<br>녹음 날짜·시간을 골라 보내주셔도 좋고<br>카카오톡으로 편하게 상담해 주셔도 괜찮아요<br><br>궁금한 점이 있으시면 언제든 말씀해 주세요"],
-  ["운영시간은 어떻게 되나요?","매일 오후 1시부터 6시까지 운영하고 있어요<br><br>편하신 시간에 찾아주세요"],
+  ["운영시간은 어떻게 되나요?","매일 낮 12시부터 오후 6시까지 운영하고 있어요<br><br>편하신 시간에 찾아주세요"],
   ["녹음 시간은 상품마다 다른가요?","네, 상품마다 조금씩 달라요<br><br>셀프 축가 녹음은 2시간<br>셀프 입장곡은 1시간이에요<br><br>프로포즈는 녹음 1시간에 촬영 1시간이 더해지고<br>듀엣 축가·식전 영상 패키지는 녹음 2시간에<br>촬영 1시간이 더해져요<br><br>여유 있게 시간 잡아주시면 좋아요"]
  ]},
  {title:"셀프 입장곡",description:"입장하는 순간을 내 목소리로 준비해 드려요",items:[
@@ -950,7 +950,7 @@ function renderProposalPage(){
  app.innerHTML='<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo pp-scope" data-ar-product="solo">'+hero+soloReviewGrid()+WistiaEditorial.worries('프로포즈',items)+film+WistiaEditorial.takes('POINT 02')+tuning+letter+ar+faq+soloMapSection()+footer()+'<div class="home-dock" aria-label="예약 안내" data-dock-href="'+proposalInquiryHref()+'"><div class="home-offer" hidden><a data-home-offer-link><em aria-hidden="true">✦</em><span><b>할인가</b>로 예약 가능 날짜 보기</span><i aria-hidden="true">›</i></a></div><div class="home-dock-row"><a data-package-inquiry href="'+proposalInquiryHref()+'">문의양식 작성하기</a></div></div></div>'
 }
 // 2026-12-11 지훈: 듀엣 식전 영상 상세 다시 열기 — 프로포즈 상세와 같은 틀, 구성 5가지(녹음 메이킹은 뺌), 가격은 지훈이 정하면 넣기
-// 2026-12-12 지훈: 문의양식에 듀엣 식전 영상(?product=duetfilm, 하루 한 팀 14~18시) 추가
+// 2026-12-12 지훈: 문의양식에 듀엣 식전 영상(?product=duetfilm, 하루 한 팀 14~17시) 추가
 function duetInquiryHref(){return '/event/solo?product=duetfilm'}
 
 const duetVideoIds=['AQ9Z1flOUPo','aSKrlQwmnHI','5ZuTmQWCRJk']
