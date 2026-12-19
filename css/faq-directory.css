@@ -23,15 +23,17 @@
   .faq-directory button {cursor:pointer!important;background:white!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-width:0!important;text-align:center!important}
   .faq-directory .fd-topics button {min-height:48px!important;padding:6px 2px!important;font-size:clamp(12px,3.3vw,14px)!important;line-height:1.35!important}
   .faq-directory .fd-topics button[aria-pressed=true] {color:white!important;background:var(--rose)!important;font-weight:700!important}
-  .faq-directory .fd-bar {display:flex;align-items:center;justify-content:space-between;margin-top:16px;border-bottom:1px solid #d8c2c9}
-  .faq-directory .fd-bar span {font-size:14px!important;font-weight:650!important}
-  .faq-directory .fd-bar button {font-size:13px!important;min-height:44px!important;background:transparent!important;color:var(--rose)!important;font-weight:600!important}
-  .faq-directory .fd-bar button[aria-pressed=true] {color:#79666c!important}
+  .faq-directory .fd-results {position:relative;margin-top:20px}
+  .faq-directory .fd-results button {position:absolute;top:0;right:0;z-index:1;font-size:13px!important;min-height:46px!important;background:transparent!important;color:var(--rose)!important;font-weight:600!important}
+  .faq-directory .fd-results button[aria-pressed=true] {color:#79666c!important}
+  #faqAnswers [data-category][hidden] {display:none!important}
+  #faqAnswers [data-category]:not([hidden]) ~ [data-category]:not([hidden]) {margin-top:26px!important}
+  #faqAnswers h2 {display:flex!important;align-items:center!important;min-height:46px!important;margin:0!important;padding:0 70px 0 0!important;border-bottom:1px solid #d8c2c9!important;color:var(--ink)!important;font:700 18px/1.4 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif!important;letter-spacing:-.04em!important;text-align:left!important}
   .faq-directory details {border:0!important;border-bottom:1px solid var(--line)!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+  #faqAnswers h2 .fd-title {font-size:18px!important;font-weight:700!important;color:var(--rose)!important}
   .faq-directory details[hidden] {display:none!important}
   .faq-directory summary {display:block!important;position:relative!important;cursor:pointer!important;list-style:none!important;padding:18px 29px 18px 0!important;background:transparent!important}
   .faq-directory summary::-webkit-details-marker {display:none}
-  .faq-directory summary small {display:block!important;color:var(--rose)!important;font-size:12px!important;font-weight:600!important;margin-bottom:4px!important}
   .faq-directory summary span {font-size:15px!important;font-weight:600!important;line-height:1.5!important}
   .faq-directory summary::after {content:""!important;position:absolute!important;right:6px!important;top:50%!important;width:8px!important;height:8px!important;border:solid #986a78!important;border-width:0 1.5px 1.5px 0!important;transform:translateY(-65%) rotate(45deg)!important}
   .faq-directory [open] summary::after {transform:translateY(-25%) rotate(225deg)!important}

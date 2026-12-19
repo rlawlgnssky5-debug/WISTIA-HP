@@ -906,25 +906,24 @@ function renderLegacyHome(requested="role"){
 }
 function renderFaqDirectory(groups){
  const buttons=groups.map(({title},i)=>'<button type="button" data-topic="'+i+'" aria-controls="faqAnswers" aria-pressed="false">'+title+'</button>').join('')
- const rows=groups.map(({title,items},i)=>items.map(([question,answer,monthly])=>
-  '<details data-category="'+i+'"'+(monthly?' data-monthly-faq':'')+'><summary><small>'+title+'</small><span>'+question+'</span></summary><div class="fd-answer">'+sentenceBreaks(answer)+'</div></details>'
- ).join('')).join('')
+ const rows=groups.map(({title,items},i)=>
+  '<section data-category="'+i+'" aria-labelledby="fd-heading-'+i+'"><h2 id="fd-heading-'+i+'"><span class="fd-title">'+title+'</span></h2>'+
+  items.map(([question,answer,monthly])=>
+   '<details'+(monthly?' data-monthly-faq':'')+'><summary><span>'+question+'</span></summary><div class="fd-answer">'+sentenceBreaks(answer)+'</div></details>'
+  ).join('')+'</section>'
+ ).join('')
  app.innerHTML='<section class="faq-directory" aria-labelledby="infoPageTitle">'+
   '<header><p>자주 묻는 질문</p><h1 id="infoPageTitle">궁금한 점이<br>있으신가요?</h1></header>'+
   '<div class="fd-topics" role="group" aria-label="질문 주제">'+buttons+'</div>'+
-  '<div class="fd-bar"><span role="status" aria-live="polite"></span><button type="button" data-topic="all" aria-controls="faqAnswers" aria-pressed="true">전체 보기</button></div>'+
-  '<div id="faqAnswers">'+rows+'</div></section>'+footer()
+  '<div class="fd-results"><button type="button" data-topic="all" aria-controls="faqAnswers" aria-pressed="true">전체 보기</button>'+
+  '<div id="faqAnswers">'+rows+'</div></div></section>'+footer()
  const directory=app.querySelector('.faq-directory')
  function filter(topic){
-  let count=0
   for(const button of directory.querySelectorAll('[data-topic]'))button.setAttribute('aria-pressed',String(button.dataset.topic===topic))
   for(const row of directory.querySelectorAll('[data-category]')){
    row.hidden=topic!=='all'&&row.dataset.category!==topic
-   if(row.hidden)row.open=false
-   else count++
+   if(row.hidden)for(const item of row.querySelectorAll('details[open]'))item.open=false
   }
-  const label=topic==='all'?'전체 질문':groups[topic].title
-  directory.querySelector('[role="status"]').textContent=label+' '+count+'개'
  }
  directory.addEventListener('click',event=>{
   const button=event.target.closest('[data-topic]')
