@@ -199,6 +199,13 @@
 ;(function () {
   'use strict'
   var BASE = 393
+  var header = document.getElementById("siteHeader")
+  // The body is not zoomed. Reserve the measured (scaled) height of its fixed header.
+  function syncHeaderOffset() {
+    if (!header || !document.body) return
+    var height = header.getBoundingClientRect().height
+    if (height > 0) document.body.style.setProperty("--wistia-header-offset", height + "px")
+  }
   function fit() {
     var w = document.documentElement.clientWidth || window.innerWidth
     var z = w < BASE ? Math.max(0.6, w / BASE) : 1
@@ -208,7 +215,9 @@
       if (el.style.getPropertyValue('zoom') === v) return
       if (v) el.style.setProperty('zoom', v, 'important'); else el.style.removeProperty('zoom')
     })
+    syncHeaderOffset()
   }
+  if (header && window.ResizeObserver) new ResizeObserver(syncHeaderOffset).observe(header)
   var q = false
   function later() { if (q) return; q = true; requestAnimationFrame(function () { q = false; fit() }) }
   window.addEventListener('resize', later)
