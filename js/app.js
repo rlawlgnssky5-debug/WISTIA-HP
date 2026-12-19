@@ -904,14 +904,43 @@ function renderLegacyHome(requested="role"){
  updateHomeFinder()
  app.querySelectorAll(".finder-choice").forEach(choice=>choice.addEventListener("click",event=>{event.preventDefault();const input=choice.querySelector("input");if(input)handleFinderChoice(input)}))
 }
+function renderFaqDirectory(groups){
+ const buttons=groups.map(({title},i)=>'<button type="button" data-topic="'+i+'" aria-controls="faqAnswers" aria-pressed="false">'+title+'</button>').join('')
+ const rows=groups.map(({title,items},i)=>items.map(([question,answer,monthly])=>
+  '<details data-category="'+i+'"'+(monthly?' data-monthly-faq':'')+'><summary><small>'+title+'</small><span>'+question+'</span></summary><div class="fd-answer">'+sentenceBreaks(answer)+'</div></details>'
+ ).join('')).join('')
+ app.innerHTML='<section class="faq-directory" aria-labelledby="infoPageTitle">'+
+  '<header><p>자주 묻는 질문</p><h1 id="infoPageTitle">궁금한 점이<br>있으신가요?</h1></header>'+
+  '<div class="fd-topics" role="group" aria-label="질문 주제">'+buttons+'</div>'+
+  '<div class="fd-bar"><span role="status" aria-live="polite"></span><button type="button" data-topic="all" aria-controls="faqAnswers" aria-pressed="true">전체 보기</button></div>'+
+  '<div id="faqAnswers">'+rows+'</div></section>'+footer()
+ const directory=app.querySelector('.faq-directory')
+ function filter(topic){
+  let count=0
+  for(const button of directory.querySelectorAll('[data-topic]'))button.setAttribute('aria-pressed',String(button.dataset.topic===topic))
+  for(const row of directory.querySelectorAll('[data-category]')){
+   row.hidden=topic!=='all'&&row.dataset.category!==topic
+   if(row.hidden)row.open=false
+   else count++
+  }
+  const label=topic==='all'?'전체 질문':groups[topic].title
+  directory.querySelector('[role="status"]').textContent=label+' '+count+'개'
+ }
+ directory.addEventListener('click',event=>{
+  const button=event.target.closest('[data-topic]')
+  if(button)filter(button.dataset.topic)
+ })
+ filter('all')
+}
+
 function renderInfoPage(key){
  const page=INFO_PAGES[key]||INFO_PAGES.about
  const aboutContent='<div class="wistia-about"><section class="wistia-about-story"><div><h2 class="about-story-title about-specialist-title">목소리와 이야기를 담는 스튜디오</h2><p class="about-fixed-lines">말로 다 전하지 못한 마음을<br>직접 부른 노래에 담습니다</p><p class="about-fixed-lines about-long-lines">한 곡의 노래가 완성된 음원이 되기까지,<br>목소리에 담긴 마음이 자연스럽게 전해지도록<br>녹음부터 음원 보정, 믹싱까지 함께합니다</p></div><figure>'+img("assets/img/studio-facility/facility-1640.webp","위스티아 스튜디오 내부, 소파와 녹음 부스, 마이크",true).replace('<img ','<img srcset="assets/img/studio-facility/facility-820.webp 820w, assets/img/studio-facility/facility-1640.webp 1640w" sizes="(min-width: 780px) 560px, 100vw" ')+'</figure></section><section class="wistia-specialists" aria-labelledby="specialistTitle"><header><h2 id="specialistTitle" class="single-line-heading about-specialist-title">함께 완성하는 전문가들</h2></header><div class="wistia-specialist-grid"><article><span>01</span>'+img("assets/img/process-no-people/03.svg","1대1 보컬 디렉팅",true)+'<p>현장</p><h3 class="about-specialist-title">편안하게 부를 수 있도록</h3><small>1:1 보컬 디렉팅과 구간별 녹음으로 목소리의 장점을 찾습니다</small></article><article><span>02</span>'+img("assets/img/process-no-people/06.svg","음원 보정과 믹싱 작업",true)+'<p>음원</p><h3 class="about-specialist-title">내 목소리는 그대로, 더 안정적으로</h3><small>〈싱어게인2〉 등 방송 음악 작업에 참여한 엔지니어가 보정부터 믹싱·마스터링까지 완성합니다</small></article></div></section><blockquote class="wistia-about-closing"><p>노래를 얼마나 잘 부르는지보다<br><strong>그 안에 담긴 마음이 온전히 전해지는 것</strong></p><small>한 분 한 분의 목소리와 이야기에 귀 기울이겠습니다</small></blockquote></div>'
  const locationContent='<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo location-map-scope" data-ar-product="solo">'+soloMapSection({heading:false})+'</div>'
  const faqGroups=INFO_FAQ_GROUPS.map((group,index)=>index===0&&window.WistiaRecording?.monthly()?{...group,items:[["이번 달 이벤트 할인은 어떻게 적용되나요?",WistiaRecording.eventUntil()+" 예약하시면 최저가 보상 이벤트로 40,000원을 할인해 드려요<br>별도로 쿠폰을 받으실 필요는 없어요",true],...group.items]}:group)
- const faqContent='<div class="info-faq">'+faqGroups.map((group,index)=>'<section class="info-faq-group" aria-labelledby="infoFaqGroup'+index+'"><header class="faq-group-heading"><div><h2 id="infoFaqGroup'+index+'"><span class="faq-group-q" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" focusable="false"><circle cx="10" cy="10" r="10" fill="#d9708b"/><circle cx="9.6" cy="9.4" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><path d="M11.3 11.4l3 3" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg></span>'+group.title+'</h2><p>'+group.description+'</p></div></header>'+faq(group.items)+'</section>').join("")+'</div>'
+ if(key==="faq"){renderFaqDirectory(faqGroups);return}
  const processContent='<div class="info-process"><ol class="we-process">'+[['상담·예약','원하는 곡과 상품, 본식 일정을 확인합니다'],['방문·녹음','부천 스튜디오에서 디렉팅을 받으며 녹음합니다'],['음원 작업','음정·박자 보정·전문 믹싱·마스터링까지 모두 진행해요'],['완성본 전달','최종 파일을 받고 예식장 재생 환경을 확인합니다']].map(([title,copy],i)=>'<li><span>0'+(i+1)+'</span><h2>'+title+'</h2><p>'+copy+'</p></li>').join('')+'</ol>'+bookingGuideSection()+'<div class="info-process-actions"><a href="/solo">AR 축가 알아보기 →</a></div></div>'
- const content=key==="faq"?faqContent:key==="process"?processContent:key==="location"?locationContent:aboutContent.replace('WEDDING VOCAL · FILM STUDIO','목소리와 이야기를 담는 스튜디오')
+ const content=key==="process"?processContent:key==="location"?locationContent:aboutContent.replace('WEDDING VOCAL · FILM STUDIO','목소리와 이야기를 담는 스튜디오')
  const introduction=key==='about'?'<p class="about-fixed-lines">위스티아는 경기도 부천에 위치한<br>웨딩 축가 전문 스튜디오입니다</p><p class="about-fixed-lines about-intro-services"><strong>셀프 축가 AR 사전 녹음</strong>으로<br>본식에서 전할 노래를 함께 준비합니다</p>':'<p>'+sentenceBreaks(page.description)+'</p>'
  app.innerHTML='<section class="shell section info-page info-page-'+key+'" aria-labelledby="infoPageTitle"><header class="info-page-intro">'+(page.eyebrow?label(page.eyebrow):'')+'<h1 id="infoPageTitle">'+page.title.replace("\n","<br>")+'</h1>'+introduction+'</header>'+content+'</section>'+footer()
 }
