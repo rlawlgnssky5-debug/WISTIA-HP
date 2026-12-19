@@ -29,7 +29,7 @@
   border-bottom:0!important;
 }
 #app .rc-price-3:has(.gift-pricing) .rc-e-incl:has(li:nth-child(5)) {grid-template-columns:repeat(5,minmax(0,1fr))!important}
-#app .rc-price-3:has(.gift-pricing) .rc-e-incl li {min-width:0!important;padding:0!important;grid-column:auto!important;word-break:keep-all!important}
+#app .rc-price-3:has(.gift-pricing) .rc-e-incl li {min-width:0!important;padding:0!important;grid-column:auto!important;word-break:keep-all!important;border-bottom:0!important}
 #app .rc-price-3:has(.gift-pricing) .rc-e-incl:has(li:nth-child(6)) {
   grid-template-columns:repeat(6,auto)!important;
   justify-content:space-evenly!important;
