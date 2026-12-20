@@ -19,3 +19,14 @@ for(const [key,minutes,starts] of [
     assert.equal(rules.teamsRemaining(date,key,blocks,0),starts.length-1)
   })
 }
+
+test('initial time controls support saved times before availability is mounted',async()=>{
+  const {readFileSync}=await import('node:fs')
+  const {runInNewContext}=await import('node:vm')
+  const window={WistiaBooking:rules}
+  runInNewContext(readFileSync(new URL('../js/contact-form.js',import.meta.url),'utf8'),{window})
+  for(const [key,starts] of [['ar-120',['12:00','16:00']],['ar-60',['13:00','16:00']],['duetfilm',['14:00']]]){
+    const control=window.WistiaContact.timeField(key)
+    assert.deepEqual([...control.matchAll(/<option value="(\d\d:\d\d)">/g)].map(m=>m[1]),starts)
+  }
+})
