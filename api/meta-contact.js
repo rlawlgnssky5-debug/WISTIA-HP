@@ -1,4 +1,5 @@
 const PIXEL_ID = "2825959717777272";
+const PRODUCTION_ORIGINS = new Set(["https://wistiastudio.com", "https://www.wistiastudio.com"]);
 // Each kind maps to the browser pixel events that share the same event_id, so Meta deduplicates them
 const EVENT_KINDS = { contact: ["Contact", "KakaoTalkClick"], inquiry_submit: ["InquirySubmit"], inquiry_submit_popup: ["InquirySubmit", "InquirySubmitPopup"], inquiry_open: ["InquiryOpen"], coupon_claim_first_visit: ["CouponClaim"], coupon_claim_limited: ["CouponClaim"] };
 const COUPON_TYPES = { coupon_claim_first_visit: "first_visit", coupon_claim_limited: "limited" };
@@ -18,22 +19,28 @@ export default async function handler(request, response) {
   const host = request.headers.host;
   let parsedOrigin;
   try { parsedOrigin = new URL(origin); } catch { return response.status(403).json({ ok: false }); }
-  if (!host || parsedOrigin.host !== host || !["http:", "https:"].includes(parsedOrigin.protocol)) {
+  if (!host || parsedOrigin.host !== host || !PRODUCTION_ORIGINS.has(parsedOrigin.origin)) {
     return response.status(403).json({ ok: false });
   }
 
-  const { event_id: eventId, event_source_url: sourceUrl, kind = "contact", fbp: bodyFbp, fbc: bodyFbc, fbclid, fbclid_at: fbclidAt } = request.body || {};
-  // 테스트 기기(?test=1 쿠키 wistia_test=1)나 테스트 표시가 붙은 요청은 메타로 보내지 않음
-  if ((request.body && request.body.test === true) || cookieValue(request.headers.cookie, "wistia_test") === "1") return response.status(200).json({ ok: true, skipped: "test" });
+  const { event_id: eventId, event_source_url: sourceUrl, kind = "contact", external_id: externalId, fbp: bodyFbp, fbc: bodyFbc, fbclid, fbclid_at: fbclidAt } = request.body || {};
+  const testDevice = request.body?.test === true || cookieValue(request.headers.cookie, "wistia_test") === "1";
   if (!Object.hasOwn(EVENT_KINDS, kind)) return response.status(400).json({ ok: false });
   if (typeof eventId !== "string" || !/^[a-f0-9-]{36}$/i.test(eventId) || typeof sourceUrl !== "string") {
     return response.status(400).json({ ok: false });
   }
   let source;
   try { source = new URL(sourceUrl); } catch { return response.status(400).json({ ok: false }); }
-  if (source.origin !== origin || !["http:", "https:"].includes(source.protocol)) {
+  if (source.origin !== origin || !PRODUCTION_ORIGINS.has(source.origin)) {
     return response.status(400).json({ ok: false });
   }
+
+  const urlTestCode = source.searchParams.get("meta_test_code");
+  if (urlTestCode !== null && !/^TEST[A-Z0-9]{4,32}$/.test(urlTestCode)) return response.status(400).json({ ok: false });
+  // A marked test device may send only a deliberately tagged Meta Test Events request.
+  if (testDevice && !urlTestCode) return response.status(200).json({ ok: true, skipped: "test" });
+  source.search = "";
+  source.hash = "";
 
   const token = process.env.META_CAPI_TOKEN || process.env.META_CONVERSIONS_ACCESS_TOKEN;
   if (!token) return response.status(503).json({ ok: false, reason: "not_configured" });
@@ -41,6 +48,7 @@ export default async function handler(request, response) {
   const userData = { client_user_agent: request.headers["user-agent"] || "" };
   const ip = String(request.headers["x-forwarded-for"] || request.headers["x-real-ip"] || request.socket?.remoteAddress || "").split(",")[0].trim();
   if (ip) userData.client_ip_address = ip;
+  if (typeof externalId === "string" && /^wv_[a-f0-9]{16,64}$/.test(externalId)) userData.external_id = externalId;
   // Cookie first, then the copy the browser read from document.cookie, both unchanged
   const validFbp = value => typeof value === "string" && value.length <= 200 && /^fb\.\d\.\d+\.\d+$/.test(value);
   const validFbc = value => typeof value === "string" && value.length <= 600 && /^fb\.\d\.\d+\.[!-~]+$/.test(value);
@@ -65,12 +73,7 @@ export default async function handler(request, response) {
       ...(COUPON_TYPES[kind] ? { custom_data: { coupon_type: COUPON_TYPES[kind] } } : {})
     }))
   };
-  const urlTestCode = source.searchParams.get("meta_test_code");
-  if (urlTestCode && /^TEST[A-Z0-9]{4,32}$/.test(urlTestCode)) {
-    payload.test_event_code = urlTestCode;
-  } else if (process.env.META_TEST_EVENT_CODE) {
-    payload.test_event_code = process.env.META_TEST_EVENT_CODE;
-  }
+  if (urlTestCode) payload.test_event_code = urlTestCode;
   const version = /^v\d+\.\d+$/.test(process.env.META_GRAPH_VERSION || "") ? process.env.META_GRAPH_VERSION : "v26.0";
 
   try {

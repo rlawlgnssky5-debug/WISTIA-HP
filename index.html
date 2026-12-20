@@ -81,18 +81,16 @@ W.wistiaReportError=function(m,s){send('custom',m,s)};
   <script src="/js/home-legacy.js?v=20261218-home-1"></script>
   <script src="/js/test-mode.js?v=20261207-rose-35"></script>
   <script>
-    if (!['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+    if (['https://wistiastudio.com', 'https://www.wistiastudio.com'].includes(location.origin) && window.wistiaTestMode !== true) {
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '2825959717777272');
     }
   </script>
   <script src="/js/tracking-common.js?v=20261218-home-1" defer></script>
-  <script src="/js/meta-pixel.js?v=20261209-inquiry-1" defer></script>
+  <script src="/js/meta-pixel.js?v=20261220-meta-identity" defer></script>
   <script src="/js/analytics.js?v=20261218-home-1" defer></script>
   <script src="/js/wedding-home.js?v=20261220-menu" defer></script>
 </head>
 <body>
-  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2825959717777272&amp;ev=PageView&amp;noscript=1" alt="Meta Pixel"></noscript>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
     <defs>
       <path id="i-next" d="M8 4l8 8-8 8"/>

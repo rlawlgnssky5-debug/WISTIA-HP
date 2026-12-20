@@ -5,20 +5,24 @@ import handler from "../api/meta-contact.js";
 
 const clientCode = readFileSync(new URL("../js/meta-pixel.js", import.meta.url), "utf8");
 
-function createClient(hostname = "www.wistiastudio.com", withPixel = true, existingTracker = undefined) {
+function createClient(hostname = "www.wistiastudio.com", withPixel = true, existingTracker = undefined, search = "", testDevice = false) {
   const calls = [];
+  const initCalls = [];
   const requests = [];
   let click;
-  const location = { protocol: "https:", hostname, pathname: "/", search: "", hash: "", href: `https://${hostname}/` };
-  const window = withPixel ? { fbq: (...args) => calls.push(args) } : {};
+  const location = { protocol: "https:", hostname, pathname: "/", search, hash: "", href: `https://${hostname}/${search}` };
+  const window = withPixel ? { fbq: (...args) => (args[0] === "init" ? initCalls : calls).push(args) } : {};
+  window.wistiaTestMode = testDevice;
   if (existingTracker) window.wistiaMeta = existingTracker;
   const document = { addEventListener: (type, listener) => { if (type === "click") click = listener; } };
   runInNewContext(readFileSync(new URL("../js/tracking-common.js", import.meta.url), "utf8"), { window, crypto: { randomUUID: () => "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee" } });
   runInNewContext(clientCode, { window, document, location, crypto: { randomUUID: () => "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee" }, fetch: (...args) => { requests.push(args); return Promise.resolve({ ok: true }); }, URL });
-  return { window, location, calls, requests, click: link => click({ target: { closest: () => ({ id: "", matches: () => false, ...link }) } }) };
+  return { window, location, calls, initCalls, requests, click: link => click({ target: { closest: () => ({ id: "", matches: () => false, ...link }) } }) };
 }
 
 const browser = createClient();
+assert.equal(browser.initCalls.length, 1);
+assert.equal(browser.initCalls[0][2].external_id, browser.window.wistiaVisitorId());
 const preservedTracker = createClient("www.wistiastudio.com", true, { customProperty: "preserved" });
 assert.equal(preservedTracker.window.wistiaMeta.customProperty, "preserved");
 assert.equal(typeof preservedTracker.window.wistiaMeta.trackViewContent, "function");
@@ -76,6 +80,7 @@ assert.equal(browser.calls.filter(call => call[1] === "FloatingKakaoClick").leng
 assert.equal(browser.calls.at(-2)[3].eventID, JSON.parse(browser.requests[0][1].body).event_id);
 assert.equal(browser.calls.at(-1)[3].eventID, JSON.parse(browser.requests[0][1].body).event_id);
 assert.equal(browser.requests[0][1].keepalive, true);
+assert.equal(JSON.parse(browser.requests[0][1].body).external_id, browser.initCalls[0][2].external_id);
 browser.click({ href: "https://example.com/" });
 assert.equal(browser.requests.length, 1);
 const preview = createClient("localhost");
@@ -88,6 +93,23 @@ preview.click({ href: kakaoHref, id: "floatingKakaoChat" });
 preview.click({ href: kakaoHref, matches: selector => selector === ".contact-ok-action" });
 assert.equal(preview.calls.length, 0);
 assert.equal(preview.requests.length, 0);
+for (const host of ["old-preview.vercel.app", "wistia-preview.pages.dev"]) {
+  const forbidden = createClient(host);
+  forbidden.window.wistiaMeta.trackFunnel("inquiry_open", {button_location: "menu", button_label: "문의"});
+  forbidden.click({ href: kakaoHref, matches: selector => selector === ".contact-ok-action" });
+  assert.equal(forbidden.initCalls.length, 0);
+  assert.equal(forbidden.calls.length, 0);
+  assert.equal(forbidden.requests.length, 0);
+}
+const ordinaryTest = createClient("www.wistiastudio.com", false, undefined, "", true);
+ordinaryTest.click({ href: kakaoHref, matches: selector => selector === ".contact-ok-action" });
+assert.equal(ordinaryTest.requests.length, 0);
+const explicitTest = createClient("www.wistiastudio.com", false, undefined, "?meta_test_code=TEST50039", true);
+explicitTest.click({ href: kakaoHref, matches: selector => selector === ".contact-ok-action" });
+const explicitBody = JSON.parse(explicitTest.requests[0][1].body);
+assert.equal(explicitBody.test, true);
+assert.equal(explicitBody.external_id, explicitTest.window.wistiaVisitorId());
+assert.match(explicitBody.event_source_url, /meta_test_code=TEST50039$/);
 const blockedPixel = createClient("www.wistiastudio.com", false);
 assert.equal(blockedPixel.window.wistiaMeta.trackViewContent(soloView), false);
 blockedPixel.click({ href: kakaoHref, id: "floatingKakaoChat" });
@@ -121,7 +143,7 @@ const request = {
     "x-forwarded-for": "203.0.113.10",
     cookie: "_fbp=fb.1.123.456; _fbc=fb.1.123.test"
   },
-  body: { event_id: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee", event_source_url: "https://www.wistiastudio.com/detail/solo" }
+  body: { event_id: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee", event_source_url: "https://www.wistiastudio.com/detail/solo", external_id: browser.window.wistiaVisitorId() }
 };
 const originalFetch = globalThis.fetch;
 const originalToken = process.env.META_CONVERSIONS_ACCESS_TOKEN;
@@ -142,15 +164,17 @@ try {
   assert.deepEqual(events.map(event => event.event_name), ["Contact", "KakaoTalkClick"]);
   for (const event of events) {
     assert.equal(event.event_id, request.body.event_id);
+    assert.equal(event.user_data.external_id, browser.window.wistiaVisitorId());
     assert.equal(event.user_data.fbp, "fb.1.123.456");
     assert.equal(event.user_data.fbc, "fb.1.123.test");
   }
   const testRequest = {
     ...request,
-    body: { ...request.body, event_source_url: "https://www.wistiastudio.com/event/solo?meta_test_code=TEST50039" }
+    body: { ...request.body, test: true, event_source_url: "https://www.wistiastudio.com/event/solo?meta_test_code=TEST50039" }
   };
   assert.equal((await handler(testRequest, createResponse())).statusCode, 200);
   assert.equal(JSON.parse(outgoing[1].body).test_event_code, "TEST50039");
+  assert.equal(JSON.parse(outgoing[1].body).data[0].event_source_url, "https://www.wistiastudio.com/event/solo");
   const popupRequest = { ...request, body: { ...request.body, kind: "inquiry_submit_popup" } };
   assert.equal((await handler(popupRequest, createResponse())).statusCode, 200);
   const popupEvents = JSON.parse(outgoing[1].body).data;
@@ -163,8 +187,12 @@ try {
     ...request,
     body: { ...request.body, event_source_url: "https://www.wistiastudio.com/event/solo?meta_test_code=wrong" }
   };
-  assert.equal((await handler(invalidTestRequest, createResponse())).statusCode, 200);
-  assert.equal(JSON.parse(outgoing[1].body).test_event_code, undefined);
+  assert.equal((await handler(invalidTestRequest, createResponse())).statusCode, 400);
+  const beforeForbidden = outgoing;
+  assert.equal((await handler({ ...request, headers: { ...request.headers, host: "old-preview.vercel.app", origin: "https://old-preview.vercel.app" }, body: { ...request.body, event_source_url: "https://old-preview.vercel.app/" } }, createResponse())).statusCode, 403);
+  assert.equal(outgoing, beforeForbidden);
+  assert.equal((await handler({ ...request, body: { ...request.body, external_id: "not-an-anonymous-id" } }, createResponse())).statusCode, 200);
+  assert.equal(JSON.parse(outgoing[1].body).data[0].user_data.external_id, undefined);
   const damagedCookieRequest = { ...request, headers: { ...request.headers, cookie: "_fbp=%E0%A4%A; _fbc=fb.1.123.valid" } };
   assert.equal((await handler(damagedCookieRequest, createResponse())).statusCode, 200);
   const cookieEvents = JSON.parse(outgoing[1].body).data;

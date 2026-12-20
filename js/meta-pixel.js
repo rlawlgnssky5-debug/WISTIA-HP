@@ -1,5 +1,19 @@
 ﻿(() => {
-  const localPreview = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  const production = ["https://wistiastudio.com", "https://www.wistiastudio.com"].includes(new URL(location.href).origin);
+  const testDevice = window.wistiaTestMode === true;
+  const testCode = () => new URL(location.href).searchParams.get("meta_test_code");
+  const validTestCode = code => typeof code === "string" && /^TEST[A-Z0-9]{4,32}$/.test(code);
+  const code = testCode();
+  const localPreview = !production || (code !== null && !validTestCode(code)) || (testDevice && !validTestCode(code));
+  // Use the same established, randomly generated first-party visitor ID in
+  // Pixel's advanced matching and the server's user_data.external_id.
+  if (!localPreview && !testDevice && typeof window.fbq === "function") {
+    try {
+      window.fbq("init", "2825959717777272", { external_id: window.wistiaVisitorId() });
+    } catch {
+      // A tracking failure must never stop the inquiry flow.
+    }
+  }
   let lastPageViewUrl = "";
   let lastViewContentKey = "";
   const scrollDepthSent = new Set();
@@ -130,7 +144,7 @@
     }
   }
 
-  // Sends only the event name, a shared event_id and the page URL; the server adds IP, user agent and _fbp/_fbc
+  // Send event metadata and the existing first-party visitor identifier; never form text or personal contact details.
   // Keep the landing fbclid exactly as written in the URL (no decoding) for when the pixel never set _fbc
   // The first-landing timestamp is kept for the same fbclid so the built fbc stays identical across events and reloads
   const fbclidKey = "wistia:fbclid:v1";
@@ -151,7 +165,7 @@
   function clickIds() {
     const fbcCookies = rawCookies("_fbc");
     // _fbc cookie verbatim (the one carrying the landing fbclid if several exist), else fb.1.<first landing ms>.<fbclid as in the URL>
-    const fbc = (landing && fbcCookies.find(value => value.endsWith("." + landing.fbclid))) || fbcCookies[0] || (landing ? `fb.1.${landing.at}.${landing.fbclid}` : undefined);
+    const fbc = landing ? (fbcCookies.find(value => value.endsWith("." + landing.fbclid)) || `fb.1.${landing.at}.${landing.fbclid}`) : fbcCookies[0];
     const ids = { fbp: rawCookies("_fbp")[0], fbc };
     if (landing) { ids.fbclid = landing.fbclid; ids.fbclid_at = landing.at; }
     return ids;
@@ -160,16 +174,17 @@
   function sendServerEvent(kind, eventId = crypto.randomUUID()) {
     // Strip query and hash so nothing typed into a URL reaches Meta; keep only a Meta test code
     const sourceUrl = new URL(location.href);
-    const testCode = sourceUrl.searchParams.get("meta_test_code");
+    const code = sourceUrl.searchParams.get("meta_test_code");
+    if (!production || (code !== null && !validTestCode(code)) || (testDevice && !validTestCode(code))) return eventId;
     sourceUrl.search = "";
     sourceUrl.hash = "";
-    if (testCode && /^TEST[A-Z0-9]{4,32}$/.test(testCode)) sourceUrl.searchParams.set("meta_test_code", testCode);
+    if (validTestCode(code)) sourceUrl.searchParams.set("meta_test_code", code);
     fetch("/api/meta-contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "same-origin",
       keepalive: true,
-      body: JSON.stringify({ event_id: eventId, event_source_url: sourceUrl.href, kind, ...clickIds(), ...(window.wistiaTestMode === true ? { test: true } : {}) })
+      body: JSON.stringify({ event_id: eventId, event_source_url: sourceUrl.href, kind, external_id: window.wistiaVisitorId(), ...clickIds(), ...(testDevice ? { test: true } : {}) })
     }).catch(() => {});
     return eventId;
   }

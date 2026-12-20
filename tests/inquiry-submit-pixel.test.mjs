@@ -6,7 +6,7 @@ import { runInNewContext } from "node:vm";
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
 function client(hostname = "www.wistiastudio.com") {
   const calls = [];
-  const window = { fbq: (...args) => calls.push(args) };
+  const window = { fbq: (...args) => { if (args[0] !== "init") calls.push(args); } };
   const location = { protocol: "https:", hostname, pathname: "/contact", search: "", hash: "", href: `https://${hostname}/contact` };
   const crypto = { randomUUID: () => "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee" };
   runInNewContext(read("../js/tracking-common.js"), { window, crypto });
