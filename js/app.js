@@ -368,25 +368,21 @@ const INFO_PAGES = {
  faq:{eyebrow:"",title:"자주 묻는 질문",description:"처음 준비하는 축가, 궁금한 점이 많으시죠?<br>녹음 준비부터 본식까지 하나씩 안내해 드려요"}
 }
 const INFO_FAQ_GROUPS=[
- {title:"녹음 관련",description:"셀프 축가와 셀프 입장곡 녹음, 예약 및 방문 안내",items:[
+ {title:"녹음 관련",description:"셀프 축가와 셀프 입장곡 녹음 안내",subheadings:{"아직 곡을 정하지 못했는데 상담받아도 될까요?":"녹음 준비 및 진행","AR 축가는 본식에서 어떻게 진행하나요?":"AR 및 본식 준비","입장곡은 1절만 녹음하나요?":"셀프 입장곡"},items:[
   ["아직 곡을 정하지 못했는데 상담받아도 될까요?","물론이에요!<br><br>마음에 두고 계신 노래나 전하고 싶은<br>분위기만 알려주셔도 좋아요<br><br>목소리와 음역대에 맞는 곡을<br>함께 고민하고 추천해 드릴게요"],
-  ["결혼식 며칠 전에 녹음하는 게 좋을까요?","여유로운 준비를 위해<br>결혼식 2주 전까지 녹음하시길 추천드려요<br><br>완성 음원은 녹음일 기준 7일 이내에<br>전달해 드려요"],
+  ["결혼식 며칠 전에 녹음하는 게 좋을까요?","여유로운 준비를 위해<br>결혼식 한 달 전까지 녹음하시길 추천드려요<br><br>완성 음원은 녹음일 기준 7일 이내에<br>전달해 드려요"],
   ["원곡의 키가 너무 높거나 낮아도 괜찮을까요?","네, 괜찮아요!<br><br>녹음 전에 직접 불러보면서<br>목소리에 가장 편안한 키로 맞춰 드려요<br><br>키 조절은 무료로 진행해 드려요"],
   ["녹음 전에 무엇을 준비하면 좋을까요?","특별히 준비하실 건 없어요!<br><br>녹음에 필요한 장비와 MR은<br>저희가 준비해 드리니<br>편안한 마음으로 방문해 주세요"],
   ["녹음이 처음이고 노래에 자신이 없어도 괜찮을까요?","그럼요! 처음이셔도 괜찮아요<br><br>어려운 부분은 한 마디씩 나누어 녹음하고<br>1:1 맞춤 디렉팅으로 함께 완성해 드려요<br><br>부담 없이 편안하게 노래해 주세요"],
   ["녹음은 현장에서 어떻게 진행되나요?","먼저 곡과 키를 확인하고<br>가볍게 연습한 뒤 녹음을 시작해요<br><br>한 마디씩 나누어 녹음하며<br>어려운 부분은 다시 부르실 수 있어요<br><br>연습과 디렉팅도 기본 녹음 시간<br>2시간 안에 포함돼요"],
+  ["녹음 시간은 상품마다 다른가요?","네, 상품마다 조금씩 달라요<br><br>셀프 축가 녹음은 2시간<br>셀프 입장곡은 1시간이에요<br><br>프로포즈는 녹음 1시간에 촬영 1시간이 더해지고<br>듀엣 축가·식전 영상 패키지는 녹음 2시간에<br>촬영 1시간이 더해져요<br><br>여유 있게 시간 잡아주시면 좋아요"],
   ["AR 축가는 본식에서 어떻게 진행하나요?","예식장에서 미리 녹음한 AR을 재생하고<br>그 위에 직접 노래하시면 돼요<br><br>본식 전에 담당자에게 음원을 전달하고<br>재생 상태와 마이크를 미리 확인해 주세요"],
   ["AR에 들어가는 제 목소리 비율은 어떻게 정하나요?","녹음 당일 직접 들어보면서<br>본식에 어울리는 비율을 함께 정해요<br><br>완성 후에는 보컬 비율 30%·50%·70%·100%<br>네 가지 버전을 모두 전달해 드려요<br><br>가장 편안한 버전을 선택하시면 돼요"],
   ["AR을 사용하면 어색하거나 티가 나지 않을까요?","녹음한 목소리와 현장에서 부르는 목소리가<br>자연스럽게 어우러지도록 비율을 맞춰요<br><br>녹음 당일 AR에 맞춰 직접 불러보면서<br>본식에서의 느낌도 확인하실 수 있어요"],
   ["완성된 음원은 언제 받을 수 있나요?","녹음일 기준 7일 이내에<br>완성 음원을 전달해 드려요"],
   ["예식장에는 어떤 파일을 전달하면 되나요?","전달해 드린 본식용 AR 음원을<br>예식장 담당자에게 보내주시면 돼요<br><br>필요한 파일 형식은 예식장마다 조금씩 달라요<br>이용하실 예식장에 먼저 확인해 주시면<br>그에 맞춰 준비하실 수 있도록 도와드릴게요"],
   ["입장곡은 1절만 녹음하나요?","네, 1인 1곡 1절을 1시간 동안 녹음해 드려요<br><br>음정·박자 보정과 믹싱·마스터링까지<br>정성껏 해드리니<br>노래에 자신 없어도 걱정하지 마세요"],
-  ["신부 말고 부모님·신랑 입장곡도 되나요?","그럼요, 가능해요<br><br>신부 입장곡은 물론<br>부모님께 감사한 마음을 전하는 입장곡<br>신랑 입장곡까지 모두 준비하실 수 있어요"],
-  ["스튜디오는 어디에 있나요?","부천시청역 1번 출구에서<br>도보 약 300m 거리에 있어요<br><br>주소는 부천시 석천로170번길 19,<br>부광프라자 2층이에요"],
-  ["차를 가져가도 괜찮을까요?","네, 스튜디오 바로 옆<br>공영주차장을 이용하실 수 있어요<br><br>주차 요금은 별도이며<br>주차비는 지원되지 않는 점 양해 부탁드려요"],
-  ["예약은 어떻게 하면 되나요?","편하신 방법으로 문의해 주시면 돼요<br><br>홈페이지 문의양식에서 원하시는 상품과<br>녹음 날짜·시간을 골라 보내주셔도 좋고<br>카카오톡으로 편하게 상담해 주셔도 괜찮아요<br><br>궁금한 점이 있으시면 언제든 말씀해 주세요"],
-  ["운영시간은 어떻게 되나요?","매일 낮 12시부터 오후 6시까지 운영하고 있어요<br><br>편하신 시간에 찾아주세요"],
-  ["녹음 시간은 상품마다 다른가요?","네, 상품마다 조금씩 달라요<br><br>셀프 축가 녹음은 2시간<br>셀프 입장곡은 1시간이에요<br><br>프로포즈는 녹음 1시간에 촬영 1시간이 더해지고<br>듀엣 축가·식전 영상 패키지는 녹음 2시간에<br>촬영 1시간이 더해져요<br><br>여유 있게 시간 잡아주시면 좋아요"]
+  ["신부 말고 부모님·신랑 입장곡도 되나요?","그럼요, 가능해요<br><br>신부 입장곡은 물론<br>부모님께 감사한 마음을 전하는 입장곡<br>신랑 입장곡까지 모두 준비하실 수 있어요"]
  ]},
  {title:"영상 관련",description:"프로포즈와 듀엣 축가·식전 영상 안내",items:[
   ["프로포즈 필름은 무엇을 준비하면 되나요?","두 분의 소중한 순간이 담긴<br>일상 사진·영상 20장과 웨딩 사진·영상 20장을<br>준비해 주세요<br><br>웨딩 사진·영상이 아직 없으시다면<br>일상 사진·영상 40장으로 준비해 주시면 돼요<br><br>사진·영상은 많으면 많을수록 좋아요<br>전하고 싶은 편지 내용도 함께 준비해 주시면<br>더 따뜻한 필름으로 만들어 드릴게요"],
@@ -397,6 +393,12 @@ const INFO_FAQ_GROUPS=[
  {title:"환불 및 수정 관련",description:"환불·일정 변경 및 완성 음원 수정 안내",items:[
   ["환불 및 일정 변경은 어떻게 되나요?","📌 환불 및 일정 변경 안내<br><br>• 녹음일 14일 전까지 : 전액 환불 가능<br>• 녹음일 7~13일 전 : 50% 환불 가능<br>• 녹음일 6일 전~당일 : 환불 불가<br>• 일정 변경 : 녹음일 7일 전까지 1회 무료 변경 가능<br>• 일정 변경 후 취소 시 환불이 어려운 점 양해 부탁드립니다."],
   ["완성본을 듣고 수정하고 싶으면 어떡하나요?","음원을 들어보신 뒤 아쉬운 부분이 있다면<br>편하게 말씀해 주세요<br><br>마음에 드실 때까지<br>무제한으로 수정해 드려요"]
+ ]},
+ {title:"예약 및 방문",description:"예약·운영시간·위치·주차 안내",items:[
+  ["예약은 어떻게 하면 되나요?","편하신 방법으로 문의해 주시면 돼요<br><br>홈페이지 문의양식에서 원하시는 상품과<br>녹음 날짜·시간을 골라 보내주셔도 좋고<br>카카오톡으로 편하게 상담해 주셔도 괜찮아요<br><br>궁금한 점이 있으시면 언제든 말씀해 주세요"],
+  ["운영시간은 어떻게 되나요?","매일 낮 12시부터 오후 6시까지 운영하고 있어요<br><br>편하신 시간에 찾아주세요"],
+  ["스튜디오는 어디에 있나요?","부천시청역 1번 출구에서<br>도보 약 300m 거리에 있어요<br><br>주소는 부천시 석천로170번길 19,<br>부광프라자 2층이에요"],
+  ["차를 가져가도 괜찮을까요?","네, 스튜디오 바로 옆<br>공영주차장을 이용하실 수 있어요<br><br>주차 요금은 별도이며<br>주차비는 지원되지 않는 점 양해 부탁드려요"]
  ]}
 ]
 const SERVICE_ORDER = ["solo","duo"]
@@ -469,7 +471,7 @@ const WORKS = [
  {id:"duet-film",category:"축가 영상",product:"duet-film",title:"위스티아 듀엣 웨딩 필름",description:"두 사람이 함께 부른 노래로 완성한 본식 축가 영상",image:"assets/img/song-film/duet-video-cover.jpg",video:PRODUCTS["duet-film"].videoUrl},
  {id:"proposal-film",category:"프로포즈",product:"proposal",title:"위스티아 프로포즈 필름",description:"직접 부른 노래와 고백을 담은 프로포즈 영상",image:"assets/img/proposal-video-cover.jpg",video:PRODUCTS.proposal.videoUrl}
 ]
-const GENERAL_FAQ = [INFO_FAQ_GROUPS[0].items[4],INFO_FAQ_GROUPS[0].items[6],INFO_FAQ_GROUPS[0].items[0],INFO_FAQ_GROUPS[0].items[1]]
+const GENERAL_FAQ = [INFO_FAQ_GROUPS[0].items[4],INFO_FAQ_GROUPS[0].items[7],INFO_FAQ_GROUPS[0].items[0],INFO_FAQ_GROUPS[0].items[1]]
 const PROCESS = [
  ["상담과 예약","사용 날짜와 어떤 순간을 준비하는지 알려주세요"],
  ["곡과 구성 결정","편한 키와 파트, 담고 싶은 이야기를 함께 정합니다"],
@@ -895,10 +897,10 @@ function renderLegacyHome(requested="role"){
 }
 function renderFaqDirectory(groups){
  const buttons=groups.map(({title},i)=>'<button type="button" data-topic="'+i+'" aria-controls="faqAnswers" aria-pressed="false">'+title+'</button>').join('')
- const rows=groups.map(({title,items},i)=>
+ const rows=groups.map(({title,items,subheadings={}},i)=>
   '<section data-category="'+i+'" aria-labelledby="fd-heading-'+i+'"><h2 data-svg-title="off" id="fd-heading-'+i+'"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="#ed6286" d="M12 21C10 19 1 13.4 1 7.9 1 2.1 8.4.3 12 5.4 15.6.3 23 2.1 23 7.9 23 13.4 14 19 12 21Z"/></svg><span class="fd-title">'+title+'</span></h2>'+
   items.map(([question,answer,monthly])=>
-   '<details'+(monthly?' data-monthly-faq':'')+'><summary><span>'+question+'</span></summary><div class="fd-answer">'+sentenceBreaks(answer)+'</div></details>'
+   (subheadings[question]?'<h3 class="fd-subheading" data-svg-title="off">'+subheadings[question]+'</h3>':'')+'<details'+(monthly?' data-monthly-faq':'')+'><summary><span>'+question+'</span></summary><div class="fd-answer">'+sentenceBreaks(answer)+'</div></details>'
   ).join('')+'</section>'
  ).join('')
  app.innerHTML='<section class="faq-directory" aria-labelledby="infoPageTitle">'+
