@@ -40,7 +40,7 @@ for (const [name, [metaName, params]] of Object.entries(events)) {
     assert.equal(submit[1], "InquirySubmit"); assert.ok(!client.meta.some(call => call[1] === "Lead"));
     assert.deepEqual(JSON.parse(JSON.stringify(submit[2])), { page_path: "/event/solo" });
     assert.equal(sent[1].event_id, submit[3].eventID);
-    assert.deepEqual(sent, ["/api/meta-contact", { event_id: submit[3].eventID, event_source_url: "https://www.wistiastudio.com/event/solo", kind: "inquiry_submit" }]);
+    assert.deepEqual(sent, ["/api/meta-contact", { event_id: submit[3].eventID, event_source_url: "https://www.wistiastudio.com/event/solo", kind: "inquiry_submit_popup", external_id: client.window.wistiaVisitorId() }]);
     assert.doesNotMatch(JSON.stringify([submit, sent]), /PRIVATE|01012345678/);
   }
   assert.equal(ga[1], name);
