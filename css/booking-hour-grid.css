@@ -1,5 +1,17 @@
 /* This layer takes precedence over legacy booking rules marked !important. */
 @layer wistia-hourly-booking {
+  .wistia-wizard .calendar-day.notion-closed:disabled {
+    opacity: 1 !important;
+    color: #725f66 !important;
+  }
+
+  .wistia-wizard .calendar-day.notion-closed:disabled small {
+    display: block !important;
+    color: #963e5a !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+  }
+
   .wistia-wizard .wf-hour-grid[hidden] {
     display: none !important;
   }

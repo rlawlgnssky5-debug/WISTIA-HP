@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const source=readFileSync(new URL('../js/contact-form.js',import.meta.url),'utf8')
-const scope={window:{WistiaBooking:{dayClosed:date=>date==='2026-10-23',teamsRemaining:()=>{throw Error('display must not query remaining teams')}}},Date,Intl}
+const scope={window:{WistiaBooking:{operatingDays:[0,4,5,6],dayClosed:date=>date==='2026-10-23',teamsRemaining:()=>{throw Error('display must not query remaining teams')}}},Date,Intl}
 runInNewContext(source,scope)
 for(const product of ['solo','duo']){
  const html=scope.window.WistiaContact.calendar.cells(2026,9,'bookingDate','','2026-10-15',[],product)

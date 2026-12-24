@@ -63,6 +63,9 @@ test('initial time controls support selected hours before availability mounts', 
   const {runInNewContext} = await import('node:vm')
   const window = {WistiaBooking:rules}
   runInNewContext(readFileSync(new URL('../js/contact-form.js',import.meta.url),'utf8'),{window})
+  const dates=window.WistiaContact.calendar.cells(2030,0,'bookingDate','','2030-01-01',occupied,'duetfilm')
+  assert.match(dates,/data-calendar-day="2030-01-07"[^>]*disabled[^>]*><span>7<\/span><small>마감<\/small>/)
+  assert.doesNotMatch(dates,/data-calendar-day="2030-01-08"[^>]*><span>8<\/span><small>마감<\/small>/)
   for (const [key,starts] of [['ar-120',twoHours],['ar-60',oneHour],['duetfilm',fourHours]]) {
     const control = window.WistiaContact.timeField(key)
     assert.deepEqual([...control.matchAll(/<option value="(\d\d:\d\d)">/g)].map(m=>m[1]),starts)

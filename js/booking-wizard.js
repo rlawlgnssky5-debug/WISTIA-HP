@@ -207,10 +207,13 @@
   const known=!date.disabled&&!!date.value,loading=form.dataset.scheduleState==='loading';list.hidden=!known||loading;list.closest('[data-time-scroll-wrap]').hidden=!known||loading;time.closest('label').hidden=true;time.disabled=!known
   const hint=form.querySelector('[data-time-date-hint]');hint.hidden=known&&!loading;hint.textContent=known?'가능한 시간을 불러오고 있어요':'녹음 날짜를 먼저 골라 주세요';form.querySelector('[data-time-help]').hidden=true;const q=quote(form);form.querySelector('[data-wf-duration]').textContent=hours(q.bookingMinutes)+(q.film?' · 차량 이동 포함':' 진행')
   list.setAttribute('aria-busy',String(loading))
-  const starts=global.WistiaBooking.dayStarts(date.value,bookingKey(form))
+  // Keep every hourly position visible, including starts that would finish after closing.
+  const starts=global.WistiaBooking.startsFor(60)
+  const options=new Map([...time.options].map(option=>[option.value,option]))
   const unverified=form.dataset.scheduleState==='unavailable'
-  list.innerHTML=[...time.options].filter(option=>starts.includes(option.value)).map(option=>{
-   const start=option.value,selected=!option.disabled&&time.value===start,closed=!loading&&option.disabled
+  list.innerHTML=starts.map(start=>{
+   const option=options.get(start)
+   const closed=!loading&&(!option||option.disabled),selected=!loading&&!closed&&time.value===start
    const end=range(start,q.bookingMinutes).split('~')[1]
    const status=closed?'마감':selected?'선택됨':unverified?'상담 확인':'예약 가능'
    const label=closed?start+' 마감':start+'~'+end+' '+status
