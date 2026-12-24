@@ -100,7 +100,7 @@ svg, img {display: block}
   color: #9d465f; white-space: nowrap; line-height: 1.2;
 }
 #choose::before, #choose::after {content: ''; width: 8.8%; height: 1px; background: #c38496}
-#services {width: 85%; margin-inline: auto}
+#services {width: 85%; margin-inline: auto; padding-bottom: 16px}
 .services {
   display: grid; gap: calc(1.8 * var(--y));
   margin-top: clamp(8px, calc(11.5 * var(--y) - 6.15 * var(--u)), calc(5 * var(--y)));
