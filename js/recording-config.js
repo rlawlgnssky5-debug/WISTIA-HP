@@ -86,7 +86,7 @@
  }
  function inquiryHref(v){return "/event/"+(v.people==="1"?"duo":"solo")+"?"+query(v)}
  // 2026-11-30 지훈: 상세 가격 카드 시안 A — 위 탭(솔로 | 듀엣)으로 카드가 바뀌고, 아래 문의양식 버튼도 고른 쪽(1인/2인)으로 간다
- const priceInclusions=duo=>'<ul class="rc-e-incl">'+(duo?'<li><i aria-hidden="true">👥</i>2인 1곡</li>':'')+'<li><i aria-hidden="true">🎙️</i>녹음 2시간</li><li><i aria-hidden="true">🎚️</i>음정·박자 보정</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul>'
+ const priceInclusions=(duo,hours=2)=>'<ul class="rc-e-incl">'+(duo?'<li><i aria-hidden="true">👥</i>2인 1곡</li>':'')+'<li><i aria-hidden="true">🎙️</i>녹음 '+hours+'시간</li><li><i aria-hidden="true">🎚️</i>음정·박자 보정</li><li><i aria-hidden="true">🎛️</i>전문 믹싱</li><li><i aria-hidden="true">💿</i>마스터링</li></ul>'
 // 2026-12-01 지훈: 상세 가격 칸 시안 3 — 왼쪽 가격, 오른쪽 할인 목록(PC), 폰은 위아래. 아래 구성 4칸
 const priceCard=(duo,on)=>{const d=dealData(false,duo)
   return '<div class="rc-price-card rc-price-e rc-price-3" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><div class="rc-e-main"><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(d.full)+'</del><strong class="rc-e-price">'+d.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div>'+priceInclusions(duo)+deals(duo)+'</div>'} // 모바일에서 포함 항목은 할인 목록 위에 표시
@@ -122,16 +122,25 @@ function dealPopup(proposal=false){
   if(!d.offers.length)return ''
   return '<div class="dp-circle"><span>최대</span><b>'+(d.best/10000)+'만원</b><span>할인</span></div><ul class="dp-list">'+d.offers.map((o,k)=>'<li><em class="rc-deal-num" aria-hidden="true">'+(k+1)+'</em><span><b class="deal-name"><i aria-hidden="true">'+o.icon+'</i> '+o.label+'</b>'+(o.short?' <small>('+o.short+')</small>':'')+'</span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="dp-total"><span>최대 할인가</span><b>'+(d.price/10000)+'만원</b></p>'
 }
-function shortcuts(){
+function tonePriceCard(duo,on){
+  const price=duo?340000:300000
+  const visits='<div class="visit-plan"><div><b>1차 방문</b><strong>1시간 30분</strong><span>편한 키로 첫 녹음</span></div><div><b>2차 방문</b><strong>1시간 30분</strong><span>어려운 구간 재녹음</span></div></div>'
+  return '<div class="rc-price-card rc-price-e rc-price-3" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'>'+
+   '<div class="rc-e-main"><b>'+(duo?'듀엣':'솔로')+' 음치 패키지</b><strong class="rc-e-price">'+price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong>'+
+   '<small class="rc-e-cap">두 번 방문 · 총 3시간 녹음</small></div>'+priceInclusions(duo,3)+visits+'</div>'
+ }
+ function shortcuts(tone=false){
+  const card=tone?tonePriceCard:priceCard
   const duo=/\/event\/duo/.test(global.location.pathname)||new URLSearchParams(global.location.search).get('people')==='1'
   const tab=(key,label,sub,on)=>'<button type="button" class="rc-tab" data-rc-tab="'+key+'" aria-pressed="'+on+'">'+label+'<small>'+sub+'</small></button>'
-  return '<div class="rc-tabs" role="group" aria-label="인원 고르기">'+tab('solo','솔로','1인 · 1곡',!duo)+tab('duo','듀엣','2인 · 1곡',duo)+'</div><div class="ed-hero-types rc-shortcuts rc-shortcuts-one" id="heroBenefitsTitle" role="group" aria-label="축가 녹음 가격">'+priceCard(false,!duo)+priceCard(true,duo)+'</div>'
+  return '<div class="rc-tabs" role="group" aria-label="인원 고르기">'+tab('solo','솔로','1인 · 1곡',!duo)+tab('duo','듀엣','2인 · 1곡',duo)+'</div><div class="ed-hero-types rc-shortcuts rc-shortcuts-one" id="heroBenefitsTitle" role="group" aria-label="축가 녹음 가격">'+card(false,!duo)+card(true,duo)+'</div>'
  }
  global.document.addEventListener('click',event=>{
   const button=event.target.closest?.('[data-rc-tab]');if(!button)return
   const duo=button.dataset.rcTab==='duo',box=button.closest('.ed-hero-actions')||global.document
   box.querySelectorAll('[data-rc-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
   box.querySelectorAll('[data-rc-card]').forEach(c=>{c.hidden=c.dataset.rcCard!==(duo?'duo':'solo')})
+  if(box.closest?.("[data-tone-package]"))return
   const href=inquiryHref({...preset('',duo),people:duo?'1':'0'}),dock=global.document.querySelector('.home-dock')
   if(dock){dock.dataset.dockHref=href;dock.querySelectorAll('[data-package-inquiry],[data-home-offer-link]').forEach(a=>{a.href=href})}
  })

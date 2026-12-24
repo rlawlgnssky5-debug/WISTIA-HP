@@ -8,7 +8,7 @@
     ['/detail/proposal', '/proposal'], ['/find/service', '/']
   ])
   const path = aliases.get(route) || route
-  if (!['/', '/solo', '/entrance', '/proposal', '/duet', '/events', '/contact', '/event/solo', '/event/duo', '/info/faq', '/info/location'].includes(path)) return
+  if (!['/', '/solo', '/tone-package', '/entrance', '/proposal', '/duet', '/events', '/contact', '/event/solo', '/event/duo', '/info/faq', '/info/location'].includes(path)) return
   const next = new URL(path, location.origin)
   next.search = search
   for (const [key, value] of new URLSearchParams(location.search)) {

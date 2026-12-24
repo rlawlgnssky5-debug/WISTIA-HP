@@ -12,9 +12,10 @@
       if (memo.children.length) ov.insertBefore(memo, ov.firstChild)
     }
     var rec = window.WistiaRecording, pk = window.WistiaPackages
+    var tone = !!document.querySelector('[data-tone-package]')
     var actions = document.querySelector('.ed-hero-overview > .ed-hero-actions')
     if (actions) {
-      var badge = pk && pk.discountOffers.length ? ('할인' + ' · 예약할 때 자동 적용') : ''
+      var badge = tone ? '1시간 30분씩 두 번 방문' : pk && pk.discountOffers.length ? ('할인' + ' · 예약할 때 자동 적용') : ''
       var head = actions.querySelector(':scope > .mf-price-head')
       if (!head) {
         head = document.createElement('div')
@@ -34,7 +35,7 @@
       // 2026-12-11 지훈: 듀엣 식전 영상은 'Duet Song · 둘이 함께 부르는 식전 영상' (2026-12-12 정가 40만 원 확정, 할인 줄도 표시)
       var isDuet = location.pathname.indexOf('/duet') === 0
       var deal = rec && rec.dealData ? (location.pathname.indexOf('/entrance') === 0 ? rec.dealData(false, false, false, true).best : isDuet ? rec.dealData(false, false, true).best : rec.dealData(isProposal, false).best) : 0
-      var dealText = deal > 0 ? ('최대 ' + Math.round(deal / 10000) + '만원 할인') : ''
+      var dealText = tone ? '두 번 방문 · 총 3시간 녹음' : deal > 0 ? ('최대 ' + Math.round(deal / 10000) + '만원 할인') : ''
       var poster = document.createElement('div')
       poster.className = 'mf-poster'
       poster.setAttribute('aria-hidden', 'true')
@@ -43,7 +44,7 @@
       if (getComputedStyle(posterBox).position === 'static') posterBox.style.position = 'relative'
       posterBox.appendChild(poster)
     }
-    if (gallery && !posterBox && rec && rec.dealData && !gallery.querySelector('.mf-seal')) {
+    if (!tone && gallery && !posterBox && rec && rec.dealData && !gallery.querySelector('.mf-seal')) {
       var best = rec.dealData(isProposal, false).best
       if (best > 0) {
         var period = '예약'
@@ -91,7 +92,7 @@
       head.insertBefore(pill, head.firstChild)
     }
     var scope = worry.closest('.mobile-ar-solo') || document
-    var tuning = /^\/solo\/?$/.test(location.pathname) ? scope.querySelector('#arcDetails > #arcTuning') : null
+    var tuning = /^\/(?:solo|tone-package)\/?$/.test(location.pathname) ? scope.querySelector('#arcDetails > #arcTuning') : null
     // 2026-12-06 지훈: 붙어 있는 칸 배경이 비슷해 경계가 안 보임 → 고민 칸부터 흰색/분홍을 번갈아(칸 사이 배경 겹침 없게)
     var secs = Array.prototype.slice.call(scope.querySelectorAll('section[id]')).filter(function (el) { return el.parentElement === worry.parentElement || el.closest('.mobile-ar-solo') === scope })
     // Keep the original section colors when the tuning demo moves ahead of the worries.

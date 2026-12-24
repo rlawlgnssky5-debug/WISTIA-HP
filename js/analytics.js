@@ -119,7 +119,7 @@
       }
       const path = internalPathFromUrl(url);
       if (!path) return;
-      const service = path.startsWith("/detail/") || ["/solo","/entrance","/proposal","/duet"].includes(path);
+      const service = path.startsWith("/detail/") || ["/solo","/tone-package","/entrance","/proposal","/duet"].includes(path);
       const action = control.closest("#mainMenu") ? "menu" : control.matches("#floatingPrice,.solo-desktop-cta-price") || path.startsWith("/event/") ? "price_link" : service ? "service_link" : "navigation";
       trackSiteClick(action, path);
     } else if (control.matches("#menuToggle")) {

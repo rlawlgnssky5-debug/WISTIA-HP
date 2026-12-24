@@ -1268,11 +1268,13 @@ function soloPoint04Section(){
 function soloReviewGrid(){
  return WistiaEditorial.reviews(WistiaReviewSources)
 }
-function soloChatFaq(){
+function soloChatFaq(tone=false){
  const questions=[
   ['노래를 잘 못해도 괜찮을까요?','물론이에요! 한 마디씩 나누어 녹음하고, 옆에서 1:1 맞춤 디렉팅으로 차근차근 도와드려요'],
+  tone?['두 번 방문하면 어떻게 진행되나요?','첫 방문은 1시간 30분 동안 편한 키로 녹음해요<br>두 번째 방문은 1시간 30분 동안 아쉬웠던 구간을 다시 불러 한 곡을 마무리해요']:
   ['어려운 부분은 다시 부를 수 있나요?','네! 어려운 구간은 충분히 반복해서 녹음할 수 있어요<br>마음에 드는 결과가 나올 수 있도록 함께 맞춰가요'],
   ['원곡의 키가 너무 높은데 괜찮을까요?','원곡의 키가 높거나 낮아도 괜찮아요<br>녹음 전 직접 불러보면서 목소리에 가장 편안한 키로 조절해 드려요'],
+  tone?['솔로와 듀엣 모두 두 번 방문하나요?','네, 솔로와 듀엣 모두 1시간 30분씩 두 번 방문해 총 3시간 녹음해요']:
   ['완성 음원은 언제 받을 수 있나요?','녹음일 기준 7일 이내에 전달해 드려요'],
   ['본식에서는 어떻게 사용하나요?','예식장에서 완성된 AR 음원을 재생하고, 그 위에 직접 노래하시면 돼요<br>본식 전 예식장 담당자에게 음원을 전달하고, 재생 및 마이크 리허설 가능 여부를 확인해 주세요'],
   ['녹음한 목소리의 비율도 고를 수 있나요?','네! 보컬 밸런스를 30%, 50%, 70%, 100% 등 다양한 비율로 모두 준비해 드려요<br>본식 당일 컨디션에 맞춰 가장 편안한 버전을 선택하시면 돼요']
@@ -1322,7 +1324,7 @@ function updateArCustomerVideo(root,key){
  control?.setAttribute('aria-label','영상 재생')
  video.load()
 }
-function arCommerceDetail(p,key="solo",poster=""){
+function arCommerceDetail(p,key="solo",poster="",tone=false){
  const hours=key==='duo'?'2':'1',amount=(p.normal||90000).toLocaleString('ko-KR'),content=AR_DETAIL_CONTENT[key]||AR_DETAIL_CONTENT.solo
  const action=(text,consult=false)=>'<a class="arc-button'+(consult?' is-primary':'')+'" href="/event/'+key+'" data-ar-price-link>'+text+'</a>'
  const point=(number,title,copy,photo,alt)=>'<section class="arc-point arc-point-key" id="arcKey"><header><span class="arc-kicker detail-point-label">POINT '+number+'</span><h2>'+title+'</h2><p>'+copy+'</p><p class="arc-free-edit"><strong>음원 편집 · 키 조절 무료</strong><span>추가금 없음</span></p></header><figure>'+img(photo,alt)+'<figcaption>목소리에 맞춰 녹음 방향을 상담하는 과정 예시</figcaption></figure></section>'
@@ -1365,7 +1367,7 @@ function arCommerceDetail(p,key="solo",poster=""){
  '<section class="arc-section arc-final"><h2>축가는 직접,<br>준비는 위스티아와 함께</h2><p>선택한 구성과 가격을 복사한 뒤<br>카카오톡에서 일정을 확인하세요</p><div class="arc-actions">'+action('가격·옵션 확인')+'</div></section>'+footer()+
  '<aside class="arc-bottom" aria-label="상품 가격과 상담"><span><small>AR 축가 · <span data-ar-hours>'+hours+'</span>시간</small><b><span data-ar-price>'+amount+'</span>원</b></span>'+action('가격 보기')+action('카카오톡 상담',true)+'</aside></div>'
  // The approved mobile composition is canonical at every width; CSS handles sizing only.
- return ['solo','duo'].includes(key)?mobileArSoloDetail(p,desktopHtml,key,poster):desktopHtml
+ return ['solo','duo'].includes(key)?mobileArSoloDetail(p,desktopHtml,key,poster,tone):desktopHtml
 }
 function mobileArDesignIcon(name){
  return studioIcon(name==='record'?'microphone':name)
@@ -1494,7 +1496,7 @@ html body #app#app#app#app#app#app#app#app#app#app .home-offer,html body #app#ap
 `
  document.head.append(style)
 }
-function mobileArSoloDetail(p,desktopHtml,key='solo',poster=''){
+function mobileArSoloDetail(p,desktopHtml,key='solo',poster='',tone=false){
  ensureHomeControlStyles()
  // SOLO and DUET share one compact mobile sales layout while desktop keeps its existing renderer.
  const duet=key==='duo',people=duet?'2':'1',hours=duet?'2':'1',format=duet?'DUET':'SOLO',eventPrice=Math.max(0,p.normal-EVENTS.reduce((total,event)=>total+event.discount,0))
@@ -1521,7 +1523,7 @@ details=details.replace(/<section class="arc-point arc-point-key"[\s\S]*?<\/sect
   details=details.replace(/<div class="arc-advantages">[\s\S]*?<div class="arc-engineer">/,'<div class="arc-engineer">')
   details=details.replace(/<div class="arc-engineer">[\s\S]*?<section class="arc-section arc-process"/,'<section class="arc-section arc-process"')
   details=details.replace(/<section class="arc-section arc-process"[\s\S]*?<\/section>/,'')
-  details=details.replace(/<section class="arc-section arc-faq"[\s\S]*?<\/section>/,soloChatFaq())
+  details=details.replace(/<section class="arc-section arc-faq"[\s\S]*?<\/section>/,soloChatFaq(tone))
   details=details.replace(/<section class="arc-section arc-notices">[\s\S]*?<\/section>/,soloNoticeAndMap().replace(/<section class="arc-section arc-notices solo-notice">[\s\S]*?<\/section>/,''))
   details=details.replace(/(?:<div class="solo-footer-clean">)?<footer class="footer shell">[\s\S]*?<\/footer>(?:<\/div>)?/,'')
  }else{
@@ -1530,7 +1532,7 @@ details=details.replace(/<section class="arc-point arc-point-key"[\s\S]*?<\/sect
  }
  const mobileReviews=soloReviewCarousel().replace('<span data-solo-kicker>고객 후기</span>','').replace('<p data-solo-sub>카카오톡으로 받은 후기 원문 그대로예요</p>','').replace(/<div class="review-carousel-controls">[\s\S]*?<\/div>/,'')
  const heroCopy='<div class="ed-hero-overview"><p class="ed-hero-brand">WISTIA <span>웨딩 축가 전문 스튜디오</span></p><h1 id="arcProductTitle">셀프 축가 AR 사전 녹음</h1><p class="ed-hero-lead">내 목소리로 미리 준비하는 축가</p>'+
-  '<div class="ed-hero-actions">'+window.WistiaRecording.shortcuts()+'</div>'+'</div>'
+  '<div class="ed-hero-actions">'+window.WistiaRecording.shortcuts(tone)+'</div>'+'</div>'
  const gallery=poster||'<div class="mas-gallery hs-gallery ed-hero-gallery" aria-label="위스티아 스튜디오 사진" aria-roledescription="carousel" data-mobile-gallery data-mobile-gallery-start="0"><div class="mas-gallery-viewport"><div class="mas-gallery-track hs-track" tabindex="0" aria-label="스튜디오 사진, 좌우로 넘겨 보세요">'+galleryVideos+'</div>'+'<span class="mas-gallery-count hs-count" aria-live="polite">01 / '+String(galleryPhotos.length).padStart(2,'0')+'</span></div></div>'
  const summary=mobileStudioBrand()+'<h1 id="arcProductTitle">셀프 축가 AR 사전 녹음<br><span>'+format+' · '+people+'인</span></h1><p class="mas-description">'+(duet?'우리 목소리로':'내 목소리로')+' 완성하는 본식 AR 축가</p><p class="mas-included"><span>구간별 1:1 디렉팅</span><span>전문 믹싱·마스터링</span></p><p class="mas-price"><strong>'+p.normal.toLocaleString('ko-KR')+'<small>원</small></strong><span>(1곡 · '+people+'인 · '+hours+'시간)</span></p>'
  const selection='<section class="mas-selection" aria-labelledby="masSelectionTitle"><h2 id="masSelectionTitle" class="solo-selection-title">'+mobileArDesignIcon('people')+'인원 선택</h2>'+variants+'</section>'
@@ -1647,7 +1649,7 @@ function initArCommerceDetail(){
  if(gift&&'IntersectionObserver' in window){welcomeGiftObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){window.WistiaPackages.celebrate(gift);welcomeGiftObserver.disconnect()}},{threshold:.4});welcomeGiftObserver.observe(gift)}
  document.querySelectorAll('[data-detail-person]').forEach(button=>button.addEventListener('click',()=>{const y=window.scrollY,next=button.dataset.detailPerson==='solo'?'/solo':'/detail/'+button.dataset.detailPerson;history.replaceState(history.state,'',next+location.search);route({preserveScroll:true});window.scrollTo({top:y,behavior:'instant'})}))
  const root=document.querySelector('.ar-commerce-detail');if(!root)return
- initHomeDock(root)
+ if(!root.hasAttribute("data-tone-package"))initHomeDock(root)
  root.querySelectorAll('[data-ar-time]').forEach(button=>button.addEventListener('click',()=>{
   const key=button.dataset.arTime,product=PRODUCTS[key];root.dataset.arProduct=key
   updateArCustomerVideo(root,key)
@@ -1665,6 +1667,29 @@ function initArCommerceDetail(){
   if(target)target.scrollIntoView({behavior,block:'start'})
   root.querySelectorAll('.arc-tabs a').forEach(item=>{if(item.dataset.arSection===link.dataset.arSection)item.setAttribute('aria-current','location');else item.removeAttribute('aria-current')})
  }))
+}
+function renderTonePage(){
+ app.innerHTML=arCommerceDetail(PRODUCTS.solo,'solo','',true)
+ const root=app.querySelector('.ar-commerce-detail')
+ root.dataset.tonePackage=''
+ root.querySelector('#arcProductTitle').textContent='셀프 축가 녹음 음치 패키지'
+ root.querySelector('.ed-hero-lead').textContent='1시간 30분씩 두 번 방문 · 총 3시간'
+ root.querySelector('#soloReviewTitle').textContent='셀프 축가 녹음 후기'
+ const time=root.querySelector('#arcTime')
+ time.querySelector('h2 span').textContent='한 곡을 두 번에 나눠'
+ time.querySelector('h2 b').textContent='1시간 30분씩 녹음해요'
+ const minutes=time.querySelector('.mf-time-big')
+ minutes.setAttribute('aria-label','총 녹음 시간 180분')
+ minutes.firstChild.nodeValue='180'
+ time.querySelector('.mf-time-cap').innerHTML='첫 방문에는 <b>내 목소리에 맞는 키</b>로 녹음하고<br>두 번째 방문에는 <b>아쉬웠던 구간</b>을 다시 불러요'
+ root.querySelector('.home-offer').remove()
+ root.querySelectorAll('a[href^="/event/"]').forEach(link=>{
+  link.href=kakao()
+  link.target='_blank'
+  link.rel='noopener noreferrer'
+  link.textContent='음치 패키지 카카오톡 문의'
+  link.removeAttribute('data-package-inquiry')
+ })
 }
 function renderDetail(key,purpose=""){
   if(["wedding","duet-film","proposal"].includes(key))purpose=""
@@ -2008,6 +2033,7 @@ function inquiryPathForPage(path=routePath()){
  if(path==='/detail/duo')return '/event/duo'
  if(path==='/proposal')return proposalInquiryHref()
  if(path==='/duet')return duetInquiryHref()
+ if(path==='/tone-package')return kakao()
  if(path==='/entrance')return entranceInquiryHref()
  return path==='/solo'||path==='/detail/solo'?'/event/solo':'/contact'
 }
@@ -2069,7 +2095,7 @@ async function copyConsultationAndShowChoice(text){
  showDialog(copied?'<span class="contact-ok-mark" aria-hidden="true">✓</span><h2>문의 내용이 복사되었어요</h2><p>카톡 채팅창에 붙여넣어 보내면 문의 끝</p>'+chat+ok:'<h2>문의 내용을 자동으로 복사하지 못했어요</h2><p>아래 내용을 길게 눌러 전체 복사한 뒤 카톡 채팅창에 붙여넣어 보내 주세요</p><textarea class="consult-copy-fallback" readonly aria-label="직접 복사할 문의 내용">'+escapeHtml(text)+'</textarea>'+chat+ok,'contact-ok-dialog')
  dialog.setAttribute('aria-label','문의 내용 복사 완료')
 }
-function navigationMenu(){const groups=[{label:'서비스',items:[['셀프 축가 AR 사전 녹음','/solo'],['셀프 입장곡 녹음','/entrance'],['프로포즈 · 답프로포즈','/proposal'],['듀엣 축가·식전 영상','/duet']]},{label:'위스티아',items:[['홈','/'],['이벤트','/events'],['자주 묻는 질문','/info/faq'],['오시는 길','/info/location']]}];return '<nav id="mainMenu" aria-label="전체 메뉴"><p class="menu-title">메뉴</p>'+groups.map(group=>'<section class="menu-group"><p class="menu-group-label">'+group.label+'</p><div class="menu-group-items">'+group.items.map(([title,href])=>'<a class="menu-item" href="'+href+'"><strong>'+title+'</strong></a>').join('')+'</div></section>').join('')+'</nav>'}
+function navigationMenu(){const groups=[{label:'서비스',items:[['셀프 축가 AR 사전 녹음','/solo'],['음치 패키지','/tone-package'],['셀프 입장곡 녹음','/entrance'],['프로포즈 · 답프로포즈','/proposal'],['듀엣 축가·식전 영상','/duet']]},{label:'위스티아',items:[['홈','/'],['이벤트','/events'],['자주 묻는 질문','/info/faq'],['오시는 길','/info/location']]}];return '<nav id="mainMenu" aria-label="전체 메뉴"><p class="menu-title">메뉴</p>'+groups.map(group=>'<section class="menu-group"><p class="menu-group-label">'+group.label+'</p><div class="menu-group-items">'+group.items.map(([title,href])=>'<a class="menu-item" href="'+href+'"><strong>'+title+'</strong></a>').join('')+'</div></section>').join('')+'</nav>'}
 function header(){
  document.querySelector("#floatingKakaoChat").href=kakao()
  document.querySelector("#mainMenu")?.remove()
@@ -2158,7 +2184,7 @@ function initMetaEngagementTracking(pagePath,pricePage){
 const SEO_HOME=window.WISTIA_SEO.home,SEO_DETAIL=window.WISTIA_SEO.detail,SEO_EVENT=window.WISTIA_SEO.event;
 const SOLO_PAGE_META=SEO_DETAIL.solo
 const EVENT_SOLO_TITLE=SEO_EVENT.title
-const LIVE_ROUTES=new Set(["/","/solo","/event/solo","/event/duo","/contact","/events","/proposal","/duet","/entrance","/info/faq","/info/location"])
+const LIVE_ROUTES=new Set(["/","/solo","/event/solo","/event/duo","/contact","/events","/proposal","/duet","/entrance","/tone-package","/info/faq","/info/location"])
 function isLiveRoute(path){const clean=String(path||"/").split("?")[0].split("#")[0].replace(/\/$/,"")||"/";return LIVE_ROUTES.has(clean)}
 const ROUTE_META=Object.fromEntries(Object.entries(window.WISTIA_SEO.routes||{}).map(([path,m])=>[path,[m.title,m.description]]))
 function setPageMeta({title,description,image,robots=""}){
@@ -2178,6 +2204,7 @@ function setPageMeta({title,description,image,robots=""}){
 function routePath(){return location.pathname.replace(/\/$/,"")||"/"}
 function legacyHomePath(path){
  const clean=String(path||"/").split("?")[0].replace(/\/$/,"").replace(/\.html$/,"")
+ if(clean==="/tone-package"&&path!==clean)return clean
  if(clean==="/detail/solo"||clean==="/detail/duo")return "/solo"
  if(clean==="/detail/proposal")return "/proposal"
  return clean==="/find/service"?"/":""
@@ -2386,20 +2413,20 @@ function route({preserveScroll=false,reuseEventForm=false,scrollAnchor=""}={}){
  if(!isLiveRoute(routePath())){location.reload();return}
  if(routePath()==='/'){location.reload();return}
  // Keep solo-only styles off other routes, including back/forward navigation.
- for(const sheet of document.querySelectorAll('link[data-solo-style]'))sheet.disabled=routePath()!=='/solo'
+ for(const sheet of document.querySelectorAll('link[data-solo-style]'))sheet.disabled=!['/solo','/tone-package'].includes(routePath())
  window.WistiaMotion?.destroy()
  inquiryObserver?.disconnect();inquiryObserver=null;document.body.classList.remove("inquiry-visible")
  const previousScrollY=preserveScroll?window.scrollY:0
  const previousAnchorTop=scrollAnchor?document.querySelector(scrollAnchor)?.getBoundingClientRect().top:null
 
  closeDialog();metaEngagementCleanup?.();metaEngagementCleanup=null;scrollMediaCleanup?.();scrollMediaCleanup=null;soloPoint04Cleanup?.();soloPoint04Cleanup=null;arCdRatioInstance?.destroy();arCdRatioInstance=null;beforeAfterInstance?.destroy();beforeAfterInstance=null;homeHighlightInstance?.destroy();homeHighlightInstance=null;const parts=routePath().split("/").filter(Boolean);const [type,key]=parts;
- const rootSolo=type==="solo";const detail=type==="detail"&&PRODUCTS[key];const choice=type==="choose"&&FILM_FORMAT_PRODUCTS.has(key);const ar=type==="ar"&&AR_PURPOSES[key];const event=type==="event"&&PRODUCTS[key];const eventsPage=type==="events";const info=type==="info"&&INFO_PAGES[key];const purpose=parts[2]||"";const validDetail=detail||choice;
+ const rootTone=type==="tone-package";const rootSolo=type==="solo"||rootTone;const detail=type==="detail"&&PRODUCTS[key];const choice=type==="choose"&&FILM_FORMAT_PRODUCTS.has(key);const ar=type==="ar"&&AR_PURPOSES[key];const event=type==="event"&&PRODUCTS[key];const eventsPage=type==="events";const info=type==="info"&&INFO_PAGES[key];const purpose=parts[2]||"";const validDetail=detail||choice;
  const reuseArPriceForm=reuseEventForm&&event&&["solo","duo"].includes(key)&&["solo","duo"].includes(currentEventProduct)&&Boolean(app.querySelector("#consultForm"));
  const nextHasRatio=Boolean(rootSolo||type==="entrance"||ar||(detail&&(key==="solo"||PRODUCTS[key]?.category==="song")));if(document.querySelector("#ratioAudio, .solo-p4-listening [data-solo-audio]")&&!nextHasRatio)releaseRatioAudioSources()
  const unifiedDetail=Boolean(validDetail&&AR_DETAIL_CONTENT[key]),arDetail=Boolean(detail&&["solo","duo"].includes(key));const proposalPage=type==="proposal"||type==="duet"||type==="entrance";document.body.dataset.page=rootSolo||proposalPage?"detail":type==="contact"?"event":event?"event":eventsPage?"events":validDetail?"detail":info?"info":"inner";document.body.classList.toggle("is-solo-detail",unifiedDetail||rootSolo||proposalPage);document.body.classList.toggle("is-ar-detail",arDetail||rootSolo||proposalPage);document.body.classList.toggle("is-event-inquiry",Boolean(event));
  document.body.classList.remove("menu-open");document.querySelector("#menuToggle")?.setAttribute("aria-expanded","false");document.querySelector("#menuToggle")?.setAttribute("aria-label","메뉴 열기");
  const headerBack=document.querySelector("#headerBack");if(headerBack)headerBack.hidden=false;
- if(rootSolo)renderDetail("solo");else if(type==="contact")renderContactPage();else if(eventsPage)renderEventsPage();else if(choice)renderDetail(key);else if(detail)renderDetail(key,purpose);else if(event){if(reuseArPriceForm){currentEventProduct=key;currentEventPurpose=purpose;updatePrice()}else renderEvent(key,purpose)}else if(type==="proposal")renderProposalPage();else if(type==="duet")renderDuetPage();else if(type==="entrance")renderEntrancePage();else if(info)renderInfoPage(key);else app.innerHTML='<section class="shell section"><h1>찾으시는 페이지가 없습니다</h1><p>상품 목록에서 준비 중인 순간을 다시 찾아보세요</p>'+cta("상품 찾아보기","#/")+'</section>'+footer();
+ if(rootTone)renderTonePage();else if(rootSolo)renderDetail("solo");else if(type==="contact")renderContactPage();else if(eventsPage)renderEventsPage();else if(choice)renderDetail(key);else if(detail)renderDetail(key,purpose);else if(event){if(reuseArPriceForm){currentEventProduct=key;currentEventPurpose=purpose;updatePrice()}else renderEvent(key,purpose)}else if(type==="proposal")renderProposalPage();else if(type==="duet")renderDuetPage();else if(type==="entrance")renderEntrancePage();else if(info)renderInfoPage(key);else app.innerHTML='<section class="shell section"><h1>찾으시는 페이지가 없습니다</h1><p>상품 목록에서 준비 중인 순간을 다시 찾아보세요</p>'+cta("상품 찾아보기","#/")+'</section>'+footer();
  syncHomeEventRibbon()
  window.WistiaGuide?.destroy?.()
  document.querySelector('#guideLayer')?.remove()
@@ -2434,7 +2461,7 @@ function route({preserveScroll=false,reuseEventForm=false,scrollAnchor=""}={}){
  const orphan=window.WISTIA_SEO.noindex?.[path];
  const recognized=rootSolo||proposalPage||validDetail||Boolean(event)||eventsPage||Boolean(info)||type==="contact";
  const noindex=Boolean(orphan)||!recognized;
- const pageMeta=orphan||(rootSolo?SOLO_PAGE_META:detail&&SEO_DETAIL[key]?SEO_DETAIL[key]:path==="/event/solo"?{...SEO_EVENT,title:EVENT_SOLO_TITLE}:event?SEO_EVENT:info&&key==="location"?window.WISTIA_SEO?.location||{title:fallbackTitle,description:INFO_PAGES.location.description}:{title:fallbackTitle,description:SEO_HOME.description});
+ const pageMeta=orphan||(rootTone?window.WISTIA_SEO.routes[path]:rootSolo?SOLO_PAGE_META:detail&&SEO_DETAIL[key]?SEO_DETAIL[key]:path==="/event/solo"?{...SEO_EVENT,title:EVENT_SOLO_TITLE}:event?SEO_EVENT:info&&key==="location"?window.WISTIA_SEO?.location||{title:fallbackTitle,description:INFO_PAGES.location.description}:{title:fallbackTitle,description:SEO_HOME.description});
  setPageMeta({...pageMeta,robots:noindex?"noindex, follow":""});
  window.wistiaMeta?.trackPageView();
  if(detail){
