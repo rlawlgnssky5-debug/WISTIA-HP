@@ -205,7 +205,7 @@
   const list=form.querySelector('[data-calendar-times]'),time=form.querySelector('#contact-time'),date=form.querySelector('#contact-bookingDate');if(!list||!time||!date)return
   const focused=list.contains(global.document.activeElement)?global.document.activeElement.dataset.wfTime:null
   const known=!date.disabled&&!!date.value,loading=form.dataset.scheduleState==='loading';list.hidden=!known||loading;list.closest('[data-time-scroll-wrap]').hidden=!known||loading;time.closest('label').hidden=true;time.disabled=!known
-  const hint=form.querySelector('[data-time-date-hint]');hint.hidden=known&&!loading;hint.textContent=known?'가능한 시간을 불러오고 있어요':'녹음 날짜를 먼저 골라 주세요';form.querySelector('[data-time-help]').hidden=true;const q=quote(form);form.querySelector('[data-wf-duration]').textContent=q.film?'하루 한 팀 · '+hours(q.bookingMinutes)+' 예약':hours(q.bookingMinutes)+' 진행'
+  const hint=form.querySelector('[data-time-date-hint]');hint.hidden=known&&!loading;hint.textContent=known?'가능한 시간을 불러오고 있어요':'녹음 날짜를 먼저 골라 주세요';form.querySelector('[data-time-help]').hidden=true;const q=quote(form);form.querySelector('[data-wf-duration]').textContent=hours(q.bookingMinutes)+(q.film?' · 차량 이동 포함':' 진행')
   list.setAttribute('aria-busy',String(loading))
   const starts=global.WistiaBooking.dayStarts(date.value,bookingKey(form))
   const unverified=form.dataset.scheduleState==='unavailable'

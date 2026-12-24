@@ -30,7 +30,12 @@ test('weekday and weekend quotes match the approved maximum price in every produ
     for(const bookingDate of ['2026-12-23','2026-12-26','2027-01-06','2027-01-09']){
       const quote=r.quote({...v,firstUse:'1',beforeAfter:'1',bookingDate},'2026-12-20')
       assert.equal(quote.total,price)
-      if(v.product==='duetfilm')assert.equal(quote.bookingMinutes,180)
+      if(v.product==='duetfilm'){
+        assert.equal(quote.bookingMinutes,240)
+        assert.equal(quote.recordingMinutes,120)
+        assert.equal(quote.filmingMinutes,60)
+        assert.ok(quote.included.some(([,label])=>label==='차량 이동 1시간'))
+      }
       assert.ok(!quote.discounts.some(o=>['weekday','yearEnd'].includes(o.key)))
       assert.equal(p.weekdayDiscount(bookingDate),null)
     }

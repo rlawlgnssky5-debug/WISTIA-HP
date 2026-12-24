@@ -375,7 +375,7 @@ const INFO_FAQ_GROUPS=[
   ["녹음 전에 무엇을 준비하면 좋을까요?","특별히 준비하실 건 없어요!<br><br>녹음에 필요한 장비와 MR은<br>저희가 준비해 드리니<br>편안한 마음으로 방문해 주세요"],
   ["녹음이 처음이고 노래에 자신이 없어도 괜찮을까요?","그럼요! 처음이셔도 괜찮아요<br><br>어려운 부분은 한 마디씩 나누어 녹음하고<br>1:1 맞춤 디렉팅으로 함께 완성해 드려요<br><br>부담 없이 편안하게 노래해 주세요"],
   ["녹음은 현장에서 어떻게 진행되나요?","먼저 곡과 키를 확인하고<br>가볍게 연습한 뒤 녹음을 시작해요<br><br>한 마디씩 나누어 녹음하며<br>어려운 부분은 다시 부르실 수 있어요<br><br>연습과 디렉팅도 기본 녹음 시간<br>2시간 안에 포함돼요"],
-  ["녹음 시간은 상품마다 다른가요?","네, 상품마다 조금씩 달라요<br><br>셀프 축가 녹음은 2시간<br>셀프 입장곡은 1시간이에요<br><br>프로포즈는 녹음 1시간에 촬영 1시간이 더해지고<br>듀엣 축가·식전 영상 패키지는 녹음 2시간에<br>촬영 1시간이 더해져요<br><br>여유 있게 시간 잡아주시면 좋아요"],
+  ["녹음 시간은 상품마다 다른가요?","네, 상품마다 조금씩 달라요<br><br>셀프 축가 녹음은 2시간<br>셀프 입장곡은 1시간이에요<br><br>프로포즈는 녹음 1시간에 촬영 1시간이 더해지고<br>듀엣 축가·식전 영상은 녹음 2시간, 촬영 1시간에<br>차량 이동 1시간을 더해 총 4시간이에요<br><br>여유 있게 시간 잡아주시면 좋아요"],
   ["AR 축가는 본식에서 어떻게 진행하나요?","예식장에서 미리 녹음한 AR을 재생하고<br>그 위에 직접 노래하시면 돼요<br><br>본식 전에 담당자에게 음원을 전달하고<br>재생 상태와 마이크를 미리 확인해 주세요"],
   ["AR에 들어가는 제 목소리 비율은 어떻게 정하나요?","녹음 당일 직접 들어보면서<br>본식에 어울리는 비율을 함께 정해요<br><br>완성 후에는 보컬 비율 30%·50%·70%·100%<br>네 가지 버전을 모두 전달해 드려요<br><br>가장 편안한 버전을 선택하시면 돼요"],
   ["AR을 사용하면 어색하거나 티가 나지 않을까요?","녹음한 목소리와 현장에서 부르는 목소리가<br>자연스럽게 어우러지도록 비율을 맞춰요<br><br>녹음 당일 AR에 맞춰 직접 불러보면서<br>본식에서의 느낌도 확인하실 수 있어요"],
@@ -980,7 +980,7 @@ function renderProposalPage(){
  app.innerHTML='<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo pp-scope" data-ar-product="solo">'+hero+soloReviewGrid()+WistiaEditorial.worries('프로포즈',items)+film+WistiaEditorial.takes('POINT 02')+tuning+letter+ar+faq+soloMapSection()+footer()+'<div class="home-dock" aria-label="예약 안내" data-dock-href="'+proposalInquiryHref()+'"><div class="home-offer" hidden><a data-home-offer-link><em aria-hidden="true">✦</em><span><b>할인가</b>로 예약 가능 날짜 보기</span><i aria-hidden="true">›</i></a></div><div class="home-dock-row"><a data-package-inquiry href="'+proposalInquiryHref()+'">문의양식 작성하기</a></div></div></div>'
 }
 // 2026-12-11 지훈: 듀엣 식전 영상 상세 다시 열기 — 프로포즈 상세와 같은 틀, 구성 5가지(녹음 메이킹은 뺌), 가격은 지훈이 정하면 넣기
-// 2026-12-12 지훈: 문의양식에 듀엣 식전 영상(?product=duetfilm, 하루 한 팀 14~17시) 추가
+// 2026-12-12 지훈: 문의양식에 듀엣 식전 영상(?product=duetfilm) 추가
 function duetInquiryHref(){return '/event/solo?product=duetfilm'}
 
 const duetVideoIds=['AQ9Z1flOUPo','aSKrlQwmnHI','5ZuTmQWCRJk']
@@ -1011,7 +1011,7 @@ function renderDuetPage(){
  const R=window.WistiaRecording,dd=R.dealData(false,false,true)
  const gallery=weddingPoster('duet',photos,dd)
  const priceCard='<div class="ed-hero-types rc-shortcuts rc-shortcuts-one" id="heroBenefitsTitle" role="group" aria-label="듀엣 축가·식전 영상 가격"><div class="rc-price-card rc-price-e rc-price-3"><div class="rc-e-main"><b>듀엣 축가·식전 영상 패키지</b><del class="rc-shortcut-original">'+won(dd.full)+'</del><strong class="rc-e-price">'+dd.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div><ul class="rc-e-incl">'+icons.map(([i,t])=>'<li><i aria-hidden="true">'+i+'</i>'+t+'</li>').join('')+'</ul>'+R.deals(false,false,true)+'</div></div>'
- const heroCopy='<div class="ed-hero-overview"><p class="ed-hero-brand">WISTIA <span>웨딩 축가 전문 스튜디오</span></p><h1 id="arcProductTitle">듀엣 축가·식전 영상</h1><p class="ed-hero-lead">예식 전에는 식전 영상으로<br>본식에서는 듀엣 축가로</p><div class="ed-hero-actions">'+priceCard+'</div></div>'
+ const heroCopy='<div class="ed-hero-overview"><p class="ed-hero-brand">WISTIA <span>웨딩 축가 전문 스튜디오</span></p><h1 id="arcProductTitle">듀엣 축가·식전 영상</h1><p class="ed-hero-lead">예식 전에는 식전 영상으로<br>본식에서는 듀엣 축가로<br>차량 이동 포함 총 4시간</p><div class="ed-hero-actions">'+priceCard+'</div></div>'
  const hero='<section class="mas-intro package-intro ed-hero" aria-labelledby="arcProductTitle" data-svg-title="off">'+gallery+heroCopy+'</section>'
  const film='<section class="ed-section pp-film" id="ppFilm" data-svg-title="off">'+WistiaEditorial.head('POINT 01','한 편의 영화처럼','이렇게 흘러가요')+'<ol class="pp-strip">'+steps.map(([t,d,f],i)=>'<li><img src="'+W+f+'" alt="'+t+' 장면 예시" loading="lazy" decoding="async"><div><small>0'+(i+1)+'</small><b>'+t+'</b><span>'+d+'</span></div></li>').join('')+'</ol><p class="pp-note">구성은 1:1 맞춤으로 맞춰 드리고, 피부 보정은 기본으로 해 드려요</p></section>'
  const tuning='<section class="arc-point arc-point-tuning arc-point-tuning-rose ed-section" id="arcTuning" aria-label="보컬 보정 전후 듣기" data-svg-title="off">'+WistiaEditorial.tuningHeader()+wistiaBeforeAfterSection(true,true)+'</section>'

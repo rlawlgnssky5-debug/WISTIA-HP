@@ -30,8 +30,8 @@
  // 2026-11-20 지훈: 프로포즈 필름 — 녹음 1시간 + 촬영 1시간(+영상 편집), 옵션 없음, 정가 280,000(축가 240,000 − 1시간 40,000 + 필름 80,000)
  const proposalIncluded=[['recording','1인 1곡 녹음 1시간'],['filming','촬영 1시간'],['tuning','보컬 튜닝 · 전문 믹싱 · 마스터링'],['film','필름 편집']]
  const proposalList=300000
- // 듀엣 영상의 녹음·촬영은 3시간이며 예약 시간은 14:00~17:00이다
- const duetFilmIncluded=[['recording','2인 1곡 녹음 2시간'],['filming','촬영 1시간'],['tuning','보컬 튜닝 · 전문 믹싱 · 마스터링'],['film','필름 편집 · 피부 보정']]
+ // 듀엣 영상은 녹음 2시간, 촬영 1시간, 차량 이동 1시간을 포함한다
+ const duetFilmIncluded=[['recording','2인 1곡 녹음 2시간'],['filming','촬영 1시간'],['travel','차량 이동 1시간'],['tuning','보컬 튜닝 · 전문 믹싱 · 마스터링'],['film','필름 편집 · 피부 보정']]
  const entranceIncluded=[['recording','녹음 1시간 (1인 · 1곡 · 1절)'],['tuning','보컬 튜닝 · 전문 믹싱 · 마스터링']]
  function proposalQuote(v,date,film=false,entrance=false){
   const discounts=[{key:'first',label:'첫 이용 할인',amount:prices.firstAmount(date)}]
@@ -42,12 +42,12 @@
   // 2026-12-01 지훈: 비포 애프터 SNS 업로드 동의(얼굴 모자이크 처리)하면 −20,000 — 문의양식 확인 단계 체크, 셀프 축가·프로포즈 모두
   if(v.beforeAfter==='1')discounts.push({key:'beforeAfter',label:'비포애프터 업로드 할인',amount:20000})
   const discount=discounts.reduce((sum,d)=>sum+d.amount,0)
-  // 2026-11-26 지훈: 예약은 2시간 고정 타임(매일 13·16시) — 녹음 1시간 + 촬영 1시간, 녹음 시간 추가는 없다
+  // 2026-11-26 지훈: 프로포즈 이용 시간은 2시간 — 녹음 1시간 + 촬영 1시간, 녹음 시간 추가는 없다
   const minutes=film?120:60,options=[]
   if(entrance){const total=entranceList-discount;return {v,minutes:60,recordingMinutes:60,filmingMinutes:0,making:false,bookingMinutes:60,offer:true,advance,list:entranceList,base:entranceList,options,optionTotal:0,discounts,discount,total,delivery:'녹음일 기준 7일 이내',proposal:true,entrance:true,included:entranceIncluded,package:{key:'entrance',name:'셀프 입장곡 녹음',title:'1인 · 1곡 · 1절 · 녹음 1시간 + 튜닝·믹싱·마스터링'}}}
   const optionTotal=options.reduce((sum,o)=>sum+o.price,0)
   const listPrice=film?duetFilmList:proposalList
-  return {v,minutes,recordingMinutes:minutes,filmingMinutes:60,making:false,bookingMinutes:minutes+60,offer:true,advance,list:listPrice,base:listPrice,options,optionTotal,discounts,discount,total:listPrice+optionTotal-discount,delivery:'녹음일 기준 7일 이내',proposal:true,film,included:film?duetFilmIncluded:proposalIncluded,package:film?{key:'duetfilm',name:'듀엣 축가·식전 영상',title:'녹음 2시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}:{key:'proposal',name:'프로포즈 필름',title:'녹음 1시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}}
+  return {v,minutes,recordingMinutes:minutes,filmingMinutes:60,making:false,bookingMinutes:film?(global.WistiaBooking?.duetFilmMinutes??240):minutes+60,offer:true,advance,list:listPrice,base:listPrice,options,optionTotal,discounts,discount,total:listPrice+optionTotal-discount,delivery:'녹음일 기준 7일 이내',proposal:true,film,included:film?duetFilmIncluded:proposalIncluded,package:film?{key:'duetfilm',name:'듀엣 축가·식전 영상',title:'녹음 2시간 + 촬영 1시간 + 차량 이동 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}:{key:'proposal',name:'프로포즈 필름',title:'녹음 1시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}}
  }
  function quote(v,date=prices.today()){
   if(v.product==='proposal')return proposalQuote(v,date)
