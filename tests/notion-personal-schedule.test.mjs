@@ -24,7 +24,7 @@ for(const [from,to] of [['2026-11-01','2026-11-30'],['2026-12-01','2026-12-31']]
  const r=await availabilityRange(from,to,{env,fetcher});assert.equal(r.personalCalendar,'ok')
  for(const d of sundays.filter(d=>d>=from&&d<=to))for(const t of ['13:00','14:00','15:00','16:00','17:00'])assert.equal(rules.slotBlocked(d,t,60,r.blocks),true,d+' '+t+' must be 마감')
  if(from.startsWith('2026-12')){assert.equal(rules.dayClosed('2026-12-05','solo',r.blocks),true,'all-day 일정 closes 12/05');assert.equal(rules.slotBlocked('2026-12-04','14:00',60,r.blocks),false)}
- else{assert.equal(rules.slotBlocked('2026-11-21','14:00',60,r.blocks),true);assert.equal(rules.slotBlocked('2026-11-21','20:00',60,r.blocks),false);assert.equal(rules.slotBlocked('2026-11-19','14:00',60,r.blocks),false,'할일 ignored');assert.equal(rules.dayClosed('2026-11-13','solo',r.blocks),false,'할일 ignored')}
+ else{assert.equal(rules.slotBlocked('2026-11-21','14:00',60,r.blocks),true);assert.equal(rules.slotBlocked('2026-11-21','20:00',60,r.blocks),true,'after closing');assert.equal(rules.slotBlocked('2026-11-19','14:00',60,r.blocks),false,'할일 ignored');assert.equal(rules.dayClosed('2026-11-13','solo',r.blocks,0),false,'할일 ignored')}
 }
 // Access failure (e.g. the integration is not connected to the To-Do 캘린더) is reported, not silent
 const denied=async(url,o)=>url.includes(ledger)?fetcher(url,o):{ok:false,status:404,json:async()=>({code:'object_not_found'})}

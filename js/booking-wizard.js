@@ -41,7 +41,7 @@
   const sections=[
    proposal?recording.proposalEditor(selected,film,entrance):recording.editor(selected),
    (proposal?'':recording.peoplePicker(selected))+'<div class="wf-schedule" data-wf-date-view>'+bookingDateField()+'<p class="wf-discount-banner" data-wf-advance-note aria-live="polite" hidden></p>'+error('bookingDate')+'</div>',
-   '<div class="wf-schedule wf-time-view" data-wf-time-view><div class="wf-schedule-heading"><p data-wf-selected-date tabindex="-1"></p><button type="button" data-wf-change-date>'+icon('calendar')+'날짜 다시 고르기</button></div>'+global.WistiaContact.timeField(film?'duetfilm':entrance?'ar-60':'ar-120').replace('role="radiogroup"','role="group"').replace('<legend>방문 희망 시간</legend>','<legend>시작 시간 <small data-wf-duration>2시간 진행</small></legend><p class="wf-recording-range" data-wf-recording-range aria-live="polite"></p>')+error('timeStart')+'</div>',
+   '<div class="wf-schedule wf-time-view" data-wf-time-view><div class="wf-schedule-heading"><p data-wf-selected-date tabindex="-1"></p><button type="button" data-wf-change-date>'+icon('calendar')+'날짜 다시 고르기</button></div>'+global.WistiaContact.timeField(film?'duetfilm':entrance?'ar-60':'ar-120').replace('role="radiogroup"','role="group"').replace('class="calendar-time-grid"','class="wf-hour-grid"').replace('<legend>방문 희망 시간</legend>','<legend>시작 시간 <small data-wf-duration>2시간 진행</small></legend><p class="wf-recording-range" data-wf-recording-range aria-live="polite"></p>')+error('timeStart')+'</div>',
    '<label class="wf-consent"><input type="checkbox" name="beforeAfter" value="1"><span><b>비포애프터 업로드 동의하고 2만원 할인</b><small>얼굴 모자이크 처리 꼼꼼하게 해드려요!</small></span></label><label class="wf-field wf-notes-field">특이사항 (선택)<textarea name="specialNotes" rows="3" maxlength="2000" placeholder="궁금한 사항이나 고민되는 부분을&#10;편하게 적어 주세요"></textarea></label><div class="wf-review" data-wf-review></div><p class="wf-payment">결제는 카카오톡에서 맞춤 상담 진행 후 진행돼요</p>'
   ]
   return '<section class="wistia-wizard"><div class="wf-top"><h1>문의하기</h1>'+productSwitch(product)+'</div><form id="contactInquiryForm" data-wizard="true"'+(proposal?' data-product="'+product+'"':'')+' data-step-total="'+LAST+'" data-booking-calendar-opened="true" novalidate><p class="wf-step-label sr-only" data-wf-step-label aria-live="polite"></p><ol class="wf-progress wf-progress-three" aria-label="문의 단계" data-wf-progress-list>'+steps.map((title,i)=>i===0?'':'<li data-wf-progress="'+i+'"><button type="button" data-wf-goto="'+i+'" aria-label="'+i+'단계 '+title+'"><span>'+i+'</span><small>'+title+'</small></button></li>').join('')+'</ol>'+sections.map((body,i)=>'<section class="wf-step" data-wf-step="'+i+'"'+(i===1?'':' hidden')+'>'+('<h2 tabindex="-1"'+(i===0?' class="rc-step-title"':'')+'>'+(proposal&&i===0?(entrance?'셀프 입장곡 녹음 구성':film?'듀엣 축가·식전 영상 구성':'프로포즈 필름 구성'):titles[i])+'</h2>')+body+'</section>').join('')+'<div class="wf-nav"><p data-wf-next-hint aria-live="polite" hidden>다음단계 눌러주세요!</p><button type="button" data-wf-prev>이전</button><button type="button" data-wf-next>다음 단계</button><button type="submit" class="wf-submit" hidden>작성한 내용으로 문의하기</button></div><p data-wf-submit-status role="status" hidden></p></form></section>'
@@ -201,15 +201,22 @@
   scrollToStep(form)
  }
  function syncSchedule(form){const date=form.querySelector('#contact-bookingDate');form.dataset.wfScheduleView=states.get(form)?.step===2?'time':'date';const timeView=form.querySelector('[data-wf-time-view]');if(timeView)timeView.hidden=!date.value;form.querySelector('[data-wf-selected-date]').textContent=date.value?global.WistiaContact.calendar.displayDate(date.value):'녹음 날짜를 먼저 선택해 주세요'}
- // 2026-11-26 지훈: 시간 선택 시안 3 — 낮·오후 타임 카드(아이콘 + 이름 + 시간 + 상태), 상품별 소요 시간으로 종료 시각 계산
- const SUN='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',SUNSET='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 17a7 7 0 0 1 14 0M2.5 17h19M12 4v3M5.2 8.2l1.6 1.6M18.8 8.2l-1.6 1.6M7 21h10"/></svg>'
- const SLOTS=[['12:00','낮 타임',SUN],['13:00','낮 타임',SUN],['14:00','낮 타임',SUN],['16:00','오후 타임',SUNSET]]
  function syncTimes(form){
   const list=form.querySelector('[data-calendar-times]'),time=form.querySelector('#contact-time'),date=form.querySelector('#contact-bookingDate');if(!list||!time||!date)return
   const focused=list.contains(global.document.activeElement)?global.document.activeElement.dataset.wfTime:null
   const known=!date.disabled&&!!date.value,loading=form.dataset.scheduleState==='loading';list.hidden=!known||loading;list.closest('[data-time-scroll-wrap]').hidden=!known||loading;time.closest('label').hidden=true;time.disabled=!known
   const hint=form.querySelector('[data-time-date-hint]');hint.hidden=known&&!loading;hint.textContent=known?'가능한 시간을 불러오고 있어요':'녹음 날짜를 먼저 골라 주세요';form.querySelector('[data-time-help]').hidden=true;const q=quote(form);form.querySelector('[data-wf-duration]').textContent=q.film?'하루 한 팀 · '+hours(q.bookingMinutes)+' 예약':hours(q.bookingMinutes)+' 진행'
-  list.setAttribute('aria-busy',String(loading));const days=global.WistiaBooking?.dayStarts?.(date.value,bookingKey(form))||SLOTS.map(x=>x[0]);list.innerHTML=[...time.options].filter(o=>days.includes(o.value)).map(o=>{const base=SLOTS.find(x=>x[0]===o.value)||[o.value,o.value,''],slot=[base[0],q.film?'하루 한 팀':base[1],range(o.value,q.bookingMinutes).replace('~',' ~ '),base[2]],on=!o.disabled&&time.value===o.value,closed=!loading&&o.disabled;return '<button type="button" class="wf-slot'+(closed?' is-closed':'')+'" data-wf-time="'+o.value+'" aria-pressed="'+on+'"'+(loading||closed?' disabled':'')+' aria-label="'+slot[1]+' '+slot[2]+(closed?' 마감':'')+'"><i aria-hidden="true">'+slot[3]+'</i><span><strong>'+slot[1]+'</strong><small>'+slot[2]+'</small></span><em>'+(closed?'마감':on?'선택됨':'예약 가능')+'</em></button>'}).join('');update(form)
+  list.setAttribute('aria-busy',String(loading))
+  const starts=global.WistiaBooking.dayStarts(date.value,bookingKey(form))
+  const unverified=form.dataset.scheduleState==='unavailable'
+  list.innerHTML=[...time.options].filter(option=>starts.includes(option.value)).map(option=>{
+   const start=option.value,selected=!option.disabled&&time.value===start,closed=!loading&&option.disabled
+   const end=range(start,q.bookingMinutes).split('~')[1]
+   const status=closed?'마감':selected?'선택됨':unverified?'상담 확인':'예약 가능'
+   const label=closed?start+' 마감':start+'~'+end+' '+status
+   return '<button type="button" class="wf-hour-slot'+(closed?' is-closed':'')+'" data-wf-time="'+start+'" aria-pressed="'+selected+'"'+(loading||closed?' disabled':'')+' aria-label="'+label+'"><strong>'+start+'</strong>'+(closed?'':'<small>~ '+end+'</small>')+'<em>'+status+'</em></button>'
+  }).join('')
+  update(form)
   if(focused)list.querySelector('[data-wf-time="'+focused+'"]:not(:disabled)')?.focus({preventScroll:true})
  }
 

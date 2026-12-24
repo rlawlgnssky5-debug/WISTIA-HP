@@ -1,0 +1,89 @@
+/* This layer takes precedence over legacy booking rules marked !important. */
+@layer wistia-hourly-booking {
+  .wistia-wizard .wf-hour-grid[hidden] {
+    display: none !important;
+  }
+
+  .wistia-wizard .wf-hour-grid:not([hidden]) {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 2px !important;
+  }
+
+  .wistia-wizard .wf-hour-slot {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0;
+    min-height: 83px !important;
+    padding: 8px 2px !important;
+    margin: 0 !important;
+    border: 1px solid #e5d1d8 !important;
+    border-radius: 13px !important;
+    background: #fffdfc !important;
+    color: #3a2a2e !important;
+    font: inherit !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    box-shadow: none !important;
+    white-space: nowrap;
+  }
+
+  .wistia-wizard .wf-hour-slot strong {
+    color: inherit !important;
+    font-size: clamp(16px, 5vw, 22px) !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wistia-wizard .wf-hour-slot small,
+  .wistia-wizard .wf-hour-slot em {
+    display: block !important;
+    margin: 0 !important;
+    font-size: 11px !important;
+    font-style: normal !important;
+  }
+
+  .wistia-wizard .wf-hour-slot small {
+    color: #624c54 !important;
+  }
+
+  .wistia-wizard .wf-hour-slot em {
+    color: #963e5a !important;
+    font-weight: 700 !important;
+  }
+
+  .wistia-wizard .wf-hour-slot.is-closed {
+    background: #f2ebea !important;
+    color: #725f66 !important;
+    opacity: 1 !important;
+    cursor: default;
+  }
+
+  .wistia-wizard .wf-hour-slot.is-closed strong {
+    text-decoration: line-through;
+  }
+
+  .wistia-wizard .wf-hour-slot.is-closed em {
+    color: inherit !important;
+  }
+
+  .wistia-wizard .wf-hour-slot[aria-pressed="true"] {
+    background: #f8e8ed !important;
+    border-color: #963e5a !important;
+    box-shadow: inset 0 0 0 1px #963e5a !important;
+  }
+
+  .wistia-wizard .wf-hour-slot:focus-visible {
+    outline: 2px solid #963e5a !important;
+    outline-offset: 2px;
+  }
+}
