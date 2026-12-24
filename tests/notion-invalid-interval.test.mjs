@@ -10,6 +10,15 @@ const row=(date,cancel=null,income='수입')=>({properties:{
 // Same reversed start/end shape that took the production calendar offline.
 const reversed=row({start:'2026-10-23T10:00:00Z',end:'2026-10-23T03:00:00Z'})
 const valid=row({start:'2026-10-30T06:00:00Z',end:'2026-10-30T07:30:00Z'})
+const pending=row({start:'2026-12-27T07:00:00Z',end:'2026-12-27T09:00:00Z'})
+pending.properties['수입 항목'].select=null
+pending.properties['수입/지출'].select=null
+const expectedPending=[{start:'2026-12-27T06:00:00.000Z',end:'2026-12-27T09:00:00.000Z'}]
+assert.deepEqual(extractBlocks([pending]),expectedPending)
+delete pending.properties['수입 항목']
+assert.deepEqual(extractBlocks([pending]),expectedPending)
+assert.deepEqual(extractBlocks([row({start:'2026-12-27'})]),[interval({start:'2026-12-27'})])
+assert.deepEqual(extractBlocks([{...pending,archived:true},{...pending,in_trash:true}]),[])
 const closed={start:'2026-10-22T15:00:00.000Z',end:'2026-10-23T15:00:00.000Z'}
 const oldWarn=console.warn,warnings=[];console.warn=(...args)=>warnings.push(args.join(' '))
 try{
@@ -22,6 +31,15 @@ try{
  assert.throws(()=>extractBlocks([{properties:{}}]),/Invalid property schema/)
  const env={NOTION_BOOKING_TOKEN:'TEST_ONLY',NOTION_BOOKING_DATA_SOURCE_ID:'9675b5f6-7b45-8268-9d4d-87bee91ae79a',NOTION_CALENDAR_DB_ID:'off'}
  const fetcher=async(url,options)=>({ok:true,json:async()=>options.method==='GET'?{properties:{'방문일':{type:'date',id:'v'},'취소 여부':{type:'select',id:'c'},'수입/지출':{type:'select',id:'i'},'수입 항목':{type:'select',id:'k'}}}:{results:[reversed,valid],has_more:false}})
+ const pendingFetcher=async(url,options)=>{
+  if(options.method==='GET')return fetcher(url,options)
+  assert.deepEqual(new URL(url).searchParams.getAll('filter_properties'),['v','c','i'])
+  return {ok:true,json:async()=>({results:[pending],has_more:false})}
+ }
+ const pendingDay=await availability('2026-12-27',{env,fetcher:pendingFetcher})
+ const pendingMonth=await availabilityRange('2026-12-01','2026-12-31',{env,fetcher:pendingFetcher})
+ assert.deepEqual(pendingDay.blocks,expectedPending)
+ assert.deepEqual(pendingMonth.blocks,expectedPending)
  const range=await availabilityRange('2026-10-01','2026-10-31',{env,fetcher})
  assert.equal(range.ok,true);assert.ok(range.blocks.some(b=>b.start===closed.start))
  const day=await availability('2026-10-30',{env,fetcher})

@@ -16,10 +16,11 @@ const fetcher=async(url,options)=>{
 const r=await availabilityRange('2026-10-15','2026-10-31',{env,fetcher})
 assert.doesNotMatch(JSON.stringify(r),/SECRET/)
 const b=r.blocks
-assert.equal(rules.slotBlocked('2026-10-17','13:00',60,b),false,'1인 13:00 OK (site keeps 30-min buffer)')
+assert.equal(rules.slotBlocked('2026-10-17','13:00',60,b),false,'13:00–14:00 ends before the personal event')
 assert.equal(rules.slotBlocked('2026-10-17','14:00',120,b),true,'2인 14:00 overlaps')
-assert.equal(rules.slotBlocked('2026-10-17','15:30',60,b),true)
-assert.equal(rules.slotBlocked('2026-10-17','16:30',60,b),false)
+assert.equal(rules.slotBlocked('2026-10-17','15:00',60,b),true)
+assert.equal(rules.slotBlocked('2026-10-17','16:00',60,b),true,'preparation overlaps the personal event')
+assert.equal(rules.slotBlocked('2026-10-17','17:00',60,b),false)
 assert.equal(rules.slotBlocked('2026-10-18','14:00',60,b),true)
 assert.equal(rules.slotBlocked('2026-10-24','14:00',60,b),false,'all-day ignored')
 // Personal calendar failure keeps the calendar working as before
