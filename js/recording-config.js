@@ -108,7 +108,7 @@ function giftOffers(offers,summary=''){
   const title='위스티아의 '+count+' 가지 선물'
   const number=i=>String(i+1).padStart(2,'0')
   const cards=offers.map((o,i)=>'<article class="gift-offer"><span class="gift-index">'+number(i)+'</span><h3 data-svg-title="off">'+o.label+'</h3><strong>−'+o.discount.toLocaleString('ko-KR')+'<span>원</span></strong>'+(o.key==='advance1'?'<p class="privacy-note">'+o.detail+'</p>':o.key==='beforeAfter'?'<p class="privacy-note">얼굴 모자이크 처리 꼼꼼하게 해드려요!</p>':'')+'</article>').join('')
-  const conditions=offers.map((o,i)=>'<p>'+number(i)+' · '+(notes[o.key]||o.note||o.detail)+'</p>').join('')
+  const conditions=offers.map((o,i)=>'<p>'+number(i)+' · '+(o.note||notes[o.key]||o.detail)+'</p>').join('')
   return '<section class="gift-pricing" aria-label="'+title+'"><header class="gift-title"><h2 data-svg-title="off">'+title+'</h2></header><div class="gift-ribbon" aria-hidden="true"><i></i></div><div class="gift-list">'+cards+'</div><div class="gift-notes" aria-label="할인 적용 안내">'+conditions+(offers.some(o=>o.key==='decRecording')?'<p>방문 할인과 사전예약 할인은 중복 적용 불가</p>':'')+'<p>조건 충족 시 예약할 때 할인 적용</p></div>'+summary+'</section>'
 }
 function deals(duo,proposal=false,film=false,entrance=false){
@@ -122,12 +122,29 @@ function dealPopup(proposal=false){
   if(!d.offers.length)return ''
   return '<div class="dp-circle"><span>최대</span><b>'+(d.best/10000)+'만원</b><span>할인</span></div><ul class="dp-list">'+d.offers.map((o,k)=>'<li><em class="rc-deal-num" aria-hidden="true">'+(k+1)+'</em><span><b class="deal-name"><i aria-hidden="true">'+o.icon+'</i> '+o.label+'</b>'+(o.short?' <small>('+o.short+')</small>':'')+'</span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="dp-total"><span>최대 할인가</span><b>'+(d.price/10000)+'만원</b></p>'
 }
-function tonePriceCard(duo,on){
-  const price=duo?340000:300000
-  const visits='<div class="visit-plan"><div><b>1차 방문</b><strong>1시간 30분</strong><span>편한 키로 첫 녹음</span></div><div><b>2차 방문</b><strong>1시간 30분</strong><span>어려운 구간 재녹음</span></div></div>'
+function toneDeal(duo){
+  const full=duo?340000:300000
+  const {best,offers}=dealData()
+  return {full,best,price:full-best,offers:offers.map(o=>['advance1','decRecording'].includes(o.key)?{...o,note:'1차 방문일 기준 · '+o.detail}:o)}
+ }
+ function toneQuote(duo,firstDate,firstUse,beforeAfter,reference=prices.today()){
+  const {full}=toneDeal(duo)
+  const discounts=[]
+  if(firstUse)discounts.push({label:'첫 이용 할인',amount:prices.firstAmount()})
+  const benefit=prices.dateDiscount(firstDate,reference)
+  if(benefit)discounts.push(benefit)
+  if(beforeAfter)discounts.push({label:'비포애프터 업로드 할인',amount:20000})
+  const discount=discounts.reduce((sum,item)=>sum+item.amount,0)
+  return {full,discount,discounts,total:full-discount}
+ }
+ function toneInquiryHref(duo){return '/event/solo?product=tone&people='+(duo?'1':'0')}
+ function tonePriceCard(duo,on){
+  const {full,price,best,offers}=toneDeal(duo)
+  const gifts=giftOffers(offers,'<div class="price-summary"><span>최대 '+best/10000+'만원 할인</span><strong>'+price/10000+'만원</strong></div>')
+  const visits='<div class="visit-plan"><div><b>1차 방문</b><strong>1시간 30분</strong><span>디렉팅 받고 연습하기</span></div><div><b>2차 방문</b><strong>1시간 30분</strong><span>한 달 안에 재방문</span></div></div>'
   return '<div class="rc-price-card rc-price-e rc-price-3" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'>'+
-   '<div class="rc-e-main"><b>'+(duo?'듀엣':'솔로')+' 음치 패키지</b><strong class="rc-e-price">'+price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong>'+
-   '<small class="rc-e-cap">두 번 방문 · 총 3시간 녹음</small></div>'+priceInclusions(duo,3)+visits+'</div>'
+   '<div class="rc-e-main"><b>'+(duo?'듀엣':'솔로')+' 음치 패키지</b><del class="rc-shortcut-original">'+money(full)+'</del><strong class="rc-e-price">'+price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong>'+
+   '<small class="rc-e-cap">최대 할인가</small></div>'+priceInclusions(duo,3)+visits+gifts+'</div>'
  }
  function shortcuts(tone=false){
   const card=tone?tonePriceCard:priceCard
@@ -140,7 +157,10 @@ function tonePriceCard(duo,on){
   const duo=button.dataset.rcTab==='duo',box=button.closest('.ed-hero-actions')||global.document
   box.querySelectorAll('[data-rc-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
   box.querySelectorAll('[data-rc-card]').forEach(c=>{c.hidden=c.dataset.rcCard!==(duo?'duo':'solo')})
-  if(box.closest?.("[data-tone-package]"))return
+  if(box.closest?.("[data-tone-package]")){
+   global.document.querySelectorAll('[data-tone-link]').forEach(link=>link.href=toneInquiryHref(duo))
+   return
+  }
   const href=inquiryHref({...preset('',duo),people:duo?'1':'0'}),dock=global.document.querySelector('.home-dock')
   if(dock){dock.dataset.dockHref=href;dock.querySelectorAll('[data-package-inquiry],[data-home-offer-link]').forEach(a=>{a.href=href})}
  })
@@ -177,5 +197,5 @@ function fitDealNames(){
   })
 }
 if(global.document&&typeof MutationObserver==='function'){let queued=false;const run=()=>{if(queued)return;queued=true;global.requestAnimationFrame(()=>{queued=false;fitDealNames()})};new MutationObserver(run).observe(global.document.documentElement,{childList:true,subtree:true});global.addEventListener('resize',run);global.document.addEventListener('click',()=>setTimeout(run,60))}
-global.WistiaRecording={duetFilmList,entranceList,deals,giftOffers,dealData,dealPopup,proposalEditor,peoplePicker,keys,list,included,monthly,eventMonth,eventUntil,eventLabel,eventAmount,startPrice,preset,selection,quote,editor,shortcuts,inquiryHref,summary,query,firstVisit,preferences}
+global.WistiaRecording={toneQuote,toneDeal,toneInquiryHref,duetFilmList,entranceList,deals,giftOffers,dealData,dealPopup,proposalEditor,peoplePicker,keys,list,included,monthly,eventMonth,eventUntil,eventLabel,eventAmount,startPrice,preset,selection,quote,editor,shortcuts,inquiryHref,summary,query,firstVisit,preferences}
 })(window)

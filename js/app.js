@@ -1271,7 +1271,7 @@ function soloReviewGrid(){
 function soloChatFaq(tone=false){
  const questions=[
   ['노래를 잘 못해도 괜찮을까요?','물론이에요! 한 마디씩 나누어 녹음하고, 옆에서 1:1 맞춤 디렉팅으로 차근차근 도와드려요'],
-  tone?['두 번 방문하면 어떻게 진행되나요?','첫 방문은 1시간 30분 동안 편한 키로 녹음해요<br>두 번째 방문은 1시간 30분 동안 아쉬웠던 구간을 다시 불러 한 곡을 마무리해요']:
+  tone?['두 번 방문하면 어떻게 진행되나요?','1차 방문에서 디렉팅을 받고 연습해 주세요<br>한 달 안에 다시 방문해 어려운 구간을 녹음하고 한 곡을 완성해요']:
   ['어려운 부분은 다시 부를 수 있나요?','네! 어려운 구간은 충분히 반복해서 녹음할 수 있어요<br>마음에 드는 결과가 나올 수 있도록 함께 맞춰가요'],
   ['원곡의 키가 너무 높은데 괜찮을까요?','원곡의 키가 높거나 낮아도 괜찮아요<br>녹음 전 직접 불러보면서 목소리에 가장 편안한 키로 조절해 드려요'],
   tone?['솔로와 듀엣 모두 두 번 방문하나요?','네, 솔로와 듀엣 모두 1시간 30분씩 두 번 방문해 총 3시간 녹음해요']:
@@ -1681,13 +1681,13 @@ function renderTonePage(){
  const minutes=time.querySelector('.mf-time-big')
  minutes.setAttribute('aria-label','총 녹음 시간 180분')
  minutes.firstChild.nodeValue='180'
- time.querySelector('.mf-time-cap').innerHTML='첫 방문에는 <b>내 목소리에 맞는 키</b>로 녹음하고<br>두 번째 방문에는 <b>아쉬웠던 구간</b>을 다시 불러요'
+ time.querySelector('.mf-time-cap').innerHTML='1차 방문에서 <b>디렉팅을 받고 연습해요</b><br>한 달 안에 다시 방문해 <b>어려운 구간</b>을 녹음해요'
  root.querySelector('.home-offer').remove()
  root.querySelectorAll('a[href^="/event/"]').forEach(link=>{
-  link.href=kakao()
-  link.target='_blank'
-  link.rel='noopener noreferrer'
-  link.textContent='음치 패키지 카카오톡 문의'
+  link.href=window.WistiaRecording.toneInquiryHref(root.querySelector('[data-rc-tab="duo"]').getAttribute('aria-pressed')==='true')
+  link.dataset.toneLink=''
+  link.removeAttribute('target')
+  link.textContent='음치 패키지 문의양식 작성하기'
   link.removeAttribute('data-package-inquiry')
  })
 }
@@ -1909,6 +1909,11 @@ function priceSidebarSection(){return '<aside class="booking-mobile-bar booking-
 function renderEvent(key,purpose=""){
  if(window.WistiaWizard){
   currentEventProduct=key==='duo'?'duo':'solo';currentEventPurpose='';inquiryUndecided=false
+  if(window.WistiaWizard.urlProduct?.()==='tone'){
+   window.WistiaToneInquiry.mount(app,copyConsultationAndShowChoice)
+   app.insertAdjacentHTML('beforeend',footer())
+   return
+  }
   app.innerHTML=window.WistiaWizard.render(currentEventProduct,EVENTS)+footer()
   window.WistiaWizard.mount(app,{benefits:EVENTS,onPeople:next=>{currentEventProduct=next},onSubmit:copyConsultationAndShowChoice})
   return
@@ -2033,7 +2038,8 @@ function inquiryPathForPage(path=routePath()){
  if(path==='/detail/duo')return '/event/duo'
  if(path==='/proposal')return proposalInquiryHref()
  if(path==='/duet')return duetInquiryHref()
- if(path==='/tone-package')return kakao()
+ if(path==='/tone-package')return document.querySelector('[data-tone-link]')?.getAttribute('href')||window.WistiaRecording.toneInquiryHref(false)
+ if(new URLSearchParams(location.search).get('product')==='tone'&&['/event/solo','/event/duo','/contact'].includes(path))return path+location.search
  if(path==='/entrance')return entranceInquiryHref()
  return path==='/solo'||path==='/detail/solo'?'/event/solo':'/contact'
 }
@@ -2095,7 +2101,7 @@ async function copyConsultationAndShowChoice(text){
  showDialog(copied?'<span class="contact-ok-mark" aria-hidden="true">✓</span><h2>문의 내용이 복사되었어요</h2><p>카톡 채팅창에 붙여넣어 보내면 문의 끝</p>'+chat+ok:'<h2>문의 내용을 자동으로 복사하지 못했어요</h2><p>아래 내용을 길게 눌러 전체 복사한 뒤 카톡 채팅창에 붙여넣어 보내 주세요</p><textarea class="consult-copy-fallback" readonly aria-label="직접 복사할 문의 내용">'+escapeHtml(text)+'</textarea>'+chat+ok,'contact-ok-dialog')
  dialog.setAttribute('aria-label','문의 내용 복사 완료')
 }
-function navigationMenu(){const groups=[{label:'서비스',items:[['셀프 축가 AR 사전 녹음','/solo'],['음치 패키지','/tone-package'],['셀프 입장곡 녹음','/entrance'],['프로포즈 · 답프로포즈','/proposal'],['듀엣 축가·식전 영상','/duet']]},{label:'위스티아',items:[['홈','/'],['이벤트','/events'],['자주 묻는 질문','/info/faq'],['오시는 길','/info/location']]}];return '<nav id="mainMenu" aria-label="전체 메뉴"><p class="menu-title">메뉴</p>'+groups.map(group=>'<section class="menu-group"><p class="menu-group-label">'+group.label+'</p><div class="menu-group-items">'+group.items.map(([title,href])=>'<a class="menu-item" href="'+href+'"><strong>'+title+'</strong></a>').join('')+'</div></section>').join('')+'</nav>'}
+function navigationMenu(){const groups=[{label:'서비스',items:[['셀프 축가 AR 사전 녹음','/solo'],['2번 방문! 음치 패키지','/tone-package'],['셀프 입장곡 녹음','/entrance'],['프로포즈 · 답프로포즈','/proposal'],['듀엣 축가·식전 영상','/duet']]},{label:'위스티아',items:[['홈','/'],['이벤트','/events'],['자주 묻는 질문','/info/faq'],['오시는 길','/info/location']]}];return '<nav id="mainMenu" aria-label="전체 메뉴"><p class="menu-title">메뉴</p>'+groups.map(group=>'<section class="menu-group"><p class="menu-group-label">'+group.label+'</p><div class="menu-group-items">'+group.items.map(([title,href])=>'<a class="menu-item" href="'+href+'"><strong>'+title+'</strong></a>').join('')+'</div></section>').join('')+'</nav>'}
 function header(){
  document.querySelector("#floatingKakaoChat").href=kakao()
  document.querySelector("#mainMenu")?.remove()
@@ -2433,7 +2439,7 @@ function route({preserveScroll=false,reuseEventForm=false,scrollAnchor=""}={}){
  prepareSvgPlayerControls()
  window.WistiaSvgUI?.mount(app,studioIcon)
  const routeForm=document.querySelector('#contactInquiryForm')
- window.WistiaBooking?.mount(routeForm,routeForm?.dataset.wizard?window.WistiaWizard.bookingKey(routeForm):inquiryUndecided?'undecided':currentEventProduct)
+ window.WistiaBooking?.mount(routeForm?.dataset.toneStep?null:routeForm,routeForm?.dataset.wizard?window.WistiaWizard.bookingKey(routeForm):inquiryUndecided?'undecided':currentEventProduct)
  prepareRatioAudioSources();
  prepareArHookVideo();
  initArCommerceDetail();

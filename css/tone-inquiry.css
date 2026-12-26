@@ -1,0 +1,112 @@
+/* Keep booking controls independent of the single-visit form. */
+@layer tone-controls {
+  #app .tone-inquiry :is(.steps .now,.steps .done,.people button[aria-pressed=true],.info .row>span,.limit,.edit,.price strong,.notice,.review .row b,.prev-visit strong,.stamp span,.slot:not(:disabled) em,.calendar-day small,.discounts p) {
+    color:var(--rose)!important;
+    -webkit-text-fill-color:var(--rose)!important;
+  }
+  #app .tone-inquiry :is(.bar .primary:not(:disabled),.steps .done b,.steps .now b,.calendar-day[aria-pressed=true],.calendar-day[aria-pressed=true] span) {
+    color:white!important;
+    -webkit-text-fill-color:white!important;
+  }
+  #app .tone-inquiry .calendar-day:disabled:not(.notion-closed) span {
+    color:#baaeb3!important;
+    -webkit-text-fill-color:#baaeb3!important;
+  }
+  #app .tone-inquiry .slot:disabled, #app .tone-inquiry .slot:disabled * {
+    color:#766269!important;
+    -webkit-text-fill-color:#766269!important;
+  }
+  #app .tone-inquiry .discounts input {accent-color:#963b59!important}
+  body:has(.tone-inquiry) #floatingKakaoChat {display:none!important}
+}
+ #app .tone-inquiry {
+  --rose:#963b59;--ink:#402d34;--muted:#79626a;--border:#e6d3da;--paper:#fffafa;
+  max-width:780px;margin:auto;padding:18px clamp(15px,5vw,40px) 32px;
+  color:var(--ink);font:15px/1.5 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  letter-spacing:-.035em;background:#f3ebe7;
+  *{box-sizing:border-box}
+h1,h2,p{margin:0}button,select{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+button{background:none;border:none;padding:0}button:disabled{cursor:default}button:focus-visible,select:focus-visible{outline:2px solid #b95078;outline-offset:2px}
+[hidden]{display:none!important}
+.top,.row,.price,.bar,.prev-visit,.month,.stamp{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:19px;font-weight:700;white-space:nowrap}
+select{flex:1;min-width:0;height:44px;border:1px solid var(--border);border-radius:14px;padding:0 10px;background:white;color:var(--rose);font-size:15px;font-weight:700}
+.info,.box,.prev-visit{background:var(--paper);border:1px solid var(--border);border-radius:16px}
+.info{margin:12px 0 17px;padding:11px 13px}
+.info strong{font-size:13px;color:#7c4656}
+.info small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.info .row>span{white-space:nowrap;font-weight:600;font-size:12px;color:var(--rose)}
+.steps{display:flex;gap:0;align-items:center;list-style:none;padding:0;margin:0 0 19px;font-size:13px}
+.steps li{display:flex;align-items:center;flex:1}
+.steps li:last-child{flex:0 0 auto}
+.steps li:not(:last-child):after{content:'';height:1px;flex:1;margin:0 9px;background:#dfc9cf}
+.steps button{display:flex;gap:6px;align-items:center;font-weight:600;white-space:nowrap;color:#88717a}
+.steps b{width:24px;height:24px;display:grid;place-items:center;background:white;border-radius:50%;border:1px solid #dfc9cf;color:var(--rose);font-size:12px}
+.steps .now,.steps .done{color:var(--rose)}
+.steps :is(.now,.done) b{background:var(--rose);color:white;border-color:var(--rose)}
+h2{font-size:20px;line-height:1.4;font-weight:700;margin:0 0 14px}
+.prev-visit{padding:11px 13px;margin-bottom:15px;background:#fceff2;font-size:13px}
+.prev-visit strong{color:var(--rose);display:block;margin-bottom:3px}
+.edit{color:var(--rose);font-size:12px;font-weight:600;border:1px solid #e4cdd4;padding:7px 10px;background:#fff;border-radius:9px;white-space:nowrap}
+.box{box-shadow:0 10px 20px #6a3a4e0b;padding:17px 14px;border-radius:21px}
+.month{padding-bottom:12px;border-bottom:1px solid #ebdbdf}
+.month button{width:36px;height:36px;border:1px solid var(--border);border-radius:10px;color:#99465f;font-size:23px;line-height:1;background:white}
+.month button:disabled{opacity:.3}.month b{font-size:17px}
+.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.week{padding:14px 0 6px;color:#776169;font-weight:600;font-size:12px}
+.week span:first-child,.week span:last-child,.calendar-red-day:not(:disabled){color:#af4864}
+.calendar-day{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;font-size:15px;font-weight:600;border-radius:10px}
+.calendar-day:disabled{color:#c8bcc0}.calendar-day.notion-closed{color:#7e6770}
+.calendar-day small{font-size:10px;line-height:1.25;color:var(--rose)}
+.calendar-day[aria-pressed=true]{background:#a44b68;color:white}
+.calendar-day:not(:disabled):hover{box-shadow:inset 0 0 0 1px #c0919e}
+.note{font-size:12px;color:var(--muted);margin-top:14px;padding-top:11px;border-top:1px solid #eadce1;text-align:center}
+.date-line{padding-bottom:15px;border-bottom:1px solid var(--border);font-size:14px}
+.stamp{margin:18px 0 15px;font-weight:700}.stamp span{color:var(--rose);font-size:13px}
+.hours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--border);border-radius:13px;background:white;min-height:86px}
+.slot strong{font-size:clamp(17px,5vw,21px);font-weight:800;letter-spacing:-.035em}
+.slot small{font-size:12px;color:#695159}.slot em{color:var(--rose);font-size:12px;font-weight:700;font-style:normal}
+.slot:disabled{color:#766269;background:#f1eae9}.slot:disabled strong{text-decoration:line-through}.slot:disabled em{color:inherit}
+.slot[aria-pressed=true],.slot:not(:disabled):hover{border-color:#bb7490;background:#fceaf0}
+.bar{margin-top:18px}
+.bar button{border:1px solid var(--border);background:#fff;border-radius:14px;padding:13px 9px;font-weight:700;min-height:50px;color:var(--rose)}
+.bar .primary{background:#943b58;border-color:#943b58;color:white;flex:1}
+.bar .primary:disabled{background:#e9dce0;border-color:#e9dce0;color:#70575f}
+.bar .back{min-width:80px}
+.review .row{padding:16px 0;border-bottom:1px solid var(--border)}
+.review .row:first-child{padding-top:0}
+.review .row b{font-size:13px;color:var(--rose)}
+.review .row strong{display:block;font-size:16px;margin-top:4px}
+.review .row p{font-size:14px;color:#614551}
+.price{padding-top:16px;font-size:14px;font-weight:600}
+.price strong{font-size:23px;color:var(--rose)}
+.preview-text{white-space:pre-wrap;font-size:14px;line-height:1.8;margin:14px 0 0;background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px}
+@media(min-width:680px){&{padding:30px 54px}.box{padding:25px 24px}.calendar-day{min-height:52px}.steps{width:70%}.slot{min-height:102px}}
+@media(max-width:345px){&{padding:15px 12px}.box{padding:14px 11px}.info{padding:10px}.steps li:not(:last-child):after{margin:0 5px}.date-line{font-size:12px}.edit{padding:6px 7px}.info strong,.info .row>span{font-size:11px}.review .row strong{font-size:14px}.review .row p{font-size:12px}.bar button{font-size:13px}}
+  .people {display:flex;gap:6px;margin:0 0 14px;padding:4px;border-radius:16px;background:#ebdce0}
+  .people button {flex:1;padding:9px 0;border-radius:13px;font-size:14px;font-weight:600;color:var(--muted)}
+  .people button[aria-pressed=true] {background:white;color:var(--rose);box-shadow:0 2px 8px #6a3a4e0b}
+  .people small {display:block;font-size:11px;font-weight:500}
+  .limit {font-size:13px;margin-bottom:14px;color:var(--rose);font-weight:600}
+  .discounts {font-size:13px;line-height:1.6;padding:14px 0;border-bottom:1px solid var(--border)}
+  .discounts label {display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer}
+  .discounts input {accent-color:var(--rose);width:17px;height:17px;margin:0}
+  .discounts small {display:block;color:var(--muted);padding-left:25px;font-size:12px}
+  .discounts p {color:var(--rose);font-weight:600;padding:5px 0}
+  .discounts del {color:var(--muted)}
+  .price span {font-size:13px}
+  .notice {color:var(--rose);font-size:14px;margin-bottom:14px;font-weight:600}
+  .retry {padding:16px;text-align:center}
+  .retry button {margin-top:12px}
+  .bar button {font-size:14px}
+  .preview-text {overflow-wrap:anywhere}
+  .calendar-day[aria-current=date] span {text-decoration:underline;text-underline-offset:4px}
+  .slot {height:auto;min-width:0}
+  .calendar-day {padding:0}
+  .steps button {padding:0}
+  .steps button b {flex:none}
+  .row strong {word-break:keep-all}
+  .top select {width:100%}
+  @media(max-width:345px){.steps{font-size:12px}.top select{font-size:13px}.bar button{font-size:13px}.prev-visit{font-size:12px}}
+ }

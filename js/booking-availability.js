@@ -70,6 +70,15 @@ function teamsRemaining(date,key,blocks,now=Date.now()){
   }
  }
  // Freshness controls requests, not whether validated closures remain visible.
+ async function visitBlocks(from,to){
+  const range=!!to
+  if(range?!validRange(from,to):!validDate(from))throw Error('invalid date')
+  const query=range?'from='+from+'&to='+to:'date='+from
+  const payload=await requestAvailability(query,AbortSignal.timeout(timeoutMs))
+  const matches=range?payload.from===from&&payload.to===to:payload.date===from
+  if(!payload.ok||!matches||payload.personalCalendar!=='ok'||!validBlocks(payload.blocks))throw Error('unavailable')
+  return payload.blocks
+ }
  function calendarBlocks(from,to){return rangeCache.get(from+':'+to)?.blocks??null}
  function calendarRangeFailed(from,to){return rangeFailures.has(from+':'+to)}
  async function loadRange(from,to,fresh=false){
@@ -186,6 +195,6 @@ function teamsRemaining(date,key,blocks,now=Date.now()){
   if(target.name==='timeStart'&&activeForm.dataset.scheduleState==='unavailable')return fallback()
   return check()
  }}
- global.WistiaBooking={...rules,mount,changed,refresh:()=>{global.WistiaContact?.mountCalendars?.(activeForm,true);return check(true)},loadRange,calendarBlocks,calendarRangeFailed,calendarKey:()=>activeKey,timeoutMs}
+ global.WistiaBooking={...rules,visitBlocks,mount,changed,refresh:()=>{global.WistiaContact?.mountCalendars?.(activeForm,true);return check(true)},loadRange,calendarBlocks,calendarRangeFailed,calendarKey:()=>activeKey,timeoutMs}
  global.document.addEventListener('visibilitychange',()=>{if(!global.document.hidden&&activeForm?.isConnected&&activeForm.dataset.bookingCalendarOpened==='true'){global.WistiaContact?.mountCalendars?.(activeForm,true);check(true)}})
 })(typeof window==='object'?window:globalThis)

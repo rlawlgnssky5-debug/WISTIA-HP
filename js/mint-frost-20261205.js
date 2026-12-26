@@ -35,7 +35,7 @@
       // 2026-12-11 지훈: 듀엣 식전 영상은 'Duet Song · 둘이 함께 부르는 식전 영상' (2026-12-12 정가 40만 원 확정, 할인 줄도 표시)
       var isDuet = location.pathname.indexOf('/duet') === 0
       var deal = rec && rec.dealData ? (location.pathname.indexOf('/entrance') === 0 ? rec.dealData(false, false, false, true).best : isDuet ? rec.dealData(false, false, true).best : rec.dealData(isProposal, false).best) : 0
-      var dealText = tone ? '두 번 방문 · 총 3시간 녹음' : deal > 0 ? ('최대 ' + Math.round(deal / 10000) + '만원 할인') : ''
+      var dealText = tone ? '두 번 방문 · 최대 '+rec.toneDeal(false).best/10000+'만원 할인' : deal > 0 ? ('최대 ' + Math.round(deal / 10000) + '만원 할인') : ''
       var poster = document.createElement('div')
       poster.className = 'mf-poster'
       poster.setAttribute('aria-hidden', 'true')

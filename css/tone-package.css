@@ -48,6 +48,7 @@
   }
 
   #app [data-tone-package] .visit-plan {
+    order: 2 !important;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;

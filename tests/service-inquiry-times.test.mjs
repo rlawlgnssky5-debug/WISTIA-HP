@@ -58,6 +58,23 @@ test('duet film includes travel in the visit and keeps preparation separate', as
   assert.ok(quote.included.some(([,label])=>label==='차량 이동 1시간'))
 })
 
+test('the two-visit package applies one date discount based on the first visit', async () => {
+  const {readFileSync} = await import('node:fs')
+  const {runInNewContext} = await import('node:vm')
+  const window = {WistiaBooking:rules,document:{addEventListener(){}}}
+  for (const file of ['package-pricing','recording-config']) {
+    runInNewContext(readFileSync(new URL('../js/'+file+'.js',import.meta.url),'utf8'),{window})
+  }
+  const {toneQuote}=window.WistiaRecording
+  for(const [duo,full] of [[false,300000],[true,340000]]){
+    assert.equal(toneQuote(duo,'2026-12-29',false,false,'2026-12-27').total,full)
+    assert.equal(toneQuote(duo,'2027-01-09',true,true,'2026-12-27').total,full-60000)
+    const advance=toneQuote(duo,'2027-01-27',true,true,'2026-12-27')
+    assert.equal(advance.total,full-60000)
+    assert.equal(advance.discounts.filter(d=>d.key==='advance1'||d.key==='decRecording').length,1)
+  }
+})
+
 test('initial time controls support selected hours before availability mounts', async () => {
   const {readFileSync} = await import('node:fs')
   const {runInNewContext} = await import('node:vm')

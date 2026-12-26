@@ -15,17 +15,17 @@
  // 2026-12-12 지훈: 듀엣 식전 영상(?product=duetfilm)도 프로포즈처럼 고를 옵션 없이 날짜부터
  const isProposal=form=>['proposal','duetfilm','entrance'].includes(form?.dataset.product)
  const FILM_PRODUCTS=['proposal','duetfilm','entrance']
- const urlProduct=()=>{const p=new URLSearchParams(global.location.search).get('product');return FILM_PRODUCTS.includes(p)?p:'solo'}
+ const urlProduct=()=>{const p=new URLSearchParams(global.location.search).get('product');return p==='tone'||FILM_PRODUCTS.includes(p)?p:'solo'}
  // 상품을 변경할 때 선택한 일정을 전달한다.
  const SWITCH_KEY='wistia_product_switch'
  function productSwitch(current){
-  const products=[['solo','셀프 축가 녹음'],['entrance','셀프 입장곡 녹음'],['proposal','프로포즈 필름'],['duetfilm','듀엣 축가·식전 영상']]
+  const products=[['solo','셀프 축가 녹음'],['tone','2번 방문! 음치 패키지'],['entrance','셀프 입장곡 녹음'],['proposal','프로포즈 필름'],['duetfilm','듀엣 축가·식전 영상']]
   return '<label class="wf-picker"><select aria-label="문의 상품">'+products.map(([key,label])=>'<option value="'+key+'"'+(key===current?' selected':'')+'>'+label+'</option>').join('')+'</select></label>'
  }
  function switchProduct(form,key){
   const date=form.querySelector('#contact-bookingDate')?.value||'',time=form.querySelector('#contact-time')?.value||''
   try{if(date)global.sessionStorage.setItem(SWITCH_KEY,JSON.stringify({date,time}))}catch{}
-  const url=new URL(global.location.href);url.searchParams.delete('package');url.searchParams.delete('people');if(FILM_PRODUCTS.includes(key))url.searchParams.set('product',key);else url.searchParams.delete('product')
+  const url=new URL(global.location.href);url.searchParams.delete('package');url.searchParams.delete('people');if(key==='tone'||FILM_PRODUCTS.includes(key))url.searchParams.set('product',key);else url.searchParams.delete('product')
   global.history.replaceState({...global.history.state},'',url.pathname+url.search);global.dispatchEvent(new global.PopStateEvent('popstate'))
  }
  function carrySchedule(form){
@@ -273,5 +273,5 @@
  global.addEventListener('wistia:price-date-change',()=>{
   global.document.querySelectorAll('form[data-wizard]').forEach(form=>update(form,{save:false,track:false}))
  })
- global.WistiaWizard={scrollToStep,currentStep:form=>states.get(form)?.step||1,render,mount,syncTimes,syncSchedule,text,quote,rows,range,bookingKey,offerFirstVisit}
+ global.WistiaWizard={scrollToStep,currentStep:form=>Number(form?.dataset.toneStep)||states.get(form)?.step||1,urlProduct,productSwitch,switchProduct,render,mount,syncTimes,syncSchedule,text,quote,rows,range,bookingKey,offerFirstVisit}
 })(window)
