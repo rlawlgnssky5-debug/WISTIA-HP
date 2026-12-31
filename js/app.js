@@ -367,38 +367,42 @@ const INFO_PAGES = {
  location:{eyebrow:"방문 안내",title:"오시는 길",description:"녹음을 위해 방문하실 때 아래 주소를 확인해 주세요"},
  faq:{eyebrow:"",title:"자주 묻는 질문",description:"처음 준비하는 축가, 궁금한 점이 많으시죠?<br>녹음 준비부터 본식까지 하나씩 안내해 드려요"}
 }
+const INFO_FAQ_TOP=[
+ ["아직 곡을 정하지 못했는데 상담받아도 될까요?","물론이에요!<br><br>마음에 두고 계신 노래나 전하고 싶은<br>분위기만 알려주셔도 좋아요<br><br><strong>목소리와 음역대에 맞는 곡을<br>함께 고민하고 추천해 드릴게요</strong>"],
+ ["결혼식 며칠 전에 녹음하는 게 좋을까요?","여유로운 준비를 위해<br><strong>결혼식 한 달 전까지 녹음하시길 추천드려요</strong><br><br>완성 음원은 <strong>녹음일 기준 7일 이내</strong>에<br>전달해 드려요"],
+ ["원곡의 키가 너무 높거나 낮아도 괜찮을까요?","네, 괜찮아요!<br><br>녹음 전에 직접 불러보면서<br>목소리에 가장 편안한 키로 맞춰 드려요<br><br><strong>키 조절은 무료로 진행해 드려요</strong>"],
+ ["녹음이 처음이고 노래에 자신이 없어도 괜찮을까요?","그럼요! 처음이셔도 괜찮아요<br><br>어려운 부분은 한 마디씩 나누어 녹음하고<br><strong>1:1 맞춤 디렉팅으로 함께 완성해 드려요</strong><br><br>부담 없이 편안하게 노래해 주세요"],
+ ["녹음 전에 무엇을 준비하면 좋을까요?","<strong>특별히 준비하실 건 없어요!</strong><br><br>녹음에 필요한 장비와 MR은<br>저희가 준비해 드리니<br>편안한 마음으로 방문해 주세요"],
+ ["녹음 시간은 상품마다 다른가요?","네, 상품마다 조금씩 달라요<br><br>셀프 축가 녹음은 <strong>2시간</strong><br>셀프 입장곡은 <strong>1시간</strong>이에요<br><br>프로포즈는 녹음 1시간에 촬영 1시간이 더해지고<br>듀엣 축가·식전 영상은 녹음 2시간, 촬영 1시간에<br>차량 이동 1시간을 더해 <strong>총 4시간이에요</strong><br><br><span class='fd-note'>(여유 있게 시간 잡아주시면 좋아요)</span>"]
+]
 const INFO_FAQ_GROUPS=[
- {title:"녹음 관련",description:"셀프 축가와 셀프 입장곡 녹음 안내",subheadings:{"아직 곡을 정하지 못했는데 상담받아도 될까요?":"녹음 준비 및 진행","AR 축가는 본식에서 어떻게 진행하나요?":"AR 및 본식 준비","입장곡은 1절만 녹음하나요?":"셀프 입장곡"},items:[
-  ["아직 곡을 정하지 못했는데 상담받아도 될까요?","물론이에요!<br><br>마음에 두고 계신 노래나 전하고 싶은<br>분위기만 알려주셔도 좋아요<br><br>목소리와 음역대에 맞는 곡을<br>함께 고민하고 추천해 드릴게요"],
-  ["결혼식 며칠 전에 녹음하는 게 좋을까요?","여유로운 준비를 위해<br>결혼식 한 달 전까지 녹음하시길 추천드려요<br><br>완성 음원은 녹음일 기준 7일 이내에<br>전달해 드려요"],
-  ["원곡의 키가 너무 높거나 낮아도 괜찮을까요?","네, 괜찮아요!<br><br>녹음 전에 직접 불러보면서<br>목소리에 가장 편안한 키로 맞춰 드려요<br><br>키 조절은 무료로 진행해 드려요"],
-  ["녹음 전에 무엇을 준비하면 좋을까요?","특별히 준비하실 건 없어요!<br><br>녹음에 필요한 장비와 MR은<br>저희가 준비해 드리니<br>편안한 마음으로 방문해 주세요"],
-  ["녹음이 처음이고 노래에 자신이 없어도 괜찮을까요?","그럼요! 처음이셔도 괜찮아요<br><br>어려운 부분은 한 마디씩 나누어 녹음하고<br>1:1 맞춤 디렉팅으로 함께 완성해 드려요<br><br>부담 없이 편안하게 노래해 주세요"],
-  ["녹음은 현장에서 어떻게 진행되나요?","먼저 곡과 키를 확인하고<br>가볍게 연습한 뒤 녹음을 시작해요<br><br>한 마디씩 나누어 녹음하며<br>어려운 부분은 다시 부르실 수 있어요<br><br>연습과 디렉팅도 기본 녹음 시간<br>2시간 안에 포함돼요"],
-  ["녹음 시간은 상품마다 다른가요?","네, 상품마다 조금씩 달라요<br><br>셀프 축가 녹음은 2시간<br>셀프 입장곡은 1시간이에요<br><br>프로포즈는 녹음 1시간에 촬영 1시간이 더해지고<br>듀엣 축가·식전 영상은 녹음 2시간, 촬영 1시간에<br>차량 이동 1시간을 더해 총 4시간이에요<br><br>여유 있게 시간 잡아주시면 좋아요"],
-  ["AR 축가는 본식에서 어떻게 진행하나요?","예식장에서 미리 녹음한 AR을 재생하고<br>그 위에 직접 노래하시면 돼요<br><br>본식 전에 담당자에게 음원을 전달하고<br>재생 상태와 마이크를 미리 확인해 주세요"],
-  ["AR에 들어가는 제 목소리 비율은 어떻게 정하나요?","녹음 당일 직접 들어보면서<br>본식에 어울리는 비율을 함께 정해요<br><br>완성 후에는 보컬 비율 30%·50%·70%·100%<br>네 가지 버전을 모두 전달해 드려요<br><br>가장 편안한 버전을 선택하시면 돼요"],
-  ["AR을 사용하면 어색하거나 티가 나지 않을까요?","녹음한 목소리와 현장에서 부르는 목소리가<br>자연스럽게 어우러지도록 비율을 맞춰요<br><br>녹음 당일 AR에 맞춰 직접 불러보면서<br>본식에서의 느낌도 확인하실 수 있어요"],
-  ["완성된 음원은 언제 받을 수 있나요?","녹음일 기준 7일 이내에<br>완성 음원을 전달해 드려요"],
-  ["예식장에는 어떤 파일을 전달하면 되나요?","전달해 드린 본식용 AR 음원을<br>예식장 담당자에게 보내주시면 돼요<br><br>필요한 파일 형식은 예식장마다 조금씩 달라요<br>이용하실 예식장에 먼저 확인해 주시면<br>그에 맞춰 준비하실 수 있도록 도와드릴게요"],
-  ["입장곡은 1절만 녹음하나요?","네, 1인 1곡 1절을 1시간 동안 녹음해 드려요<br><br>음정·박자 보정과 믹싱·마스터링까지<br>정성껏 해드리니<br>노래에 자신 없어도 걱정하지 마세요"],
-  ["신부 말고 부모님·신랑 입장곡도 되나요?","그럼요, 가능해요<br><br>신부 입장곡은 물론<br>부모님께 감사한 마음을 전하는 입장곡<br>신랑 입장곡까지 모두 준비하실 수 있어요"]
+ {title:"녹음 · 입장곡",description:"현장 진행, 완성 음원 전달과 입장곡 안내",items:[
+  ["녹음은 현장에서 어떻게 진행되나요?","먼저 곡과 키를 확인하고<br>가볍게 연습한 뒤 녹음을 시작해요<br><br>한 마디씩 나누어 녹음하며<br>어려운 부분은 다시 부르실 수 있어요<br><br><strong>연습과 디렉팅도 기본 녹음 시간<br>2시간 안에 포함돼요</strong>"],
+  ["완성된 음원은 언제 받을 수 있나요?","<strong>녹음일 기준 7일 이내</strong>에<br>완성 음원을 전달해 드려요"],
+  ["입장곡은 1절만 녹음하나요?","네, <strong>1인 1곡 1절을 1시간 동안</strong> 녹음해 드려요<br><br>음정·박자 보정과 믹싱·마스터링까지<br>정성껏 해드리니<br>노래에 자신 없어도 걱정하지 마세요"],
+  ["신부 말고 부모님·신랑 입장곡도 되나요?","그럼요, 가능해요<br><br>신부 입장곡은 물론<br>부모님께 감사한 마음을 전하는 입장곡<br><strong>신랑 입장곡까지 모두 준비하실 수 있어요</strong>"]
  ]},
- {title:"영상 관련",description:"프로포즈와 듀엣 축가·식전 영상 안내",items:[
-  ["프로포즈 필름은 무엇을 준비하면 되나요?","두 분의 소중한 순간이 담긴<br>일상 사진·영상 20장과 웨딩 사진·영상 20장을<br>준비해 주세요<br><br>웨딩 사진·영상이 아직 없으시다면<br>일상 사진·영상 40장으로 준비해 주시면 돼요<br><br>사진·영상은 많으면 많을수록 좋아요<br>전하고 싶은 편지 내용도 함께 준비해 주시면<br>더 따뜻한 필름으로 만들어 드릴게요"],
-  ["식전 영상만 따로 만들 수 있나요?","아쉽게도 식전 영상만 따로는 어려워요<br><br>듀엣 축가·식전 영상 패키지로<br>함께 준비하실 수 있어요"],
-  ["촬영은 어떻게 진행되나요?","녹음 2시간 뒤, 촬영 1시간 동안<br>인터뷰와 립싱크 뮤직비디오를 찍어요<br><br>하객분들께 전하는 메시지, 두 분 사진<br>서로에게 전하는 편지까지 한 편으로 구성하고<br>피부 보정도 해드려요<br><br>편안한 분위기에서 진행되니<br>긴장하지 않으셔도 돼요"],
-  ["녹음만 하고 싶으면 어떻게 하나요?","녹음만 하시고 싶으시다면<br>셀프 축가 녹음을 이용해 주세요<br><br>어떤 상품이 잘 맞을지 고민되시면<br>편하게 상담해 주세요"]
+ {title:"AR · 본식",description:"AR 축가 본식 진행과 목소리 비율 안내",items:[
+  ["AR 축가는 본식에서 어떻게 진행하나요?","예식장에서 미리 녹음한 AR을 재생하고<br><strong>그 위에 직접 노래하시면 돼요</strong><br><br>본식 전에 담당자에게 음원을 전달하고<br>재생 상태와 마이크를 미리 확인해 주세요"],
+  ["AR에 들어가는 제 목소리 비율은 어떻게 정하나요?","녹음 당일 직접 들어보면서<br>본식에 어울리는 비율을 함께 정해요<br><br>완성 후에는 보컬 비율 <strong>30%·50%·70%·100%</strong><br><strong>네 가지 버전을 모두 전달해 드려요</strong><br><br>가장 편안한 버전을 선택하시면 돼요"],
+  ["AR을 사용하면 어색하거나 티가 나지 않을까요?","녹음한 목소리와 현장에서 부르는 목소리가<br>자연스럽게 어우러지도록 비율을 맞춰요<br><br>녹음 당일 AR에 맞춰 직접 불러보면서<br><strong>본식에서의 느낌도 확인하실 수 있어요</strong>"],
+  ["예식장에는 어떤 파일을 전달하면 되나요?","전달해 드린 본식용 AR 음원을<br><strong>예식장 담당자에게 보내주시면 돼요</strong><br><br>필요한 파일 형식은 예식장마다 조금씩 달라요<br>이용하실 예식장에 먼저 확인해 주시면<br>그에 맞춰 준비하실 수 있도록 도와드릴게요"]
  ]},
- {title:"환불 및 수정 관련",description:"환불·일정 변경 및 완성 음원 수정 안내",items:[
-  ["환불 및 일정 변경은 어떻게 되나요?","📌 환불 및 일정 변경 안내<br><br>• 녹음일 14일 전까지 : 전액 환불 가능<br>• 녹음일 7~13일 전 : 50% 환불 가능<br>• 녹음일 6일 전~당일 : 환불 불가<br>• 일정 변경 : 녹음일 7일 전까지 1회 무료 변경 가능<br>• 일정 변경 후 취소 시 환불이 어려운 점 양해 부탁드립니다."],
-  ["완성본을 듣고 수정하고 싶으면 어떡하나요?","음원을 들어보신 뒤 아쉬운 부분이 있다면<br>편하게 말씀해 주세요<br><br>마음에 드실 때까지<br>무제한으로 수정해 드려요"]
+ {title:"영상 · 촬영",description:"프로포즈와 듀엣 축가·식전 영상 안내",items:[
+  ["프로포즈 필름은 무엇을 준비하면 되나요?","두 분의 소중한 순간이 담긴<br><strong>일상 사진·영상 20장과 웨딩 사진·영상 20장</strong>을<br>준비해 주세요<br><br>웨딩 사진·영상이 아직 없으시다면<br><strong>일상 사진·영상 40장으로 준비해 주시면 돼요</strong><br><br>사진·영상은 많으면 많을수록 좋아요<br>전하고 싶은 편지 내용도 함께 준비해 주시면<br>더 따뜻한 필름으로 만들어 드릴게요"],
+  ["식전 영상만 따로 만들 수 있나요?","아쉽게도 식전 영상만 따로는 어려워요<br><br><strong>듀엣 축가·식전 영상 패키지로<br>함께 준비하실 수 있어요</strong>"],
+  ["촬영은 어떻게 진행되나요?","녹음 2시간 뒤, <strong>촬영 1시간 동안<br>인터뷰와 립싱크 뮤직비디오를 찍어요</strong><br><br>하객분들께 전하는 메시지, 두 분 사진<br>서로에게 전하는 편지까지 한 편으로 구성하고<br><strong>피부 보정도 해드려요</strong><br><br>편안한 분위기에서 진행되니<br>긴장하지 않으셔도 돼요"],
+  ["녹음만 하고 싶으면 어떻게 하나요?","녹음만 하시고 싶으시다면<br><strong>셀프 축가 녹음을 이용해 주세요</strong><br><br>어떤 상품이 잘 맞을지 고민되시면<br>편하게 상담해 주세요"]
  ]},
- {title:"예약 및 방문",description:"예약·운영시간·위치·주차 안내",items:[
-  ["예약은 어떻게 하면 되나요?","편하신 방법으로 문의해 주시면 돼요<br><br>홈페이지 문의양식에서 원하시는 상품과<br>녹음 날짜·시간을 골라 보내주셔도 좋고<br>카카오톡으로 편하게 상담해 주셔도 괜찮아요<br><br>궁금한 점이 있으시면 언제든 말씀해 주세요"],
-  ["운영시간은 어떻게 되나요?","매일 낮 12시부터 오후 6시까지 운영하고 있어요<br><br>편하신 시간에 찾아주세요"],
-  ["스튜디오는 어디에 있나요?","부천시청역 1번 출구에서<br>도보 약 300m 거리에 있어요<br><br>주소는 부천시 석천로170번길 19,<br>부광프라자 2층이에요"],
-  ["차를 가져가도 괜찮을까요?","네, 스튜디오 바로 옆<br>공영주차장을 이용하실 수 있어요<br><br>주차 요금은 별도이며<br>주차비는 지원되지 않는 점 양해 부탁드려요"]
+ {title:"환불 · 수정",description:"환불·일정 변경 및 완성 음원 수정 안내",items:[
+  ["환불 및 일정 변경은 어떻게 되나요?","📌 환불 및 일정 변경 안내<br><br>• 녹음일 14일 전까지 : <strong>전액 환불 가능</strong><br>• 녹음일 7~13일 전 : <strong>50% 환불 가능</strong><br>• 녹음일 6일 전~당일 : <strong>환불 불가</strong><br>• 일정 변경 : 녹음일 7일 전까지 <strong>1회 무료 변경 가능</strong><br><span class='fd-note'>(일정 변경 후 취소 시 환불이 어려운 점 양해 부탁드립니다.)</span>"],
+  ["완성본을 듣고 수정하고 싶으면 어떡하나요?","음원을 들어보신 뒤 아쉬운 부분이 있다면<br>편하게 말씀해 주세요<br><br><strong>마음에 드실 때까지<br>무제한으로 수정해 드려요</strong>"]
+ ]},
+ {title:"예약 · 방문",description:"예약·운영시간·위치·주차 안내",items:[
+  ["예약은 어떻게 하면 되나요?","편하신 방법으로 문의해 주시면 돼요<br><br>홈페이지 문의양식에서 원하시는 상품과<br>녹음 날짜·시간을 골라 보내주셔도 좋고<br><strong>카카오톡으로 편하게 상담해 주셔도 괜찮아요</strong><br><br>궁금한 점이 있으시면 언제든 말씀해 주세요"],
+  ["운영시간은 어떻게 되나요?","<strong>매일 낮 12시부터 오후 6시까지</strong> 운영하고 있어요<br><br>편하신 시간에 찾아주세요"],
+  ["스튜디오는 어디에 있나요?","<strong>부천시청역 1번 출구에서<br>도보 약 300m</strong> 거리에 있어요<br><br>주소는 부천시 석천로170번길 19,<br>부광프라자 2층이에요"],
+  ["차를 가져가도 괜찮을까요?","네, 스튜디오 바로 옆<br><strong>공영주차장을 이용하실 수 있어요</strong><br><br><span class='fd-note'>(주차 요금은 별도이며 주차비는 지원되지 않는 점 양해 부탁드려요)</span>"]
  ]}
 ]
 const SERVICE_ORDER = ["solo","duo"]
@@ -471,7 +475,8 @@ const WORKS = [
  {id:"duet-film",category:"축가 영상",product:"duet-film",title:"위스티아 듀엣 웨딩 필름",description:"두 사람이 함께 부른 노래로 완성한 본식 축가 영상",image:"assets/img/song-film/duet-video-cover.jpg",video:PRODUCTS["duet-film"].videoUrl},
  {id:"proposal-film",category:"프로포즈",product:"proposal",title:"위스티아 프로포즈 필름",description:"직접 부른 노래와 고백을 담은 프로포즈 영상",image:"assets/img/proposal-video-cover.jpg",video:PRODUCTS.proposal.videoUrl}
 ]
-const GENERAL_FAQ = [INFO_FAQ_GROUPS[0].items[4],INFO_FAQ_GROUPS[0].items[7],INFO_FAQ_GROUPS[0].items[0],INFO_FAQ_GROUPS[0].items[1]]
+const FAQ_ALL_ITEMS=[...INFO_FAQ_TOP,...INFO_FAQ_GROUPS.flatMap(group=>group.items)]
+const GENERAL_FAQ=["녹음이 처음이고","AR 축가는 본식에서","아직 곡을 정하지","결혼식 며칠 전에"].map(prefix=>FAQ_ALL_ITEMS.find(([question])=>question.startsWith(prefix)))
 const PROCESS = [
  ["상담과 예약","사용 날짜와 어떤 순간을 준비하는지 알려주세요"],
  ["곡과 구성 결정","편한 키와 파트, 담고 싶은 이야기를 함께 정합니다"],
@@ -896,38 +901,21 @@ function renderLegacyHome(requested="role"){
  app.querySelectorAll(".finder-choice").forEach(choice=>choice.addEventListener("click",event=>{event.preventDefault();const input=choice.querySelector("input");if(input)handleFinderChoice(input)}))
 }
 function renderFaqDirectory(groups){
- const buttons=groups.map(({title},i)=>'<button type="button" data-topic="'+i+'" aria-controls="faqAnswers" aria-pressed="false">'+title+'</button>').join('')
- const rows=groups.map(({title,items,subheadings={}},i)=>
-  '<section data-category="'+i+'" aria-labelledby="fd-heading-'+i+'"><h2 data-svg-title="off" id="fd-heading-'+i+'"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path fill="#ed6286" d="M12 21C10 19 1 13.4 1 7.9 1 2.1 8.4.3 12 5.4 15.6.3 23 2.1 23 7.9 23 13.4 14 19 12 21Z"/></svg><span class="fd-title">'+title+'</span></h2>'+
-  items.map(([question,answer,monthly])=>
-   (subheadings[question]?'<h3 class="fd-subheading" data-svg-title="off">'+subheadings[question]+'</h3>':'')+'<details'+(monthly?' data-monthly-faq':'')+'><summary><span>'+question+'</span></summary><div class="fd-answer">'+sentenceBreaks(answer)+'</div></details>'
-  ).join('')+'</section>'
- ).join('')
+ const compact=answer=>String(answer).replace(/(?:<br>\s*){2,}/g,'<br>')
+ const card=([question,answer,monthly],tag)=>'<article class="fd-card"'+(monthly?' data-monthly-faq':'')+'><'+tag+' class="fd-q" data-svg-title="off"><span class="fd-q-mark">Q.</span>'+question+'</'+tag+'><div class="fd-a">'+sentenceBreaks(compact(answer))+'</div></article>'
+ const highlights=INFO_FAQ_TOP.map(item=>card(item,'h2')).join('')
+ const topics=groups.map(({title,items},i)=>'<details class="fd-topic" data-topic="'+i+'"><summary><span class="fd-topic-title">'+title+'</span><span class="fd-topic-count">'+items.length+'개</span><span class="fd-topic-chevron" aria-hidden="true"></span></summary><div class="fd-topic-body">'+items.map(item=>card(item,'h3')).join('')+'</div></details>').join('')
  app.innerHTML='<section class="faq-directory" aria-labelledby="infoPageTitle">'+
-  '<header><h1 id="infoPageTitle" data-svg-title="off"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef527a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17.4C2.7 15.8 1.5 13.4 1.5 11c0-5 4.7-8.8 10.5-8.8S22.5 6 22.5 11s-4.7 8.5-10.5 8.5q-1.5 0-2.9-.3L4.3 22Z"/><path d="M9.35 8.65c.37-3.21 5.43-2.92 5.3-.01-.13 2-2.63 1.64-2.65 4M12 15.5v.18"/></svg>'+INFO_PAGES.faq.title+'</h1><p>'+INFO_PAGES.faq.description+'</p></header>'+
-  '<div class="fd-topics" role="group" aria-label="질문 주제">'+buttons+'</div>'+
-  '<div class="fd-results"><button type="button" data-topic="all" aria-controls="faqAnswers" aria-pressed="true">전체 보기</button>'+
-  '<div id="faqAnswers">'+rows+'</div></div></section>'+footer()
- const directory=app.querySelector('.faq-directory')
- function filter(topic){
-  for(const button of directory.querySelectorAll('[data-topic]'))button.setAttribute('aria-pressed',String(button.dataset.topic===topic))
-  for(const row of directory.querySelectorAll('[data-category]')){
-   row.hidden=topic!=='all'&&row.dataset.category!==topic
-   if(row.hidden)for(const item of row.querySelectorAll('details[open]'))item.open=false
-  }
- }
- directory.addEventListener('click',event=>{
-  const button=event.target.closest('[data-topic]')
-  if(button)filter(button.dataset.topic)
- })
- filter('all')
+  '<header class="fd-hero"><p class="fd-label">FAQ</p><h1 id="infoPageTitle" data-svg-title="off">'+INFO_PAGES.faq.title+'</h1><p class="fd-intro">'+INFO_PAGES.faq.description+'</p></header>'+
+  '<div class="fd-highlights" role="group" aria-label="많이 묻는 질문">'+highlights+'</div>'+
+  '<section class="fd-topics-section" aria-labelledby="fdTopicsTitle"><h2 class="fd-topics-heading" data-svg-title="off" id="fdTopicsTitle">주제별 질문</h2><div class="fd-topics">'+topics+'</div></section>'+
+  '</section>'+footer()
 }
-
 function renderInfoPage(key){
  const page=INFO_PAGES[key]||INFO_PAGES.about
  const aboutContent='<div class="wistia-about"><section class="wistia-about-story"><div><h2 class="about-story-title about-specialist-title">목소리와 이야기를 담는 스튜디오</h2><p class="about-fixed-lines">말로 다 전하지 못한 마음을<br>직접 부른 노래에 담습니다</p><p class="about-fixed-lines about-long-lines">한 곡의 노래가 완성된 음원이 되기까지,<br>목소리에 담긴 마음이 자연스럽게 전해지도록<br>녹음부터 음원 보정, 믹싱까지 함께합니다</p></div><figure>'+img("assets/img/studio-facility/facility-1640.webp","위스티아 스튜디오 내부, 소파와 녹음 부스, 마이크",true).replace('<img ','<img srcset="assets/img/studio-facility/facility-820.webp 820w, assets/img/studio-facility/facility-1640.webp 1640w" sizes="(min-width: 780px) 560px, 100vw" ')+'</figure></section><section class="wistia-specialists" aria-labelledby="specialistTitle"><header><h2 id="specialistTitle" class="single-line-heading about-specialist-title">함께 완성하는 전문가들</h2></header><div class="wistia-specialist-grid"><article><span>01</span>'+img("assets/img/process-no-people/03.svg","1대1 보컬 디렉팅",true)+'<p>현장</p><h3 class="about-specialist-title">편안하게 부를 수 있도록</h3><small>1:1 보컬 디렉팅과 구간별 녹음으로 목소리의 장점을 찾습니다</small></article><article><span>02</span>'+img("assets/img/process-no-people/06.svg","음원 보정과 믹싱 작업",true)+'<p>음원</p><h3 class="about-specialist-title">내 목소리는 그대로, 더 안정적으로</h3><small>〈싱어게인2〉 등 방송 음악 작업에 참여한 엔지니어가 보정부터 믹싱·마스터링까지 완성합니다</small></article></div></section><blockquote class="wistia-about-closing"><p>노래를 얼마나 잘 부르는지보다<br><strong>그 안에 담긴 마음이 온전히 전해지는 것</strong></p><small>한 분 한 분의 목소리와 이야기에 귀 기울이겠습니다</small></blockquote></div>'
  const locationContent='<div class="solo-detail-scope ar-detail-scope ar-commerce-detail mobile-ar-solo location-map-scope" data-ar-product="solo">'+soloMapSection({heading:false})+'</div>'
- const faqGroups=INFO_FAQ_GROUPS.map((group,index)=>index===0&&window.WistiaRecording?.monthly()?{...group,items:[["이번 달 이벤트 할인은 어떻게 적용되나요?",WistiaRecording.eventUntil()+" 예약하시면 최저가 보상 이벤트로 40,000원을 할인해 드려요<br>별도로 쿠폰을 받으실 필요는 없어요",true],...group.items]}:group)
+ const faqGroups=INFO_FAQ_GROUPS.map((group,index)=>index===INFO_FAQ_GROUPS.length-1&&window.WistiaRecording?.monthly()?{...group,items:[["이번 달 이벤트 할인은 어떻게 적용되나요?",WistiaRecording.eventUntil()+" 예약하시면 최저가 보상 이벤트로 <strong>40,000원</strong>을 할인해 드려요<br><span class='fd-note'>(별도로 쿠폰을 받으실 필요는 없어요)</span>",true],...group.items]}:group)
  if(key==="faq"){renderFaqDirectory(faqGroups);return}
  const processContent='<div class="info-process"><ol class="we-process">'+[['상담·예약','원하는 곡과 상품, 본식 일정을 확인합니다'],['방문·녹음','부천 스튜디오에서 디렉팅을 받으며 녹음합니다'],['음원 작업','음정·박자 보정·전문 믹싱·마스터링까지 모두 진행해요'],['완성본 전달','최종 파일을 받고 예식장 재생 환경을 확인합니다']].map(([title,copy],i)=>'<li><span>0'+(i+1)+'</span><h2>'+title+'</h2><p>'+copy+'</p></li>').join('')+'</ol>'+bookingGuideSection()+'<div class="info-process-actions"><a href="/solo">AR 축가 알아보기 →</a></div></div>'
  const content=key==="process"?processContent:key==="location"?locationContent:aboutContent.replace('WEDDING VOCAL · FILM STUDIO','목소리와 이야기를 담는 스튜디오')
@@ -1420,12 +1408,19 @@ window.addEventListener('wistia:price-date-change',()=>{
  if(list)list.outerHTML=mobileBenefitList('discount')
  const faqItem=document.querySelector('[data-monthly-faq]')
  if(faqItem&&!monthly){
-  const parent=faqItem.parentElement
-  faqItem.remove()
-  parent.querySelectorAll('summary').forEach((summary,i)=>{
-   const label=summary.firstChild
-   if(label?.nodeType===3)label.textContent=label.textContent.replace(/^Q\d+\./,'Q'+(i+1)+'.')
-  })
+  const topic=faqItem.closest('.fd-topic')
+  if(topic){
+   faqItem.remove()
+   const count=topic.querySelector('.fd-topic-count')
+   if(count)count.textContent=topic.querySelectorAll('.fd-card').length+'개'
+  }else{
+   const parent=faqItem.parentElement
+   faqItem.remove()
+   parent.querySelectorAll('summary').forEach((summary,i)=>{
+    const label=summary.firstChild
+    if(label?.nodeType===3)label.textContent=label.textContent.replace(/^Q\d+\./,'Q'+(i+1)+'.')
+   })
+  }
  }
 })
 function mobileDetailReviews(){return soloReviewCarousel().replace('<span data-solo-kicker>고객 후기</span>','').replace('<p data-solo-sub>카카오톡으로 받은 후기 원문 그대로예요</p>','').replace(/<div class="review-carousel-controls">[\s\S]*?<\/div>/,'')}
