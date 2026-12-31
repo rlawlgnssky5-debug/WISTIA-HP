@@ -941,19 +941,19 @@ function eventsDiscounts(){
    <span class="wt-no">${String(i+1).padStart(2,'0')}</span>
    <h2 data-svg-title="off">${offer.label.replace(/ 할인$/,'')} <b>할인</b></h2>
    <strong>−${offer.discount.toLocaleString('ko-KR')}<small>원</small></strong>
-   ${offer.key==='advance1'?'<p>'+offer.detail+'</p>':offer.key==='beforeAfter'?'<p>얼굴 모자이크 처리 꼼꼼하게 해드려요!</p>':''}
+   ${offer.key==='beforeAfter'?'<p>얼굴 모자이크 처리 꼼꼼하게 해드려요!</p>':''}
   </article>`).join('')
  return `<section class="events-discounts wt-events" aria-labelledby="wistiaEventsTitle">
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4a2 2 0 0 1 2-2h8l10 10a1.5 1.5 0 0 1 0 2l-8 8a1.5 1.5 0 0 1-2 0L2 12Z"/><circle cx="8" cy="8" r="1"/></svg>
   <h1 data-svg-title="off" id="wistiaEventsTitle">위스티아 EVENT</h1>
   <p>예약할 때 적용되는 할인 혜택을 안내해 드려요</p>
   <div class="wt-gift">${cards}
-   <div class="wt-terms">${WistiaPackages.visitPerk()?'<p>※ 방문 할인과 사전예약 할인은 중복 적용 불가</p>':''}<p>※ 조건 충족 시 예약할 때 할인 적용</p></div>
+   <div class="wt-terms"><p>※ 조건 충족 시 예약할 때 할인 적용</p></div>
   </div></section>`
 }
 // 2026-11-20 지훈: 프로포즈·답프로포즈 상세 — 녹음 1시간 + 촬영 1시간 + 영상 편집, 정가 300,000(10분당 1만원 기준) → 할인 후 220,000 (금액은 recording-config proposalQuote 한 곳)
 const PROPOSAL_MAKING=80000
-function proposalPrice(){const r=window.WistiaRecording,q=r.quote({product:'proposal',firstUse:'1',people:'0',recordingMinutes:'120'});return {list:q.list,total:q.total,discounts:q.discounts,month:r.eventMonth(),advance:10000}}
+function proposalPrice(){const r=window.WistiaRecording,q=r.quote({product:'proposal',firstUse:'1',people:'0',recordingMinutes:'120'});return {list:q.list,total:q.total,discounts:q.discounts,month:r.eventMonth()}}
 function proposalInquiryHref(){return '/event/solo?product=proposal'}
 function renderProposalPage(){
  ensureHomeControlStyles();const p=proposalPrice(),won=n=>n.toLocaleString('ko-KR')+'원'

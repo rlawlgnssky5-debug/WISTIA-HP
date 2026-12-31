@@ -71,7 +71,7 @@ test('the two-visit package applies one date discount based on the first visit',
     assert.equal(toneQuote(duo,'2027-01-09',true,true,'2026-12-27').total,full-60000)
     const advance=toneQuote(duo,'2027-01-27',true,true,'2026-12-27')
     assert.equal(advance.total,full-60000)
-    assert.equal(advance.discounts.filter(d=>d.key==='advance1'||d.key==='decRecording').length,1)
+    assert.equal(advance.discounts.filter(d=>d.key==='decRecording').length,1)
   }
 })
 

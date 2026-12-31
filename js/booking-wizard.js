@@ -77,7 +77,7 @@
   const clock=(minutes,withPeriod)=>{const h=Math.floor(minutes/60)%24,m=minutes%60;return (withPeriod?(h<12?'오전 ':'오후 '):'')+(h%12||12)+'시'+(m?' '+m+'분':'')}
   const time=(()=>{if(!/^\d{2}:\d{2}$/.test(v.timeStart||''))return '미정';const [h,m]=v.timeStart.split(':').map(Number),start=h*60+m,end=start+Number(q.bookingMinutes||120);return clock(start,true)+' ~ '+clock(end,(start<720)!==(end<720))})()
   const product=q.entrance?'셀프 입장곡 녹음 (1인 · 1곡 · 1절)':q.film?'듀엣 축가·식전 영상 패키지 (2인 · 1곡)':q.proposal?'프로포즈 필름 패키지 (1인 · 1곡)':(v.people==='1'?'듀엣 올인원 패키지 (2인 · 1곡)':'솔로 올인원 패키지 (1인 · 1곡)')
-  const short={first:'첫 이용',decRecording:'1월 방문',advance1:'사전예약',beforeAfter:'비포애프터 업로드'}
+  const short={first:'첫 이용',decRecording:'1월 방문',beforeAfter:'비포애프터 업로드'}
   const discounts=q.allDiscounts||q.discounts,off=discounts.reduce((sum,d)=>sum+d.amount,0)
   const extras=q.proposal?q.options.map(o=>'추가 옵션 : '+o.label+' +'+won(o.price)):[]
   return [q.entrance?'👰 위스티아 | 셀프 입장곡 녹음 상담 신청':q.film?'🎬 위스티아 | 듀엣 축가·식전 영상 상담 신청':q.proposal?'💍 위스티아 | 프로포즈 필름 상담 신청':'🎙️ 위스티아 | 신규 상담 신청','',
@@ -114,13 +114,11 @@
   form.querySelector('[data-rc-summary]').innerHTML=recording.summary(q)
   const totalEl=form.querySelector('[data-rc-total]');if(totalEl)roll(state,'summary',totalEl,q.total)
   form.querySelector('[data-wf-location-duration]').textContent=(q.entrance?'1절 · ':q.film?'2인 · 1곡 · ':q.proposal?'1인 · 1곡 · ':'1곡 · ')+hours(q.bookingMinutes)
-  const advance=q.advance,note=form.querySelector('[data-wf-advance-note]')
-  note.hidden=!advance;note.textContent=advance?money(advance.amount)+' 할인 적용돼요!':'';note.classList.toggle('is-applied',!!advance)
+  const note=form.querySelector('[data-wf-advance-note]')
+  note.hidden=true;note.textContent='';note.classList.remove('is-applied')
   const dateNow=q.v.bookingDate||'',timeNow=q.v.timeStart||''
   const dateTouch=state.lastDate!==undefined&&state.step===1&&(state.lastDate!==dateNow||state.lastTime!==timeNow)
-  const freshAdvance=dateTouch&&state.lastAdvance===false&&!!advance
-  if(freshAdvance)flashDiscount(form,advance.amount)
-  state.lastAdvance=!!advance;state.lastDate=dateNow;state.lastTime=timeNow
+  state.lastDate=dateNow;state.lastTime=timeNow
   if(dateTouch&&state.lastDiscount!==undefined&&q.discount>state.lastDiscount&&!(q.v.firstVisit==='1'&&!state.lastFirst)&&!(q.v.yearEndCoupon==='1'&&!state.lastYearEnd)){global.WistiaPackages.celebrate(note)}
   state.lastDiscount=q.discount;state.lastFirst=q.v.firstVisit==='1';state.lastYearEnd=q.v.yearEndCoupon==='1'
   const discountList=form.querySelector('[data-wf-discounts]');if(discountList)discountList.innerHTML=(q.allDiscounts||q.discounts).map(d=>'<div><dt>'+esc(d.label)+'</dt><dd>−'+man(d.amount)+'</dd></div>').join('')
@@ -164,11 +162,6 @@
   const v=values(form);if(step===1){const date=form.querySelector('#contact-bookingDate'),valid=v.bookingDateMode==='date'&&global.WistiaContact.calendar.selectableDate(v.bookingDate,'bookingDate'),message=valid?(date.validationMessage||''):'녹음 날짜를 골라주세요';mark(form,'bookingDate',message,1);return !message}
   if(step===2){const time=form.querySelector('#contact-time'),timeMessage=!v.timeStart||time.selectedOptions[0]?.disabled||form.dataset.scheduleState==='loading'?'시작 시간을 골라주세요':'';mark(form,'timeStart',timeMessage,2);return !timeMessage}return true
  }
- // Short pop on the next-button price plus a '할인 적용!' tag when the 1개월 이후 discount starts
- function flashDiscount(form,amount){const button=form.querySelector('[data-wf-next]');if(!button)return;button.classList.remove('wf-price-pop');void button.offsetWidth;button.classList.add('wf-price-pop');button.querySelector('.wf-discount-flash')?.remove();const tag=global.document.createElement('span');tag.className='wf-discount-flash';tag.setAttribute('aria-hidden','true');tag.textContent=money(amount)+' 할인 적용!';button.appendChild(tag);clearTimeout(button._wfFlash);button._wfFlash=setTimeout(()=>{button.classList.remove('wf-price-pop');tag.remove()},1700)}
-
-
-
  // Popup A: every wizard validation error shows as a centred card; 확인 closes it and restores focus without scrolling
  function popup(message,done){const doc=global.document;doc.querySelector('.wf-popup')?.remove();const wrap=doc.createElement('div');wrap.className='wf-popup';wrap.innerHTML='<div class="wf-popup-card" role="alertdialog" aria-modal="true" aria-labelledby="wf-popup-msg" aria-describedby="wf-popup-sub"><p class="wf-popup-msg" id="wf-popup-msg"></p><p class="wf-popup-sub" id="wf-popup-sub">확인한 뒤 선택을 이어가세요</p><button type="button" class="wf-popup-ok">확인</button></div>';wrap.querySelector('.wf-popup-msg').textContent=message
   const ok=wrap.querySelector('.wf-popup-ok'),close=()=>{wrap.remove();doc.documentElement.classList.remove('wf-popup-open');doc.removeEventListener('keydown',key,true);done?.()},key=e=>{if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();close()}else if(e.key==='Tab'){e.preventDefault();ok.focus()}}

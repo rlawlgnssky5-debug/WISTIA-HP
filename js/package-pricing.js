@@ -63,19 +63,14 @@
  const visitPerk=(reference=today())=>reference<='2027-01-31'
  const visitDate=date=>validDate(date)&&date.startsWith('2027-01-')
  const firstAmount=()=>20000
- function advanceDetail(reference=today()){
-  const [,m,d]=addMonths(reference,1).split('-').map(Number)
-  return m+'월 '+d+'일 이후 방문 시'
- }
  const discountOfferList=()=>[
   {key:'first',label:'첫 이용 할인',discount:firstAmount(),detail:'첫 이용 시 적용'},
-  {key:'advance1',label:'사전예약 할인',discount:20000,detail:advanceDetail()},
   ...(visitPerk()?[{key:'decRecording',label:'1월 방문 할인',discount:20000,detail:'2027년 1월 방문 시 적용'}]:[]),
   {key:'beforeAfter',label:'비포애프터 업로드 할인',discount:20000,detail:'SNS 업로드 동의 시 적용'}
  ]
  function dateDiscount(date,reference=today()){
   if(!validDate(reference)||!validDate(date)||date<reference)return null
-  return advanceDiscount(date,reference)||(visitDate(date)?{key:'decRecording',label:'1월 방문 할인',amount:20000}:null)
+  return visitDate(date)?{key:'decRecording',label:'1월 방문 할인',amount:20000}:null
  }
  function validDate(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T12:00:00Z'))&&new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value}
  function isPublicHoliday(date){return validDate(date)&&(publicHolidays.has(date)||Number(date.slice(0,4))>=2026&&fixedHolidays.has(date.slice(5)))}
@@ -84,10 +79,6 @@
   return new Date(Date.UTC(y,m-1+months,Math.min(d,last))).toISOString().slice(0,10)
  }
  function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
- function advanceDiscount(date,reference=today()){
-  if(!validDate(date)||!validDate(reference))return null
-  return date>=addMonths(reference,1)?{key:'advance1',label:'사전예약 할인',amount:20000}:null
- }
  // 평일 녹음 할인 종료 (기존 호출과의 호환성 유지)
  function weekdayDiscount(){return null}
  function normalize(input={}){
@@ -106,7 +97,7 @@
   const monthly=discountsAllowed?activeMonthlyEvent(reference):null
   if(monthly&&monthly.packages.includes(p.key))discounts.push({key:'monthly',label:monthly.name,amount:monthly.amount})
   if(discountsAllowed&&validDate(v.bookingDate)){
-   const advance=dateDiscount(v.bookingDate,reference);if(advance)discounts.push(advance)
+   const visit=dateDiscount(v.bookingDate,reference);if(visit)discounts.push(visit)
   }
   const optionTotal=entries.reduce((sum,o)=>sum+o.price,0),discount=discounts.reduce((sum,d)=>sum+d.amount,0)
   const baseMinutes=p.minutes+(v.options.includes('extraHour')?60:0)
@@ -150,9 +141,9 @@
   const rows=[line('is-list','원가',0,money(p.individual))];if(p.individual>p.price)rows.push(line('is-pkg','패키지 할인',0,'−'+money(p.individual-p.price)));const duetAdd=q.options.find(o=>o.key==='duet');if(duetAdd)rows.push(line('is-date','녹음 1인 추가',0,'+'+money(duetAdd.price)))
   if(has('first'))rows.push(line('is-coupon','첫 이용 쿠폰',0,'−'+money(20000)))
   const monthlyLine=q.discounts.find(d=>d.key==='monthly');if(monthlyLine)rows.push(line('is-coupon',monthlyLine.label,0,'−'+money(monthlyLine.amount)))
-  q.discounts.filter(d=>d.key==='decRecording'||d.key.startsWith('advance')).forEach(d=>rows.push(line('is-date',d.label,0,'−'+money(d.amount))))
+  q.discounts.filter(d=>d.key==='decRecording').forEach(d=>rows.push(line('is-date',d.label,0,'−'+money(d.amount))))
   rows.push(line('is-now','현재 적용가',Math.max(0,p.individual-now),money(now)))
-  if(best<now)rows.push(line('is-best','사전 예약 할인까지 최대',now-best,money(best)))
+  if(best<now)rows.push(line('is-best','1월 방문 할인까지 최대',now-best,money(best)))
   return '<dl class="package-price-lines">'+rows.join('')+'</dl>'
  }
  function selectionDetails(key,bookingDate='',people='',timeStart=''){
@@ -351,7 +342,7 @@
   root.append(burst);setTimeout(()=>burst.remove(),1600)
  }
  function refreshCardPrices(root,bookingDate=''){root.querySelectorAll('[data-package-coupon-price]').forEach(el=>{const pkg=packageFor(el.dataset.packageCouponPrice),amt=money(cardCouponPrice(pkg,today(),bookingDate));if(el.textContent!==amt)el.textContent=amt;const radio=el.closest('label.package-card')?.querySelector('input[type=radio]');if(radio)radio.setAttribute('aria-label',pkg.name+' '+pkg.title+' 원가 '+money(pkg.individual))})}
- const api={packages,options,money,packageFor,normalize,quote,features,cards,typeTable,selectionDetails,syncSelection,mountSelection,discountsHtml,get discountOffers(){return discountOfferList()},december,visitPerk,visitDate,firstAmount,isPublicHoliday,addMonths,today,advanceDetail,dateDiscount,advanceDiscount,weekdayDiscount,activeMonthlyEvent,monthlyEventCard,firstVisitEventCard,firstVisitBanner,yearEndBookingBanner,yearEndImage,mountYearEndBanners,yearEndCopy,celebrate,hoursText,yearEndActive,yearEndEligible,priceLines,cardCouponPrice,bestDate,bestCouponPrice,couponClaimCard,readCouponClaims,setCouponClaim,restoreCouponClaims,mountCouponClaims,syncCouponControls,celebrateCoupon,firstVisitPromptClosed,dismissFirstVisitPrompt}
+ const api={packages,options,money,packageFor,normalize,quote,features,cards,typeTable,selectionDetails,syncSelection,mountSelection,discountsHtml,get discountOffers(){return discountOfferList()},december,visitPerk,visitDate,firstAmount,isPublicHoliday,addMonths,today,dateDiscount,weekdayDiscount,activeMonthlyEvent,monthlyEventCard,firstVisitEventCard,firstVisitBanner,yearEndBookingBanner,yearEndImage,mountYearEndBanners,yearEndCopy,celebrate,hoursText,yearEndActive,yearEndEligible,priceLines,cardCouponPrice,bestDate,bestCouponPrice,couponClaimCard,readCouponClaims,setCouponClaim,restoreCouponClaims,mountCouponClaims,syncCouponControls,celebrateCoupon,firstVisitPromptClosed,dismissFirstVisitPrompt}
  // WistiaLimitedCoupon refreshes server inventory and expires received coupons after 24h
  if(typeof module==='object'&&module.exports)module.exports=api
  global.WistiaPackages=api

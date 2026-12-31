@@ -71,7 +71,7 @@
   }
   function review(){
    const q=quote()
-   const discount=q.discounts.find(d=>d.key==='advance1'||d.key==='decRecording')
+   const discount=q.discounts.find(d=>d.key==='decRecording')
    return '<h2>두 번의 방문 일정을 확인해 주세요</h2><div class="box review">'+visits.map((v,i)=>'<div class="row"><div><b>'+(i+1)+'차 방문 · 1시간 30분</b><strong>'+display(v.date)+'</strong><p>'+range(v.time)+'</p></div><button class="edit" data-edit="'+i+'">변경</button></div>').join('')+
     '<div class="discounts"><label><input type="checkbox" name="firstUse" '+(firstUse?'checked':'')+'>첫 이용 할인 −2만원</label>'+
     '<p>1차 방문일 기준 · '+(discount?discount.label+' −2만원':'방문 할인 없음')+'</p>'+

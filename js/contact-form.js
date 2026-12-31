@@ -103,10 +103,10 @@
   const discounts=minutes?minutes!=='50':!picked||global.WistiaPackages?.packageFor?.(picked.value)?.key!=='A'
   const perk=calendar.querySelector('[data-calendar-perk]'),prices=global.WistiaPackages
   if(perk&&prices){
-   const january=prices.visitPerk()&&state.year===2027&&state.month===0
-   perk.hidden=!discounts
-   perk.classList.toggle('is-december',discounts)
-   perk.innerHTML=discounts?'<span class="perk-ribbon"><span class="perk-main">'+(january?'1월 방문 시':prices.advanceDetail())+' <b>−2만원 할인</b></span></span>':''
+   const january=discounts&&prices.visitPerk()&&state.year===2027&&state.month===0
+   perk.hidden=!january
+   perk.classList.toggle('is-december',january)
+   perk.innerHTML=january?'<span class="perk-ribbon"><span class="perk-main">1월 방문 시 <b>−2만원 할인</b></span></span>':''
   }
   grid.innerHTML=calendarCells(state.year,state.month,key,selected,today,key==='bookingDate'?booking?.calendarBlocks(from,to)??null:null,booking?.calendarKey()||'solo',booking?.calendarRangeFailed?.(from,to)||false)
   const rangeStatus=calendar.querySelector('[data-calendar-range-status]')

@@ -37,17 +37,16 @@
   const discounts=[{key:'first',label:'첫 이용 할인',amount:prices.firstAmount(date)}]
   if(monthly(date))discounts.push({key:'monthly',label:eventLabel(date),amount:eventAmount})
   const benefit=prices.dateDiscount(v.bookingDate,date)
-  const advance=benefit?.key==='advance1'?benefit:null
   if(benefit)discounts.push(benefit)
   // 2026-12-01 지훈: 비포 애프터 SNS 업로드 동의(얼굴 모자이크 처리)하면 −20,000 — 문의양식 확인 단계 체크, 셀프 축가·프로포즈 모두
   if(v.beforeAfter==='1')discounts.push({key:'beforeAfter',label:'비포애프터 업로드 할인',amount:20000})
   const discount=discounts.reduce((sum,d)=>sum+d.amount,0)
   // 2026-11-26 지훈: 프로포즈 이용 시간은 2시간 — 녹음 1시간 + 촬영 1시간, 녹음 시간 추가는 없다
   const minutes=film?120:60,options=[]
-  if(entrance){const total=entranceList-discount;return {v,minutes:60,recordingMinutes:60,filmingMinutes:0,making:false,bookingMinutes:60,offer:true,advance,list:entranceList,base:entranceList,options,optionTotal:0,discounts,discount,total,delivery:'녹음일 기준 7일 이내',proposal:true,entrance:true,included:entranceIncluded,package:{key:'entrance',name:'셀프 입장곡 녹음',title:'1인 · 1곡 · 1절 · 녹음 1시간 + 튜닝·믹싱·마스터링'}}}
+  if(entrance){const total=entranceList-discount;return {v,minutes:60,recordingMinutes:60,filmingMinutes:0,making:false,bookingMinutes:60,offer:true,list:entranceList,base:entranceList,options,optionTotal:0,discounts,discount,total,delivery:'녹음일 기준 7일 이내',proposal:true,entrance:true,included:entranceIncluded,package:{key:'entrance',name:'셀프 입장곡 녹음',title:'1인 · 1곡 · 1절 · 녹음 1시간 + 튜닝·믹싱·마스터링'}}}
   const optionTotal=options.reduce((sum,o)=>sum+o.price,0)
   const listPrice=film?duetFilmList:proposalList
-  return {v,minutes,recordingMinutes:minutes,filmingMinutes:60,making:false,bookingMinutes:film?(global.WistiaBooking?.duetFilmMinutes??240):minutes+60,offer:true,advance,list:listPrice,base:listPrice,options,optionTotal,discounts,discount,total:listPrice+optionTotal-discount,delivery:'녹음일 기준 7일 이내',proposal:true,film,included:film?duetFilmIncluded:proposalIncluded,package:film?{key:'duetfilm',name:'듀엣 축가·식전 영상',title:'녹음 2시간 + 촬영 1시간 + 차량 이동 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}:{key:'proposal',name:'프로포즈 필름',title:'녹음 1시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}}
+  return {v,minutes,recordingMinutes:minutes,filmingMinutes:60,making:false,bookingMinutes:film?(global.WistiaBooking?.duetFilmMinutes??240):minutes+60,offer:true,list:listPrice,base:listPrice,options,optionTotal,discounts,discount,total:listPrice+optionTotal-discount,delivery:'녹음일 기준 7일 이내',proposal:true,film,included:film?duetFilmIncluded:proposalIncluded,package:film?{key:'duetfilm',name:'듀엣 축가·식전 영상',title:'녹음 2시간 + 촬영 1시간 + 차량 이동 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}:{key:'proposal',name:'프로포즈 필름',title:'녹음 1시간 + 촬영 1시간 + 튜닝·믹싱·마스터링 + 필름 편집'}}
  }
  function quote(v,date=prices.today()){
   if(v.product==='proposal')return proposalQuote(v,date)
@@ -62,12 +61,11 @@
   if(v.firstUse!=='0')discounts.push({key:'first',label:'첫 이용 할인',amount:prices.firstAmount(date)})
   if(monthly(date))discounts.push({key:'monthly',label:eventLabel(date),amount:eventAmount})
   const benefit=prices.dateDiscount(v.bookingDate,date)
-  const advance=benefit?.key==='advance1'?benefit:null
   if(benefit)discounts.push(benefit)
   // 2026-12-01 지훈: 비포 애프터 SNS 업로드 동의(얼굴 모자이크 처리)하면 −20,000 — 문의양식 확인 단계 체크, 셀프 축가·프로포즈 모두
   if(v.beforeAfter==='1')discounts.push({key:'beforeAfter',label:'비포애프터 업로드 할인',amount:20000})
   const optionTotal=selected.reduce((sum,o)=>sum+o.price,0),discount=discounts.reduce((sum,d)=>sum+d.amount,0)
-  return {v,minutes,recordingMinutes:minutes,filmingMinutes:0,making:false,bookingMinutes:minutes,offer:true,advance,list,base:list,options:selected,optionTotal,discounts,discount,total:list+optionTotal-discount,delivery:'녹음일 기준 7일 이내',package:{key:'custom',name:'축가 녹음',title:'녹음 2시간 + 보컬 튜닝 + 전문 믹싱 + 마스터링'}}
+  return {v,minutes,recordingMinutes:minutes,filmingMinutes:0,making:false,bookingMinutes:minutes,offer:true,list,base:list,options:selected,optionTotal,discounts,discount,total:list+optionTotal-discount,delivery:'녹음일 기준 7일 이내',package:{key:'custom',name:'축가 녹음',title:'녹음 2시간 + 보컬 튜닝 + 전문 믹싱 + 마스터링'}}
  }
  // 기본 구성 그대로(1인, 첫 이용) 받는 가격
  const startPrice=(date=prices.today())=>list-prices.firstAmount(date)-(monthly(date)?eventAmount:0)
@@ -90,7 +88,7 @@
 // 2026-12-01 지훈: 상세 가격 칸 시안 3 — 왼쪽 가격, 오른쪽 할인 목록(PC), 폰은 위아래. 아래 구성 4칸
 const priceCard=(duo,on)=>{const d=dealData(false,duo)
   return '<div class="rc-price-card rc-price-e rc-price-3" data-rc-card="'+(duo?'duo':'solo')+'"'+(on?'':' hidden')+'><div class="rc-e-main"><b>'+(duo?'듀엣':'솔로')+' 올인원 패키지</b><del class="rc-shortcut-original">'+money(d.full)+'</del><strong class="rc-e-price">'+d.price.toLocaleString('ko-KR')+'<span class="rc-shortcut-unit">원</span></strong><small class="rc-e-cap">최대 할인가</small></div>'+priceInclusions(duo)+deals(duo)+'</div>'} // 모바일에서 포함 항목은 할인 목록 위에 표시
-const dealIcons={first:'🎁',advance1:'📅',decRecording:'🗓️',beforeAfter:'🎬'}
+const dealIcons={first:'🎁',decRecording:'🗓️',beforeAfter:'🎬'}
 // 2026-12-12 지훈: 듀엣 식전 영상 정가 400,000 = 녹음 2시간 12만 + 튠·믹싱·마스터 12만 + 촬영 1시간 6만 + 필름 편집 1시간 6만 + 인원 추가 4만 — 할인은 셀프 축가와 같음
 const duetFilmList=400000
 // 2026-12-13 지훈: 셀프 입장곡 녹음(신부·부모님 감사·신랑 입장곡, 1인 1절) 정가 160,000 = 녹음 1시간 6만 + 보컬 튜닝(1절) 2만 + 전문 믹싱 4만 + 마스터링 4만, 할인은 셀프 축가와 같음
@@ -99,17 +97,16 @@ function dealData(proposal=false,duo=false,film=false,entrance=false){
   const full=entrance?entranceList:film?duetFilmList:proposal?proposalList:list+(duo?duetFee:0)
   const offers=prices.discountOffers
   const amount=key=>offers.find(o=>o.key===key)?.discount||0
-  const best=amount('first')+amount('beforeAfter')+Math.max(amount('decRecording'),amount('advance1'))
-  return {full,offers:offers.map(o=>({...o,icon:dealIcons[o.key],short:o.key==='advance1'?o.detail:''})),best,price:full-best}
+  const best=amount('first')+amount('beforeAfter')+amount('decRecording')
+  return {full,offers:offers.map(o=>({...o,icon:dealIcons[o.key]})),best,price:full-best}
 }
 function giftOffers(offers,summary=''){
   const count=['','한','두','세','네','다섯','여섯'][offers.length]||String(offers.length)
-  const notes={advance1:'예약일 기준 한 달 이후 방문 시 적용'}
   const title='위스티아의 '+count+' 가지 선물'
   const number=i=>String(i+1).padStart(2,'0')
-  const cards=offers.map((o,i)=>'<article class="gift-offer"><span class="gift-index">'+number(i)+'</span><h3 data-svg-title="off">'+o.label+'</h3><strong>−'+o.discount.toLocaleString('ko-KR')+'<span>원</span></strong>'+(o.key==='advance1'?'<p class="privacy-note">'+o.detail+'</p>':o.key==='beforeAfter'?'<p class="privacy-note">얼굴 모자이크 처리 꼼꼼하게 해드려요!</p>':'')+'</article>').join('')
-  const conditions=offers.map((o,i)=>'<p>'+number(i)+' · '+(o.note||notes[o.key]||o.detail)+'</p>').join('')
-  return '<section class="gift-pricing" aria-label="'+title+'"><header class="gift-title"><h2 data-svg-title="off">'+title+'</h2></header><div class="gift-ribbon" aria-hidden="true"><i></i></div><div class="gift-list">'+cards+'</div><div class="gift-notes" aria-label="할인 적용 안내">'+conditions+(offers.some(o=>o.key==='decRecording')?'<p>방문 할인과 사전예약 할인은 중복 적용 불가</p>':'')+'<p>조건 충족 시 예약할 때 할인 적용</p></div>'+summary+'</section>'
+  const cards=offers.map((o,i)=>'<article class="gift-offer"><span class="gift-index">'+number(i)+'</span><h3 data-svg-title="off">'+o.label+'</h3><strong>−'+o.discount.toLocaleString('ko-KR')+'<span>원</span></strong>'+(o.key==='beforeAfter'?'<p class="privacy-note">얼굴 모자이크 처리 꼼꼼하게 해드려요!</p>':'')+'</article>').join('')
+  const conditions=offers.map((o,i)=>'<p>'+number(i)+' · '+(o.note||o.detail)+'</p>').join('')
+  return '<section class="gift-pricing" aria-label="'+title+'"><header class="gift-title"><h2 data-svg-title="off">'+title+'</h2></header><div class="gift-ribbon" aria-hidden="true"><i></i></div><div class="gift-list">'+cards+'</div><div class="gift-notes" aria-label="할인 적용 안내">'+conditions+'<p>조건 충족 시 예약할 때 할인 적용</p></div>'+summary+'</section>'
 }
 function deals(duo,proposal=false,film=false,entrance=false){
   const d=dealData(proposal,duo,film,entrance)
@@ -120,12 +117,12 @@ function deals(duo,proposal=false,film=false,entrance=false){
 function dealPopup(proposal=false){
   const d=dealData(proposal)
   if(!d.offers.length)return ''
-  return '<div class="dp-circle"><span>최대</span><b>'+(d.best/10000)+'만원</b><span>할인</span></div><ul class="dp-list">'+d.offers.map((o,k)=>'<li><em class="rc-deal-num" aria-hidden="true">'+(k+1)+'</em><span><b class="deal-name"><i aria-hidden="true">'+o.icon+'</i> '+o.label+'</b>'+(o.short?' <small>('+o.short+')</small>':'')+'</span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="dp-total"><span>최대 할인가</span><b>'+(d.price/10000)+'만원</b></p>'
+  return '<div class="dp-circle"><span>최대</span><b>'+(d.best/10000)+'만원</b><span>할인</span></div><ul class="dp-list">'+d.offers.map((o,k)=>'<li><em class="rc-deal-num" aria-hidden="true">'+(k+1)+'</em><span><b class="deal-name"><i aria-hidden="true">'+o.icon+'</i> '+o.label+'</b>'+'</span><b>−'+(o.discount/10000)+'만원</b></li>').join('')+'</ul><p class="dp-total"><span>최대 할인가</span><b>'+(d.price/10000)+'만원</b></p>'
 }
 function toneDeal(duo){
   const full=duo?340000:300000
   const {best,offers}=dealData()
-  return {full,best,price:full-best,offers:offers.map(o=>['advance1','decRecording'].includes(o.key)?{...o,note:'1차 방문일 기준 · '+o.detail}:o)}
+  return {full,best,price:full-best,offers:offers.map(o=>o.key==='decRecording'?{...o,note:'1차 방문일 기준 · '+o.detail}:o)}
  }
  function toneQuote(duo,firstDate,firstUse,beforeAfter,reference=prices.today()){
   const {full}=toneDeal(duo)

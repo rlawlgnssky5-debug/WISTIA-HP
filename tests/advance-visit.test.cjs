@@ -5,24 +5,27 @@ global.window={WistiaPackages:prices,document:{addEventListener(){}}}
 require('../js/recording-config.js')
 const recording=window.WistiaRecording
 
-test('One calendar month in advance, including month ends',()=>{
- for(const [today,cutoff] of [['2026-12-20','2027-01-20'],['2026-12-21','2027-01-21'],['2027-01-31','2027-02-28'],['2028-01-31','2028-02-29'],['2027-05-31','2027-06-30']]){
-  const before=new Date(Date.parse(cutoff)-86400000).toISOString().slice(0,10)
-  assert.equal(prices.advanceDiscount(before,today),null)
-  assert.equal(prices.advanceDiscount(cutoff,today).amount,20000)
-  const [,m,d]=cutoff.split('-').map(Number)
-  assert.equal(prices.advanceDetail(today),m+'월 '+d+'일 이후 방문 시')
+test('the advance-booking discount is retired everywhere',()=>{
+ assert.equal(prices.advanceDiscount,undefined)
+ assert.equal(prices.advanceDetail,undefined)
+ assert.equal(prices.discountOffers.some(o=>o.key==='advance1'||/사전 ?예약/.test(o.label)),false)
+ assert.doesNotMatch(recording.deals(false),/사전 ?예약|중복 적용 불가/)
+ for(const [date,key] of [['2027-01-05','decRecording'],['2027-01-31','decRecording'],['2027-02-01',null],['2027-03-15',null]]){
+  assert.equal(prices.dateDiscount(date,'2026-12-31')?.key||null,key)
  }
  assert.equal(prices.visitPerk('2027-02-01'),false)
 })
 for(const product of ['solo','entrance','proposal','duetfilm']){
- test(product+' applies at most one date benefit',()=>{
-  for(const [bookingDate,key] of [['',null],['2026-12-28',null],['2027-01-19','decRecording'],['2027-01-20','advance1'],['2027-02-01','advance1']]){
-   const q=recording.quote({product,bookingDate,firstUse:'1',beforeAfter:'1'},'2026-12-20')
-   assert.deepEqual(q.discounts.map(d=>d.key),['first',...(key?[key]:[]),'beforeAfter'])
-   assert.equal(q.discount,key?60000:40000)
+ test(product+' applies first-visit, January visit and before/after discounts only',()=>{
+  const jan=recording.quote({product,bookingDate:'2027-01-19',firstUse:'1',beforeAfter:'1'},'2026-12-31')
+  assert.deepEqual(jan.discounts.map(d=>d.key),['first','decRecording','beforeAfter'])
+  assert.equal(jan.discount,60000)
+  assert.equal(jan.total,jan.list+jan.optionTotal-jan.discount)
+  for(const bookingDate of ['','2027-02-01','2027-02-19']){
+   const q=recording.quote({product,bookingDate,firstUse:'1',beforeAfter:'1'},'2026-12-31')
+   assert.deepEqual(q.discounts.map(d=>d.key),['first','beforeAfter'])
+   assert.equal(q.discount,40000)
    assert.equal(q.total,q.list+q.optionTotal-q.discount)
   }
-  assert.equal(recording.quote({product,bookingDate:'2027-02-19'},'2027-01-20').discount,20000)
  })
 }
