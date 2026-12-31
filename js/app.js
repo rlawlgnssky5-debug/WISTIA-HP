@@ -405,6 +405,12 @@ const INFO_FAQ_GROUPS=[
   ["차를 가져가도 괜찮을까요?","네, 스튜디오 바로 옆<br><strong>공영주차장을 이용하실 수 있어요</strong><br><br><span class='fd-note'>(주차 요금은 별도이며 주차비는 지원되지 않는 점 양해 부탁드려요)</span>"]
  ]}
 ]
+const INFO_FAQ_CATS=[
+ {label:"녹음 관련",topics:[0,1]},
+ {label:"영상 관련",topics:[2]},
+ {label:"환불 및 수정 관련",topics:[3]},
+ {label:"예약 및 방문",topics:[4]}
+]
 const SERVICE_ORDER = ["solo","duo"]
 const SERVICE_META = {
   wedding:{type:"OUR STORY",label:"AR 축가 듀엣",use:"식전 또는 축가 순서",who:"참여 인원 상담 후 결정",result:"이야기가 있는 영상 + 완성 음원",short:"우리의 노래와 이야기를 담는 웨딩 영상",image:"assets/img/wedding/02-interview.webp"},
@@ -904,12 +910,34 @@ function renderFaqDirectory(groups){
  const compact=answer=>String(answer).replace(/(?:<br>\s*){2,}/g,'<br>')
  const card=([question,answer,monthly],tag)=>'<article class="fd-card"'+(monthly?' data-monthly-faq':'')+'><'+tag+' class="fd-q" data-svg-title="off"><span class="fd-q-mark">Q.</span>'+question+'</'+tag+'><div class="fd-a">'+sentenceBreaks(compact(answer))+'</div></article>'
  const highlights=INFO_FAQ_TOP.map(item=>card(item,'h2')).join('')
- const topics=groups.map(({title,items},i)=>'<details class="fd-topic" data-topic="'+i+'"><summary><span class="fd-topic-title">'+title+'</span><span class="fd-topic-count">'+items.length+'개</span><span class="fd-topic-chevron" aria-hidden="true"></span></summary><div class="fd-topic-body">'+items.map(item=>card(item,'h3')).join('')+'</div></details>').join('')
+ const topics=groups.map(({title,items},i)=>'<details class="fd-topic" id="fd-topic-'+i+'" data-topic="'+i+'"><summary><span class="fd-topic-title">'+title+'</span><span class="fd-topic-count">'+items.length+'개</span><span class="fd-topic-chevron" aria-hidden="true"></span></summary><div class="fd-topic-body">'+items.map(item=>card(item,'h3')).join('')+'</div></details>').join('')
+ const categories=INFO_FAQ_CATS.map(({label,topics:indexes},i)=>'<button type="button" data-fd-cat="'+i+'" aria-pressed="false" aria-controls="'+indexes.map(n=>'fd-topic-'+n).join(' ')+'">'+label+'</button>').join('')
  app.innerHTML='<section class="faq-directory" aria-labelledby="infoPageTitle">'+
   '<header class="fd-hero"><p class="fd-label">FAQ</p><h1 id="infoPageTitle" data-svg-title="off">'+INFO_PAGES.faq.title+'</h1><p class="fd-intro">'+INFO_PAGES.faq.description+'</p></header>'+
+  '<div class="fd-cats" role="group" aria-label="질문 카테고리">'+categories+'</div>'+
   '<div class="fd-highlights" role="group" aria-label="많이 묻는 질문">'+highlights+'</div>'+
   '<section class="fd-topics-section" aria-labelledby="fdTopicsTitle"><h2 class="fd-topics-heading" data-svg-title="off" id="fdTopicsTitle">주제별 질문</h2><div class="fd-topics">'+topics+'</div></section>'+
   '</section>'+footer()
+ const directory=app.querySelector('.faq-directory')
+ const catButtons=[...directory.querySelectorAll('.fd-cats [data-fd-cat]')]
+ const topicList=[...directory.querySelectorAll('.fd-topic')]
+ const smoothScroll=!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+ function selectCategory(index){
+  const category=INFO_FAQ_CATS[index]
+  if(!category)return
+  catButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
+  for(const topic of topicList){
+   const match=category.topics.includes(Number(topic.dataset.topic))
+   topic.open=match
+   topic.classList.toggle('is-cat-active',match)
+  }
+  const target=topicList.find(topic=>Number(topic.dataset.topic)===category.topics[0])
+  if(target)target.scrollIntoView({behavior:smoothScroll?'smooth':'auto',block:'start'})
+ }
+ directory.addEventListener('click',event=>{
+  const button=event.target.closest('.fd-cats [data-fd-cat]')
+  if(button)selectCategory(Number(button.dataset.fdCat))
+ })
 }
 function renderInfoPage(key){
  const page=INFO_PAGES[key]||INFO_PAGES.about

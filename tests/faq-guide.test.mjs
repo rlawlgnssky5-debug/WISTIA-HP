@@ -3,8 +3,8 @@ import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const source=readFileSync(new URL('../js/app.js',import.meta.url),'utf8')
 // 2026-12-31 FAQ 디자인 개편: 위쪽 핵심 질문 6개(항상 펼침) + 주제별 5묶음(토글)
-const data=runInNewContext(source.slice(source.indexOf('const INFO_FAQ_TOP='),source.indexOf('const SERVICE_ORDER'))+';({top:INFO_FAQ_TOP,groups:INFO_FAQ_GROUPS})')
-const top=Array.from(data.top),groups=Array.from(data.groups)
+const data=runInNewContext(source.slice(source.indexOf('const INFO_FAQ_TOP='),source.indexOf('const SERVICE_ORDER'))+';({top:INFO_FAQ_TOP,groups:INFO_FAQ_GROUPS,cats:INFO_FAQ_CATS})')
+const top=Array.from(data.top),groups=Array.from(data.groups),cats=Array.from(data.cats)
 assert.equal(top.length,6)
 assert.deepEqual(top.map(([question])=>question),[
  '아직 곡을 정하지 못했는데 상담받아도 될까요?',
@@ -59,8 +59,18 @@ assert.match(source,/class="fd-topics"/)
 assert.match(source,/class="fd-highlights"/)
 assert.match(source,/class="fd-topic"/)
 assert.match(source,/<header class="fd-hero"><p class="fd-label">FAQ<\/p>/)
+// 2027-01-01 카테고리 바 복원: 이전 탭 4개 라벨과 새 주제 묶음 연결
+assert.deepEqual(cats.map(cat=>cat.label),['녹음 관련','영상 관련','환불 및 수정 관련','예약 및 방문'])
+assert.deepEqual(cats.map(cat=>Array.from(cat.topics).map(i=>groups[i].title)),[
+ ['녹음 · 입장곡','AR · 본식'],['영상 · 촬영'],['환불 · 수정'],['예약 · 방문']
+])
+assert.deepEqual(Array.from(new Set(cats.flatMap(cat=>Array.from(cat.topics)))).sort(),[0,1,2,3,4])
+assert.match(source,/class="fd-cats"/)
+assert.match(source,/data-fd-cat=/)
+assert.match(source,/aria-pressed/)
+assert.match(readFileSync(new URL('../css/faq-directory.css',import.meta.url),'utf8'),/\.faq-directory \.fd-cats button\[aria-pressed="true"\]/)
 const home=source.slice(source.indexOf('const FAQ_ALL_ITEMS='),source.indexOf('const PROCESS ='))
 const general=runInNewContext(source.slice(source.indexOf('const INFO_FAQ_TOP='),source.indexOf('const SERVICE_ORDER'))+'\n'+home+';GENERAL_FAQ')
 assert.equal(general.length,4)
 assert.deepEqual(Array.from(general,item=>item[0]),[ '녹음이 처음이고 노래에 자신이 없어도 괜찮을까요?','AR 축가는 본식에서 어떻게 진행하나요?','아직 곡을 정하지 못했는데 상담받아도 될까요?','결혼식 며칠 전에 녹음하는 게 좋을까요?' ])
-console.log('FAQ highlights, five topic toggles, 24 distinct questions, refund policy, and matching structured data passed')
+console.log('FAQ category bar, highlights, five topic toggles, 24 distinct questions, refund policy, and matching structured data passed')
