@@ -7,8 +7,14 @@ html body dialog.wf-ba-dialog .wf-ba-kicker{display:inline-flex;align-items:cent
 html body dialog.wf-ba-dialog .wf-ba-title{margin:12px 0 0;padding:0;color:#1e1a1b;font-size:21px;font-weight:800;line-height:1.35;word-break:keep-all}
 html body dialog.wf-ba-dialog .wf-ba-desc{margin:10px 0 0;color:#5a4a4f;font-size:15px;font-weight:600;line-height:1.5;word-break:keep-all}
 html body dialog.wf-ba-dialog .wf-ba-desc strong{color:#b14a66;font-weight:800}
-html body dialog.wf-ba-dialog .wf-ba-note{margin:6px 0 0;color:#8c8287;font-size:12px;line-height:1.5;word-break:keep-all}
-html body dialog.wf-ba-dialog .wf-ba-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 0}
+html body dialog.wf-ba-dialog .wf-ba-highlight{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:11px 13px;border:1px solid #f5c3d0;border-radius:16px;background:linear-gradient(160deg,#fff5f8 0%,#fde6ee 100%);text-align:left}
+html body dialog.wf-ba-dialog .wf-ba-highlight-icon{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#b14a66;box-shadow:0 4px 10px -6px rgba(177,74,102,.55)}
+html body dialog.wf-ba-dialog .wf-ba-highlight-body{display:flex;flex-direction:column;gap:1px;min-width:0}
+html body dialog.wf-ba-dialog .wf-ba-highlight-label{color:#8f5266;font-size:11.5px;font-weight:600;line-height:1.35}
+html body dialog.wf-ba-dialog .wf-ba-highlight-line{color:#3f3236;font-size:14.5px;font-weight:600;line-height:1.4;word-break:keep-all}
+html body dialog.wf-ba-dialog .wf-ba-highlight-line strong{color:#b14a66;font-weight:800}
+html body dialog.wf-ba-dialog .wf-ba-highlight-tail{white-space:nowrap}
+html body dialog.wf-ba-dialog .wf-ba-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0}
 html body dialog.wf-ba-dialog .wf-ba-actions button{min-height:50px;margin:0;padding:0 12px;border-radius:14px;font-family:inherit;font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.2;cursor:pointer;-webkit-text-fill-color:currentColor}
 html body dialog.wf-ba-dialog .wf-ba-actions button.wf-ba-no{border:1px solid #ecd3da!important;background:#fff!important;color:#7b6a6f!important}
 html body dialog.wf-ba-dialog .wf-ba-actions button.wf-ba-yes{border:0!important;background:linear-gradient(160deg,#d9708b,#b14a66)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 12px 24px -14px rgba(177,74,102,.8)}
@@ -17,6 +23,10 @@ html body dialog.wf-ba-dialog button:focus-visible{outline:2px solid #b14a66;out
 @media(max-width:340px){
   html body dialog.wf-ba-dialog .wf-ba-card{padding:30px 16px 16px}
   html body dialog.wf-ba-dialog .wf-ba-title{font-size:19px}
+  html body dialog.wf-ba-dialog .wf-ba-highlight{gap:8px;padding:10px 11px}
+  html body dialog.wf-ba-dialog .wf-ba-highlight-icon{width:28px;height:28px}
+  html body dialog.wf-ba-dialog .wf-ba-highlight-label{font-size:11px}
+  html body dialog.wf-ba-dialog .wf-ba-highlight-line{font-size:13.5px}
 }
 @media(prefers-reduced-motion:no-preference){
   html body dialog.wf-ba-dialog[open]{animation:wf-ba-in .22s ease-out}

@@ -7,7 +7,7 @@ const prices=require('../js/package-pricing.js')
 global.window={WistiaPackages:prices,document:{addEventListener(){}}}
 require('../js/recording-config.js')
 const recording=window.WistiaRecording
-const V='20270102-ba-popup'
+const V='20270102-ba-mosaic'
 
 test('before/after upload consent still discounts 20,000 for every inquiry product',()=>{
  for(const product of ['solo','entrance','proposal','duetfilm']){
@@ -35,6 +35,18 @@ test('inquiry wizard asks the before/after consent in a popup on entry and keeps
  assert.match(wizard,/const baDiscount=\(\)=>\{try\{return recording\.quote\(\{beforeAfter:'1'\}\)\.discounts\.find\(d=>d\.key==='beforeAfter'\)\?\.amount\|\|20000\}/)
  assert.match(wizard,/data-wf-ba="no">아니요</)
  assert.match(wizard,/data-wf-ba="yes">네!</)
+ // 「얼굴 모자이크 꼼꼼하게」는 부제와 버튼 사이 강조 박스에서 로즈 포인트로
+ assert.match(wizard,/class="wf-ba-highlight"/)
+ assert.match(wizard,/class="wf-ba-highlight-label">비포애프터 업로드 동의 시</)
+ assert.match(wizard,/class="wf-ba-highlight-line"><strong>얼굴 모자이크 꼼꼼하게<\/strong> <span class="wf-ba-highlight-tail">처리해 드려요!<\/span>/)
+ assert.match(css,/\.wf-ba-highlight-tail\{white-space:nowrap\}/)
+ assert.match(wizard,/class="wf-ba-highlight-icon" aria-hidden="true"><svg/)
+ assert.doesNotMatch(wizard,/wf-ba-note/)
+ const iDesc=wizard.indexOf('class="wf-ba-desc"'),iHighlight=wizard.indexOf('class="wf-ba-highlight"'),iActions=wizard.indexOf('class="wf-ba-actions"')
+ assert.ok(iDesc>-1&&iDesc<iHighlight&&iHighlight<iActions)
+ assert.match(css,/\.wf-ba-highlight\{[^}]*border:1px solid #f5c3d0[^}]*#fde6ee/)
+ assert.match(css,/\.wf-ba-highlight-line strong\{[^}]*color:#b14a66;font-weight:800/)
+ assert.doesNotMatch(css,/\.wf-ba-note\{/)
  // 마지막 단계 체크는 그대로 두고 같은 input을 켜고 끈다
  assert.match(wizard,/name="beforeAfter" value="1"/)
  assert.match(wizard,/baInput\.checked=!!agree/)
