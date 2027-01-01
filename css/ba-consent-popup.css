@@ -1,0 +1,24 @@
+/* 2027-01-02 지훈: 문의양식에 들어오면 비포애프터 제작 동의(업로드 동의 시 20,000원 할인)를 먼저 묻는 팝업 */
+html.wf-ba-open,html.wf-ba-open body{overflow:hidden!important}
+html body dialog.wf-ba-dialog{position:fixed;inset:0;margin:auto;width:min(340px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0!important;border-radius:24px;background:#fff;color:#1e1a1b;box-shadow:0 30px 70px -30px rgba(80,30,45,.55);overflow:hidden;font-family:Pretendard,"Pretendard Variable",sans-serif;letter-spacing:-.02em}
+html body dialog.wf-ba-dialog::backdrop{background:rgba(30,20,24,.45)}
+html body dialog.wf-ba-dialog .wf-ba-card{position:relative;box-sizing:border-box;padding:32px 22px 20px;text-align:center;background:radial-gradient(120% 80% at 50% 0%,#fde3ea 0,#fff6f8 60%,#fff 100%);outline:none}
+html body dialog.wf-ba-dialog .wf-ba-kicker{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:5px 12px;border-radius:99px;background:#fff;color:#b14a66;font-size:12px;font-weight:700;line-height:1.3;box-shadow:0 4px 12px -8px rgba(177,74,102,.6)}
+html body dialog.wf-ba-dialog .wf-ba-title{margin:12px 0 0;padding:0;color:#1e1a1b;font-size:21px;font-weight:800;line-height:1.35;word-break:keep-all}
+html body dialog.wf-ba-dialog .wf-ba-desc{margin:10px 0 0;color:#5a4a4f;font-size:15px;font-weight:600;line-height:1.5;word-break:keep-all}
+html body dialog.wf-ba-dialog .wf-ba-desc strong{color:#b14a66;font-weight:800}
+html body dialog.wf-ba-dialog .wf-ba-note{margin:6px 0 0;color:#8c8287;font-size:12px;line-height:1.5;word-break:keep-all}
+html body dialog.wf-ba-dialog .wf-ba-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 0}
+html body dialog.wf-ba-dialog .wf-ba-actions button{min-height:50px;margin:0;padding:0 12px;border-radius:14px;font-family:inherit;font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.2;cursor:pointer;-webkit-text-fill-color:currentColor}
+html body dialog.wf-ba-dialog .wf-ba-actions button.wf-ba-no{border:1px solid #ecd3da!important;background:#fff!important;color:#7b6a6f!important}
+html body dialog.wf-ba-dialog .wf-ba-actions button.wf-ba-yes{border:0!important;background:linear-gradient(160deg,#d9708b,#b14a66)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 12px 24px -14px rgba(177,74,102,.8)}
+html body dialog.wf-ba-dialog .wf-ba-x{position:absolute;top:10px;right:10px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.8);color:#6f6569;cursor:pointer}
+html body dialog.wf-ba-dialog button:focus-visible{outline:2px solid #b14a66;outline-offset:2px}
+@media(max-width:340px){
+  html body dialog.wf-ba-dialog .wf-ba-card{padding:30px 16px 16px}
+  html body dialog.wf-ba-dialog .wf-ba-title{font-size:19px}
+}
+@media(prefers-reduced-motion:no-preference){
+  html body dialog.wf-ba-dialog[open]{animation:wf-ba-in .22s ease-out}
+  @keyframes wf-ba-in{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+}

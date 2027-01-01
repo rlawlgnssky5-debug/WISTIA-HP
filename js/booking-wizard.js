@@ -24,6 +24,7 @@
  }
  function switchProduct(form,key){
   const date=form.querySelector('#contact-bookingDate')?.value||'',time=form.querySelector('#contact-time')?.value||''
+  baCarry=form.dataset.toneStep!==undefined?form.dataset.wfBeforeAfter==='1':!!form.querySelector('input[name="beforeAfter"]')?.checked
   try{if(date)global.sessionStorage.setItem(SWITCH_KEY,JSON.stringify({date,time}))}catch{}
   const url=new URL(global.location.href);url.searchParams.delete('package');url.searchParams.delete('people');if(key==='tone'||FILM_PRODUCTS.includes(key))url.searchParams.set('product',key);else url.searchParams.delete('product')
   global.history.replaceState({...global.history.state},'',url.pathname+url.search);global.dispatchEvent(new global.PopStateEvent('popstate'))
@@ -228,6 +229,33 @@
   popup(message,()=>form.querySelector('[data-wf-selected-date]')?.focus({preventScroll:true}))
  }
  function offerFirstVisit(){}
+ // 2027-01-02 지훈: 문의양식에 들어오면 비포애프터 제작 동의(2만원 할인)를 먼저 묻는 팝업 — 네!면 확인 단계의 같은 체크가 켜져 첫 화면부터 할인가로 보인다
+ let baCarry
+ const baDiscount=()=>{try{return recording.quote({beforeAfter:'1'}).discounts.find(d=>d.key==='beforeAfter')?.amount||20000}catch{return 20000}}
+ function baConsent({onAnswer}={}){
+  const doc=global.document
+  doc.querySelectorAll('dialog.wf-ba-dialog').forEach(old=>{try{old.close()}catch{};old.remove()})
+  const dialog=doc.createElement('dialog')
+  dialog.className='wf-ba-dialog';dialog.id='wfBaDialog';dialog.setAttribute('aria-labelledby','wfBaTitle');dialog.setAttribute('aria-describedby','wfBaDesc')
+  dialog.innerHTML='<div class="wf-ba-card" tabindex="-1"><button type="button" class="wf-ba-x" data-wf-ba="no" aria-label="닫기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><p class="wf-ba-kicker">비포애프터 제작</p><h2 class="wf-ba-title" id="wfBaTitle">비포애프터 제작 동의해주시나요?</h2><p class="wf-ba-desc" id="wfBaDesc">동의해 주시면 바로 <strong>'+money(baDiscount())+'</strong> 할인돼요!</p><p class="wf-ba-note">비포애프터 업로드 동의 · 얼굴 모자이크 처리 꼼꼼하게 해드려요!</p><div class="wf-ba-actions"><button type="button" class="wf-ba-no" data-wf-ba="no">아니요</button><button type="button" class="wf-ba-yes" data-wf-ba="yes">네!</button></div></div>'
+  let settled=false
+  const finish=agree=>{
+   if(settled)return;settled=true
+   global.removeEventListener('popstate',onNav)
+   try{dialog.close()}catch{}
+   dialog.remove()
+   if(!doc.querySelector('dialog.wf-ba-dialog[open]'))doc.documentElement.classList.remove('wf-ba-open')
+   onAnswer?.(!!agree)
+  }
+  const onNav=()=>finish(false)
+  // X·배경·Esc는 모두 '아니요'와 같다 — 사용자가 팝업에 갇히지 않게
+  dialog.addEventListener('click',event=>{const button=event.target.closest('[data-wf-ba]');if(button){finish(button.dataset.wfBa==='yes');return}if(event.target===dialog)finish(false)})
+  dialog.addEventListener('cancel',event=>{event.preventDefault();finish(false)})
+  doc.body.appendChild(dialog);doc.documentElement.classList.add('wf-ba-open');global.addEventListener('popstate',onNav)
+  dialog.showModal()
+  dialog.querySelector('.wf-ba-card')?.focus({preventScroll:true})
+  return dialog
+ }
  function mount(root,{benefits,onPeople,onSubmit}){
   const form=root.querySelector('[data-wizard]'),state={step:0,benefits:benefits||[],draftKey:isProposal(form)?form.dataset.product:values(form).people==='1'?'duo':'solo',draftReady:false,onPeople};states.set(form,state)
   form.querySelector('[data-wf-step-label]').insertAdjacentHTML('beforebegin','<aside class="wf-location-bar" aria-label="녹음실 위치와 예약 소요 시간"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><strong>부천시청역 1번 출구 · 도보 약 300m</strong><small>경기도 부천시 석천로170번길 19, 부광프라자 2층</small></div><span data-wf-location-duration>1곡 · 2시간</span></aside>')
@@ -238,6 +266,9 @@
    if(![...times.options].some(o=>o.value===value))times.add(new Option(value,value))
   }
   restoreDraft(form,state,onPeople);if(carrySchedule(form))state.step=1;if(state.step<1)state.step=1;onPeople(form.elements.people.value==='1'?'duo':'solo');state.draftReady=true
+  // 상품을 바꿔 다시 그릴 때는 이미 고른 비포애프터 동의를 그대로 이어 간다(팝업 다시 안 띄움)
+  const baInput=form.querySelector('input[name="beforeAfter"]'),baFromSwitch=baCarry!==undefined
+  if(baFromSwitch){if(baInput)baInput.checked=!!baCarry;baCarry=undefined}
   // 2026-12-03 지훈: 시간(낮·오후 타임)을 누르면 바로 다음 단계(확인)로 — 고른 표시가 잠깐 보이게 250ms 뒤
   form.querySelector('[data-calendar-times]')?.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.disabled)return;setTimeout(()=>{if(form.isConnected&&state.step===2&&form.elements.timeStart?.value)navigate(form,state.step+1)},250)})
   form.addEventListener('change',event=>{
@@ -261,10 +292,12 @@
   form.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button.disabled)return;if(button.hasAttribute('data-wf-change-date')){navigate(form,1);return}if(button.dataset.wfTime){const time=form.querySelector('#contact-time');time.value=button.dataset.wfTime;time.dispatchEvent(new Event('change',{bubbles:true}));syncTimes(form)}if(button.hasAttribute('data-wf-goto')){const to=Number(button.dataset.wfGoto);if(to<1)return;if(to!==state.step&&to<=(state.maxStep||0)){navigate(form,to)}}if(button.hasAttribute('data-wf-next'))navigate(form,state.step+1);if(button.hasAttribute('data-wf-prev')){if(isProposal(form)&&state.step<=1){global.history.pushState({...global.history.state,wistiaDepth:(global.history.state?.wistiaDepth||0)+1},'',({entrance:'/entrance',duetfilm:'/duet',proposal:'/proposal'})[form.dataset.product]);global.dispatchEvent(new global.PopStateEvent('popstate'));return}if(state.step<=1){const url=new URL('/',global.location.href);url.search=global.location.search;url.searchParams.delete('package');for(const [key,value] of new URLSearchParams(recording.query(recording.preferences(form))))url.searchParams.set(key,value);global.history.pushState({...global.history.state,wistiaDepth:(global.history.state?.wistiaDepth||0)+1},'',url.pathname+url.search);global.dispatchEvent(new global.PopStateEvent('popstate'))}else navigate(form,state.step-1)}})
   form.addEventListener('submit',async event=>{event.preventDefault();event.stopPropagation();if(state.step!==LAST||form.dataset.copyPending)return;const button=form.querySelector('[type="submit"]');form.dataset.copyPending='true';button.disabled=true;try{await global.WistiaBooking.refresh();if(!form.isConnected)return;for(const step of [1,2])if(!validate(form,step)){state.step=step;update(form);const err=form.querySelector('[data-wf-error="bookingDate"]:not([hidden]),[data-wf-error="timeStart"]:not([hidden])');if(err){const time=err.dataset.wfError==='timeStart';popup(err.textContent,()=>{(time?form.querySelector('[data-wf-selected-date]'):form.querySelector('[data-wf-step="1"] h2')).focus({preventScroll:true})})}else form.querySelector('[data-wf-step="'+step+'"] h2').focus();return}await onSubmit(text(form))}finally{delete form.dataset.copyPending;button.disabled=false}})
   Promise.resolve(global.WistiaBooking.mount(form,bookingKey(form))).then(()=>{if(!form.isConnected)return;if(state.step>1&&!validate(form,1)){state.step=1;update(form)}else if(state.step===3&&!validate(form,2)){state.step=2;update(form)}});update(form)
+  // 2027-01-02 지훈: 문의양식 진입 직후 한 번만 — 이미 동의(체크·임시저장)했거나 상품만 바꾼 경우는 묻지 않는다
+  if(baInput&&!baFromSwitch&&!baInput.checked)baConsent({onAnswer:agree=>{if(!form.isConnected)return;baInput.checked=!!agree;if(agree)baInput.dispatchEvent(new Event('change',{bubbles:true}));else update(form)}})
  }
  function bookingKey(form){const q=quote(form);return q.film?'duetfilm':'ar-'+q.bookingMinutes}
  global.addEventListener('wistia:price-date-change',()=>{
   global.document.querySelectorAll('form[data-wizard]').forEach(form=>update(form,{save:false,track:false}))
  })
- global.WistiaWizard={scrollToStep,currentStep:form=>Number(form?.dataset.toneStep)||states.get(form)?.step||1,urlProduct,productSwitch,switchProduct,render,mount,syncTimes,syncSchedule,text,quote,rows,range,bookingKey,offerFirstVisit}
+ global.WistiaWizard={scrollToStep,currentStep:form=>Number(form?.dataset.toneStep)||states.get(form)?.step||1,urlProduct,productSwitch,switchProduct,render,mount,syncTimes,syncSchedule,text,quote,rows,range,bookingKey,offerFirstVisit,baConsent,takeBaCarry:()=>{const value=baCarry;baCarry=undefined;return value}}
 })(window)

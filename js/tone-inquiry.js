@@ -34,7 +34,7 @@
   const last=()=>current===1?pricing.addMonths(visits[0].date,1):String(Number(booking.today().slice(0,4))+1)+'-12-30'
   const previous=()=>current===1?'<div class="prev-visit"><div><strong>1차 방문</strong>'+summary(visits[0])+'</div><button class="edit" data-edit="0">변경</button></div>':''
   function render(){
-   form.dataset.toneStep=String(current+1)
+   form.dataset.toneStep=String(current+1);form.dataset.wfBeforeAfter=beforeAfter?'1':'0'
    form.querySelectorAll('[data-people]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.people==='1')===duo)))
    steps.innerHTML=['1차 방문','2차 방문','확인'].map((label,i)=>{
     const allowed=i===0||i===1&&visits[0].time||i===2&&ready()
@@ -185,7 +185,11 @@
    }
    if(d.copy!==undefined)return checkBoth(true)
   })
+  const carry=wizard.takeBaCarry?.()
+  if(carry!==undefined)beforeAfter=carry
   openVisit(0)
+  // 2027-01-02 지훈: 문의양식 진입 직후 한 번만 비포애프터 제작 동의를 묻는다 — 네!면 확인 단계 체크와 금액에 바로 반영
+  if(carry===undefined)wizard.baConsent?.({onAnswer:agree=>{if(!form.isConnected)return;beforeAfter=!!agree;form.dataset.wfBeforeAfter=beforeAfter?'1':'0'}})
  }
  global.WistiaToneInquiry={mount}
 })(window)
